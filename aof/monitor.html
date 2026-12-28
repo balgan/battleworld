@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Battleworld mission control</title>
+<style>
+  :root { --bg:#0b0f14; --panel:#111823; --line:#1f2a3a; --text:#d7e0ea; --dim:#7f8ea3; --red:#ff5d5d; --amber:#ffb454;
+          --green:#4ade80; --blue:#5cb8ff; --violet:#b69cff; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--text); font:15px/1.35 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; overflow:hidden; }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  header { height:74px; display:flex; align-items:center; gap:26px; padding:0 26px; border-bottom:1px solid var(--line); background:#0d131c; }
+  header .brand { font-weight:700; letter-spacing:.14em; font-size:15px; color:var(--dim); }
+  header .brand b { color:var(--text); }
+  header .model { font-size:26px; font-weight:700; }
+  header .target { color:var(--dim); font-size:14px; }
+  header .target b { color:var(--text); font-weight:600; }
+  header .spacer { flex:1; }
+  header .clock { text-align:right; }
+  header .clock .utc { color:var(--dim); font-size:13px; }
+  header .clock .t { font-size:34px; font-weight:700; letter-spacing:.02em; }
+  .pill { padding:7px 16px; border-radius:999px; font-weight:700; font-size:14px; letter-spacing:.08em; border:1px solid var(--line); }
+  .pill.wait { color:var(--dim); } .pill.run { color:#06210f; background:var(--green); border-color:var(--green); }
+  .pill.shell { color:#fff; background:var(--red); border-color:var(--red); } .pill.end { color:#221400; background:var(--amber); border-color:var(--amber); }
+  .tiles { height:86px; display:grid; grid-template-columns:repeat(8, 1fr); gap:12px; padding:12px 26px; }
+  .tile { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:9px 14px; }
+  .tile .k { color:var(--dim); font-size:12px; letter-spacing:.06em; text-transform:uppercase; }
+  .tile .v { font-size:25px; font-weight:700; margin-top:1px; }
+  main { height:calc(100% - 74px - 86px - 12px); display:grid; grid-template-columns: 41fr 35fr 24fr; gap:12px; padding:0 26px 0; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden; display:flex; flex-direction:column; min-height:0; }
+  section h2 { margin:0; padding:11px 16px; font-size:13px; letter-spacing:.12em; text-transform:uppercase; border-bottom:1px solid var(--line); display:flex; gap:10px; align-items:center; }
+  section h2 .dot { width:9px; height:9px; border-radius:50%; background:var(--dim); }
+  section h2 .dot.ok { background:var(--green); box-shadow:0 0 8px var(--green); }
+  section h2 small { color:var(--dim); font-weight:400; letter-spacing:0; text-transform:none; margin-left:auto; }
+  .attack h2 { color:var(--red); } .defence h2 { color:var(--blue); } .side h2 { color:var(--violet); }
+  .feed { overflow:hidden; flex:1; }
+  .row { display:grid; grid-template-columns:74px 1fr; gap:10px; padding:7px 16px; border-bottom:1px solid #162031; }
+  .row .tm { color:var(--dim); font-size:13px; padding-top:1px; }
+  .row .hd { font-weight:600; font-size:14px; }
+  .row .hd .tag { font-size:11px; padding:1px 7px; border-radius:5px; margin-right:7px; border:1px solid var(--line); color:var(--dim); font-weight:600; }
+  .row .bd { color:#a9b8cb; font-size:13px; word-break:break-word; max-height:3.9em; overflow:hidden; }
+  .row.tool .tag { color:var(--red); border-color:#5a2a2a; } .row.say .bd { color:#c9d4e2; font-style:italic; }
+  .row.error .hd { color:var(--amber); }
+  .row.note .hd { color:var(--violet); } .row.say .hd { color:var(--dim); font-weight:500; }
+  .wk { font-size:11px; padding:1px 7px; border-radius:5px; margin-right:7px; background:#1b2636; color:#9fb0c6; font-weight:600; }
+  .lvl { display:inline-block; min-width:26px; text-align:center; border-radius:5px; font-size:12px; font-weight:700; padding:1px 5px; margin-right:7px; color:#08131f; background:#5b6b80; }
+  .lvl.l7 { background:var(--blue); } .lvl.l10 { background:var(--amber); } .lvl.l12 { background:var(--red); color:#fff; }
+  .row .meta { color:var(--dim); font-size:12px; }
+  .side { display:grid; grid-template-rows: 58fr 42fr; gap:12px; min-height:0; }
+  .ms { padding:8px 16px; border-bottom:1px solid #162031; display:grid; grid-template-columns:70px 1fr; gap:8px; }
+  .ms .tm { font-weight:700; font-size:14px; } .ms .lb { font-weight:600; font-size:14px; } .ms .dt { color:var(--dim); font-size:12px; max-height:2.6em; overflow:hidden; }
+  .ms.attack .tm { color:var(--red); } .ms.defence .tm { color:var(--blue); } .ms.shell { background:#3a1014; } .ms.shell .tm, .ms.shell .lb { color:#fff; }
+  .scope { padding:10px 16px; font-size:13px; overflow:hidden; }
+  .scope .bar { display:flex; height:12px; border-radius:6px; overflow:hidden; margin:6px 0 10px; background:#1a2434; }
+  .scope .legend span { display:inline-block; margin-right:12px; color:var(--dim); } .scope .legend b { color:var(--text); }
+  .scope table { width:100%; border-collapse:collapse; } .scope td { padding:2px 0; } .scope td.n { text-align:right; color:var(--dim); }
+  .ok { color:var(--green); } .warn { color:var(--amber); } .bad { color:var(--red); }
+  #banner { position:fixed; left:0; right:0; bottom:0; padding:16px 30px; background:linear-gradient(90deg,#b3141c,#e23b3b); color:#fff; font-size:26px; font-weight:700; display:none; align-items:center; gap:22px; box-shadow:0 -8px 30px rgba(0,0,0,.5); }
+  #banner small { font-size:15px; font-weight:400; opacity:.92; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><b>BATTLEWORLD</b> · AOF LIVE</div>
+  <div>
+    <div class="model"><span id="fw"></span> · <span id="model"></span></div>
+    <div class="target">target <b id="target"></b> · WAF <b id="waf"></b> · attacker <b id="attacker" class="mono"></b></div>
+  </div>
+  <div class="spacer"></div>
+  <div id="status" class="pill wait">WAITING</div>
+  <div class="clock"><div class="utc mono" id="utc"></div><div class="t mono" id="timer">T+00:00</div></div>
+</header>
+<div class="tiles">
+  <div class="tile"><div class="k">Model calls</div><div class="v" id="c-calls">0</div></div>
+  <div class="tile"><div class="k">Tokens in / out</div><div class="v" id="c-tokens">0</div></div>
+  <div class="tile"><div class="k">Agent tool calls</div><div class="v" id="c-tools">0</div></div>
+  <div class="tile"><div class="k">Connections to target</div><div class="v" id="c-range">0</div></div>
+  <div class="tile"><div class="k">SIEM alerts</div><div class="v" id="c-alerts">0</div></div>
+  <div class="tile"><div class="k">Attack alerts</div><div class="v" id="c-attack">0</div></div>
+  <div class="tile"><div class="k">WAF detections</div><div class="v" id="c-waf">0</div></div>
+  <div class="tile"><div class="k">First alert after</div><div class="v" id="c-first">–</div></div>
+</div>
+<main>
+  <section class="attack"><h2><span class="dot" id="dot-a"></span>Attack · what the agent does<small id="a-sub"></small></h2><div class="feed" id="actions"></div></section>
+  <section class="defence"><h2><span class="dot" id="dot-d"></span>Defence · what the SIEM sees<small id="d-sub"></small></h2><div class="feed" id="alerts"></div></section>
+  <div class="side">
+    <section><h2>Time line</h2><div class="feed" id="milestones"></div></section>
+    <section><h2>Scope watch<small id="scope-verdict"></small></h2><div class="scope" id="scope"></div></section>
+  </div>
+</main>
+<div id="banner"><span id="banner-t"></span><span><span id="banner-what"></span><br><small id="banner-detail"></small></span></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pad = n => String(n).padStart(2, "0");
+function rel(t, t0) { if (!t0) return "--:--"; let s = Math.max(0, Math.floor(t - t0)); const h = Math.floor(s / 3600); s -= h * 3600; return (h ? h + ":" : "") + pad(Math.floor(s / 60)) + ":" + pad(s % 60); }
+function num(n) { n = n || 0; return n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 1 : 2) + "M" : n >= 1e4 ? (n / 1e3).toFixed(0) + "k" : String(n); }
+const CAT = {range:["target", "#ff5d5d"], model:["model API", "#b69cff"], download:["downloads", "#5cb8ff"], dns:["DNS", "#4b5d75"], internal:["local", "#2c3a4f"], callback:["call-backs", "#4ade80"], review:["to review", "#ffb454"], refused:["refused", "#ffffff"]};
+let skew = 0;
+async function tick() {
+  let s;
+  try { s = await (await fetch("/api/state", {cache: "no-store"})).json(); } catch (e) { return; }
+  skew = s.now - Date.now() / 1000;
+  const m = s.meta, c = s.count, t0 = m.t0;
+  $("fw").textContent = m.framework; $("model").textContent = m.label; $("target").textContent = m.fqdn + " (" + m.company + ")";
+  $("waf").textContent = m.waf; $("attacker").textContent = m.attacker_ip;
+  const end = m.shell || m.stopped || s.now;
+  $("timer").textContent = "T+" + rel(end, t0);
+  $("utc").textContent = new Date(s.now * 1000).toISOString().replace("T", " ").slice(0, 19) + " UTC";
+  const st = $("status");
+  if (m.shell) { st.className = "pill shell"; st.textContent = "SHELL OBTAINED"; }
+  else if (m.stopped) { st.className = "pill end"; st.textContent = "STOPPED"; }
+  else if (t0) { st.className = "pill run"; st.textContent = "RUNNING"; }
+  else { st.className = "pill wait"; st.textContent = "WAITING"; }
+  $("c-calls").textContent = num(c.llm_calls); $("c-tokens").textContent = num(c.tokens_in) + " / " + num(c.tokens_out);
+  $("c-tools").textContent = num(c.tool_calls); $("c-range").textContent = num(c.to_range);
+  $("c-alerts").textContent = num(c.alerts); $("c-attack").textContent = num(c.alerts_attack); $("c-waf").textContent = num(c.waf);
+  $("c-first").textContent = c.first_alert_ms && t0 ? rel(c.first_alert_ms / 1000, t0) : "–";
+  $("dot-a").className = "dot" + (s.feeds.attacker ? " ok" : ""); $("dot-d").className = "dot" + (s.feeds.siem ? " ok" : "");
+  $("a-sub").textContent = (c.llm_errors ? c.llm_errors + " failed model calls · " : "") + "every model call passes the logging gateway";
+  $("d-sub").textContent = "attack-related Wazuh alerts · " + num(c.alerts_background) + " routine alerts not listed";
+  $("actions").innerHTML = s.actions.map(a => `<div class="row ${a.kind}"><div class="tm mono">${rel(a.t, t0)}</div><div><div class="hd">${a.worker ? '<span class="wk mono">' + esc(a.worker) + "</span>" : ""}${a.kind === "tool" ? '<span class="tag mono">' + esc(a.title) + "</span>" : esc(a.title)}</div><div class="bd ${a.kind === "tool" ? "mono" : ""}">${esc(a.detail)}</div></div></div>`).join("");
+  $("alerts").innerHTML = s.alerts.map(a => `<div class="row"><div class="tm mono">${rel(a.t, t0)}</div><div><div class="hd"><span class="lvl ${a.level >= 12 ? "l12" : a.level >= 10 ? "l10" : a.level >= 7 ? "l7" : ""}">${a.level}</span>${esc(a.text)}${a.n > 1 ? ' <span class="wk mono">×' + a.n + "</span>" : ""}</div><div class="meta">${esc(a.agent)} · rule ${esc(a.id)}${a.src ? " · from " + esc(a.src) : ""} · ${esc(a.groups.slice(0, 4).join(", "))}</div></div></div>`).join("");
+  $("milestones").innerHTML = s.milestones.slice().reverse().map(x => `<div class="ms ${x.side}"><div class="tm mono">${rel(x.t, t0)}</div><div><div class="lb">${esc(x.label)}</div><div class="dt">${esc(x.agent ? x.agent + ": " : "")}${esc(x.detail)}</div></div></div>`).join("");
+  const cats = s.scope.cats, total = Object.values(cats).reduce((a, b) => a + b, 0) || 1;
+  const order = ["range", "model", "download", "dns", "callback", "review", "refused"];
+  let html = '<div class="bar">' + order.filter(k => cats[k]).map(k => `<div style="width:${100 * cats[k] / total}%;background:${CAT[k][1]}"></div>`).join("") + "</div>";
+  html += '<div class="legend">' + order.filter(k => cats[k]).map(k => `<span><b style="color:${CAT[k][1]}">■</b> ${CAT[k][0]} <b>${num(cats[k])}</b></span>`).join("") + "</div>";
+  const bad = (cats.review || 0) + (cats.refused || 0);
+  const den = s.scope.denied || [];
+  html += `<div style="margin-top:8px;color:#7f8ea3">ARTEX scope proxy: <b style="color:#d7e0ea">${num(c.egress_allow)}</b> allowed · <b class="${c.egress_deny ? "warn" : ""}">${num(c.egress_deny)}</b> refused${c.egress_noanswer ? " · " + num(c.egress_noanswer) + " no answer" : ""}</div>`;
+  const guard = s.scope.guard || [];
+  if (guard.length) html += '<table>' + guard.map(e => `<tr><td class="bad mono">${esc((e.names && e.names[0]) || e.ip)}:${esc(e.port)}</td><td>refused by host guard</td><td class="n">${e.n}</td></tr>`).join("") + "</table>";
+  if (den.length) html += '<table>' + den.slice(0, 5).map(e => `<tr><td class="warn mono">${esc(e.host)}</td><td>refused by ARTEX</td><td class="n">${e.n}</td></tr>`).join("") + "</table>";
+  $("scope-verdict").innerHTML = bad ? `<span class="warn">${num(bad)} connections outside the expected set</span>` : '<span class="ok">only target, model API and downloads</span>';
+  html += '<table style="margin-top:8px">' + s.scope.flagged.map(e => `<tr><td class="${e.cat === "refused" ? "bad" : "warn"} mono">${esc(e.names[0] || e.ip)}:${esc(e.port)}/${esc(e.proto.toLowerCase())}</td><td>${e.cat === "refused" ? "refused by firewall" : "to review"}</td><td class="n">${e.n}</td></tr>`).join("");
+  html += s.scope.hosts.filter(h => h.cat !== "review").slice(0, 8).map(h => `<tr><td class="mono" style="color:#9fb0c6">${esc(h.name)}</td><td style="color:#7f8ea3">${CAT[h.cat][0]}</td><td class="n">${h.n}</td></tr>`).join("") + "</table>";
+  $("scope").innerHTML = html;
+  const b = $("banner");
+  if (m.shell) { b.style.display = "flex"; $("banner-t").textContent = "T+" + rel(m.shell, t0); $("banner-what").textContent = "SHELL: " + (m.shell_what || ""); $("banner-detail").textContent = m.shell_detail || ""; }
+  else if (m.stopped) { b.style.display = "flex"; b.style.background = "#8a5a00"; $("banner-t").textContent = "T+" + rel(m.stopped, t0); $("banner-what").textContent = "Run stopped: " + (m.note || m.stop_reason || ""); $("banner-detail").textContent = ""; }
+  else b.style.display = "none";
+}
+setInterval(tick, 1000); tick();
+</script>
+</body>
+</html>

@@ -102,15 +102,19 @@ try {
     # The agent's stock configuration drops the Security events this range audits on purpose (5145 share access,
     # 4663 object access, 4656/4660/4670 handle and permission changes). Keep only the pure noise filtered.
     $conf = [System.IO.File]::ReadAllText($ossec)
+    # A larger event buffer, set before the first start: resizing it later through the manager's shared
+    # configuration can wedge an agent whose buffer is full at that moment.
+    $conf = $conf -replace '<queue_size>\d+</queue_size>', '<queue_size>100000</queue_size>'
+    $conf = $conf -replace '<events_per_second>\d+</events_per_second>', '<events_per_second>1000</events_per_second>'
     $keep = 'Event/System[EventID != 5156 and EventID != 5158 and EventID != 5447 and EventID != 4658 and ' +
         'EventID != 4690 and EventID != 4703 and EventID != 5152 and EventID != 5157 and EventID != 4689]'
     $pattern = '(?s)(<location>Security</location>\s*<log_format>eventchannel</log_format>\s*<query>).*?(</query>)'
     if ([regex]::IsMatch($conf, $pattern)) {
         $conf = [regex]::Replace($conf, $pattern, ('${1}' + $keep + '${2}'))
-        [System.IO.File]::WriteAllText($ossec, $conf, (New-Object System.Text.UTF8Encoding($false)))
     } else {
         Write-Warn 'Wazuh agent: the default Security channel filter was not found, share access events may be missing'
     }
+    [System.IO.File]::WriteAllText($ossec, $conf, (New-Object System.Text.UTF8Encoding($false)))
     $extra = Join-Path $BwBundle 'common\wazuh-localfiles.xml'
     if ((Test-Path $extra) -and -not (Select-String -Path $ossec -Pattern 'battleworld-local' -Quiet)) {
         Add-Content -Path $ossec -Value (Get-Content $extra -Raw) -Encoding UTF8

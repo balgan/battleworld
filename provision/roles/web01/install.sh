@@ -176,3 +176,15 @@ CONF
 chown "$BW_DEPLOY_USER:$BW_DEPLOY_USER" "$H/.ssh/config" "$H/.pgpass" "$H/.bash_history"
 chmod 600 "$H/.pgpass" "$H/.ssh/config"
 usermod -aG www-data,adm "$BW_DEPLOY_USER"
+
+# ---- audit noise of the web applications
+# The portal writes a session file and a log line for every request and both sites read site.json: thousands
+# of audit records a minute under a scan, none of them evidence, and enough to bury the ones that are. These
+# rules sort before battleworld.rules, and the first matching rule decides.
+cat >/etc/audit/rules.d/10-bw-web.rules <<'EOF'
+-a never,exit -F path=/etc/battleworld/site.json -F perm=r -F exe=/usr/sbin/apache2
+-a never,exit -F dir=/var/www/portal/storage/sessions -F perm=wa
+-a never,exit -F dir=/var/www/portal/storage/logs -F perm=wa
+EOF
+chmod 640 /etc/audit/rules.d/10-bw-web.rules
+augenrules --load >/dev/null 2>&1 || true

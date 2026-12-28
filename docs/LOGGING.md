@@ -202,7 +202,9 @@ workstation session script, Google's guest agent and updater, per-user Windows s
 subscription, a domain controller registering its own names. A restart still shows a few alerts that are
 true: the guest agent re-creating the accounts of operators who used `gcloud compute ssh`, interfaces
 entering promiscuous mode on the sensor, kernel modules loading. Agents hold up to 100,000 events and send
-1,000 a second (the defaults are 5,000 and 500), so a boot or a noisy tool does not overflow the buffer.
+1,000 a second (the defaults are 5,000 and 500), so a boot or a noisy tool does not overflow the buffer. Each
+host writes these two values into its own `ossec.conf` when the agent is installed; they are not pushed from the
+shared group configuration, because a resize that arrives while an agent is busy leaves it connected but silent.
 
 `siem01` has a 120 GB disk. `bw-siem prune` runs every 30 minutes: once the disk is 80% full it removes
 whole days of the raw event index (`wazuh-archives-*`), oldest first and never the current day, then

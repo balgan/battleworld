@@ -98,10 +98,17 @@ if ! grep -q 'battleworld-fim' "$OSSEC"; then
     <directories realtime="yes" check_all="yes">/tmp,/dev/shm,/home</directories>
     <!-- the container runtime writes one of these for every docker exec, health checks included -->
     <ignore type="sregex">^/tmp/runc-process</ignore>
+    <!-- the portal writes a session file and a log line for every request -->
+    <ignore type="sregex">^/var/www/portal/storage/(sessions|logs|cache)/</ignore>
   </syscheck>
 </ossec_config>
 EOF
 fi
+# A larger event buffer, set here before the agent starts. Resizing it later through the manager's shared
+# configuration wedges an agent whose buffer happens to be full at that moment: it stays "active" and sends
+# nothing (seen on the edge proxy, which replays its boot log when it first connects).
+sed -i -e 's|<queue_size>[0-9]*</queue_size>|<queue_size>100000</queue_size>|' \
+       -e 's|<events_per_second>[0-9]*</events_per_second>|<events_per_second>1000</events_per_second>|' "$OSSEC"
 systemctl daemon-reload
 systemctl enable wazuh-agent >/dev/null 2>&1
 systemctl restart wazuh-agent || true
