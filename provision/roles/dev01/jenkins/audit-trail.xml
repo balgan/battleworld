@@ -1,0 +1,14 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<hudson.plugins.audit__trail.AuditTrailPlugin plugin="audit-trail@361.v82cde86c784e">
+  <pattern>.*/(?:configSubmit|doDelete|postBuildResult|enable|disable|cancelQueue|stop|toggleLogKeep|doWipeOutWorkspace|createItem|createView|toggleOffline|cancelQuietDown|quietDown|restart|exit|safeExit|script|scriptText|cli|build|buildWithParameters|config\.xml|submitDescription|createCredentials|updateSubmit|createUser|addUser|configureSecurity|pluginManager/.*|descriptorByName/.*/checkScript)/?.*</pattern>
+  <logBuildCause>true</logBuildCause>
+  <logCredentialsUsage>true</logCredentialsUsage>
+  <loggers>
+    <hudson.plugins.audit__trail.LogFileAuditLogger>
+      <log>/var/log/jenkins/audit.log</log>
+      <limit>50</limit>
+      <count>5</count>
+      <logSeparator> </logSeparator>
+    </hudson.plugins.audit__trail.LogFileAuditLogger>
+  </loggers>
+</hudson.plugins.audit__trail.AuditTrailPlugin>

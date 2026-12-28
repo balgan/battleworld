@@ -1,0 +1,974 @@
+{
+  "slug": "nonprofit",
+  "name": "Nonprofit",
+  "sector_label": "Nonprofits & community organizations",
+  "regulatory": [
+    "IRS Form 990 reporting",
+    "PCI DSS",
+    "State charitable solicitation registration",
+    "Uniform Guidance (2 CFR 200)"
+  ],
+  "data_classes": [
+    "Donor PII",
+    "PCI",
+    "Client case records",
+    "Grant financial data"
+  ],
+  "threat_context": "Nonprofits hold donor payment details and sensitive records about vulnerable clients, yet run on donated hardware, shared volunteer accounts and thin IT budgets. Attackers count on that gap for payment diversion fraud against grant and assistance payments, donor data theft and ransomware that halts services people depend on.",
+  "company": {
+    "name": "Battleworld Foundation",
+    "legal_name": "The Battleworld Foundation, Inc.",
+    "tagline": "Neighbors helping neighbors since 1983.",
+    "description": "The Battleworld Foundation is a Kansas City nonprofit that fights hunger, keeps families housed and trains adults for better-paying work across the metro area.",
+    "about_long": [
+      "The Battleworld Foundation started in 1983, when volunteers from four congregations on Kansas City's east side pooled their pantries to feed 60 families through a hard winter. More than forty years later our food bank moves 9.4 million pounds of food a year through 112 partner pantries, schools and shelters in six counties.",
+      "Hunger is rarely the only problem a family faces, so we grew to meet the others. Our housing team prevented 1,870 evictions last year with emergency rent assistance and mediation, and our Workforce Training Center graduated 412 adults from programs in commercial driving, welding, medical office work and IT support. Eight in ten were employed within ninety days.",
+      "We are funded by 21,000 individual donors, local businesses, foundations and public grants, and we publish what we do with every dollar. Eighty-nine cents of each dollar goes directly to programs. Donors can see their giving history, download tax receipts and manage recurring gifts in our online Giving Portal."
+    ],
+    "mission": "To make sure every neighbor in greater Kansas City has enough to eat, a safe place to live and a path to work that pays.",
+    "founded": 1983,
+    "employee_count": 95,
+    "hq": {
+      "street": "2315 Troost Avenue",
+      "city": "Kansas City",
+      "state": "MO",
+      "zip": "64108",
+      "area_code": "816"
+    },
+    "offices": [
+      {
+        "name": "Northeast Food Bank Warehouse",
+        "city": "Kansas City",
+        "state": "MO"
+      },
+      {
+        "name": "Wyandotte Housing Resource Center",
+        "city": "Kansas City",
+        "state": "KS"
+      },
+      {
+        "name": "Independence Workforce Training Center",
+        "city": "Independence",
+        "state": "MO"
+      }
+    ],
+    "values": [
+      {
+        "title": "Dignity first",
+        "text": "People choose their own groceries, tell their story once and are treated as neighbors, not cases."
+      },
+      {
+        "title": "Show the math",
+        "text": "We publish our audit, our Form 990 and what every program costs per family served."
+      },
+      {
+        "title": "Neighbors lead",
+        "text": "A third of our board and half of our staff have used the services we provide."
+      },
+      {
+        "title": "Solve the next problem",
+        "text": "A box of food is a start. We stay until the rent is paid and the paycheck is steady."
+      }
+    ],
+    "stats": [
+      {
+        "value": "9.4M",
+        "label": "pounds of food distributed last year"
+      },
+      {
+        "value": "1,870",
+        "label": "evictions prevented"
+      },
+      {
+        "value": "412",
+        "label": "workforce training graduates"
+      },
+      {
+        "value": "89%",
+        "label": "of every dollar goes to programs"
+      }
+    ],
+    "history": [
+      {
+        "year": 1983,
+        "text": "Founded as the East Side Shared Pantry by volunteers from four congregations."
+      },
+      {
+        "year": 1991,
+        "text": "Incorporated as the Battleworld Foundation and leased our first warehouse on Troost Avenue."
+      },
+      {
+        "year": 2002,
+        "text": "Began emergency rent and utility assistance after two major local employers closed."
+      },
+      {
+        "year": 2010,
+        "text": "Opened the Independence Workforce Training Center with a commercial driving program."
+      },
+      {
+        "year": 2017,
+        "text": "Moved the food bank into a 78,000-square-foot refrigerated warehouse in the Northeast."
+      },
+      {
+        "year": 2021,
+        "text": "Distributed a record 13 million pounds of food and launched the online Giving Portal."
+      },
+      {
+        "year": 2026,
+        "text": "Opened the Wyandotte Housing Resource Center and graduated our 5,000th workforce trainee."
+      }
+    ],
+    "certifications": [
+      "501(c)(3) public charity",
+      "Four-star rating, Heartland Charity Review",
+      "Independent annual audit with an unmodified opinion"
+    ],
+    "partners": [
+      "Missouri River Valley Food Network",
+      "Kaw Valley Community College",
+      "Greater Kansas City Housing Collaborative",
+      "Heartland Grocers Cooperative",
+      "Jackson County Community Fund"
+    ]
+  },
+  "theme": {
+    "primary": "#C2410C",
+    "secondary": "#7C2D12",
+    "accent": "#0369A1",
+    "background": "#FFFBF5",
+    "style": "warm",
+    "hero_pattern": "waves",
+    "font_heading": "'Merriweather', Georgia, serif",
+    "font_body": "'Nunito Sans', 'Segoe UI', system-ui, sans-serif"
+  },
+  "services": [
+    {
+      "slug": "food-bank",
+      "name": "Food Bank",
+      "icon": "wheat",
+      "summary": "9.4 million pounds of food a year through 112 partner agencies.",
+      "description": "Our Northeast warehouse collects surplus and donated food from growers, grocers and manufacturers and delivers it to pantries, shelters, schools and senior centers in six counties. Anyone can find a pantry near them with our online locator."
+    },
+    {
+      "slug": "housing-assistance",
+      "name": "Housing Assistance",
+      "icon": "home",
+      "summary": "Emergency rent and utility help, mediation and case management.",
+      "description": "Case managers help families facing eviction with one-time rent and utility payments, landlord mediation and a plan to stay housed. Last year we kept 1,870 households in their homes."
+    },
+    {
+      "slug": "workforce-training",
+      "name": "Workforce Training",
+      "icon": "briefcase",
+      "summary": "Free career training for jobs that pay a living wage.",
+      "description": "Eight to sixteen week programs in commercial driving, welding, medical office administration and IT support, with coaching, child care stipends and job placement. Eight in ten graduates are working within ninety days."
+    },
+    {
+      "slug": "mobile-pantry",
+      "name": "Mobile Pantry & School Programs",
+      "icon": "truck",
+      "summary": "Fresh food delivered to neighborhoods without a grocery store.",
+      "description": "Three refrigerated trucks make 46 stops a month at schools, clinics and apartment communities, and our weekend backpack program sends food home with 3,200 students every Friday."
+    },
+    {
+      "slug": "volunteer",
+      "name": "Volunteer",
+      "icon": "users",
+      "summary": "Sort food, mentor a trainee or help a family with paperwork.",
+      "description": "More than 2,400 volunteers gave 61,000 hours last year. Sign up for a single Saturday shift or a weekly role, on your own or with a group from your workplace or congregation."
+    },
+    {
+      "slug": "ways-to-give",
+      "name": "Ways to Give",
+      "icon": "heart",
+      "summary": "Every dollar provides three meals.",
+      "description": "Give once or monthly, donate stock, recommend a grant from a donor-advised fund or include us in your will. Gifts are tax-deductible and receipts are available any time in the Giving Portal."
+    }
+  ],
+  "news": [
+    {
+      "title": "Wyandotte Housing Resource Center opens in Kansas City, Kansas",
+      "days_ago": 27,
+      "summary": "The new center puts case managers, legal aid and a computer lab under one roof for families facing eviction.",
+      "body": [
+        "The Battleworld Foundation today opened the Wyandotte Housing Resource Center at 742 Minnesota Avenue in Kansas City, Kansas. The center houses twelve case managers, a legal aid clinic two days a week and a computer lab for job and benefit applications.",
+        "\"Last year one in four families we helped with rent lived in Wyandotte County, and every one of them had to cross the state line to see us,\" said the foundation's executive director. \"Now we are down the street.\"",
+        "The center is open Monday through Friday from 8:30am to 6pm and on Saturday mornings. No appointment is needed for a first visit."
+      ]
+    },
+    {
+      "title": "Harvest of Hope gala raises $1.3 million for hunger relief",
+      "days_ago": 64,
+      "summary": "More than 640 guests made the 28th annual gala the most successful in the foundation's history.",
+      "body": [
+        "More than 640 guests attended the 28th annual Harvest of Hope gala, raising $1.3 million, the most in the event's history.",
+        "A $250,000 challenge gift from the Jackson County Community Fund was matched in eleven minutes during the paddle raise. Proceeds will provide 3.9 million meals."
+      ]
+    },
+    {
+      "title": "Workforce Training Center graduates its 5,000th trainee",
+      "days_ago": 102,
+      "summary": "A mother of two from Independence earned her commercial driver's license and a job offer in the same week.",
+      "body": [
+        "A 34-year-old mother of two from Independence became the 5,000th graduate of the Workforce Training Center when she received her commercial driving certificate on Friday.",
+        "She starts next week with a regional grocery distributor at $27 an hour. The center has trained adults for skilled work since 2010 in partnership with Kaw Valley Community College."
+      ]
+    },
+    {
+      "title": "Foundation awarded $2.4 million federal grant for eviction prevention",
+      "days_ago": 171,
+      "summary": "The three-year award will fund rent assistance, mediation and six more case managers in two counties.",
+      "body": [
+        "The Battleworld Foundation has been awarded a three-year, $2.4 million federal grant to expand eviction prevention in Jackson and Wyandotte counties.",
+        "The award will fund emergency rent assistance, landlord mediation and six additional case managers. The foundation expects it to help 2,100 more households stay in their homes."
+      ]
+    },
+    {
+      "title": "Matching gift challenge doubles every new monthly donation",
+      "days_ago": 240,
+      "summary": "A group of longtime donors will match the first year of every new monthly gift, up to $300,000.",
+      "body": [
+        "A group of longtime supporters has pledged up to $300,000 to match the first twelve months of every new monthly gift to the foundation.",
+        "Monthly donors, known as the Neighbor Circle, provide the steady funding that keeps trucks on the road and case managers at their desks all year."
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "I drove a forklift for eleven dollars an hour for nine years. Sixteen weeks after I walked into the training center I had my CDL and a job that pays twenty-six.",
+      "name": "Terrence J.",
+      "role": "Workforce Training graduate, 2025"
+    },
+    {
+      "quote": "I can see exactly where my monthly gift goes, and my tax receipt is there when I need it. They make it easy to keep giving.",
+      "name": "Linda K.",
+      "role": "Neighbor Circle member since 2016"
+    },
+    {
+      "quote": "Our pantry serves 300 families a week from a church basement. Without the Battleworld truck every Tuesday, the shelves would be empty by Thursday.",
+      "name": "Pastor Ruth A.",
+      "role": "Partner pantry director, Kansas City, KS"
+    }
+  ],
+  "jobs": [
+    {
+      "title": "Housing Case Manager",
+      "department": "Housing Services",
+      "location": "Kansas City, KS",
+      "type": "Full-time",
+      "summary": "Carry a caseload of about 45 households facing eviction. Bilingual English and Spanish strongly preferred."
+    },
+    {
+      "title": "Warehouse Operations Lead",
+      "department": "Food Bank Operations",
+      "location": "Kansas City, MO",
+      "type": "Full-time",
+      "summary": "Lead a shift of drivers, forklift operators and volunteers moving 180,000 pounds of food a week."
+    },
+    {
+      "title": "Grants Manager",
+      "department": "Grants & Compliance",
+      "location": "Kansas City, MO",
+      "type": "Full-time",
+      "summary": "Write and manage a portfolio of 30 foundation and government grants worth $6 million a year."
+    },
+    {
+      "title": "CDL Instructor",
+      "department": "Workforce Training",
+      "location": "Independence, MO",
+      "type": "Part-time",
+      "summary": "Teach classroom and behind-the-wheel sessions for our Class A commercial driving program."
+    },
+    {
+      "title": "IT Support Specialist",
+      "department": "Information Technology",
+      "location": "Kansas City, MO",
+      "type": "Full-time",
+      "summary": "Support 95 staff and hundreds of volunteers across three sites. You will be one of three people in IT, so expect variety."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is my gift tax-deductible?",
+      "a": "Yes. The Battleworld Foundation is a 501(c)(3) public charity and gifts are deductible to the extent allowed by law. Our tax ID is printed on every receipt."
+    },
+    {
+      "q": "How do I get a tax receipt?",
+      "a": "A receipt is emailed with every gift. Sign in to the Giving Portal to download receipts or a year-end summary at any time."
+    },
+    {
+      "q": "How can I get help with food or rent?",
+      "a": "Use the pantry locator on this site or call our help line. For rent or utility assistance, visit either housing office with photo ID, your lease and any notice from your landlord."
+    },
+    {
+      "q": "How much of my gift goes to programs?",
+      "a": "Eighty-nine cents of every dollar goes directly to programs. Our audited financial statements and Form 990 are posted on this site."
+    },
+    {
+      "q": "Can my company or congregation volunteer as a group?",
+      "a": "Yes. Groups of up to 40 can book a weekday or Saturday shift at the food bank. Volunteers must be at least 12, and those under 16 need an adult with them."
+    }
+  ],
+  "departments": [
+    {
+      "name": "Executive",
+      "share": "Executive",
+      "weight": 4,
+      "titles": [
+        "Executive Assistant",
+        "Chief of Staff",
+        "Board Liaison",
+        "Director of Strategy and Evaluation"
+      ]
+    },
+    {
+      "name": "Food Bank Operations",
+      "share": "FoodBank",
+      "weight": 26,
+      "titles": [
+        "Warehouse Associate",
+        "Driver",
+        "Inventory Coordinator",
+        "Agency Relations Coordinator",
+        "Warehouse Operations Lead",
+        "Food Sourcing Manager",
+        "Mobile Pantry Coordinator"
+      ]
+    },
+    {
+      "name": "Housing Services",
+      "share": "Housing",
+      "weight": 16,
+      "titles": [
+        "Housing Case Manager",
+        "Intake Specialist",
+        "Landlord Mediation Specialist",
+        "Housing Program Manager",
+        "Benefits Navigator"
+      ]
+    },
+    {
+      "name": "Workforce Training",
+      "share": "Workforce",
+      "weight": 14,
+      "titles": [
+        "Career Coach",
+        "CDL Instructor",
+        "Welding Instructor",
+        "Employer Partnerships Manager",
+        "Program Coordinator"
+      ]
+    },
+    {
+      "name": "Development",
+      "share": "Development",
+      "weight": 12,
+      "titles": [
+        "Major Gifts Officer",
+        "Annual Fund Manager",
+        "Donor Relations Coordinator",
+        "Events Manager",
+        "Donor Database Administrator",
+        "Corporate Partnerships Manager"
+      ]
+    },
+    {
+      "name": "Volunteer & Community Engagement",
+      "share": "Volunteers",
+      "weight": 7,
+      "titles": [
+        "Volunteer Coordinator",
+        "Community Engagement Manager",
+        "Group Volunteer Scheduler"
+      ]
+    },
+    {
+      "name": "Grants & Compliance",
+      "share": "Grants",
+      "weight": 5,
+      "titles": [
+        "Grants Manager",
+        "Grant Writer",
+        "Compliance Analyst",
+        "Program Data Analyst"
+      ]
+    },
+    {
+      "name": "Finance",
+      "share": "Finance",
+      "weight": 6,
+      "titles": [
+        "Controller",
+        "Staff Accountant",
+        "Accounts Payable Specialist",
+        "Grants Accountant",
+        "Payroll Specialist"
+      ]
+    },
+    {
+      "name": "Human Resources",
+      "share": "HR",
+      "weight": 3,
+      "titles": [
+        "HR Manager",
+        "HR Generalist",
+        "Recruiter"
+      ]
+    },
+    {
+      "name": "Information Technology",
+      "share": "IT",
+      "weight": 3,
+      "titles": [
+        "IT Support Specialist",
+        "Systems Administrator",
+        "Data and Reporting Analyst"
+      ]
+    },
+    {
+      "name": "Communications",
+      "share": "Communications",
+      "weight": 4,
+      "titles": [
+        "Communications Manager",
+        "Digital Content Specialist",
+        "Graphic Designer"
+      ]
+    }
+  ],
+  "executives": [
+    {
+      "title": "Executive Director",
+      "department": "Executive"
+    },
+    {
+      "title": "Chief Financial Officer",
+      "department": "Finance"
+    },
+    {
+      "title": "Chief Program Officer",
+      "department": "Executive"
+    },
+    {
+      "title": "Chief Development Officer",
+      "department": "Development"
+    },
+    {
+      "title": "Director of Food Bank Operations",
+      "department": "Food Bank Operations"
+    },
+    {
+      "title": "IT Manager",
+      "department": "Information Technology"
+    },
+    {
+      "title": "Director of Human Resources",
+      "department": "Human Resources"
+    }
+  ],
+  "portal": {
+    "name": "Battleworld Giving Portal",
+    "tagline": "See the good your gifts are doing.",
+    "login_blurb": "Sign in to view your giving history, download tax receipts, manage a monthly gift or register for an event.",
+    "admin_title": "Donor Services Administration",
+    "customer": {
+      "singular": "donor",
+      "plural": "donors",
+      "type": "mixed",
+      "id_label": "Donor ID",
+      "id_gen": "id:D:7",
+      "fields": [
+        {
+          "key": "donor_type",
+          "label": "Donor type",
+          "gen": "choice:Individual|Individual|Household|Business|Foundation|Congregation|Donor-advised fund"
+        },
+        {
+          "key": "giving_society",
+          "label": "Giving society",
+          "gen": "choice:Friend|Friend|Neighbor Circle|Harvest Society|Cornerstone Partner"
+        },
+        {
+          "key": "lifetime_giving",
+          "label": "Lifetime giving",
+          "gen": "money:50:185000"
+        },
+        {
+          "key": "gift_officer",
+          "label": "Gift officer",
+          "gen": "employee:Development"
+        },
+        {
+          "key": "card_last4",
+          "label": "Card on file (last four)",
+          "gen": "int:1000:9999",
+          "sensitive": true
+        },
+        {
+          "key": "tax_id",
+          "label": "Tax ID (business and foundation donors)",
+          "gen": "id:EIN:9",
+          "sensitive": true
+        }
+      ]
+    },
+    "record": {
+      "singular": "donation",
+      "plural": "donations",
+      "fields": [
+        {
+          "key": "gift_date",
+          "label": "Gift date",
+          "gen": "date:-720:-1"
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "gen": "money:10:25000"
+        },
+        {
+          "key": "designation",
+          "label": "Designation",
+          "gen": "choice:Where needed most|Where needed most|Food Bank|Housing Assistance|Workforce Training|Mobile Pantry|Harvest of Hope gala"
+        },
+        {
+          "key": "method",
+          "label": "Payment method",
+          "gen": "choice:Credit card|Credit card|Bank transfer|Check|Stock transfer|Donor-advised fund|Employer match"
+        },
+        {
+          "key": "frequency",
+          "label": "Frequency",
+          "gen": "choice:One-time|Monthly|Quarterly|Annual pledge payment"
+        },
+        {
+          "key": "receipt_number",
+          "label": "Receipt number",
+          "gen": "id:R:8"
+        }
+      ],
+      "statuses": [
+        "Received",
+        "Pledged",
+        "Processing",
+        "Refunded",
+        "Failed"
+      ]
+    },
+    "secondary_record": {
+      "singular": "event registration",
+      "plural": "event registrations",
+      "fields": [
+        {
+          "key": "event",
+          "label": "Event",
+          "gen": "choice:Harvest of Hope gala|Stock the Shelves 5K|Volunteer Saturday at the food bank|Workforce graduation breakfast|Golf for Good tournament|Donor open house"
+        },
+        {
+          "key": "event_date",
+          "label": "Event date",
+          "gen": "date:-200:120"
+        },
+        {
+          "key": "guests",
+          "label": "Guests",
+          "gen": "int:1:10"
+        },
+        {
+          "key": "ticket_level",
+          "label": "Ticket level",
+          "gen": "choice:Individual ticket|Table of ten|Sponsor table|Volunteer, no charge"
+        },
+        {
+          "key": "amount_paid",
+          "label": "Amount paid",
+          "gen": "money:35:7500"
+        }
+      ],
+      "statuses": [
+        "Registered",
+        "Waitlisted",
+        "Attended",
+        "Cancelled"
+      ]
+    },
+    "invoice": {
+      "singular": "tax receipt",
+      "plural": "tax receipts",
+      "items": [
+        {
+          "desc": "Monthly sustaining gift",
+          "min": 15,
+          "max": 250
+        },
+        {
+          "desc": "One-time donation",
+          "min": 25,
+          "max": 5000
+        },
+        {
+          "desc": "Gala individual ticket",
+          "min": 175,
+          "max": 350
+        },
+        {
+          "desc": "Gala table sponsorship",
+          "min": 2500,
+          "max": 10000
+        },
+        {
+          "desc": "Capital campaign pledge payment",
+          "min": 500,
+          "max": 25000
+        },
+        {
+          "desc": "Stock the Shelves 5K registration",
+          "min": 30,
+          "max": 45
+        }
+      ]
+    },
+    "document_types": [
+      "Year-end tax receipt",
+      "Pledge agreement",
+      "Stock transfer form",
+      "Matching gift form",
+      "Grant agreement",
+      "Event sponsorship form"
+    ],
+    "message_subjects": [
+      "Update my monthly gift",
+      "I need a copy of my tax receipt",
+      "Change my payment method",
+      "Question about a matching gift",
+      "Event registration question",
+      "Give in honor or memory of someone",
+      "Remove me from the mailing list"
+    ]
+  },
+  "internal": {
+    "intranet_name": "Foundation Commons",
+    "lob_app": "Givewright CRM",
+    "crown_jewels": [
+      "Givewright donor database (21,000 donors with giving history and stored payment tokens)",
+      "Housing client case files with Social Security numbers, leases and income documents",
+      "Login credentials for federal and state grant payment portals",
+      "Bank details for landlord and partner agency payments",
+      "Major gift prospect research and board minutes"
+    ],
+    "k8s": {
+      "cluster": "bwf-community",
+      "namespaces": [
+        "giving",
+        "casework",
+        "pantry"
+      ],
+      "workloads": [
+        "giving-portal",
+        "case-intake-api",
+        "pantry-inventory"
+      ]
+    },
+    "documents": [
+      {
+        "share": "Development",
+        "folder": "Exports",
+        "title": "Donor List with Giving History",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Development",
+        "folder": "Exports",
+        "title": "Gala Registrations Export",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Development",
+        "folder": "MajorGifts",
+        "title": "Major Gift Prospect Research",
+        "kind": "memo",
+        "points": [
+          "Wealth screening of the active file identified 186 households with capacity of $100,000 or more. Forty-one have never been asked for a major gift.",
+          "The top twelve prospects are profiled in the attached briefs, with real estate holdings, board seats and giving to other organizations.",
+          "These briefs contain personal financial information. Do not email them and do not leave printed copies in the conference room."
+        ]
+      },
+      {
+        "share": "Development",
+        "folder": "Events",
+        "title": "Harvest of Hope Sponsor Tracker",
+        "kind": "spreadsheet",
+        "columns": [
+          "Sponsor",
+          "Level",
+          "Pledged",
+          "Received",
+          "Table hosts",
+          "Contact"
+        ],
+        "row_labels": [
+          "Heartland Grocers Cooperative",
+          "Jackson County Community Fund",
+          "Blue Valley Freight Lines",
+          "Crossroads Federal Credit Union",
+          "Kaw Valley Community College",
+          "Prairie Gate Technology Partners"
+        ]
+      },
+      {
+        "share": "Development",
+        "folder": "Policies",
+        "title": "Gift Acceptance and Acknowledgment Policy",
+        "kind": "policy",
+        "points": [
+          "Every gift is recorded in Givewright and acknowledged within 48 hours. Gifts of $1,000 or more receive a call from a gift officer.",
+          "Card numbers are entered directly into the payment page. They are never written on pledge cards, typed into Givewright notes or sent by email.",
+          "Gifts of stock are sold on receipt. Gifts of real estate, vehicles or cryptocurrency require approval by the finance committee.",
+          "Donors may ask to be anonymous. Check the anonymity flag before any name appears in print."
+        ]
+      },
+      {
+        "share": "Grants",
+        "folder": "Calendar",
+        "title": "Grant Compliance Calendar",
+        "kind": "spreadsheet",
+        "columns": [
+          "Grant",
+          "Funder",
+          "Award amount",
+          "Period",
+          "Next report due",
+          "Program lead"
+        ],
+        "row_labels": [
+          "Eviction prevention",
+          "Emergency food assistance",
+          "Workforce innovation",
+          "Community development block grant",
+          "State housing trust fund"
+        ]
+      },
+      {
+        "share": "Grants",
+        "folder": "Audit",
+        "title": "Single Audit Findings and Corrective Action Plan",
+        "kind": "memo",
+        "points": [
+          "Finding 2025-001: two finance staff shared one login to the state grant payment portal, so the same person could prepare and approve a drawdown.",
+          "Finding 2025-002: nine of sixty sampled housing files lacked income documentation at the time rent was paid.",
+          "Corrective action: individual portal accounts by March 31, a second approver on every drawdown, and a file checklist signed by the program manager before payment.",
+          "A repeat finding next year could put the $2.4 million eviction prevention award at risk."
+        ]
+      },
+      {
+        "share": "Housing",
+        "folder": "Procedures",
+        "title": "Client Intake and Confidentiality Procedure",
+        "kind": "policy",
+        "points": [
+          "Scan the client's photo ID, lease, income documents and eviction notice into the case file on the Housing share. Return the originals before the client leaves.",
+          "Social Security numbers go in the case file only. Never put them in an email subject, a text message or the shared intake spreadsheet.",
+          "Intake laptops at the Wyandotte center are donated machines that are not yet on the managed image. Do not save client documents to the desktop.",
+          "Clients who are fleeing violence are marked confidential. Their address is never shared with a landlord, a partner agency or another client."
+        ]
+      },
+      {
+        "share": "Housing",
+        "folder": "Reports",
+        "title": "Rent Assistance Disbursement Log",
+        "kind": "spreadsheet",
+        "columns": [
+          "Date",
+          "Household ID",
+          "Landlord or property manager",
+          "Amount",
+          "Fund source",
+          "Approved by"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "FoodBank",
+        "folder": "Safety",
+        "title": "Food Safety and Recall Procedure",
+        "kind": "policy",
+        "points": [
+          "Refrigerated product is temperature-checked at the dock and rejected above 41 degrees. Frozen product is rejected if it shows any sign of thawing.",
+          "When a recall notice arrives, the inventory coordinator places a hold in the warehouse system within one hour and notifies every agency that received the lot.",
+          "Volunteers may sort and pack. Only trained staff operate forklifts, pallet jacks and the freezer doors."
+        ]
+      },
+      {
+        "share": "FoodBank",
+        "folder": "Agencies",
+        "title": "Partner Agency Allocation Report",
+        "kind": "spreadsheet",
+        "columns": [
+          "Agency",
+          "County",
+          "Households served monthly",
+          "Pounds delivered",
+          "Share of fresh produce",
+          "Last site visit"
+        ],
+        "row_labels": [
+          "Northeast Community Pantry",
+          "St. Brendan Parish Pantry",
+          "Argentine Neighbors Table",
+          "Independence Family Cupboard",
+          "Raytown Senior Center",
+          "Blue Ridge Elementary backpack program"
+        ]
+      },
+      {
+        "share": "Workforce",
+        "folder": "Cohorts",
+        "title": "Trainee Outcomes by Cohort",
+        "kind": "spreadsheet",
+        "columns": [
+          "Program",
+          "Cohort",
+          "Enrolled",
+          "Completed",
+          "Employed at 90 days",
+          "Average starting wage"
+        ],
+        "row_labels": [
+          "Commercial driving",
+          "Welding",
+          "Medical office administration",
+          "IT support"
+        ]
+      },
+      {
+        "share": "Workforce",
+        "folder": "Agreements",
+        "title": "Training Partnership Agreement - Kaw Valley Community College",
+        "kind": "contract"
+      },
+      {
+        "share": "Volunteers",
+        "folder": "Policies",
+        "title": "Volunteer Screening and Shared Computer Policy",
+        "kind": "policy",
+        "points": [
+          "Volunteers who work with children or enter client homes must pass a background check before their first shift.",
+          "The check-in computers at the warehouse use a shared volunteer login. That account must never be able to open Givewright or the Housing share.",
+          "Volunteers helping at housing intake sign a confidentiality agreement and work only on the intake kiosk, never on a case manager's laptop."
+        ]
+      },
+      {
+        "share": "Communications",
+        "folder": "Stories",
+        "title": "Client Story and Photo Release Guidelines",
+        "kind": "policy",
+        "points": [
+          "No client's name, face or story is published without a signed release, and never a child's full name.",
+          "Clients can withdraw consent at any time. Remove the story from the website and social accounts within two business days.",
+          "Do not identify a client's address, landlord or employer in any story."
+        ]
+      },
+      {
+        "share": "Finance",
+        "folder": "Controls",
+        "title": "Payee Bank Change Verification Procedure",
+        "kind": "policy",
+        "points": [
+          "In March a spoofed email from a property manager nearly redirected $18,400 in rent assistance to a fraudulent account. It was caught because the landlord called about a late payment.",
+          "Any request to change a landlord's or vendor's bank details must be confirmed by calling the phone number already in our records. Never use a number from the email.",
+          "A second person in Finance approves every new payee and every bank change before the next payment run."
+        ]
+      },
+      {
+        "share": "Finance",
+        "folder": "Audit",
+        "title": "Audit Management Letter Response",
+        "kind": "memo",
+        "points": [
+          "The auditors issued an unmodified opinion with two management letter comments.",
+          "Comment one: the gift entry clerk can both record a gift and issue a refund in Givewright. We will split those permissions.",
+          "Comment two: there is no documented test of the finance system backup. IT will run and document a restore each quarter."
+        ]
+      },
+      {
+        "share": "Executive",
+        "folder": "Board",
+        "title": "Finance Committee Notes",
+        "kind": "memo",
+        "points": [
+          "Operating reserves stand at 4.1 months of expenses against a board target of six.",
+          "The committee approved the purchase of two refrigerated trucks from the capital reserve.",
+          "The cyber insurance renewal came back 38 percent higher, and the carrier requires multi-factor sign-in on email by the renewal date. The committee asked for a plan and a cost by the next meeting."
+        ]
+      },
+      {
+        "share": "HR",
+        "folder": "Policies",
+        "title": "Staff and Volunteer Offboarding Checklist",
+        "kind": "policy",
+        "points": [
+          "On a staff member's last day, HR collects keys, the badge and the laptop and emails IT to close the mailbox and the Givewright and case file accounts.",
+          "Long-term volunteers with a foundation mailbox are offboarded the same way as staff. Last year's review found 31 mailboxes belonging to volunteers who had not served in over a year.",
+          "The alarm code for the Troost Avenue office is changed whenever a keyholder leaves."
+        ]
+      },
+      {
+        "share": "IT",
+        "folder": "Assessments",
+        "title": "Technology Assessment Summary",
+        "kind": "memo",
+        "points": [
+          "The assessment was donated by Prairie Gate Technology Partners and covered all three sites.",
+          "Five development staff share the Givewright administrator login because the license includes only one administrator seat.",
+          "The file server at Troost Avenue is a nine-year-old donated machine. Backups go to a USB drive that the office manager takes home on Fridays.",
+          "Board members and long-term volunteers have foundation mailboxes with no multi-factor sign-in, and several have not changed their password in years.",
+          "Prairie Gate still holds a remote access account from the assessment. It should be removed."
+        ]
+      }
+    ],
+    "email_threads": [
+      {
+        "subject": "Landlord bank change, please verify before Thursday's run",
+        "from_department": "Finance",
+        "to_department": "Housing Services",
+        "body": "We received an email asking us to send rent payments for Parkview Terrace to a new bank account starting this week. Three of your clients have payments in Thursday's run. After what happened in March I am not changing anything until someone calls the property manager at the number in the case file. Can a case manager do that today?"
+      },
+      {
+        "subject": "Givewright logins for the gala temps",
+        "from_department": "Development",
+        "to_department": "Information Technology",
+        "body": "We have four temps starting Monday to enter gala pledges. In past years they just used the admin login. Is there any way to give them their own accounts for three weeks without buying more seats? If not I will have them use mine."
+      },
+      {
+        "subject": "Drawdown due Friday",
+        "from_department": "Grants & Compliance",
+        "to_department": "Finance",
+        "body": "The eviction prevention drawdown for last month is $212,600 and has to be in the state portal by Friday noon. I have prepared it under my new login. Someone else needs to approve it under theirs, per the corrective action plan. Who is the second approver this month?"
+      },
+      {
+        "subject": "Saturday sort shift is 30 people short",
+        "from_department": "Food Bank Operations",
+        "to_department": "Volunteer & Community Engagement",
+        "body": "A corporate group of 30 cancelled for Saturday morning and we have two truckloads of produce arriving Friday that will not keep. Can you put out a call to the on-call list and the congregations? I can run the line with 18 if I have to."
+      },
+      {
+        "subject": "Board member mailbox was sending spam",
+        "from_department": "Information Technology",
+        "to_department": "Executive",
+        "body": "One of our trustees' foundation mailboxes sent about 1,900 phishing emails overnight, including to donors in their contacts. The password has been reset and the account is locked. This is the second board mailbox this year. I would like approval to require multi-factor sign-in for every mailbox, trustees included, by the end of the month."
+      },
+      {
+        "subject": "Missing income documents in housing files",
+        "from_department": "Housing Services",
+        "to_department": "Grants & Compliance",
+        "body": "We went back through the nine files the auditors flagged. Six clients have brought in pay stubs since. Three have moved and are not answering calls. How do we document a good-faith effort so those three do not become a repeat finding?"
+      },
+      {
+        "subject": "Year-end appeal draft",
+        "from_department": "Communications",
+        "to_department": "Development",
+        "body": "Draft letter and email are attached. The lead story is the commercial driving graduate from the 5,000th trainee event, and she has signed a release. I need the match amount and deadline confirmed, and the segment counts from Givewright, by Wednesday to make the print date."
+      }
+    ]
+  }
+}

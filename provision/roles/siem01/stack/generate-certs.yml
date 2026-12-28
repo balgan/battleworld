@@ -1,0 +1,21 @@
+# Certificate generator for the Battleworld SIEM stack.
+# From wazuh-docker v4.14.12 single-node/generate-indexer-certs.yml
+# (Wazuh App Copyright (C) 2017, Wazuh Inc., License GPLv2).
+# Run once by `bw-siem certs`; the output lands in ./config/wazuh_indexer_ssl_certs/.
+services:
+  generator:
+    image: wazuh/wazuh-certs-generator:0.0.5
+    hostname: wazuh-certs-generator
+    environment:
+      - CERT_TOOL_VERSION=4.14
+      - CERT_TOOL_REPOSITORY=${CERT_TOOL_REPOSITORY:-prod}
+    volumes:
+      - ./config/wazuh_indexer_ssl_certs/:/certificates/
+      - ./config/certs.yml:/config/certs.yml
+
+# GCP networks carry 1460-byte packets. A container network with the Docker default of 1500 stalls large TLS
+# downloads (images are fine, the vulnerability feed and the certificate tool are not), so it is set here.
+networks:
+  default:
+    driver_opts:
+      com.docker.network.driver.mtu: "${BW_SIEM_MTU:-1460}"

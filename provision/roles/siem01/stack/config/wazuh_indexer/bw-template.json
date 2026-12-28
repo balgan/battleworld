@@ -1,0 +1,913 @@
+{
+  "order": 1,
+  "index_patterns": [
+    "wazuh-alerts-4.x-*",
+    "wazuh-archives-4.x-*"
+  ],
+  "settings": {
+    "index": {
+      "number_of_shards": "1",
+      "number_of_replicas": "0",
+      "auto_expand_replicas": "false"
+    }
+  },
+  "mappings": {
+    "dynamic_templates": [
+      {
+        "string_as_keyword": {
+          "match_mapping_type": "string",
+          "mapping": {
+            "type": "keyword",
+            "ignore_above": 8191
+          }
+        }
+      }
+    ],
+    "properties": {
+      "bw": {
+        "properties": {
+          "src_ip": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "src_scope": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "user": {
+            "type": "keyword",
+            "ignore_above": 8191
+          }
+        }
+      },
+      "bw_pipeline_error": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "data": {
+        "properties": {
+          "event_time": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "tls_version": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "zeek_log": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "src_ip": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "src_port": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "dest_ip": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "dest_port": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "log_type": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "request_id": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "client_ip": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "xff": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "host": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "method": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "uri": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "status": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "referer": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "user_agent": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "upstream": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "upstream_status": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "waf_mode": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "bytes_sent": {
+            "type": "long",
+            "ignore_malformed": true
+          },
+          "request_length": {
+            "type": "long",
+            "ignore_malformed": true
+          },
+          "request_time": {
+            "type": "float",
+            "ignore_malformed": true
+          },
+          "transaction": {
+            "properties": {
+              "client_ip": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "client_port": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "host_ip": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "host_port": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "unique_id": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "server_id": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "time_stamp": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "request": {
+                "properties": {
+                  "method": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "uri": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "http_version": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "headers": {
+                    "type": "object",
+                    "enabled": false
+                  },
+                  "body": {
+                    "type": "text"
+                  }
+                }
+              },
+              "response": {
+                "properties": {
+                  "http_code": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "headers": {
+                    "type": "object",
+                    "enabled": false
+                  },
+                  "body": {
+                    "type": "text"
+                  }
+                }
+              },
+              "producer": {
+                "properties": {
+                  "modsecurity": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "connector": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "secrules_engine": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "components": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  }
+                }
+              },
+              "messages": {
+                "properties": {
+                  "message": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "details": {
+                    "properties": {
+                      "ruleId": {
+                        "type": "keyword",
+                        "ignore_above": 8191
+                      },
+                      "severity": {
+                        "type": "keyword",
+                        "ignore_above": 8191
+                      },
+                      "match": {
+                        "type": "keyword",
+                        "ignore_above": 8191
+                      },
+                      "reference": {
+                        "type": "keyword",
+                        "ignore_above": 8191
+                      },
+                      "file": {
+                        "type": "keyword",
+                        "ignore_above": 8191
+                      },
+                      "lineNumber": {
+                        "type": "keyword",
+                        "ignore_above": 8191
+                      },
+                      "data": {
+                        "type": "keyword",
+                        "ignore_above": 8191
+                      },
+                      "tags": {
+                        "type": "keyword",
+                        "ignore_above": 8191
+                      },
+                      "ver": {
+                        "type": "keyword",
+                        "ignore_above": 8191
+                      },
+                      "rev": {
+                        "type": "keyword",
+                        "ignore_above": 8191
+                      },
+                      "maturity": {
+                        "type": "keyword",
+                        "ignore_above": 8191
+                      },
+                      "accuracy": {
+                        "type": "keyword",
+                        "ignore_above": 8191
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "app": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "service": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "ip": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "remote_addr": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "forwarded_for": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "role": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "route": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "path": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "query": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "session": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "content_type": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "body": {
+            "type": "text"
+          },
+          "duration_ms": {
+            "type": "float",
+            "ignore_malformed": true
+          },
+          "bytes_in": {
+            "type": "long",
+            "ignore_malformed": true
+          },
+          "bytes_out": {
+            "type": "long",
+            "ignore_malformed": true
+          },
+          "audit_action": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "audit_detail": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "audit_user": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "shell": {
+            "properties": {
+              "user": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "tty": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "pwd": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "command": {
+                "type": "keyword",
+                "ignore_above": 8191
+              }
+            }
+          },
+          "pg": {
+            "properties": {
+              "pid": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "user": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "database": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "client": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "application": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "severity": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "message": {
+                "type": "keyword",
+                "ignore_above": 8191
+              }
+            }
+          },
+          "gitea": {
+            "properties": {
+              "reason": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "method": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "status": {
+                "type": "keyword",
+                "ignore_above": 8191
+              }
+            }
+          },
+          "jenkins": {
+            "properties": {
+              "thread": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "severity": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "logger": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "message": {
+                "type": "keyword",
+                "ignore_above": 8191
+              }
+            }
+          },
+          "intranet": {
+            "properties": {
+              "user": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "category": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "message": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "forwarded_for": {
+                "type": "keyword",
+                "ignore_above": 8191
+              }
+            }
+          },
+          "roundcube": {
+            "properties": {
+              "proxy": {
+                "type": "keyword",
+                "ignore_above": 8191
+              }
+            }
+          },
+          "event_type": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "proto": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "app_proto": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "in_iface": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "flow_id": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "alert": {
+            "properties": {
+              "signature": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "signature_id": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "category": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "severity": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "action": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "gid": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "rev": {
+                "type": "keyword",
+                "ignore_above": 8191
+              }
+            }
+          },
+          "conn_state": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "history": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "note": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "msg": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "sub": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "orig_bytes": {
+            "type": "long",
+            "ignore_malformed": true
+          },
+          "resp_bytes": {
+            "type": "long",
+            "ignore_malformed": true
+          },
+          "duration": {
+            "type": "float",
+            "ignore_malformed": true
+          },
+          "endpoint": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "operation": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "named_pipe": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "client": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "request_type": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "username": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "hostname": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "domainname": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "name": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "qtype_name": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "rcode_name": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "status_code": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "verb": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "requestURI": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "stage": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "level": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "auditID": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "userAgent": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "sourceIPs": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "user": {
+            "properties": {
+              "username": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "uid": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "groups": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "extra": {
+                "type": "object",
+                "enabled": false
+              }
+            }
+          },
+          "impersonatedUser": {
+            "properties": {
+              "username": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "groups": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "extra": {
+                "type": "object",
+                "enabled": false
+              }
+            }
+          },
+          "objectRef": {
+            "properties": {
+              "resource": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "subresource": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "namespace": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "name": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "apiGroup": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "apiVersion": {
+                "type": "keyword",
+                "ignore_above": 8191
+              }
+            }
+          },
+          "responseStatus": {
+            "properties": {
+              "code": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "status": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "reason": {
+                "type": "keyword",
+                "ignore_above": 8191
+              },
+              "message": {
+                "type": "keyword",
+                "ignore_above": 8191
+              }
+            }
+          },
+          "requestObject": {
+            "type": "object",
+            "enabled": false
+          },
+          "responseObject": {
+            "type": "object",
+            "enabled": false
+          },
+          "annotations": {
+            "type": "object",
+            "enabled": false
+          },
+          "rule": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "priority": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "output": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "source": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "tags": {
+            "type": "keyword",
+            "ignore_above": 8191
+          },
+          "output_fields": {
+            "type": "object",
+            "enabled": false
+          },
+          "win": {
+            "properties": {
+              "system": {
+                "properties": {
+                  "eventID": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "channel": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "computer": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "providerName": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "severityValue": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "message": {
+                    "type": "text"
+                  }
+                }
+              },
+              "eventdata": {
+                "properties": {
+                  "targetUserName": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "targetDomainName": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "subjectUserName": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "subjectDomainName": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "ipAddress": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "workstationName": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "logonType": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "status": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "serviceName": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "ticketEncryptionType": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "image": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "commandLine": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "parentImage": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "parentCommandLine": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "user": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "targetFilename": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "sourceIp": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "destinationIp": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "destinationPort": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "targetImage": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "grantedAccess": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "scriptBlockText": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "shareName": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "relativeTargetName": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "objectName": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "processName": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "newProcessName": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "taskName": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  },
+                  "threatName": {
+                    "type": "keyword",
+                    "ignore_above": 8191
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

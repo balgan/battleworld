@@ -1,0 +1,36 @@
+# app01 PostgreSQL 12 (log_line_prefix = %m [%p] user=%u db=%d client=%h app=%a , log_connections on, log_statement all).
+#! location=/var/log/postgresql/postgresql-12-main.log agent=app01
+
+@@ ordinary statement is not an alert | rule=100720 level=0
+2026-12-27 19:00:00.123 UTC [2211] user=portal db=portal client=10.10.10.20 app=[unknown] LOG:  statement: SELECT id, username, role FROM users WHERE username = 'jsmith'
+
+@@ copy program | rule=100721 
+2026-12-27 19:00:00.123 UTC [2211] user=postgres db=postgres client=10.10.10.20 app=psql LOG:  statement: COPY cmd_out FROM PROGRAM 'id; uname -a';
+
+@@ file access function | rule=100722 
+2026-12-27 19:00:00.123 UTC [2211] user=postgres db=postgres client=10.10.10.20 app=psql LOG:  statement: SELECT pg_read_file('/etc/passwd', 0, 200000);
+
+@@ superuser login from another host | rule=100723 
+2026-12-27 19:00:00.123 UTC [2211] user=postgres db=postgres client=10.10.30.11 app=[unknown] LOG:  connection authorized: user=postgres database=postgres application_name=psql
+
+@@ superuser login on the socket is not an alert | rule=100720 level=0
+2026-12-27 19:00:00.123 UTC [2211] user=postgres db=postgres client=[local] app=[unknown] LOG:  connection authorized: user=postgres database=postgres application_name=psql
+
+@@ login failed | rule=100724 
+2026-12-27 19:00:00.123 UTC [2211] user=postgres db=postgres client=10.10.30.11 app=[unknown] FATAL:  password authentication failed for user "postgres"
+
+@@ password guessing | rule=100725 repeat=8
+2026-12-27 19:00:00.123 UTC [2211] user=postgres db=postgres client=10.10.30.11 app=[unknown] FATAL:  password authentication failed for user "postgres"
+
+@@ malformed query | rule=100726 
+2026-12-27 19:00:00.123 UTC [2211] user=portal db=portal client=10.10.10.20 app=[unknown] ERROR:  syntax error at or near "'" at character 71
+
+@@ sql injection in progress | rule=100727 repeat=6
+2026-12-27 19:00:00.123 UTC [2211] user=portal db=portal client=10.10.10.20 app=[unknown] ERROR:  syntax error at or near "'" at character 71
+
+@@ injection pattern in a statement | rule=100728 
+2026-12-27 19:00:00.123 UTC [2211] user=portal db=portal client=10.10.10.20 app=[unknown] LOG:  statement: SELECT id, ref FROM records WHERE customer_id = 7 ORDER BY id; SELECT usename, passwd FROM pg_shadow--
+
+@@ role changed | rule=100729 
+2026-12-27 19:00:00.123 UTC [2211] user=postgres db=postgres client=10.10.10.20 app=psql LOG:  statement: ALTER USER portal WITH SUPERUSER;
+

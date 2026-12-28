@@ -1,0 +1,965 @@
+{
+  "slug": "education",
+  "name": "Education",
+  "sector_label": "K-12 schools & private education",
+  "regulatory": [
+    "FERPA",
+    "COPPA",
+    "CIPA",
+    "PCI DSS"
+  ],
+  "data_classes": [
+    "Student education records",
+    "PII of minors",
+    "Family financial aid data",
+    "PCI"
+  ],
+  "threat_context": "Schools hold detailed records on minors and their families, including health notes, financial aid applications and custody orders, on open networks shared by hundreds of students and staff and run by very small IT teams. Ransomware and data extortion groups target them because a closure is highly visible and the pressure from parents to resolve it is intense.",
+  "company": {
+    "name": "Battleworld Academy",
+    "legal_name": "Battleworld Academy, Inc.",
+    "tagline": "Curious minds. Steady character.",
+    "description": "Battleworld Academy is an independent, coeducational day school in Richmond, Virginia, serving 840 students from junior kindergarten through grade 12.",
+    "about_long": [
+      "Battleworld Academy was founded in 1958 by a group of Richmond parents who wanted a school that took both scholarship and character seriously. We opened with 61 students in a borrowed church hall. Today 840 students from junior kindergarten through grade 12 learn on two campuses in the city's West End.",
+      "Our classes are small, averaging 15 students, and our teachers stay. The typical faculty member has taught here for eleven years, and more than seventy percent hold advanced degrees. Upper School students choose from 24 advanced courses and complete a year-long senior capstone, and every graduate of the last decade has been admitted to a four-year college.",
+      "We work to keep that education within reach. This year the Academy awarded $3.4 million in need-based financial aid to 27 percent of our students. Parents follow along through the Family Portal, where grades, attendance, tuition and re-enrollment live in one place."
+    ],
+    "mission": "To prepare young people to think clearly, act honorably and contribute generously to the world beyond our campus.",
+    "founded": 1958,
+    "employee_count": 185,
+    "hq": {
+      "street": "4800 Three Chopt Road",
+      "city": "Richmond",
+      "state": "VA",
+      "zip": "23226",
+      "area_code": "804"
+    },
+    "offices": [
+      {
+        "name": "Middle and Upper School, Three Chopt Campus",
+        "city": "Richmond",
+        "state": "VA"
+      },
+      {
+        "name": "Lower School, Westhampton Campus",
+        "city": "Richmond",
+        "state": "VA"
+      },
+      {
+        "name": "Tuckahoe Creek Athletic Complex",
+        "city": "Henrico",
+        "state": "VA"
+      }
+    ],
+    "values": [
+      {
+        "title": "Scholarship",
+        "text": "We ask hard questions, read closely and expect students to defend what they think."
+      },
+      {
+        "title": "Honor",
+        "text": "A student-run honor council and a simple code: we do not lie, cheat or steal."
+      },
+      {
+        "title": "Belonging",
+        "text": "Every student has an advisor who knows them well and a seat at a lunch table."
+      },
+      {
+        "title": "Service",
+        "text": "Sixty hours of community service before graduation, and most students do far more."
+      }
+    ],
+    "stats": [
+      {
+        "value": "840",
+        "label": "students, junior kindergarten to grade 12"
+      },
+      {
+        "value": "15",
+        "label": "students in the average class"
+      },
+      {
+        "value": "100%",
+        "label": "four-year college acceptance"
+      },
+      {
+        "value": "$3.4M",
+        "label": "need-based financial aid this year"
+      }
+    ],
+    "history": [
+      {
+        "year": 1958,
+        "text": "Founded by eleven Richmond families and opened with 61 students in a borrowed church hall."
+      },
+      {
+        "year": 1967,
+        "text": "Moved to the Three Chopt Campus and graduated our first senior class of 19."
+      },
+      {
+        "year": 1984,
+        "text": "Opened the Lower School on the Westhampton Campus and became fully coeducational."
+      },
+      {
+        "year": 1999,
+        "text": "Completed the Hargrove Science Center and added computer science to the Upper School curriculum."
+      },
+      {
+        "year": 2012,
+        "text": "Introduced a laptop for every student in grades 5 through 12 and the senior capstone project."
+      },
+      {
+        "year": 2020,
+        "text": "Moved every class online in four days and launched the Family Portal."
+      },
+      {
+        "year": 2026,
+        "text": "Opened the Tuckahoe Creek Athletic Complex and enrolled a record 840 students."
+      }
+    ],
+    "certifications": [
+      "Accredited by the Mid-Atlantic Commission on Independent Schools",
+      "Member, Commonwealth Council of Independent Schools",
+      "Student data privacy pledge signatory"
+    ],
+    "partners": [
+      "Fall Line Science Museum",
+      "Riverbend Youth Orchestra",
+      "Tuckahoe Community Tutoring Alliance",
+      "Old Dominion Collegiate Consortium"
+    ]
+  },
+  "theme": {
+    "primary": "#4A2C82",
+    "secondary": "#2E1A57",
+    "accent": "#E0A526",
+    "background": "#FAF9FC",
+    "style": "corporate",
+    "hero_pattern": "dots",
+    "font_heading": "'Libre Baskerville', Georgia, serif",
+    "font_body": "'Source Sans 3', 'Segoe UI', system-ui, sans-serif"
+  },
+  "services": [
+    {
+      "slug": "lower-school",
+      "name": "Lower School",
+      "icon": "book",
+      "summary": "Junior kindergarten through grade 4 on the Westhampton Campus.",
+      "description": "Small homerooms with a lead teacher and an assistant, daily reading and math workshops, and specialists for science, Spanish, music, art and physical education. Extended day runs until 6pm."
+    },
+    {
+      "slug": "middle-school",
+      "name": "Middle School",
+      "icon": "users",
+      "summary": "Grades 5 through 8, where students learn to manage their own work.",
+      "description": "An advisory system, a laptop for every student, and a schedule that makes room for electives, team sports and a week of outdoor education each fall. Latin or Spanish begins in grade 6."
+    },
+    {
+      "slug": "upper-school",
+      "name": "Upper School",
+      "icon": "graduation",
+      "summary": "A college-preparatory program for grades 9 through 12.",
+      "description": "Twenty-four advanced courses, a student-run honor council and a year-long senior capstone project presented to faculty and families each spring. Average class size is 14."
+    },
+    {
+      "slug": "college-counseling",
+      "name": "College Counseling",
+      "icon": "map",
+      "summary": "Three counselors, starting in grade 9, for a class of about 80.",
+      "description": "Counselors meet every family individually, host visits from more than 120 colleges each fall and guide students through essays, testing and financial aid. Every graduate of the last decade has been admitted to a four-year college."
+    },
+    {
+      "slug": "arts-athletics",
+      "name": "Arts & Athletics",
+      "icon": "star",
+      "summary": "Forty-two teams, three stages and a studio for every medium.",
+      "description": "Students compete in 16 sports and perform in two main-stage productions, four concerts and a spring arts festival each year. Nine in ten Upper School students play at least one sport."
+    },
+    {
+      "slug": "summer-extended-day",
+      "name": "Summer & Extended Day",
+      "icon": "clock",
+      "summary": "Camps, courses and after-school care open to the whole community.",
+      "description": "Six weeks of summer day camps, enrichment courses and sports clinics for ages 4 to 16, plus extended day care on both campuses during the school year. Enrollment opens each February."
+    }
+  ],
+  "news": [
+    {
+      "title": "Tuckahoe Creek Athletic Complex opens with a weekend of home games",
+      "days_ago": 24,
+      "summary": "The 38-acre complex adds four fields, eight tennis courts and a cross country course ten minutes from campus.",
+      "body": [
+        "Battleworld Academy opened the Tuckahoe Creek Athletic Complex on Saturday with home games in field hockey, soccer and football and a ribbon cutting attended by more than 900 students, parents and alumni.",
+        "The $14.5 million complex was funded entirely by gifts to the Steady Ground campaign. It includes two turf fields, two grass fields, eight tennis courts, a field house and a 5K cross country course.",
+        "\"Our teams have practiced on borrowed fields for thirty years,\" said the Academy's director of athletics. \"Today they finally played at home.\""
+      ]
+    },
+    {
+      "title": "Re-enrollment and financial aid applications now open in the Family Portal",
+      "days_ago": 40,
+      "summary": "Families can sign contracts, upload tax documents and choose a tuition payment plan online through February 1.",
+      "body": [
+        "Re-enrollment contracts for the coming school year are now available in the Family Portal. Families applying for financial aid can upload tax returns and supporting documents in the same place.",
+        "The deadline for re-enrollment and aid applications is February 1. Payment plans of one, two or ten installments can be selected when the contract is signed."
+      ]
+    },
+    {
+      "title": "Upper School robotics team qualifies for the state championship",
+      "days_ago": 61,
+      "summary": "The Iron Herons finished second of 36 teams at the regional qualifier in Charlottesville.",
+      "body": [
+        "The Upper School robotics team, the Iron Herons, finished second among 36 teams at the regional qualifier in Charlottesville and will compete at the state championship next month.",
+        "The team's robot was designed and machined by students in the Hargrove Science Center makerspace, with help from two alumni engineers who volunteer as mentors."
+      ]
+    },
+    {
+      "title": "Academy names new Head of Upper School",
+      "days_ago": 120,
+      "summary": "A veteran history teacher and dean will lead grades 9 through 12 beginning July 1.",
+      "body": [
+        "Following a national search, the Academy has appointed a new Head of Upper School. The incoming head has taught history at the Academy for fourteen years and has served as Dean of Students since 2019.",
+        "\"We met remarkable candidates from across the country,\" said the Academy's president. \"The best one was already in the building.\""
+      ]
+    },
+    {
+      "title": "Class of 2026 earns 412 college acceptances and $9.1 million in merit awards",
+      "days_ago": 205,
+      "summary": "The 82 members of the senior class will attend 51 colleges and universities in 19 states and three countries.",
+      "body": [
+        "The 82 members of the Class of 2026 received 412 offers of admission from 146 colleges and universities, along with $9.1 million in merit scholarships.",
+        "Graduates will enroll at 51 institutions this fall. Eleven will play a varsity sport in college, and four will study outside the United States."
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "Our daughter's advisor called us in October to say she seemed quiet. Nobody at her old school would have noticed. That phone call is why we are here.",
+      "name": "Catherine and Raj M.",
+      "role": "Parents, grades 7 and 10"
+    },
+    {
+      "quote": "I arrived at college already knowing how to write a twenty-page paper and how to ask a professor for help. I did not appreciate how rare that was.",
+      "name": "Elliot H.",
+      "role": "Class of 2021"
+    },
+    {
+      "quote": "Financial aid made the Academy possible for our family, and nobody has ever made our son feel like a guest.",
+      "name": "Denise W.",
+      "role": "Parent, grade 4"
+    }
+  ],
+  "jobs": [
+    {
+      "title": "Upper School Mathematics Teacher",
+      "department": "Academics",
+      "location": "Richmond, VA",
+      "type": "Full-time",
+      "summary": "Teach four sections from Algebra II through advanced calculus, advise eight students and coach or sponsor one activity."
+    },
+    {
+      "title": "Lower School Lead Teacher, Grade 2",
+      "department": "Academics",
+      "location": "Richmond, VA",
+      "type": "Full-time",
+      "summary": "Lead a homeroom of 16 with an assistant teacher. Experience with structured literacy and workshop-model math preferred."
+    },
+    {
+      "title": "Associate Director of Admissions",
+      "department": "Admissions & Enrollment",
+      "location": "Richmond, VA",
+      "type": "Full-time",
+      "summary": "Manage Middle School admissions, interview families, read files and run campus visit days."
+    },
+    {
+      "title": "Network and Systems Administrator",
+      "department": "Information Technology",
+      "location": "Richmond, VA",
+      "type": "Full-time",
+      "summary": "Run the campus network, servers and identity systems for two campuses and 1,100 users as part of a four-person team."
+    },
+    {
+      "title": "Assistant Varsity Coach, Girls Lacrosse",
+      "department": "Athletics",
+      "location": "Henrico, VA",
+      "type": "Part-time",
+      "summary": "Spring season coach working afternoons and Saturdays at the Tuckahoe Creek Athletic Complex."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I apply?",
+      "a": "Apply online through the admissions page. The priority deadline is January 15 for the following fall. Applicants spend a day on campus and families meet with an admissions officer."
+    },
+    {
+      "q": "What does tuition cost?",
+      "a": "Tuition this year ranges from $19,400 in junior kindergarten to $33,900 in grade 12. Lunch, books and most field trips are included."
+    },
+    {
+      "q": "Is financial aid available?",
+      "a": "Yes. We award $3.4 million a year in need-based aid, and 27 percent of students receive a grant. Applications are due February 1 and are reviewed confidentially."
+    },
+    {
+      "q": "Do you offer bus transportation?",
+      "a": "Four bus routes serve Midlothian, Short Pump, Mechanicsville and the Northside, and a shuttle runs between our two campuses every morning and afternoon."
+    },
+    {
+      "q": "How do I see my child's grades?",
+      "a": "Sign in to the Family Portal. Middle and Upper School gradebooks update weekly, and report cards with teacher comments are posted at the end of each marking period."
+    }
+  ],
+  "departments": [
+    {
+      "name": "Executive",
+      "share": "Executive",
+      "weight": 3,
+      "titles": [
+        "Executive Assistant to the President",
+        "Chief of Staff",
+        "Director of Strategic Initiatives"
+      ]
+    },
+    {
+      "name": "Academics",
+      "share": "Academics",
+      "weight": 46,
+      "titles": [
+        "Upper School Teacher",
+        "Middle School Teacher",
+        "Lower School Lead Teacher",
+        "Assistant Teacher",
+        "Department Chair",
+        "Learning Specialist",
+        "Librarian",
+        "Dean of Faculty"
+      ]
+    },
+    {
+      "name": "Student Life",
+      "share": "StudentLife",
+      "weight": 9,
+      "titles": [
+        "Dean of Students",
+        "School Counselor",
+        "School Nurse",
+        "College Counselor",
+        "Director of Student Activities"
+      ]
+    },
+    {
+      "name": "Admissions & Enrollment",
+      "share": "Admissions",
+      "weight": 5,
+      "titles": [
+        "Admissions Officer",
+        "Associate Director of Admissions",
+        "Enrollment Coordinator",
+        "Financial Aid Coordinator"
+      ]
+    },
+    {
+      "name": "Registrar & Records",
+      "share": "Registrar",
+      "weight": 4,
+      "titles": [
+        "Registrar",
+        "Assistant Registrar",
+        "Records Coordinator",
+        "Scheduling Coordinator"
+      ]
+    },
+    {
+      "name": "Advancement",
+      "share": "Advancement",
+      "weight": 6,
+      "titles": [
+        "Director of Annual Giving",
+        "Major Gifts Officer",
+        "Alumni Relations Coordinator",
+        "Gift Processing Specialist",
+        "Communications Manager"
+      ]
+    },
+    {
+      "name": "Athletics",
+      "share": "Athletics",
+      "weight": 6,
+      "titles": [
+        "Athletic Trainer",
+        "Assistant Athletic Director",
+        "Head Coach",
+        "Equipment Manager"
+      ]
+    },
+    {
+      "name": "Finance",
+      "share": "Finance",
+      "weight": 6,
+      "titles": [
+        "Controller",
+        "Student Accounts Manager",
+        "Accounts Payable Specialist",
+        "Payroll Specialist",
+        "Staff Accountant"
+      ]
+    },
+    {
+      "name": "Human Resources",
+      "share": "HR",
+      "weight": 3,
+      "titles": [
+        "HR Manager",
+        "HR Generalist",
+        "Benefits Coordinator"
+      ]
+    },
+    {
+      "name": "Information Technology",
+      "share": "IT",
+      "weight": 4,
+      "titles": [
+        "Systems Administrator",
+        "Help Desk Technician",
+        "Academic Technology Coordinator",
+        "Database Administrator"
+      ]
+    },
+    {
+      "name": "Facilities & Campus Safety",
+      "share": "Facilities",
+      "weight": 8,
+      "titles": [
+        "Facilities Manager",
+        "Campus Safety Officer",
+        "Maintenance Technician",
+        "Groundskeeper",
+        "Transportation Coordinator"
+      ]
+    }
+  ],
+  "executives": [
+    {
+      "title": "President",
+      "department": "Executive"
+    },
+    {
+      "title": "Chief Financial Officer",
+      "department": "Finance"
+    },
+    {
+      "title": "Head of Upper School",
+      "department": "Academics"
+    },
+    {
+      "title": "Head of Lower School",
+      "department": "Academics"
+    },
+    {
+      "title": "Director of Admissions",
+      "department": "Admissions & Enrollment"
+    },
+    {
+      "title": "Director of Technology",
+      "department": "Information Technology"
+    },
+    {
+      "title": "Director of Advancement",
+      "department": "Advancement"
+    },
+    {
+      "title": "Director of Human Resources",
+      "department": "Human Resources"
+    }
+  ],
+  "portal": {
+    "name": "Battleworld Family Portal",
+    "tagline": "Grades, schedules and tuition in one place.",
+    "login_blurb": "Sign in to see grades and attendance, review course enrollments, pay tuition and complete re-enrollment forms.",
+    "admin_title": "Registrar & Student Accounts Administration",
+    "customer": {
+      "singular": "student",
+      "plural": "students",
+      "type": "individual",
+      "id_label": "Student ID",
+      "id_gen": "id:BA:7",
+      "fields": [
+        {
+          "key": "grade_level",
+          "label": "Grade",
+          "gen": "choice:Junior kindergarten|Kindergarten|Grade 1|Grade 2|Grade 3|Grade 4|Grade 5|Grade 6|Grade 7|Grade 8|Grade 9|Grade 10|Grade 11|Grade 12"
+        },
+        {
+          "key": "advisor",
+          "label": "Advisor",
+          "gen": "employee:Academics"
+        },
+        {
+          "key": "guardian",
+          "label": "Parent or guardian",
+          "gen": "person"
+        },
+        {
+          "key": "date_of_birth",
+          "label": "Date of birth",
+          "gen": "date:-6570:-1825",
+          "sensitive": true
+        },
+        {
+          "key": "health_notes",
+          "label": "Health and allergy notes",
+          "gen": "choice:None on file|None on file|Peanut allergy, carries epinephrine|Asthma, inhaler kept in nurse's office|Type 1 diabetes, see care plan|Medication at noon, nurse's office|Seasonal allergies|Concussion protocol, cleared for class only",
+          "sensitive": true
+        },
+        {
+          "key": "financial_aid",
+          "label": "Financial aid award",
+          "gen": "choice:None|None|None|25% of tuition|40% of tuition|55% of tuition|70% of tuition|90% of tuition",
+          "sensitive": true
+        }
+      ]
+    },
+    "record": {
+      "singular": "course enrollment",
+      "plural": "course enrollments",
+      "fields": [
+        {
+          "key": "term",
+          "label": "Term",
+          "gen": "choice:Fall semester|Spring semester|Full year"
+        },
+        {
+          "key": "course",
+          "label": "Course",
+          "gen": "choice:English 10|Algebra II|Advanced Biology|Honors Chemistry|United States History|Spanish III|Latin II|Studio Art|Computer Science Principles|World Religions|Advanced Calculus|Chorus"
+        },
+        {
+          "key": "teacher",
+          "label": "Teacher",
+          "gen": "employee:Academics"
+        },
+        {
+          "key": "block",
+          "label": "Block",
+          "gen": "choice:A block|B block|C block|D block|E block|F block"
+        },
+        {
+          "key": "room",
+          "label": "Room",
+          "gen": "choice:Hargrove 112|Hargrove 204|Founders Hall 3|Founders Hall 11|Arts Center Studio B|Library Seminar Room"
+        },
+        {
+          "key": "credits",
+          "label": "Credits",
+          "gen": "choice:1.0|1.0|0.5"
+        }
+      ],
+      "statuses": [
+        "Enrolled",
+        "Waitlisted",
+        "Dropped",
+        "Completed"
+      ]
+    },
+    "secondary_record": {
+      "singular": "grade",
+      "plural": "grades",
+      "fields": [
+        {
+          "key": "posted",
+          "label": "Posted",
+          "gen": "date:-200:-1"
+        },
+        {
+          "key": "course",
+          "label": "Course",
+          "gen": "choice:English 10|Algebra II|Advanced Biology|Honors Chemistry|United States History|Spanish III|Latin II|Studio Art|Computer Science Principles|World Religions"
+        },
+        {
+          "key": "marking_period",
+          "label": "Marking period",
+          "gen": "choice:Fall interim|Fall semester|Spring interim|Spring semester"
+        },
+        {
+          "key": "mark",
+          "label": "Grade",
+          "gen": "choice:A|A-|A-|B+|B+|B|B-|C+|C|Incomplete"
+        },
+        {
+          "key": "comment",
+          "label": "Teacher comment",
+          "gen": "choice:A thoughtful contributor to class discussion.|Lab reports have improved markedly this term.|Would benefit from coming to extra help before assessments.|Missing two homework assignments. Please see me.|Excellent work on the research paper.|Consistent effort and steady progress.|Needs to show work on problem sets to earn full credit."
+        },
+        {
+          "key": "teacher",
+          "label": "Teacher",
+          "gen": "employee:Academics"
+        }
+      ],
+      "statuses": [
+        "Posted",
+        "Pending review",
+        "Amended"
+      ]
+    },
+    "invoice": {
+      "singular": "tuition statement",
+      "plural": "tuition statements",
+      "items": [
+        {
+          "desc": "Tuition installment",
+          "min": 1900,
+          "max": 3400
+        },
+        {
+          "desc": "Extended day program, monthly",
+          "min": 180,
+          "max": 420
+        },
+        {
+          "desc": "Bus transportation, per semester",
+          "min": 650,
+          "max": 1150
+        },
+        {
+          "desc": "Laptop program fee",
+          "min": 250,
+          "max": 450
+        },
+        {
+          "desc": "Athletics fee, per season",
+          "min": 75,
+          "max": 225
+        },
+        {
+          "desc": "Field study trip deposit",
+          "min": 150,
+          "max": 900
+        },
+        {
+          "desc": "Bookstore and uniform charges",
+          "min": 20,
+          "max": 260
+        }
+      ]
+    },
+    "document_types": [
+      "Immunization record",
+      "Birth certificate",
+      "Previous school transcript",
+      "Financial aid application",
+      "Custody or guardianship order",
+      "Health and medication form",
+      "Signed enrollment contract"
+    ],
+    "message_subjects": [
+      "Question about a grade",
+      "Report an absence",
+      "Question about my tuition statement",
+      "Request a transcript",
+      "Change of address or guardian contact",
+      "Bus route change",
+      "Financial aid question"
+    ]
+  },
+  "internal": {
+    "intranet_name": "Academy Commons",
+    "lob_app": "Quadrangle SIS",
+    "crown_jewels": [
+      "Quadrangle student information system (840 current students and 6,300 alumni records)",
+      "Financial aid applications with family tax returns",
+      "Student health, counseling and learning support files",
+      "Donor database and capital campaign pledges",
+      "Payroll and faculty contracts"
+    ],
+    "k8s": {
+      "cluster": "bwa-campus",
+      "namespaces": [
+        "sis",
+        "lms",
+        "portal"
+      ],
+      "workloads": [
+        "sis-api",
+        "gradebook",
+        "family-portal"
+      ]
+    },
+    "documents": [
+      {
+        "share": "Academics",
+        "folder": "Handbooks",
+        "title": "Grading and Gradebook Policy",
+        "kind": "policy",
+        "points": [
+          "Middle and Upper School gradebooks in Quadrangle must be updated at least once a week so families see current grades in the portal.",
+          "A final grade can be changed after posting only with a form signed by the division head. The registrar enters the change.",
+          "Teachers must never share a Quadrangle login with a student aide, a substitute or a colleague. Substitutes take attendance on paper.",
+          "Comments are read by parents and by college admissions offices. Write them accordingly."
+        ]
+      },
+      {
+        "share": "Academics",
+        "folder": "Curriculum",
+        "title": "Upper School Course Request Tally",
+        "kind": "spreadsheet",
+        "columns": [
+          "Course",
+          "Department",
+          "Sections",
+          "Seat cap",
+          "Requests",
+          "Waitlist"
+        ],
+        "row_labels": [
+          "Advanced Biology",
+          "Honors Chemistry",
+          "Algebra II",
+          "Advanced Calculus",
+          "United States History",
+          "Spanish III",
+          "Latin II",
+          "Computer Science Principles"
+        ]
+      },
+      {
+        "share": "Registrar",
+        "folder": "Exports",
+        "title": "Student Directory Export",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Registrar",
+        "folder": "Policies",
+        "title": "Transcript and Records Release Policy",
+        "kind": "policy",
+        "points": [
+          "Education records are released only on a signed request from a parent, a guardian or a student who is 18 or older.",
+          "Verify any phone or email request by calling back the number on file in Quadrangle. Do not rely on a number given in the email.",
+          "Check the custody flag before releasing anything. Eleven current students have court orders limiting what one parent may receive.",
+          "Transcripts go to colleges through the secure document service, never as an email attachment."
+        ]
+      },
+      {
+        "share": "Registrar",
+        "folder": "Schedules",
+        "title": "Master Schedule",
+        "kind": "spreadsheet",
+        "columns": [
+          "Block",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "row_labels": [
+          "A block",
+          "B block",
+          "C block",
+          "Advisory and lunch",
+          "D block",
+          "E block",
+          "F block"
+        ]
+      },
+      {
+        "share": "Admissions",
+        "folder": "Exports",
+        "title": "Admitted and Enrolling Students",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Admissions",
+        "folder": "Committee",
+        "title": "Enrollment and Financial Aid Forecast",
+        "kind": "memo",
+        "points": [
+          "We have 312 completed applications for 118 openings, up 9 percent from last year. Grade 6 and grade 9 are the most competitive entry points.",
+          "Attrition is projected at 4.6 percent, the lowest in a decade.",
+          "The financial aid budget of $3.4 million is fully committed to returning families. New-family awards depend on the $400,000 the board has been asked to add."
+        ]
+      },
+      {
+        "share": "StudentLife",
+        "folder": "Health",
+        "title": "Medication and Health Records Procedure",
+        "kind": "policy",
+        "points": [
+          "All medication is kept in the locked cabinet in the nurse's office, in its original container, with a signed parent authorization.",
+          "Allergy and emergency action plans are entered in Quadrangle and printed for each teacher, coach and bus driver at the start of the year.",
+          "Health records are confidential. Share only what an adult needs to know to keep the student safe."
+        ]
+      },
+      {
+        "share": "StudentLife",
+        "folder": "Counseling",
+        "title": "Student Support Team Notes Protocol",
+        "kind": "policy",
+        "points": [
+          "Counseling notes are kept in the Counseling folder on the StudentLife share, not in Quadrangle and not in email.",
+          "Since the file server migration last summer, the Counseling folder has been readable by all faculty accounts. IT has a ticket open. Until it is fixed, do not add new notes there.",
+          "Concerns about a student's safety go to the Dean of Students and a counselor the same day, in person or by phone."
+        ]
+      },
+      {
+        "share": "Advancement",
+        "folder": "Campaign",
+        "title": "Capital Campaign Prospect List",
+        "kind": "spreadsheet",
+        "columns": [
+          "Household",
+          "Capacity rating",
+          "Ask amount",
+          "Solicitor",
+          "Stage",
+          "Last contact"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Advancement",
+        "folder": "Agreements",
+        "title": "Gift Agreement - Hargrove Family Foundation",
+        "kind": "contract"
+      },
+      {
+        "share": "Athletics",
+        "folder": "Eligibility",
+        "title": "Athletic Physicals and Eligibility Tracker",
+        "kind": "spreadsheet",
+        "columns": [
+          "Team",
+          "Roster size",
+          "Physicals on file",
+          "Concussion baseline complete",
+          "Academic holds"
+        ],
+        "row_labels": [
+          "Varsity football",
+          "Varsity field hockey",
+          "Boys soccer",
+          "Girls lacrosse",
+          "Cross country",
+          "Swimming"
+        ]
+      },
+      {
+        "share": "Facilities",
+        "folder": "Safety",
+        "title": "Campus Safety and Visitor Management Plan",
+        "kind": "policy",
+        "points": [
+          "All visitors sign in at the front office, show photo ID and wear a printed badge. Exterior doors stay locked during the school day.",
+          "Door controllers and cameras are managed by Sentinel Ridge Security, which connects remotely to the security server in the Founders Hall network closet.",
+          "The camera system has one administrator login shared by the three campus safety officers and the vendor.",
+          "Lockdown drills are held once each semester on both campuses."
+        ]
+      },
+      {
+        "share": "IT",
+        "folder": "Audits",
+        "title": "Technology Audit Findings",
+        "kind": "memo",
+        "points": [
+          "The summer review by Harlow & Pike found 23 former employees with active accounts. Four could still sign in to Quadrangle.",
+          "Students, faculty and the business office share one wireless network on the Westhampton Campus.",
+          "The Quadrangle database server has gone 14 months without security updates because the next version requires a paid upgrade.",
+          "The account that syncs Quadrangle to the learning platform is a domain administrator, and its password has not changed since 2019.",
+          "Multi-factor sign-in is on for staff email but not for Quadrangle or the Family Portal."
+        ]
+      },
+      {
+        "share": "Finance",
+        "folder": "StudentAccounts",
+        "title": "Tuition Receivables Aging",
+        "kind": "spreadsheet",
+        "columns": [
+          "Household",
+          "Current",
+          "30 days",
+          "60 days",
+          "90+ days",
+          "Payment plan"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Finance",
+        "folder": "FinancialAid",
+        "title": "Financial Aid Award Summary",
+        "kind": "memo",
+        "points": [
+          "The committee awarded $3.4 million to 227 students in 164 families. The median award covers 52 percent of tuition.",
+          "Family tax returns and aid applications are stored in the FinancialAid folder. Access is limited to the CFO, the financial aid coordinator and the director of admissions.",
+          "Fourteen appeals are pending. Award amounts are never to be discussed with faculty."
+        ]
+      },
+      {
+        "share": "Executive",
+        "folder": "Board",
+        "title": "Trustee Meeting Notes",
+        "kind": "memo",
+        "points": [
+          "Trustees approved a 4.5 percent tuition increase and a 4 percent faculty salary pool for next year.",
+          "The Steady Ground campaign stands at $21.3 million against a $24 million goal.",
+          "The cyber insurance carrier has made renewal conditional on multi-factor sign-in for the student information system by July 1. The Director of Technology will report progress in the spring."
+        ]
+      },
+      {
+        "share": "HR",
+        "folder": "Hiring",
+        "title": "Background Check and Onboarding Checklist",
+        "kind": "policy",
+        "points": [
+          "No employee, coach or regular volunteer may work with students before a background check and child protection training are complete.",
+          "HR opens an IT ticket to create accounts on the signed start date and a second ticket to close them on the last day of work.",
+          "Coaches who are not faculty receive email only. They do not receive Quadrangle access."
+        ]
+      }
+    ],
+    "email_threads": [
+      {
+        "subject": "Gradebook sync failed again",
+        "from_department": "Registrar & Records",
+        "to_department": "Information Technology",
+        "body": "The overnight sync from Quadrangle to the learning platform failed for the third time this month, so interim grades in the Family Portal are a week stale and parents are calling. Interims are due to post Friday. Is this the service account again?"
+      },
+      {
+        "subject": "Fake email from the President asking for gift cards",
+        "from_department": "Information Technology",
+        "to_department": "Academics",
+        "body": "At least 30 faculty received an email this morning that appears to come from the President asking for a quick favor. It is not from the President. Two people replied and one bought gift cards. Do not reply, and forward any copies to the help desk."
+      },
+      {
+        "subject": "Financial aid appeals",
+        "from_department": "Admissions & Enrollment",
+        "to_department": "Finance",
+        "body": "We have 14 appeals, 9 from returning families. If the board adds the $400,000 we can meet all of the returning families and four new ones. Without it we will lose at least six admitted students in grades 6 and 9. The award summary is in the FinancialAid folder."
+      },
+      {
+        "subject": "Custody flag for a grade 6 student",
+        "from_department": "Student Life",
+        "to_department": "Registrar & Records",
+        "body": "A parent called the Middle School office asking for a copy of the report card and the bus route. There is a court order on file for this family. Can you confirm the flag is set in Quadrangle and that the portal account for that parent is limited? I do not want the front office guessing."
+      },
+      {
+        "subject": "Campaign numbers before the trustee meeting",
+        "from_department": "Advancement",
+        "to_department": "Executive",
+        "body": "We are at $21.3 million with two asks outstanding, $1 million and $750,000. Both families want to tour Tuckahoe Creek before deciding. The prospect list on the Advancement share is current as of this morning."
+      },
+      {
+        "subject": "Saturday games at Tuckahoe Creek",
+        "from_department": "Athletics",
+        "to_department": "Facilities & Campus Safety",
+        "body": "We have five home games Saturday and expect 600 cars. Can we get two safety officers on the gate from 8am and the overflow lot mowed by Friday? Also, the field house door reader is not reading coaches' badges."
+      },
+      {
+        "subject": "Cyber insurance renewal questionnaire",
+        "from_department": "Finance",
+        "to_department": "Information Technology",
+        "body": "The carrier's renewal form asks whether multi-factor sign-in is enforced on the student information system, whether backups are kept offline and whether former employee accounts are removed within 24 hours. I have to sign this by the 20th and I would rather not answer no to all three. What can we truthfully say?"
+      }
+    ]
+  }
+}

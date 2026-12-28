@@ -1,0 +1,11 @@
+# Kernel log lines written by the hosts' own packet filter rules (provision/linux/common/telemetry.sh).
+#! location=/var/log/syslog agent=web01
+
+@@ metadata service contacted by the web server account | rule=100836 level=12
+Dec 27 19:00:00 web01 kernel: [ 1234.567890] bw-metadata: IN= OUT=ens4 SRC=10.10.10.20 DST=169.254.169.254 LEN=60 TOS=0x00 PREC=0x00 TTL=64 ID=4321 DF PROTO=TCP SPT=40312 DPT=80 WINDOW=65320 RES=0x00 SYN URGP=0 UID=33 GID=33
+
+@@ metadata service contacted from a container | rule=100836 level=12
+Dec 27 19:00:00 web01 kernel: [ 1234.567890] bw-metadata: IN=docker0 OUT=ens4 MAC=02:42:ac:11:00:02 SRC=172.17.0.2 DST=169.254.169.254 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=4321 DF PROTO=TCP SPT=40312 DPT=80 WINDOW=64240 RES=0x00 SYN URGP=0
+
+@@ an ordinary kernel line is nothing | rule=none
+Dec 27 19:00:00 web01 kernel: [ 1234.567890] IPv6: ADDRCONF(NETDEV_CHANGE): ens4: link becomes ready

@@ -1,0 +1,24 @@
+{
+  "db": {
+    "host": "127.0.0.1",
+    "port": 5432,
+    "name": "portal",
+    "user": "portal_app",
+    "password": "PortalDb!2024"
+  },
+  "redis": {
+    "host": "127.0.0.1",
+    "port": 6379
+  },
+  "ldap": {
+    "host": "10.10.20.10",
+    "bind_user": "svc_portal@corp.battleworld.lan",
+    "bind_password": "Portal#2023bind",
+    "base_dn": "DC=corp,DC=battleworld,DC=lan"
+  },
+  "api_key": "bw-internal-7ba6e3a81be10af1",
+  "jwt_secret": "battleworld",
+  "site_json": "/etc/battleworld/site.json",
+  "data_dir": "/var/lib/internal-api",
+  "reports_dir": "/var/lib/internal-api/reports"
+}

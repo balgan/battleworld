@@ -1,0 +1,35 @@
+NEW STARTER IT CHECKLIST
+Owner: Information Technology
+
+FOR MANAGERS - at least five working days before the start date
+  [ ] Raise a help desk ticket (category: Access request) with the starter's
+      full name, job title, department, office and start date.
+  [ ] Say which department file shares they need and whether they need the
+      line-of-business system, and with which role.
+  [ ] Say whether they need a laptop or a desktop, and a desk phone.
+  [ ] Remote workers: say so, so that VPN access is requested at the same time.
+
+FOR THE NEW STARTER - day one
+  [ ] Collect your laptop and badge from IT. Bring photo ID.
+  [ ] Sign in with the user name IT gives you (first initial followed by your
+      last name, for example jsmith). You will be asked to choose a new
+      password the first time you sign in.
+  [ ] Passwords: at least 8 characters. Do not reuse a password from another
+      site, and do not share it with anyone, including IT.
+  [ ] Sign in to the intranet with the same user name and password.
+  [ ] Open Outlook and check that your mailbox and calendar appear.
+  [ ] Check that your department drive is mapped (S: drive).
+  [ ] Read the Acceptable Use Policy and the Information Security Policy and
+      confirm to your manager that you have done so.
+
+DURING YOUR FIRST WEEK
+  [ ] Complete the security awareness training (link arrives by email).
+  [ ] Set up the VPN client if you work remotely. Instructions come with the
+      laptop.
+  [ ] Printing: the nearest printer is added automatically. Scan to folder
+      delivers to the Scans folder on your department drive.
+
+GETTING HELP
+  Raise a ticket from the intranet (IT Help Desk) or call the help desk
+  extension on your phone list. For anything that looks like a security
+  problem, call rather than email.

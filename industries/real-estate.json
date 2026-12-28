@@ -1,0 +1,972 @@
+{
+  "slug": "real-estate",
+  "name": "Real Estate",
+  "sector_label": "Property management, brokerage & real estate services",
+  "regulatory": [
+    "Fair Housing Act",
+    "FCRA",
+    "Texas Property Code",
+    "GLBA",
+    "PCI DSS"
+  ],
+  "data_classes": [
+    "PII",
+    "PCI",
+    "Financial records"
+  ],
+  "threat_context": "Property managers collect a full application file for every tenant, including Social Security numbers, pay stubs, bank statements and screening reports, and keep it for years across thousands of units. They also move rent, security deposits, owner distributions and closing funds through trust accounts every month, and run smart locks, cameras and building systems that are rarely managed like IT.",
+  "company": {
+    "name": "Battleworld Properties",
+    "legal_name": "Battleworld Properties Group, LLC",
+    "tagline": "Places people are glad to come home to.",
+    "description": "Battleworld Properties manages apartment communities, single-family rentals and commercial space across San Antonio and the Texas Hill Country, and represents buyers, sellers, landlords and tenants through its brokerage.",
+    "about_long": [
+      "Battleworld Properties began in 1991 with the management contract for a single 48-unit apartment building near Alamo Heights. Today we manage 7,200 residential units and 3.1 million square feet of office, retail and industrial space for more than 240 owners, from individual investors to institutional funds.",
+      "Our brokerage team closed $486 million in sales and leases last year, representing buyers, sellers, landlords and tenants from downtown San Antonio to New Braunfels, San Marcos and Boerne. Because we manage what we sell, we know what a building really costs to run.",
+      "Residents and tenants deal with a local team, not a call center. Maintenance requests are answered around the clock by our own technicians, and the Battleworld Home portal makes it easy to pay rent, renew a lease or request a repair from a phone."
+    ],
+    "mission": "To care for every property as if we owned it and every resident as if they were a neighbor.",
+    "founded": 1991,
+    "employee_count": 152,
+    "hq": {
+      "street": "210 Mission Reach Boulevard, Suite 600",
+      "city": "San Antonio",
+      "state": "TX",
+      "zip": "78205",
+      "area_code": "210"
+    },
+    "offices": [
+      {
+        "name": "New Braunfels Office",
+        "city": "New Braunfels",
+        "state": "TX"
+      },
+      {
+        "name": "San Marcos Leasing Center",
+        "city": "San Marcos",
+        "state": "TX"
+      },
+      {
+        "name": "Boerne Office",
+        "city": "Boerne",
+        "state": "TX"
+      }
+    ],
+    "values": [
+      {
+        "title": "Owner's mindset",
+        "text": "We spend every dollar of an owner's money as carefully as we would spend our own."
+      },
+      {
+        "title": "Fix it right",
+        "text": "A repair done properly the first time is cheaper for the owner and kinder to the resident."
+      },
+      {
+        "title": "Be reachable",
+        "text": "Phones are answered by people who work here, at any hour, every day of the year."
+      },
+      {
+        "title": "Fair dealing",
+        "text": "Every applicant, resident and vendor gets the same rules and the same respect."
+      }
+    ],
+    "stats": [
+      {
+        "value": "7,200",
+        "label": "residential units managed"
+      },
+      {
+        "value": "3.1M",
+        "label": "square feet of commercial space"
+      },
+      {
+        "value": "96.4%",
+        "label": "average residential occupancy"
+      },
+      {
+        "value": "$486M",
+        "label": "in sales and leases closed last year"
+      }
+    ],
+    "history": [
+      {
+        "year": 1991,
+        "text": "Founded as Alamo Heights Property Management with one 48-unit building."
+      },
+      {
+        "year": 1998,
+        "text": "Added a commercial management division and our first retail centers."
+      },
+      {
+        "year": 2005,
+        "text": "Launched the brokerage team and became Battleworld Properties."
+      },
+      {
+        "year": 2013,
+        "text": "Opened the New Braunfels office as growth moved up the Interstate 35 corridor."
+      },
+      {
+        "year": 2019,
+        "text": "Introduced the resident portal with online rent payment and maintenance requests."
+      },
+      {
+        "year": 2022,
+        "text": "Took on a 1,900-home single-family rental portfolio and opened in San Marcos."
+      },
+      {
+        "year": 2026,
+        "text": "Passed 7,000 residential units under management and opened the Boerne office."
+      }
+    ],
+    "certifications": [
+      "Licensed Texas real estate broker",
+      "Equal Housing Opportunity",
+      "SOC 2 Type II (Battleworld Home portal)",
+      "PCI DSS compliant rent payments"
+    ],
+    "partners": [
+      "Mission Trail Title & Escrow",
+      "Lone Star Apartment Owners Council",
+      "Alamo Basin Mechanical Services",
+      "Comal Roofing & Restoration"
+    ]
+  },
+  "theme": {
+    "primary": "#A8431A",
+    "secondary": "#6B2A10",
+    "accent": "#1F5F5B",
+    "background": "#FBF7F2",
+    "style": "warm",
+    "hero_pattern": "topo",
+    "font_heading": "'Playfair Display', Georgia, serif",
+    "font_body": "'Nunito Sans', 'Segoe UI', system-ui, sans-serif"
+  },
+  "services": [
+    {
+      "slug": "residential-management",
+      "name": "Residential Management",
+      "icon": "home",
+      "summary": "Full-service management for apartment communities and rental homes.",
+      "description": "Leasing, rent collection, maintenance, renewals and monthly owner reporting for communities from 20 to 400 units and for single-family rental portfolios. Our average occupancy has stayed above 95 percent for nine straight years."
+    },
+    {
+      "slug": "commercial-management",
+      "name": "Commercial Management",
+      "icon": "building",
+      "summary": "Office, retail and industrial properties run like the investments they are.",
+      "description": "Tenant relations, lease administration, common area budgets and reconciliations, building engineering and capital planning for 3.1 million square feet across 64 properties."
+    },
+    {
+      "slug": "leasing",
+      "name": "Leasing & Tenant Placement",
+      "icon": "document",
+      "summary": "Marketing, showings, screening and move-in handled start to finish.",
+      "description": "Professional photography, syndicated listings, self-guided and agent-led tours, consistent screening criteria and electronic leases. Vacant units are rented in an average of 19 days."
+    },
+    {
+      "slug": "brokerage",
+      "name": "Sales & Brokerage",
+      "icon": "map",
+      "summary": "Representation for buyers, sellers, landlords and tenants.",
+      "description": "Our 16 licensed agents and brokers handle investment sales, commercial leasing, land and residential transactions across Bexar, Comal, Hays and Kendall counties."
+    },
+    {
+      "slug": "maintenance",
+      "name": "Maintenance & Renovation",
+      "icon": "wrench",
+      "summary": "In-house technicians on call around the clock.",
+      "description": "Thirty in-house technicians handle air conditioning, plumbing, electrical and unit turns, backed by a vetted vendor network for roofing, paving and major renovations. Emergency calls are answered within 15 minutes."
+    },
+    {
+      "slug": "owner-services",
+      "name": "Owner & Investor Services",
+      "icon": "chart",
+      "summary": "Clear reporting, on-time distributions and advice on what to buy next.",
+      "description": "Monthly statements by the eighth, distributions on the tenth, annual budgets, tax packages and acquisition underwriting for owners who want to grow their portfolios."
+    }
+  ],
+  "news": [
+    {
+      "title": "Battleworld Properties opens Boerne office",
+      "days_ago": 22,
+      "summary": "The new office will serve owners and residents in Kendall County and the northwest Hill Country.",
+      "body": [
+        "Battleworld Properties has opened an office at 118 Cibolo Plaza in Boerne, its fourth location. The office houses a leasing team, two property managers and three brokerage agents.",
+        "\"We already manage more than 600 homes and apartments between Leon Springs and Comfort,\" said the company's chief executive. \"Owners and residents out here deserve a team that is ten minutes away.\"",
+        "The office is open Monday through Saturday."
+      ]
+    },
+    {
+      "title": "Brokerage team closes $38 million sale of New Braunfels industrial park",
+      "days_ago": 57,
+      "summary": "The six-building, 412,000-square-foot park was fully leased at closing.",
+      "body": [
+        "Battleworld Properties represented the seller in the $38 million sale of a six-building industrial park off Interstate 35 in New Braunfels. The buyer is a private real estate fund based in Texas.",
+        "Battleworld has managed the park since 2015 and will continue as property manager under the new ownership."
+      ]
+    },
+    {
+      "title": "Resident portal adds renewal offers and renters insurance upload",
+      "days_ago": 101,
+      "summary": "Residents can now review and sign a lease renewal from a phone in a few minutes.",
+      "body": [
+        "The latest release of Battleworld Home lets residents view renewal offers, choose a lease term and sign electronically. Residents can also upload a renters insurance declaration page and see when their coverage is due to expire.",
+        "More than 82 percent of rent payments are now made through the portal, and 61 percent of residents use autopay."
+      ]
+    },
+    {
+      "title": "Scam alert: fake rental listings using Battleworld photos",
+      "days_ago": 139,
+      "summary": "Fraudulent listings on classified sites are asking for deposits before a showing.",
+      "body": [
+        "We have found listings on classified and social media sites that copy photos of homes we manage and offer them at rents well below market. The people behind them ask for a deposit by payment app before any showing.",
+        "Battleworld Properties never takes a deposit before an application is approved, and never by payment app, gift card or wire. Every home we manage is listed on our website. If you are unsure whether a listing is real, call our leasing office."
+      ]
+    },
+    {
+      "title": "Battleworld takes over management of 612 apartments in San Marcos",
+      "days_ago": 210,
+      "summary": "Three communities near the university join the portfolio under a new management agreement.",
+      "body": [
+        "Battleworld Properties has been appointed to manage three apartment communities totaling 612 units in San Marcos. The communities were acquired earlier this year by a long-time Battleworld client.",
+        "On-site teams have joined Battleworld, and residents received instructions for moving their accounts to the Battleworld Home portal."
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "The air conditioning went out on a Saturday in August and a tech was at my door in two hours. I renewed for another year that week.",
+      "name": "Jasmine R.",
+      "role": "Resident, San Antonio"
+    },
+    {
+      "quote": "They took our retail center from 81 to 97 percent leased in fourteen months, and my monthly statements finally make sense.",
+      "name": "Robert C.",
+      "role": "Owner, shopping center in New Braunfels"
+    },
+    {
+      "quote": "I own six rental houses and live in another state. Battleworld handles everything, and the distributions arrive on the tenth of every month.",
+      "name": "Wei L.",
+      "role": "Investor and owner since 2017"
+    }
+  ],
+  "jobs": [
+    {
+      "title": "Community Manager",
+      "department": "Residential Management",
+      "location": "San Marcos, TX",
+      "type": "Full-time",
+      "summary": "Lead the on-site team at a 228-unit community: leasing, collections, renewals, vendor oversight and the monthly owner report."
+    },
+    {
+      "title": "Maintenance Technician (HVAC certified)",
+      "department": "Maintenance",
+      "location": "San Antonio, TX",
+      "type": "Full-time",
+      "summary": "Diagnose and repair air conditioning, plumbing and electrical issues across four communities. On-call rotation every fifth week."
+    },
+    {
+      "title": "Leasing Consultant",
+      "department": "Leasing",
+      "location": "New Braunfels, TX",
+      "type": "Full-time",
+      "summary": "Tour prospects, process applications and prepare leases. Weekend availability and a friendly phone voice required."
+    },
+    {
+      "title": "Property Accountant",
+      "department": "Finance",
+      "location": "San Antonio, TX",
+      "type": "Full-time",
+      "summary": "Close the books for a portfolio of 18 properties, reconcile trust accounts and prepare monthly owner statements."
+    },
+    {
+      "title": "IT Support Technician",
+      "department": "Information Technology",
+      "location": "San Antonio, TX",
+      "type": "Full-time",
+      "summary": "Support the corporate office and 23 community offices: PCs, phones, networks, door access and camera systems. Local travel daily."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I pay my rent?",
+      "a": "Sign in to Battleworld Home to pay from a bank account at no charge or by card for a small processing fee. You can also set up autopay. We do not accept cash at community offices."
+    },
+    {
+      "q": "How do I submit a maintenance request?",
+      "a": "Use the Maintenance tab in Battleworld Home or call your community office. For emergencies such as flooding, no air conditioning in summer or a lockout, call the 24-hour maintenance line."
+    },
+    {
+      "q": "What do I need to apply?",
+      "a": "A government photo ID, proof of income of at least three times the monthly rent and an application fee for each adult. Most applications are decided within one business day."
+    },
+    {
+      "q": "When will I get my security deposit back?",
+      "a": "We mail your deposit or an itemized statement to your forwarding address within 30 days of move-out, as Texas law requires. Give us your new address in writing before you leave."
+    },
+    {
+      "q": "I own a rental property. How do I get a management proposal?",
+      "a": "Use the owner inquiry form or call our San Antonio office. We will visit the property, review its rents and expenses, and send a written proposal within a week."
+    }
+  ],
+  "departments": [
+    {
+      "name": "Executive",
+      "share": "Executive",
+      "weight": 4,
+      "titles": [
+        "Executive Assistant",
+        "Chief of Staff",
+        "Director of Acquisitions"
+      ]
+    },
+    {
+      "name": "Residential Management",
+      "share": "Residential",
+      "weight": 24,
+      "titles": [
+        "Community Manager",
+        "Assistant Community Manager",
+        "Regional Property Manager",
+        "Resident Services Coordinator",
+        "Single-Family Portfolio Manager"
+      ]
+    },
+    {
+      "name": "Leasing",
+      "share": "Leasing",
+      "weight": 12,
+      "titles": [
+        "Leasing Consultant",
+        "Leasing Manager",
+        "Application Screening Specialist",
+        "Renewal Coordinator"
+      ]
+    },
+    {
+      "name": "Maintenance",
+      "share": "Maintenance",
+      "weight": 20,
+      "titles": [
+        "Maintenance Technician",
+        "HVAC Technician",
+        "Make-Ready Technician",
+        "Groundskeeper",
+        "Dispatch Coordinator",
+        "Maintenance Supervisor"
+      ]
+    },
+    {
+      "name": "Commercial Management",
+      "share": "Commercial",
+      "weight": 9,
+      "titles": [
+        "Commercial Property Manager",
+        "Tenant Coordinator",
+        "Lease Administrator",
+        "Building Engineer"
+      ]
+    },
+    {
+      "name": "Brokerage",
+      "share": "Brokerage",
+      "weight": 10,
+      "titles": [
+        "Sales Agent",
+        "Commercial Broker",
+        "Broker Associate",
+        "Transaction Coordinator",
+        "Listing Coordinator"
+      ]
+    },
+    {
+      "name": "Finance",
+      "share": "Finance",
+      "weight": 9,
+      "titles": [
+        "Property Accountant",
+        "Accounts Payable Specialist",
+        "Owner Statements Analyst",
+        "Trust Accountant",
+        "Controller"
+      ]
+    },
+    {
+      "name": "Human Resources",
+      "share": "HR",
+      "weight": 3,
+      "titles": [
+        "HR Generalist",
+        "Recruiter",
+        "Payroll and Benefits Administrator"
+      ]
+    },
+    {
+      "name": "Information Technology",
+      "share": "IT",
+      "weight": 4,
+      "titles": [
+        "Systems Administrator",
+        "Help Desk Technician",
+        "Property Systems Analyst",
+        "IT Manager"
+      ]
+    },
+    {
+      "name": "Marketing",
+      "share": "Marketing",
+      "weight": 5,
+      "titles": [
+        "Marketing Coordinator",
+        "Digital Listings Specialist",
+        "Photographer and Content Producer"
+      ]
+    }
+  ],
+  "executives": [
+    {
+      "title": "Chief Executive Officer",
+      "department": "Executive"
+    },
+    {
+      "title": "Chief Financial Officer",
+      "department": "Finance"
+    },
+    {
+      "title": "SVP, Residential Management",
+      "department": "Residential Management"
+    },
+    {
+      "title": "Managing Broker",
+      "department": "Brokerage"
+    },
+    {
+      "title": "VP, Commercial Management",
+      "department": "Commercial Management"
+    },
+    {
+      "title": "Director of Information Technology",
+      "department": "Information Technology"
+    },
+    {
+      "title": "Director of Maintenance",
+      "department": "Maintenance"
+    },
+    {
+      "title": "Director of Human Resources",
+      "department": "Human Resources"
+    }
+  ],
+  "portal": {
+    "name": "Battleworld Home",
+    "tagline": "Rent, repairs and renewals in one place.",
+    "login_blurb": "Sign in to pay rent, set up autopay, submit a maintenance request, renew your lease or download your documents.",
+    "admin_title": "Property Administration",
+    "customer": {
+      "singular": "tenant",
+      "plural": "tenants",
+      "type": "individual",
+      "id_label": "Resident ID",
+      "id_gen": "id:RES:7",
+      "fields": [
+        {
+          "key": "ssn_last4",
+          "label": "SSN (last 4)",
+          "gen": "int:1000:9999",
+          "sensitive": true
+        },
+        {
+          "key": "employer",
+          "label": "Employer",
+          "gen": "company"
+        },
+        {
+          "key": "monthly_income",
+          "label": "Verified monthly income",
+          "gen": "money:2800:14500",
+          "sensitive": true
+        },
+        {
+          "key": "autopay_account_last4",
+          "label": "Autopay bank account ending",
+          "gen": "int:1000:9999",
+          "sensitive": true
+        },
+        {
+          "key": "emergency_contact",
+          "label": "Emergency contact",
+          "gen": "person"
+        },
+        {
+          "key": "pets",
+          "label": "Pets",
+          "gen": "choice:None|None|None|1 dog|1 cat|2 cats|1 dog, 1 cat"
+        }
+      ]
+    },
+    "record": {
+      "singular": "lease",
+      "plural": "leases",
+      "fields": [
+        {
+          "key": "community",
+          "label": "Community",
+          "gen": "choice:The Mesquite at Alamo Heights|Museum Reach Lofts|Cibolo Creek Apartments|Gruene Landing|River Bend at San Marcos|Stone Oak Townhomes|Single-family home, Schertz|Single-family home, Boerne"
+        },
+        {
+          "key": "unit",
+          "label": "Unit",
+          "gen": "int:101:438"
+        },
+        {
+          "key": "lease_start",
+          "label": "Lease start",
+          "gen": "date:-700:-10"
+        },
+        {
+          "key": "lease_end",
+          "label": "Lease end",
+          "gen": "date:5:400"
+        },
+        {
+          "key": "monthly_rent",
+          "label": "Monthly rent",
+          "gen": "money:1150:3400"
+        },
+        {
+          "key": "security_deposit",
+          "label": "Security deposit",
+          "gen": "money:500:3400"
+        }
+      ],
+      "statuses": [
+        "Active",
+        "Renewal offered",
+        "Notice given",
+        "Month-to-month",
+        "Ended"
+      ]
+    },
+    "secondary_record": {
+      "singular": "maintenance request",
+      "plural": "maintenance requests",
+      "fields": [
+        {
+          "key": "submitted",
+          "label": "Submitted",
+          "gen": "datetime:-180:0"
+        },
+        {
+          "key": "issue",
+          "label": "Issue",
+          "gen": "choice:Air conditioning not cooling|Leaking kitchen faucet|Garbage disposal jammed|No hot water|Toilet running|Dishwasher not draining|Pest control|Smoke detector chirping|Gate remote not working|Light fixture out|Roof leak after storm"
+        },
+        {
+          "key": "priority",
+          "label": "Priority",
+          "gen": "choice:Emergency|High|Routine|Routine|Routine"
+        },
+        {
+          "key": "technician",
+          "label": "Technician",
+          "gen": "employee:Maintenance"
+        },
+        {
+          "key": "permission_to_enter",
+          "label": "Permission to enter",
+          "gen": "choice:Yes|Yes|Yes|No, call first"
+        },
+        {
+          "key": "notes",
+          "label": "Technician notes",
+          "gen": "choice:Replaced capacitor on condenser. Unit cooling to 72.|Cleared trap and reset disposal.|Ordered part, return visit scheduled.|Resident not home, left door tag.|Replaced fill valve and flapper.|Vendor dispatched for roof inspection.|Replaced battery and tested all detectors."
+        }
+      ],
+      "statuses": [
+        "Submitted",
+        "Scheduled",
+        "In progress",
+        "Completed",
+        "Cancelled"
+      ]
+    },
+    "invoice": {
+      "singular": "rent statement",
+      "plural": "rent statements",
+      "items": [
+        {
+          "desc": "Monthly rent",
+          "min": 1150,
+          "max": 3400
+        },
+        {
+          "desc": "Pet rent",
+          "min": 25,
+          "max": 75
+        },
+        {
+          "desc": "Covered parking",
+          "min": 35,
+          "max": 120
+        },
+        {
+          "desc": "Water, sewer and trash",
+          "min": 48,
+          "max": 135
+        },
+        {
+          "desc": "Renters insurance program",
+          "min": 12,
+          "max": 28
+        },
+        {
+          "desc": "Late fee",
+          "min": 75,
+          "max": 225
+        },
+        {
+          "desc": "Lease renewal administrative fee",
+          "min": 50,
+          "max": 150
+        }
+      ]
+    },
+    "document_types": [
+      "Signed lease",
+      "Renters insurance declaration",
+      "Pay stub",
+      "Photo ID",
+      "Move-in condition form",
+      "Pet addendum",
+      "Notice to vacate"
+    ],
+    "message_subjects": [
+      "Maintenance follow-up",
+      "Question about my rent statement",
+      "Lease renewal options",
+      "Add a roommate or pet",
+      "Noise complaint",
+      "Notice to vacate",
+      "Update my payment method"
+    ]
+  },
+  "internal": {
+    "intranet_name": "The Front Porch",
+    "lob_app": "Lodestar Property Suite",
+    "crown_jewels": [
+      "Tenant application files (SSN, pay stubs, bank statements and screening reports for 19,000 current and former residents)",
+      "Rent and security deposit trust accounts",
+      "Owner distribution ACH files and owner bank details",
+      "Smart lock and building access control system",
+      "Brokerage transaction files and escrow instructions"
+    ],
+    "k8s": {
+      "cluster": "bwp-portal",
+      "namespaces": [
+        "resident",
+        "payments",
+        "listings"
+      ],
+      "workloads": [
+        "resident-api",
+        "rent-payments",
+        "listing-sync"
+      ]
+    },
+    "documents": [
+      {
+        "share": "Residential",
+        "folder": "Policies",
+        "title": "Resident Screening Criteria",
+        "kind": "policy",
+        "points": [
+          "Gross household income must be at least three times the monthly rent.",
+          "The same written criteria apply to every applicant at every community. Managers may not make exceptions.",
+          "Criminal history is reviewed case by case under the written matrix. Arrests without a conviction are not considered.",
+          "Denials are issued in writing with the screening company's contact details, as the FCRA requires."
+        ]
+      },
+      {
+        "share": "Residential",
+        "folder": "Exports",
+        "title": "Rent Roll - All Communities",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Residential",
+        "folder": "Reports",
+        "title": "Delinquency and Eviction Tracker",
+        "kind": "spreadsheet",
+        "columns": [
+          "Community",
+          "Unit",
+          "Resident",
+          "Balance",
+          "Days late",
+          "Notice served",
+          "Court date"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Residential",
+        "folder": "Policies",
+        "title": "Key and Smart Lock Control Procedure",
+        "kind": "policy",
+        "points": [
+          "Master keys are signed out at the community office and returned the same day.",
+          "Smart lock master codes are changed every quarter and whenever a maintenance employee leaves the company.",
+          "Known issue: the lock management console at four communities still uses the installer's default administrator login.",
+          "Vendors receive time-limited codes, never a master code."
+        ]
+      },
+      {
+        "share": "Leasing",
+        "folder": "Applications",
+        "title": "Application Processing Guide",
+        "kind": "policy",
+        "points": [
+          "Upload applications and supporting documents to Lodestar. Do not keep copies on the leasing office desktop.",
+          "Screening reports may not be emailed to applicants or owners.",
+          "An audit of the Leasing share found scanned driver's licenses and pay stubs going back to 2018 in the Scans folder.",
+          "Adverse action notices are sent within two business days of a denial."
+        ]
+      },
+      {
+        "share": "Leasing",
+        "folder": "Exports",
+        "title": "Pending Applicants",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Leasing",
+        "folder": "Pricing",
+        "title": "Weekly Rent and Concession Sheet",
+        "kind": "spreadsheet",
+        "columns": [
+          "Community",
+          "Floor plan",
+          "Market rent",
+          "Concession",
+          "Available units",
+          "Average days vacant"
+        ],
+        "row_labels": [
+          "The Mesquite at Alamo Heights",
+          "Museum Reach Lofts",
+          "Cibolo Creek Apartments",
+          "Gruene Landing",
+          "River Bend at San Marcos",
+          "Stone Oak Townhomes"
+        ]
+      },
+      {
+        "share": "Maintenance",
+        "folder": "Operations",
+        "title": "After-Hours Emergency Maintenance Procedure",
+        "kind": "policy",
+        "points": [
+          "Emergencies are fire, flooding, sewer backup, no heat below 40 degrees, no air conditioning above 90 degrees, and lockouts.",
+          "The on-call technician must call the resident back within 15 minutes.",
+          "Entry to an occupied unit without the resident present requires the on-call supervisor's approval and a door tag.",
+          "Record every after-hours entry in Lodestar before the end of the shift."
+        ]
+      },
+      {
+        "share": "Maintenance",
+        "folder": "Vendors",
+        "title": "Approved Vendor List",
+        "kind": "spreadsheet",
+        "columns": [
+          "Vendor",
+          "Trade",
+          "Insurance expires",
+          "W-9 on file",
+          "Hourly rate",
+          "Contact"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Maintenance",
+        "folder": "Capital",
+        "title": "Capital Projects Schedule",
+        "kind": "spreadsheet",
+        "columns": [
+          "Community",
+          "Project",
+          "Budget",
+          "Spent to date",
+          "Vendor",
+          "Target completion"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Commercial",
+        "folder": "Leases",
+        "title": "Commercial Lease Abstracts",
+        "kind": "spreadsheet",
+        "columns": [
+          "Property",
+          "Tenant",
+          "Suite",
+          "Square feet",
+          "Base rent per square foot",
+          "Lease end",
+          "Renewal options"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Commercial",
+        "folder": "Budgets",
+        "title": "Common Area Maintenance Reconciliation Memo",
+        "kind": "memo",
+        "points": [
+          "Reconciliations for 61 of 64 properties were sent to tenants on time.",
+          "Guadalupe Crossing came in 14 percent over budget because of parking lot repairs. Three anchor tenants have disputed their share.",
+          "Insurance costs rose 22 percent across the retail portfolio and will carry into next year's estimates.",
+          "Two tenants were billed at the wrong pro rata share for three years. Credits total $41,300."
+        ]
+      },
+      {
+        "share": "Commercial",
+        "folder": "Agreements",
+        "title": "Property Management Agreement - Guadalupe Crossing Shopping Center",
+        "kind": "contract"
+      },
+      {
+        "share": "Brokerage",
+        "folder": "Transactions",
+        "title": "Pending Transactions and Escrow Log",
+        "kind": "spreadsheet",
+        "columns": [
+          "Property",
+          "Agent",
+          "Price",
+          "Title company",
+          "Earnest money",
+          "Closing date"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Brokerage",
+        "folder": "Compliance",
+        "title": "Wire Fraud Advisory and Closing Procedures",
+        "kind": "policy",
+        "points": [
+          "Agents never send or forward wiring instructions. Clients get them directly from the title company.",
+          "Every client signs the wire fraud advisory when the listing or buyer representation agreement is signed.",
+          "Tell clients to confirm instructions by calling the title company at a number they look up themselves.",
+          "Agents must use company email for transactions. Three agents are still using personal accounts and have been warned."
+        ]
+      },
+      {
+        "share": "Finance",
+        "folder": "Owners",
+        "title": "Owner Distribution Schedule",
+        "kind": "spreadsheet",
+        "columns": [
+          "Owner",
+          "Property",
+          "Net operating income",
+          "Reserve held",
+          "Distribution",
+          "Bank account ending"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Finance",
+        "folder": "Trust",
+        "title": "Security Deposit Trust Reconciliation",
+        "kind": "spreadsheet",
+        "columns": [
+          "Community",
+          "Deposits per ledger",
+          "Bank balance",
+          "Variance",
+          "Reconciled by"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "IT",
+        "folder": "Security",
+        "title": "Network and Security Assessment Summary",
+        "kind": "memo",
+        "points": [
+          "Each community office has its own consumer-grade router. Firmware on 11 of 23 is more than two years old.",
+          "Leasing office PCs share a single local login so that floating staff can cover any desk.",
+          "The camera recorders at six communities are reachable from the internet with the vendor's default password.",
+          "Lodestar is hosted by the vendor, but the report server that pulls nightly data sits in the San Antonio server closet and has not been patched this year.",
+          "Recommended fixes and costs are in the attached plan. Total first-year cost is about $96,000."
+        ]
+      },
+      {
+        "share": "Executive",
+        "folder": "Deals",
+        "title": "Portfolio Acquisition Memo - Hays County Apartments",
+        "kind": "memo",
+        "points": [
+          "A long-time client is under contract to buy two communities totaling 388 units in Kyle and Buda. We would take over management at closing.",
+          "Projected management fees are about $205,000 a year at a 3 percent fee.",
+          "The seller's on-site staff of 11 would be offered positions with us.",
+          "The purchase has not been announced. Keep this confidential until closing."
+        ]
+      }
+    ],
+    "email_threads": [
+      {
+        "subject": "Owner asked to change distribution bank account",
+        "from_department": "Finance",
+        "to_department": "Residential Management",
+        "body": "We received an email that appears to come from the owner of the Schertz houses asking us to send this month's distribution to a new bank account. The signature looks right, but the request arrived two days before distributions and the routing number belongs to an online bank. Does anyone have a phone number for him other than the one in the email?"
+      },
+      {
+        "subject": "Lodestar report server down again",
+        "from_department": "Information Technology",
+        "to_department": "Finance",
+        "body": "The report server ran out of disk space overnight, so the owner statement data did not refresh. I have cleared space and restarted the nightly job by hand. Statements can be run after 11am. This server needs to be replaced. It is seven years old and I cannot patch it without breaking the reports."
+      },
+      {
+        "subject": "Smart lock codes after technician termination",
+        "from_department": "Human Resources",
+        "to_department": "Maintenance",
+        "body": "A maintenance technician at Cibolo Creek was terminated yesterday. He had the master code for that community and for Stone Oak. Please confirm today that both codes have been changed and that his key ring and gate remote were collected."
+      },
+      {
+        "subject": "Delinquency at River Bend",
+        "from_department": "Residential Management",
+        "to_department": "Finance",
+        "body": "River Bend finished the month at 7.8 percent delinquent, mostly student households waiting on financial aid. I would like to offer payment plans to 22 residents instead of filing. The owner has agreed verbally. Can you set up the plans in Lodestar so late fees stop accruing?"
+      },
+      {
+        "subject": "Fake listing for a Boerne house",
+        "from_department": "Marketing",
+        "to_department": "Leasing",
+        "body": "Someone has copied our photos of the Boerne three-bedroom and posted it on a classifieds site at $1,100 a month. Two people have called the office saying they already paid a deposit to the poster. I have reported the listing. Please brief the leasing team on what to tell callers."
+      },
+      {
+        "subject": "Earnest money wire - please verify",
+        "from_department": "Brokerage",
+        "to_department": "Finance",
+        "body": "My buyer on the New Braunfels warehouse received wiring instructions by email that do not match what Mission Trail Title gave us last week. I told him not to send anything. Can someone in Finance call the title company with me this afternoon so we have it documented?"
+      },
+      {
+        "subject": "Shared logins on leasing office PCs",
+        "from_department": "Information Technology",
+        "to_department": "Leasing",
+        "body": "The security assessment flagged that every leasing office PC uses the same local login. Starting next month each leasing consultant will sign in with their own account. Floating staff will be able to use any PC. Please send me a current list of who works at which community."
+      },
+      {
+        "subject": "Air conditioning call volume",
+        "from_department": "Maintenance",
+        "to_department": "Executive",
+        "body": "We took 1,140 air conditioning calls last month, 40 percent more than a year ago. Most are at the three communities with original 2004 condensers. Overtime was $38,000. I would like to move the condenser replacements at The Mesquite ahead of next summer. The quote is on the Maintenance share."
+      }
+    ]
+  }
+}

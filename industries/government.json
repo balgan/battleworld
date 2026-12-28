@@ -1,0 +1,1006 @@
+{
+  "slug": "government",
+  "name": "Government",
+  "sector_label": "State & local government",
+  "regulatory": [
+    "CJIS Security Policy",
+    "PCI DSS",
+    "Colorado Open Records Act",
+    "IRS Publication 1075",
+    "ADA Title II"
+  ],
+  "data_classes": [
+    "Resident PII",
+    "Criminal justice information",
+    "Tax and property records",
+    "PCI"
+  ],
+  "threat_context": "County governments run public safety, tax collection, elections support and public records on aging systems with small IT staffs and budgets that are a matter of public record. Ransomware groups target them because one outage stops deputies, permits and payments at the same time, and because the pressure to restore services is immediate.",
+  "company": {
+    "name": "Battleworld County",
+    "legal_name": "Battleworld County Government",
+    "tagline": "Serving the people of Battleworld County since 1911.",
+    "description": "Battleworld County Government provides roads, public safety, records, elections, property tax and land use services to 68,400 residents of southwestern Colorado.",
+    "about_long": [
+      "Battleworld County was created by the Colorado General Assembly in 1911 from parts of two neighboring counties, with the railroad town of Marlow Springs as its seat. The county covers 1,640 square miles of high desert, river valley and national forest, and is home to about 68,400 people in Marlow Springs, Pinyon Flats, Granite Fork, Elk Crossing and the unincorporated communities between them.",
+      "County government is led by a three-member Board of County Commissioners and independently elected officials including the Clerk and Recorder, Treasurer, Assessor and Sheriff. About 480 employees maintain 912 miles of county road, record deeds and marriage licenses, run elections, collect and distribute property taxes for 31 local taxing districts, issue building and land use permits, and staff the Sheriff's Office and detention center.",
+      "We are working to make county services available without a trip to the courthouse. Residents and contractors can apply for permits, pay property taxes, request records and report a road problem online through the MyCounty portal, and every commissioner meeting is streamed and archived."
+    ],
+    "mission": "To deliver dependable public services, careful stewardship of public money and open government to everyone who lives and works in Battleworld County.",
+    "founded": 1911,
+    "employee_count": 480,
+    "hq": {
+      "street": "200 Courthouse Square",
+      "city": "Marlow Springs",
+      "state": "CO",
+      "zip": "81245",
+      "area_code": "970"
+    },
+    "offices": [
+      {
+        "name": "Sheriff's Office and Justice Center",
+        "city": "Marlow Springs",
+        "state": "CO"
+      },
+      {
+        "name": "Public Works Operations Center",
+        "city": "Marlow Springs",
+        "state": "CO"
+      },
+      {
+        "name": "Pinyon Flats Service Center",
+        "city": "Pinyon Flats",
+        "state": "CO"
+      },
+      {
+        "name": "Granite Fork Road and Bridge Shop",
+        "city": "Granite Fork",
+        "state": "CO"
+      }
+    ],
+    "values": [
+      {
+        "title": "Service",
+        "text": "We answer the phone, return the call and treat every resident's problem as worth solving."
+      },
+      {
+        "title": "Stewardship",
+        "text": "Public money is spent in public, on budgets and contracts anyone can read."
+      },
+      {
+        "title": "Open government",
+        "text": "Meetings are streamed, records are searchable and decisions are explained."
+      },
+      {
+        "title": "Safety",
+        "text": "From snowplows at 4am to deputies on patrol, keeping people safe comes first."
+      }
+    ],
+    "stats": [
+      {
+        "value": "68,400",
+        "label": "residents served"
+      },
+      {
+        "value": "912",
+        "label": "miles of county road maintained"
+      },
+      {
+        "value": "4,180",
+        "label": "permits issued last year"
+      },
+      {
+        "value": "$96.4M",
+        "label": "adopted annual budget"
+      }
+    ],
+    "history": [
+      {
+        "year": 1911,
+        "text": "Battleworld County was created by the Colorado General Assembly, with Marlow Springs named the county seat."
+      },
+      {
+        "year": 1924,
+        "text": "The sandstone courthouse on Courthouse Square opened. It is still in use today."
+      },
+      {
+        "year": 1958,
+        "text": "The Road and Bridge Department was formed as the county took over 600 miles of ranch and mining roads."
+      },
+      {
+        "year": 1987,
+        "text": "Voters approved a one-cent public safety sales tax, and the Justice Center opened two years later."
+      },
+      {
+        "year": 2009,
+        "text": "The Pinyon Flats Service Center brought clerk, treasurer and permit counters to the west end of the county."
+      },
+      {
+        "year": 2019,
+        "text": "Launched online property tax payments and digitized recorded documents back to 1911."
+      },
+      {
+        "year": 2026,
+        "text": "Introduced the MyCounty portal for permits, payments and service requests."
+      }
+    ],
+    "certifications": [
+      "Unmodified opinion on the annual financial audit, 14 consecutive years",
+      "CJIS Security Policy audited (Sheriff's Office)",
+      "PCI DSS compliant payment processing"
+    ],
+    "partners": [
+      "Town of Marlow Springs",
+      "Pinyon Flats Fire Protection District",
+      "Red Mesa Water Conservancy District",
+      "Four Rivers Regional Dispatch Authority",
+      "Battleworld County School District RE-1"
+    ]
+  },
+  "theme": {
+    "primary": "#1D4E89",
+    "secondary": "#14365F",
+    "accent": "#B7791F",
+    "background": "#F6F8FB",
+    "style": "corporate",
+    "hero_pattern": "grid",
+    "font_heading": "'Roboto Slab', Georgia, serif",
+    "font_body": "'Roboto', 'Segoe UI', system-ui, sans-serif"
+  },
+  "services": [
+    {
+      "slug": "permits-land-use",
+      "name": "Building Permits & Land Use",
+      "icon": "hardhat",
+      "summary": "Apply, pay and schedule inspections online.",
+      "description": "Community Development reviews building, septic, driveway and land use applications for the unincorporated county. Most residential permits are reviewed within ten business days, and inspections requested by 3pm are scheduled for the next business day."
+    },
+    {
+      "slug": "property-tax",
+      "name": "Property Tax & Treasurer",
+      "icon": "dollar",
+      "summary": "Look up a parcel, view your statement and pay online.",
+      "description": "The Treasurer collects property taxes for the county and 31 local taxing districts, including schools and fire districts. Pay in full by April 30 or in two halves, by e-check at no fee or by card."
+    },
+    {
+      "slug": "clerk-recorder",
+      "name": "Clerk & Recorder",
+      "icon": "document",
+      "summary": "Recording, marriage licenses, motor vehicle and elections.",
+      "description": "Record a deed, search recorded documents back to 1911, renew a vehicle registration, apply for a marriage license or check your voter registration. Counters are open in Marlow Springs and Pinyon Flats."
+    },
+    {
+      "slug": "roads-public-works",
+      "name": "Roads & Public Works",
+      "icon": "truck",
+      "summary": "912 miles of county road, 143 bridges and the county landfill.",
+      "description": "Road and Bridge crews grade, pave and plow county roads from three district shops. Report a pothole, a downed sign or a blocked culvert online and track the request until it is closed."
+    },
+    {
+      "slug": "sheriff",
+      "name": "Sheriff's Office",
+      "icon": "shield",
+      "summary": "Patrol, detention, civil process and records.",
+      "description": "The Sheriff's Office patrols the unincorporated county, operates the 148-bed detention center and serves civil papers. Request an incident report, apply for a concealed handgun permit or look up inmate information online."
+    },
+    {
+      "slug": "human-services",
+      "name": "Human Services",
+      "icon": "users",
+      "summary": "Food, medical and child care assistance, and protection for children and adults.",
+      "description": "Eligibility staff help residents apply for food assistance, health coverage and child care support. Report a concern about a child or an at-risk adult to our hotline at any hour."
+    }
+  ],
+  "news": [
+    {
+      "title": "Building permits and inspection requests move to the MyCounty portal",
+      "days_ago": 12,
+      "summary": "Contractors and homeowners can now apply, upload plans, pay fees and book inspections without a trip to the courthouse.",
+      "body": [
+        "Battleworld County has moved building permit applications and inspection scheduling to the MyCounty online portal. Applicants can upload plans, pay fees and follow each step of review from any device.",
+        "\"A contractor in Pinyon Flats used to lose half a day driving plans to Marlow Springs,\" said the county's community development director. \"Now it takes about fifteen minutes.\"",
+        "Paper applications are still accepted at the Community Development counter. Staff at both service centers can help residents create an account."
+      ]
+    },
+    {
+      "title": "Commissioners adopt $96.4 million county budget",
+      "days_ago": 35,
+      "summary": "The adopted budget holds the mill levy flat and funds road resurfacing and six new Sheriff's Office positions.",
+      "body": [
+        "The Board of County Commissioners voted 3-0 to adopt a $96.4 million budget for the coming year. The county's mill levy is unchanged for the ninth year in a row.",
+        "The budget includes $7.8 million to resurface 41 miles of county road, four patrol deputies and two detention deputies, and $1.2 million to replace aging computer and network equipment.",
+        "The full budget book is posted on the Finance page."
+      ]
+    },
+    {
+      "title": "County Road 14 bridge at Granite Fork reopens three weeks early",
+      "days_ago": 78,
+      "summary": "The $3.1 million replacement ends a 22-mile detour for school buses and fire engines.",
+      "body": [
+        "The County Road 14 bridge at Granite Fork reopened to traffic on Friday, three weeks ahead of schedule. The $3.1 million replacement removes a 15-ton weight limit that had forced school buses and fire engines onto a 22-mile detour.",
+        "The project was paid for by a state bridge grant and the county road and bridge fund."
+      ]
+    },
+    {
+      "title": "Treasurer adds free e-check option for online property tax payments",
+      "days_ago": 131,
+      "summary": "Property owners can now pay online from a bank account with no convenience fee.",
+      "body": [
+        "Property owners can now pay taxes online by e-check with no convenience fee. Card payments continue to carry the processor's 2.4 percent fee.",
+        "About 9,800 accounts are enrolled in automatic payment. Owners can sign up or change bank details in the MyCounty portal."
+      ]
+    },
+    {
+      "title": "Sheriff's Office and regional dispatch complete radio system upgrade",
+      "days_ago": 215,
+      "summary": "A single digital radio system now covers deputies, firefighters and ambulance crews countywide.",
+      "body": [
+        "Deputies, firefighters and ambulance crews across the county are now on a single digital radio system, closing coverage gaps in the Elk Crossing canyon and along County Road 22.",
+        "The $4.6 million project was completed with the Four Rivers Regional Dispatch Authority and funded in part by the voter-approved public safety sales tax."
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "I uploaded plans for a detached garage on a Sunday night and had review comments by Wednesday. Ten years ago that was a month and two trips to town.",
+      "name": "Wade H.",
+      "role": "General contractor, Pinyon Flats"
+    },
+    {
+      "quote": "I reported a washed-out culvert on our road through the portal and a crew was there the next morning. They even called to say it was done.",
+      "name": "Marisol G.",
+      "role": "Resident, Elk Crossing"
+    },
+    {
+      "quote": "We record forty documents a week with the county. Electronic recording comes back the same day, and the staff pick up the phone.",
+      "name": "Ben T.",
+      "role": "Title company manager, Marlow Springs"
+    }
+  ],
+  "jobs": [
+    {
+      "title": "Equipment Operator II",
+      "department": "Public Works",
+      "location": "Granite Fork, CO",
+      "type": "Full-time",
+      "summary": "Operate motor graders, loaders and snowplows from the District 3 shop. Class A commercial license required."
+    },
+    {
+      "title": "Detentions Deputy",
+      "department": "Sheriff's Office",
+      "location": "Marlow Springs, CO",
+      "type": "Full-time",
+      "summary": "Supervise inmates in the county detention center. Paid academy for candidates without certification."
+    },
+    {
+      "title": "Permit Technician",
+      "department": "Community Development",
+      "location": "Marlow Springs, CO",
+      "type": "Full-time",
+      "summary": "Help applicants at the counter and in the MyCounty portal, check applications for completeness and schedule inspections."
+    },
+    {
+      "title": "Systems Administrator",
+      "department": "Information Technology",
+      "location": "Marlow Springs, CO",
+      "type": "Full-time",
+      "summary": "Maintain servers, identity and backups for 480 employees at eleven sites. Must pass a criminal justice background check."
+    },
+    {
+      "title": "Eligibility Technician",
+      "department": "Human Services",
+      "location": "Pinyon Flats, CO",
+      "type": "Full-time",
+      "summary": "Interview residents and determine eligibility for food, medical and child care assistance."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I pay my property taxes?",
+      "a": "Pay online in the MyCounty portal by e-check (no fee) or card, by mail, or in person at the Treasurer's counter. Pay in full by April 30, or pay half by the last day of February and half by June 15."
+    },
+    {
+      "q": "Do I need a building permit?",
+      "a": "Most construction in the unincorporated county needs a permit, including sheds over 200 square feet, decks, re-roofs and solar. Work inside the town limits of Marlow Springs or Pinyon Flats is permitted by the town."
+    },
+    {
+      "q": "How do I record a document or get a marriage license?",
+      "a": "Visit the Clerk & Recorder in Marlow Springs or Pinyon Flats, or submit documents through an electronic recording provider. Marriage licenses are issued the same day, and both parties must appear with photo ID."
+    },
+    {
+      "q": "How do I report a road problem?",
+      "a": "Open a service request in the MyCounty portal or call Road and Bridge dispatch. For a hazard that needs attention after hours, call the Sheriff's non-emergency line."
+    },
+    {
+      "q": "How do I request public records?",
+      "a": "Submit a request under the Colorado Open Records Act through the portal or to the office that holds the record. Most requests are answered within three working days."
+    }
+  ],
+  "departments": [
+    {
+      "name": "Executive",
+      "share": "Executive",
+      "weight": 3,
+      "titles": [
+        "Deputy County Executive",
+        "Executive Assistant",
+        "Public Information Officer",
+        "Clerk to the Board"
+      ]
+    },
+    {
+      "name": "Public Works",
+      "share": "PublicWorks",
+      "weight": 22,
+      "titles": [
+        "Equipment Operator",
+        "Road Foreman",
+        "Fleet Mechanic",
+        "Engineering Technician",
+        "Landfill Attendant",
+        "County Engineer",
+        "Road and Bridge Superintendent"
+      ]
+    },
+    {
+      "name": "Sheriff's Office",
+      "share": "Sheriff",
+      "weight": 28,
+      "titles": [
+        "Patrol Deputy",
+        "Detentions Deputy",
+        "Sergeant",
+        "Investigator",
+        "Records Technician",
+        "Civil Process Clerk",
+        "Detentions Lieutenant"
+      ]
+    },
+    {
+      "name": "Clerk & Recorder",
+      "share": "ClerkRecorder",
+      "weight": 7,
+      "titles": [
+        "Recording Technician",
+        "Motor Vehicle Technician",
+        "Elections Coordinator",
+        "Chief Deputy Clerk"
+      ]
+    },
+    {
+      "name": "Treasurer",
+      "share": "Treasurer",
+      "weight": 4,
+      "titles": [
+        "Deputy Treasurer",
+        "Tax Collection Specialist",
+        "Public Trustee Specialist"
+      ]
+    },
+    {
+      "name": "Assessor",
+      "share": "Assessor",
+      "weight": 5,
+      "titles": [
+        "Appraiser",
+        "Property Records Technician",
+        "Chief Appraiser",
+        "GIS Mapping Technician"
+      ]
+    },
+    {
+      "name": "Community Development",
+      "share": "CommunityDev",
+      "weight": 7,
+      "titles": [
+        "Permit Technician",
+        "Building Inspector",
+        "Planner",
+        "Plans Examiner",
+        "Code Enforcement Officer"
+      ]
+    },
+    {
+      "name": "Human Services",
+      "share": "HumanServices",
+      "weight": 11,
+      "titles": [
+        "Eligibility Technician",
+        "Child Welfare Caseworker",
+        "Adult Protection Caseworker",
+        "Child Support Specialist",
+        "Human Services Supervisor"
+      ]
+    },
+    {
+      "name": "Finance",
+      "share": "Finance",
+      "weight": 5,
+      "titles": [
+        "Accountant",
+        "Accounts Payable Technician",
+        "Budget Analyst",
+        "Purchasing Agent",
+        "Payroll Specialist"
+      ]
+    },
+    {
+      "name": "Human Resources",
+      "share": "HR",
+      "weight": 3,
+      "titles": [
+        "HR Analyst",
+        "Benefits Specialist",
+        "Risk Manager"
+      ]
+    },
+    {
+      "name": "Information Technology",
+      "share": "IT",
+      "weight": 5,
+      "titles": [
+        "Systems Administrator",
+        "Help Desk Technician",
+        "Network Administrator",
+        "GIS Analyst",
+        "Applications Analyst"
+      ]
+    }
+  ],
+  "executives": [
+    {
+      "title": "County Chief Executive Officer",
+      "department": "Executive"
+    },
+    {
+      "title": "Finance Director",
+      "department": "Finance"
+    },
+    {
+      "title": "Public Works Director",
+      "department": "Public Works"
+    },
+    {
+      "title": "Undersheriff",
+      "department": "Sheriff's Office"
+    },
+    {
+      "title": "Community Development Director",
+      "department": "Community Development"
+    },
+    {
+      "title": "Chief Information Officer",
+      "department": "Information Technology"
+    },
+    {
+      "title": "Human Services Director",
+      "department": "Human Services"
+    },
+    {
+      "title": "Human Resources Director",
+      "department": "Human Resources"
+    }
+  ],
+  "portal": {
+    "name": "MyCounty",
+    "tagline": "County services, open all hours.",
+    "login_blurb": "Sign in to apply for a permit, schedule an inspection, pay property taxes or fees, and track a service request.",
+    "admin_title": "County Staff Administration",
+    "customer": {
+      "singular": "resident",
+      "plural": "residents",
+      "type": "mixed",
+      "id_label": "Account number",
+      "id_gen": "id:BC:8",
+      "fields": [
+        {
+          "key": "account_type",
+          "label": "Account type",
+          "gen": "choice:Resident|Resident|Property owner|Property owner|Licensed contractor|Business|Title company"
+        },
+        {
+          "key": "parcel_number",
+          "label": "Tax parcel number",
+          "gen": "id:R:7",
+          "sensitive": true
+        },
+        {
+          "key": "id_number",
+          "label": "Driver license or state ID",
+          "gen": "id:DL:9",
+          "sensitive": true
+        },
+        {
+          "key": "contractor_license",
+          "label": "Contractor license number",
+          "gen": "id:CL:6"
+        },
+        {
+          "key": "commissioner_district",
+          "label": "Commissioner district",
+          "gen": "choice:District 1, Marlow Springs|District 2, Pinyon Flats and west county|District 3, Granite Fork and Elk Crossing"
+        },
+        {
+          "key": "autopay_account_last4",
+          "label": "Autopay bank account (last four)",
+          "gen": "int:1000:9999",
+          "sensitive": true
+        }
+      ]
+    },
+    "record": {
+      "singular": "permit",
+      "plural": "permits",
+      "fields": [
+        {
+          "key": "applied",
+          "label": "Applied",
+          "gen": "date:-400:-1"
+        },
+        {
+          "key": "permit_type",
+          "label": "Permit type",
+          "gen": "choice:Residential building|Commercial tenant finish|Electrical|Septic system|Driveway access|Re-roof|Solar photovoltaic|Short-term rental license|Grading and excavation"
+        },
+        {
+          "key": "site_address",
+          "label": "Site address",
+          "gen": "choice:1420 County Road 14, Granite Fork|88 Juniper Lane, Pinyon Flats|305 E. Railroad Avenue, Marlow Springs|6710 County Road 22, Elk Crossing|217 Cottonwood Court, Marlow Springs|4055 Mesa View Drive, Pinyon Flats|930 Old Stage Road, Granite Fork|12 Sagebrush Loop, Elk Crossing"
+        },
+        {
+          "key": "valuation",
+          "label": "Project valuation",
+          "gen": "money:1500:850000"
+        },
+        {
+          "key": "reviewer",
+          "label": "Plan reviewer",
+          "gen": "employee:Community Development"
+        },
+        {
+          "key": "permit_number",
+          "label": "Permit number",
+          "gen": "id:BP26:5"
+        }
+      ],
+      "statuses": [
+        "Submitted",
+        "In review",
+        "Approved",
+        "Issued",
+        "Finaled"
+      ]
+    },
+    "secondary_record": {
+      "singular": "service request",
+      "plural": "service requests",
+      "fields": [
+        {
+          "key": "opened",
+          "label": "Opened",
+          "gen": "datetime:-180:-1"
+        },
+        {
+          "key": "category",
+          "label": "Category",
+          "gen": "choice:Pothole or road damage|Snow and ice|Downed or missing sign|Illegal dumping|Blocked culvert|Cattle guard repair|Noxious weeds|Animal control"
+        },
+        {
+          "key": "location",
+          "label": "Location",
+          "gen": "choice:County Road 14 near mile marker 6|County Road 22 at the Elk Crossing bridge|Juniper Lane, Pinyon Flats|Old Stage Road at County Road 9|County Road 31 north of the landfill|Mesa View Drive, Pinyon Flats|County Road 5 at the river crossing"
+        },
+        {
+          "key": "assigned_to",
+          "label": "Assigned to",
+          "gen": "employee:Public Works"
+        },
+        {
+          "key": "crew_notes",
+          "label": "Crew notes",
+          "gen": "choice:Patched and inspected.|Scheduled with the west district grader.|Referred to the Sheriff's Office.|Sign replaced.|Waiting on parts.|Not a county road. Referred to the town.|Culvert cleared, will recheck after the next storm."
+        }
+      ],
+      "statuses": [
+        "Open",
+        "Assigned",
+        "In progress",
+        "Closed"
+      ]
+    },
+    "invoice": {
+      "singular": "statement",
+      "plural": "statements",
+      "items": [
+        {
+          "desc": "Property tax, first half",
+          "min": 420,
+          "max": 3900
+        },
+        {
+          "desc": "Property tax, second half",
+          "min": 420,
+          "max": 3900
+        },
+        {
+          "desc": "Residential building permit fee",
+          "min": 350,
+          "max": 4200
+        },
+        {
+          "desc": "Plan review fee",
+          "min": 120,
+          "max": 1800
+        },
+        {
+          "desc": "Septic permit fee",
+          "min": 425,
+          "max": 1025
+        },
+        {
+          "desc": "Document recording fee",
+          "min": 13,
+          "max": 93
+        },
+        {
+          "desc": "Landfill account, monthly",
+          "min": 45,
+          "max": 600
+        },
+        {
+          "desc": "Short-term rental license renewal",
+          "min": 250,
+          "max": 500
+        }
+      ]
+    },
+    "document_types": [
+      "Site plan",
+      "Construction drawings",
+      "Proof of ownership",
+      "Contractor license and insurance",
+      "Recorded deed",
+      "Septic design report",
+      "Photo ID"
+    ],
+    "message_subjects": [
+      "Status of my permit application",
+      "Schedule or reschedule an inspection",
+      "Question about my property tax statement",
+      "Request a copy of a recorded document",
+      "Follow up on a road service request",
+      "Update my mailing address",
+      "Public records request"
+    ]
+  },
+  "internal": {
+    "intranet_name": "CountyNet",
+    "lob_app": "Cairnstone Land & Permits",
+    "crown_jewels": [
+      "WatchPoint records management system and criminal justice terminal credentials",
+      "Treasurer payment database (bank details for 9,800 autopay accounts)",
+      "Recorded documents and vital records archive, 1911 to present",
+      "Human Services client files with Social Security numbers",
+      "Tallgrass financial and payroll system"
+    ],
+    "k8s": {
+      "cluster": "bwc-services",
+      "namespaces": [
+        "mycounty",
+        "permits",
+        "gis"
+      ],
+      "workloads": [
+        "mycounty-portal",
+        "permit-api",
+        "parcel-map-tiles"
+      ]
+    },
+    "documents": [
+      {
+        "share": "PublicWorks",
+        "folder": "Fleet",
+        "title": "Fleet and Heavy Equipment Replacement Schedule",
+        "kind": "spreadsheet",
+        "columns": [
+          "Unit",
+          "Type",
+          "Year",
+          "Hours or miles",
+          "Condition",
+          "Replacement year",
+          "Estimated cost"
+        ],
+        "row_labels": [
+          "Motor grader, District 1",
+          "Motor grader, District 3",
+          "Tandem plow truck 114",
+          "Tandem plow truck 121",
+          "Loader, landfill",
+          "Water truck",
+          "Chip spreader"
+        ]
+      },
+      {
+        "share": "PublicWorks",
+        "folder": "Operations",
+        "title": "Snow and Ice Control Plan",
+        "kind": "policy",
+        "points": [
+          "Priority one routes are school bus routes, County Roads 14 and 22, and access to the Justice Center and both fire stations. They are plowed before 6am.",
+          "Operators may not exceed 14 hours behind the wheel in a 24-hour period.",
+          "Road closures are called in to regional dispatch and posted to the county website and text alert system by the on-call foreman."
+        ]
+      },
+      {
+        "share": "PublicWorks",
+        "folder": "Landfill",
+        "title": "Landfill Scale House Cash Handling Procedure",
+        "kind": "policy",
+        "points": [
+          "Every load is weighed in and out. The scale ticket is the receipt and is never voided without a foreman's initials.",
+          "Cash is counted by two people at close and delivered to the Treasurer each Tuesday and Friday.",
+          "The scale house computer uses one login shared by all attendants, and the password is taped inside the cash drawer. IT has asked us to end this and is setting up individual accounts."
+        ]
+      },
+      {
+        "share": "Sheriff",
+        "folder": "Policies",
+        "title": "CJIS Access and Terminal Security Policy",
+        "kind": "policy",
+        "points": [
+          "Criminal justice information may be viewed only by personnel who have passed a fingerprint-based background check and completed security awareness training within the last year.",
+          "Log off or lock the terminal every time you step away. Never run a query for another employee under your login.",
+          "Running a plate or a name for personal reasons is grounds for termination and may be a crime. Every query is logged and audited.",
+          "Printed criminal history is shredded in the records room. It does not leave the building."
+        ]
+      },
+      {
+        "share": "Sheriff",
+        "folder": "Audits",
+        "title": "State CJIS Audit Response",
+        "kind": "memo",
+        "points": [
+          "The state auditor found two workstations in the detention booking area where users were not logging off between shifts.",
+          "Seven former employees still had active accounts in WatchPoint, the records management system. One had been gone for 16 months.",
+          "Advanced authentication is not yet enabled on the mobile data terminals in 11 patrol vehicles.",
+          "The detention center camera recorder sits on the administrative network and still uses the installer's password.",
+          "A written corrective action plan is due to the state within 60 days."
+        ]
+      },
+      {
+        "share": "Sheriff",
+        "folder": "Rosters",
+        "title": "Patrol and Detentions Shift Roster",
+        "kind": "spreadsheet",
+        "columns": [
+          "Shift",
+          "Sergeant",
+          "Patrol deputies",
+          "Detentions deputies",
+          "Minimum staffing",
+          "Overtime hours"
+        ],
+        "row_labels": [
+          "Days A",
+          "Days B",
+          "Nights A",
+          "Nights B"
+        ]
+      },
+      {
+        "share": "ClerkRecorder",
+        "folder": "Elections",
+        "title": "Election Equipment Chain of Custody Procedure",
+        "kind": "policy",
+        "points": [
+          "Voting equipment is stored in the locked elections room under 24-hour video. Entry requires two election staff of different party affiliation and a log entry.",
+          "Tamper-evident seals are recorded by number each time equipment is moved, tested or opened.",
+          "The election management computers are never connected to the county network or the internet. Results leave the room only on new, single-use removable media."
+        ]
+      },
+      {
+        "share": "ClerkRecorder",
+        "folder": "Recording",
+        "title": "Recording Fee Schedule",
+        "kind": "spreadsheet",
+        "columns": [
+          "Document type",
+          "Base fee",
+          "Per additional page",
+          "Surcharge",
+          "Notes"
+        ],
+        "row_labels": [
+          "Deed",
+          "Deed of trust",
+          "Release of deed of trust",
+          "Plat",
+          "Marriage license",
+          "Certified copy"
+        ]
+      },
+      {
+        "share": "Treasurer",
+        "folder": "Exports",
+        "title": "Delinquent Property Tax Accounts",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Treasurer",
+        "folder": "Procedures",
+        "title": "Tax Distribution and Bank Change Procedure",
+        "kind": "policy",
+        "points": [
+          "Collections are distributed to the 31 taxing districts by electronic transfer on the tenth of each month.",
+          "Last year an email that appeared to come from the Pinyon Flats Fire Protection District asked us to change the district's bank account. It was fraudulent, and it was caught only because the amount was large enough to need a second signature.",
+          "Any change to a district's bank details now requires a signed form and a call back to the district's finance officer at the number on file.",
+          "Two deputies must approve each distribution in Tallgrass."
+        ]
+      },
+      {
+        "share": "Assessor",
+        "folder": "Valuation",
+        "title": "Reappraisal Sales Ratio Study",
+        "kind": "spreadsheet",
+        "columns": [
+          "Economic area",
+          "Qualified sales",
+          "Median ratio",
+          "Coefficient of dispersion",
+          "Prior value",
+          "New value"
+        ],
+        "row_labels": [
+          "Marlow Springs",
+          "Pinyon Flats",
+          "Granite Fork",
+          "Elk Crossing",
+          "Rural west",
+          "Rural east"
+        ]
+      },
+      {
+        "share": "CommunityDev",
+        "folder": "Exports",
+        "title": "Active Permit Applicants",
+        "kind": "customer_export"
+      },
+      {
+        "share": "CommunityDev",
+        "folder": "Procedures",
+        "title": "Permit Intake and Plan Review Procedure",
+        "kind": "policy",
+        "points": [
+          "Check every application for a site plan, proof of ownership and a licensed contractor before accepting fees.",
+          "Residential plan review is due in ten business days and commercial in twenty. The clock stops while we wait on the applicant.",
+          "Permit technicians can reset an applicant's MyCounty password after confirming the email and phone number on the account. Do not change the email address on an account by phone."
+        ]
+      },
+      {
+        "share": "CommunityDev",
+        "folder": "Contracts",
+        "title": "Software Subscription Agreement - Cairnstone Land & Permits",
+        "kind": "contract"
+      },
+      {
+        "share": "HumanServices",
+        "folder": "Policies",
+        "title": "Client File Confidentiality Policy",
+        "kind": "policy",
+        "points": [
+          "Client files contain Social Security numbers, income and medical information. They are opened only by staff assigned to the case.",
+          "Do not email client documents to a personal address, even to work from home. Use the county remote desktop.",
+          "Child welfare referrals and the identity of a reporting party are confidential by law and are never released in response to a records request."
+        ]
+      },
+      {
+        "share": "IT",
+        "folder": "Assessments",
+        "title": "Network Security Assessment Summary",
+        "kind": "memo",
+        "points": [
+          "The courthouse, Justice Center, Public Works and both service centers are on one flat network. A workstation in the landfill scale house can reach the Treasurer's database server.",
+          "Thirty-eight workstations run an operating system that no longer receives security updates, including the Treasurer's cashiering stations.",
+          "The Tallgrass financial server has not been patched since the 2023 upgrade because the vendor must certify each update.",
+          "Backups are written to a storage unit in the courthouse basement on the same network. There is no offline copy.",
+          "High Mesa Networks, the former IT director's consulting firm, still has VPN access and knows the domain administrator password."
+        ]
+      },
+      {
+        "share": "Finance",
+        "folder": "Budget",
+        "title": "Capital Improvement Plan",
+        "kind": "spreadsheet",
+        "columns": [
+          "Project",
+          "Department",
+          "Year",
+          "Estimated cost",
+          "Funding source",
+          "Status"
+        ],
+        "row_labels": [
+          "County Road 22 resurfacing",
+          "Justice Center roof",
+          "Courthouse network replacement",
+          "Landfill cell 4",
+          "Pinyon Flats Service Center expansion",
+          "Patrol vehicle replacements"
+        ]
+      },
+      {
+        "share": "Executive",
+        "folder": "Commissioners",
+        "title": "Executive Session Summary - Cyber Insurance and Security",
+        "kind": "memo",
+        "points": [
+          "The county's insurance pool will not renew cyber coverage above $250,000 without multi-factor sign-in on email and remote access and an offline backup.",
+          "The Chief Information Officer estimated $410,000 over two years to segment the network, replace unsupported workstations and add offline backups.",
+          "The board directed staff to bring a supplemental budget request in the first quarter. These notes are privileged and are not subject to public release."
+        ]
+      },
+      {
+        "share": "HR",
+        "folder": "Policies",
+        "title": "Acceptable Use of County Technology Policy",
+        "kind": "policy",
+        "points": [
+          "County accounts are for the person they are issued to. Sharing a password with a coworker, a supervisor or a vendor is a violation.",
+          "Email and files on county systems are public records unless an exemption applies. Write accordingly.",
+          "Report a suspicious email or a lost device to the IT help desk within one hour."
+        ]
+      }
+    ],
+    "email_threads": [
+      {
+        "subject": "Former employees still active in WatchPoint",
+        "from_department": "Information Technology",
+        "to_department": "Sheriff's Office",
+        "body": "The state audit list shows seven former employees with live WatchPoint accounts. We disabled their network accounts when HR notified us, but WatchPoint accounts are managed in your records unit and we never got the word. Can records disable these today and send us a list of who is authorized to add and remove users?"
+      },
+      {
+        "subject": "Fire district bank change request does not look right",
+        "from_department": "Treasurer",
+        "to_department": "Finance",
+        "body": "We got another email asking to change the bank account for the Pinyon Flats Fire Protection District ahead of the distribution on the tenth. The signature block is right but the reply address is one letter off. I called the district at the number on file and they did not send it. Flagging in case your office gets the same thing for vendor payments."
+      },
+      {
+        "subject": "Contractors locked out of MyCounty",
+        "from_department": "Community Development",
+        "to_department": "Information Technology",
+        "body": "We have had 23 calls since Monday from contractors who cannot sign in after the weekend update. Our techs can reset passwords, but the reset email is not arriving for anyone on the local cable company's email service. Inspections are stacking up. Is there a workaround?"
+      },
+      {
+        "subject": "Grader repair is over the fleet budget",
+        "from_department": "Public Works",
+        "to_department": "Finance",
+        "body": "The District 3 grader needs a transmission, quoted at $48,700. That puts the fleet repair line $31,000 over with four months to go. It is the only grader east of the river, so parking it is not an option. Do I need a budget transfer or can this come from contingency?"
+      },
+      {
+        "subject": "Public kiosk in the recording lobby",
+        "from_department": "Clerk & Recorder",
+        "to_department": "Information Technology",
+        "body": "A title searcher showed one of my staff that the public search kiosk in the lobby can open a file browser and see folders on the ClerkRecorder share. He was polite about it. Can someone lock that machine down before a less polite person finds it?"
+      },
+      {
+        "subject": "Cyber insurance renewal terms",
+        "from_department": "Finance",
+        "to_department": "Executive",
+        "body": "The pool's renewal offer came in. Coverage drops to $250,000 unless we can attest to multi-factor sign-in and offline backups by July 1. The premium is up 22 percent either way. I would like fifteen minutes in executive session with the CIO to walk the board through the options."
+      },
+      {
+        "subject": "Eligibility technician vacancies",
+        "from_department": "Human Services",
+        "to_department": "Human Resources",
+        "body": "We are down four eligibility technicians and the application backlog is at 37 days, past the state timeliness standard. Can we post all four at once and bring back the hiring bonus? I have two retirees willing to work part time through the spring."
+      },
+      {
+        "subject": "County Road 22 closure for the search",
+        "from_department": "Sheriff's Office",
+        "to_department": "Public Works",
+        "body": "Search and rescue needs County Road 22 closed at the Elk Crossing bridge from 6am tomorrow for a helicopter landing zone. Can Road and Bridge set barricades and a message board tonight? I will have a deputy at each end."
+      }
+    ]
+  }
+}

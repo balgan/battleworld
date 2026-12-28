@@ -1,0 +1,1005 @@
+{
+  "slug": "transportation-logistics",
+  "name": "Transportation & Logistics",
+  "sector_label": "Trucking, freight brokerage & third-party logistics",
+  "regulatory": [
+    "FMCSA regulations (49 CFR Parts 382-399)",
+    "DOT hours of service and ELD mandate",
+    "C-TPAT",
+    "FDA FSMA Sanitary Transportation Rule",
+    "OSHA"
+  ],
+  "data_classes": [
+    "PII",
+    "Financial",
+    "Shipment and customs data",
+    "Driver medical and drug test records"
+  ],
+  "threat_context": "Trucking and 3PL companies run around the clock on dispatch, telematics and customer integrations, so even a short outage strands freight and triggers contract penalties, which gives ransomware crews strong leverage. Load boards, same-day carrier onboarding and quick-pay arrangements also make them a daily target for cargo theft, double brokering and payment fraud built on stolen identities.",
+  "company": {
+    "name": "Battleworld Logistics",
+    "legal_name": "Battleworld Logistics, LLC",
+    "tagline": "Freight you can set your watch by.",
+    "description": "Battleworld Logistics is an asset-based truckload carrier, freight brokerage and warehousing provider moving freight for shippers across the Mid-South and the eastern two thirds of the United States.",
+    "about_long": [
+      "Battleworld Logistics began in 1996 with six tractors hauling paper and packaging out of Memphis for a single customer. Today we run 180 company tractors and 520 dry van and refrigerated trailers, arrange about 1,900 brokered loads a month and operate 620,000 square feet of warehouse space in Memphis and Olive Branch.",
+      "Being asset-based matters when capacity is tight. Our own drivers and equipment cover the lanes our customers depend on, and our brokerage team fills the gaps with a network of 4,200 carriers that we vet ourselves. Either way, customers get one point of contact and one freight bill.",
+      "We are a Memphis company, within a day's drive of two thirds of the country's population and next door to the rail ramps, the river port and the air cargo hubs. Every tractor carries an electronic logging device and a forward-facing camera, every trailer is tracked, and the ShipperLink portal shows where a load is, when it will deliver and who signed for it."
+    ],
+    "mission": "To move our customers' freight safely and on time, and to tell them the truth about where it is.",
+    "founded": 1996,
+    "employee_count": 420,
+    "hq": {
+      "street": "5100 East Holmes Road",
+      "city": "Memphis",
+      "state": "TN",
+      "zip": "38118",
+      "area_code": "901"
+    },
+    "offices": [
+      {
+        "name": "Olive Branch Distribution Center",
+        "city": "Olive Branch",
+        "state": "MS"
+      },
+      {
+        "name": "Nashville Terminal",
+        "city": "Nashville",
+        "state": "TN"
+      },
+      {
+        "name": "Little Rock Terminal",
+        "city": "North Little Rock",
+        "state": "AR"
+      },
+      {
+        "name": "Jackson Drop Yard",
+        "city": "Jackson",
+        "state": "TN"
+      }
+    ],
+    "values": [
+      {
+        "title": "Safety before schedule",
+        "text": "No load is worth a crash. Drivers decide when it is safe to roll, and dispatch backs them."
+      },
+      {
+        "title": "Straight talk",
+        "text": "If a load is going to be late, the customer hears it from us before they have to ask."
+      },
+      {
+        "title": "Drivers are the business",
+        "text": "Good pay, newer trucks, and getting people home when we said we would."
+      },
+      {
+        "title": "Own the load",
+        "text": "From pickup to signed proof of delivery, somebody here is responsible."
+      }
+    ],
+    "stats": [
+      {
+        "value": "180",
+        "label": "company tractors"
+      },
+      {
+        "value": "98.3%",
+        "label": "on-time delivery"
+      },
+      {
+        "value": "20M",
+        "label": "miles driven each year"
+      },
+      {
+        "value": "620,000",
+        "label": "square feet of warehouse space"
+      }
+    ],
+    "history": [
+      {
+        "year": 1996,
+        "text": "Founded as Mid-South Paper Haulers with six tractors and one customer."
+      },
+      {
+        "year": 2003,
+        "text": "Added refrigerated trailers and food-grade service."
+      },
+      {
+        "year": 2008,
+        "text": "Launched the freight brokerage division and became Battleworld Logistics."
+      },
+      {
+        "year": 2014,
+        "text": "Opened the Olive Branch distribution center for warehousing and fulfillment."
+      },
+      {
+        "year": 2019,
+        "text": "Opened terminals in Nashville and Little Rock and finished the fleet-wide rollout of electronic logging devices."
+      },
+      {
+        "year": 2023,
+        "text": "Launched the ShipperLink portal with live tracking and electronic proof of delivery."
+      },
+      {
+        "year": 2026,
+        "text": "Opened a second Olive Branch building, bringing warehouse space to 620,000 square feet."
+      }
+    ],
+    "certifications": [
+      "FMCSA Satisfactory safety rating",
+      "EPA SmartWay Transport Partner",
+      "C-TPAT certified",
+      "FSMA Sanitary Transportation compliant",
+      "Food-grade warehouse audit, superior rating"
+    ],
+    "partners": [
+      "Delta Crossing Intermodal",
+      "Riverbluff Truck Centers",
+      "Wolf River Fuel Network",
+      "Chickasaw Freight Pay",
+      "Mid-South Professional Driver Academy"
+    ]
+  },
+  "theme": {
+    "primary": "#5B21B6",
+    "secondary": "#1E1B4B",
+    "accent": "#FB923C",
+    "background": "#F8F7FC",
+    "style": "tech",
+    "hero_pattern": "topo",
+    "font_heading": "'Montserrat', 'Segoe UI', system-ui, sans-serif",
+    "font_body": "'Inter', 'Segoe UI', system-ui, sans-serif"
+  },
+  "services": [
+    {
+      "slug": "truckload",
+      "name": "Truckload",
+      "icon": "truck",
+      "summary": "Dry van service across the eastern two thirds of the United States.",
+      "description": "One hundred eighty company tractors and 520 trailers cover regional and long-haul lanes out of Memphis, Nashville and Little Rock. We offer contract and spot capacity, drop trailers, and team service for time-critical freight."
+    },
+    {
+      "slug": "temperature-controlled",
+      "name": "Temperature-Controlled",
+      "icon": "shield",
+      "summary": "Refrigerated and frozen freight with continuous temperature records.",
+      "description": "Our 140 refrigerated trailers hold setpoints from minus 10 to 55 degrees and report temperature every fifteen minutes. Drivers are trained in food safety, and every trailer is washed and inspected before loading under the Sanitary Transportation rule."
+    },
+    {
+      "slug": "dedicated-fleets",
+      "name": "Dedicated Fleets",
+      "icon": "users",
+      "summary": "Your freight, our drivers and trucks, on your schedule.",
+      "description": "We staff and manage dedicated fleets of 5 to 40 trucks for manufacturers and distributors that need guaranteed capacity. An on-site manager handles routing, driver scheduling and reporting against the service targets in your contract."
+    },
+    {
+      "slug": "freight-brokerage",
+      "name": "Freight Brokerage",
+      "icon": "globe",
+      "summary": "Van, reefer and flatbed capacity from 4,200 vetted carriers.",
+      "description": "When a load does not fit our own network, our brokerage team covers it with a carrier we have qualified ourselves. Every carrier is checked for authority, insurance and safety rating on the day of the load, and every shipment is tracked from pickup to delivery."
+    },
+    {
+      "slug": "warehousing",
+      "name": "Warehousing & Fulfillment",
+      "icon": "building",
+      "summary": "620,000 square feet of food-grade and general warehouse space.",
+      "description": "Three buildings in Memphis and Olive Branch offer pallet storage, case picking, kitting and e-commerce fulfillment. Inventory is visible in ShipperLink and counted on a continuous cycle, with accuracy above 99.8 percent."
+    },
+    {
+      "slug": "cross-dock-drayage",
+      "name": "Cross-Dock & Drayage",
+      "icon": "map",
+      "summary": "Container drayage from the Memphis rail ramps with same-day transload.",
+      "description": "Our day-cab fleet pulls containers from all five Memphis intermodal ramps. Freight is transloaded at our Holmes Road cross-dock and back on the road the same day, which cuts container dwell and per-diem charges."
+    }
+  ],
+  "news": [
+    {
+      "title": "Battleworld Logistics opens second Olive Branch distribution building",
+      "days_ago": 16,
+      "summary": "The 240,000-square-foot building adds 28,000 pallet positions and 40 dock doors.",
+      "body": [
+        "Battleworld Logistics has opened a second building at its Olive Branch campus. The 240,000-square-foot facility is food-grade throughout and includes 30,000 square feet of temperature-controlled space.",
+        "\"Customers who started with us for trucking kept asking whether we could hold their inventory too,\" said the company's chief executive. \"This building was 70 percent committed before the roof was on.\"",
+        "The expansion brings total warehouse space to 620,000 square feet and adds 45 jobs in DeSoto County."
+      ]
+    },
+    {
+      "title": "ShipperLink adds live trailer tracking and electronic proof of delivery",
+      "days_ago": 44,
+      "summary": "Shippers can follow loads on a map and download signed delivery documents within minutes.",
+      "body": [
+        "The latest release of ShipperLink shows the position of every load, updated every five minutes from the tractor and trailer, with an estimated arrival time that accounts for the driver's remaining hours.",
+        "Drivers now capture signatures and photos on a tablet at delivery. The signed proof of delivery is posted to the portal and attached to the freight bill automatically."
+      ]
+    },
+    {
+      "title": "Nine drivers inducted into the Million Mile Club",
+      "days_ago": 92,
+      "summary": "Each driver has logged one million consecutive miles without a preventable accident.",
+      "body": [
+        "Nine Battleworld Logistics drivers were recognized at the annual safety banquet for reaching one million safe miles. Two of them have now passed two million.",
+        "\"A million miles is about nine years of doing everything right, every day,\" said the company's director of safety and compliance. Each driver received a ring, a jacket and a bonus."
+      ]
+    },
+    {
+      "title": "C-TPAT certification renewed after validation visit",
+      "days_ago": 150,
+      "summary": "Customs officials reviewed cargo security at the Memphis terminal and the Holmes Road cross-dock.",
+      "body": [
+        "Battleworld Logistics has renewed its certification under the Customs Trade Partnership Against Terrorism following an on-site validation of its Memphis facilities.",
+        "The review covered trailer seal controls, yard access, driver identification and the security of shipment data."
+      ]
+    },
+    {
+      "title": "New Little Rock terminal doubles dedicated fleet capacity in Arkansas",
+      "days_ago": 230,
+      "summary": "The eight-acre site in North Little Rock includes a three-bay shop and parking for 90 trailers.",
+      "body": [
+        "The new terminal replaces a leased yard and supports dedicated fleets for two food manufacturers and a building products distributor.",
+        "The site includes a driver lounge with showers and laundry, a three-bay maintenance shop and a fuel island."
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "We give them 60 loads a week out of two plants. In three years I can count the service failures on one hand, and every time they called me first.",
+      "name": "Janet C.",
+      "role": "Director of Transportation, packaging manufacturer"
+    },
+    {
+      "quote": "Frozen food does not forgive mistakes. Their temperature records are on the portal before my receiver has finished unloading.",
+      "name": "Miguel A.",
+      "role": "Logistics Manager, grocery distributor"
+    },
+    {
+      "quote": "They pull our containers off the rail, transload and deliver to stores in three states. One company, one invoice, no finger-pointing.",
+      "name": "Sharon B.",
+      "role": "Vice President of Supply Chain, home goods importer"
+    }
+  ],
+  "jobs": [
+    {
+      "title": "CDL-A Regional Driver",
+      "department": "Fleet Operations",
+      "location": "Memphis, TN",
+      "type": "Full-time",
+      "summary": "Regional dry van and reefer lanes, home weekly. Average 2,400 miles a week in tractors under three years old."
+    },
+    {
+      "title": "Night Dispatcher",
+      "department": "Dispatch",
+      "location": "Memphis, TN",
+      "type": "Full-time",
+      "summary": "Cover the board from 6pm to 6am, four nights a week. Keep drivers moving, handle breakdowns and update customers."
+    },
+    {
+      "title": "Carrier Sales Representative",
+      "department": "Brokerage",
+      "location": "Nashville, TN",
+      "type": "Full-time",
+      "summary": "Source and negotiate with carriers to cover brokered loads, and build a book of reliable partners."
+    },
+    {
+      "title": "Diesel Technician",
+      "department": "Maintenance",
+      "location": "North Little Rock, AR",
+      "type": "Full-time",
+      "summary": "Perform preventive maintenance, diagnostics and repairs on tractors and trailers in a three-bay shop."
+    },
+    {
+      "title": "Network and Systems Engineer",
+      "department": "Information Technology",
+      "location": "Memphis, TN",
+      "type": "Full-time",
+      "summary": "Own the network, servers and integrations behind dispatch and the warehouses. On-call rotation, because freight moves all night."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I get a rate quote?",
+      "a": "Request a quote in ShipperLink or call your account representative. Spot quotes for truckload are usually returned within 30 minutes during business hours."
+    },
+    {
+      "q": "How do I track my shipment?",
+      "a": "Sign in to ShipperLink to see every active load on a map with its estimated arrival. You can also set up email or text alerts for pickup, delay and delivery."
+    },
+    {
+      "q": "Where do I find my proof of delivery?",
+      "a": "Signed proof of delivery documents are posted to ShipperLink within minutes of delivery and attached to the freight bill. Older documents are kept for seven years."
+    },
+    {
+      "q": "Do you haul refrigerated and food-grade freight?",
+      "a": "Yes. We run 140 refrigerated trailers with continuous temperature monitoring, and our warehouses are audited to food-grade standards every year."
+    },
+    {
+      "q": "How do I file a cargo claim?",
+      "a": "Note any damage or shortage on the delivery receipt, then submit a claim in ShipperLink with photos and the commercial invoice within nine months of delivery. Most claims are resolved within 30 days."
+    }
+  ],
+  "departments": [
+    {
+      "name": "Executive",
+      "share": "Executive",
+      "weight": 2,
+      "titles": [
+        "Executive Assistant",
+        "Director of Strategy",
+        "General Counsel"
+      ]
+    },
+    {
+      "name": "Fleet Operations",
+      "share": "Fleet",
+      "weight": 40,
+      "titles": [
+        "Regional Driver",
+        "Dedicated Driver",
+        "Local Driver",
+        "Driver Trainer",
+        "Yard Spotter",
+        "Fleet Manager",
+        "Terminal Manager"
+      ]
+    },
+    {
+      "name": "Dispatch",
+      "share": "Dispatch",
+      "weight": 8,
+      "titles": [
+        "Dispatcher",
+        "Night Dispatcher",
+        "Load Planner",
+        "Driver Manager",
+        "Dispatch Supervisor"
+      ]
+    },
+    {
+      "name": "Brokerage",
+      "share": "Brokerage",
+      "weight": 9,
+      "titles": [
+        "Carrier Sales Representative",
+        "Account Executive",
+        "Carrier Compliance Specialist",
+        "Track and Trace Coordinator",
+        "Brokerage Operations Manager"
+      ]
+    },
+    {
+      "name": "Warehousing",
+      "share": "Warehouse",
+      "weight": 14,
+      "titles": [
+        "Warehouse Associate",
+        "Forklift Operator",
+        "Inventory Control Specialist",
+        "Cross-Dock Lead",
+        "Warehouse Supervisor",
+        "Distribution Center Manager"
+      ]
+    },
+    {
+      "name": "Maintenance",
+      "share": "Maintenance",
+      "weight": 7,
+      "titles": [
+        "Diesel Technician",
+        "Trailer Mechanic",
+        "Parts Clerk",
+        "Shop Foreman",
+        "Maintenance Manager"
+      ]
+    },
+    {
+      "name": "Safety & Compliance",
+      "share": "Safety",
+      "weight": 4,
+      "titles": [
+        "Driver Qualification Specialist",
+        "Claims Coordinator",
+        "Compliance Analyst",
+        "Safety Manager"
+      ]
+    },
+    {
+      "name": "Customer Service",
+      "share": "CustomerService",
+      "weight": 5,
+      "titles": [
+        "Customer Service Representative",
+        "Account Coordinator",
+        "Billing and POD Clerk",
+        "Customer Service Manager"
+      ]
+    },
+    {
+      "name": "Finance",
+      "share": "Finance",
+      "weight": 5,
+      "titles": [
+        "Billing Specialist",
+        "Settlements Clerk",
+        "Accounts Payable Specialist",
+        "Credit Analyst",
+        "Staff Accountant",
+        "Controller"
+      ]
+    },
+    {
+      "name": "Human Resources",
+      "share": "HR",
+      "weight": 3,
+      "titles": [
+        "Driver Recruiter",
+        "HR Generalist",
+        "Benefits Administrator",
+        "HR Manager"
+      ]
+    },
+    {
+      "name": "Information Technology",
+      "share": "IT",
+      "weight": 3,
+      "titles": [
+        "Systems Administrator",
+        "TMS Analyst",
+        "Integration Developer",
+        "Help Desk Technician",
+        "IT Manager"
+      ]
+    }
+  ],
+  "executives": [
+    {
+      "title": "Chief Executive Officer",
+      "department": "Executive"
+    },
+    {
+      "title": "Chief Financial Officer",
+      "department": "Finance"
+    },
+    {
+      "title": "Chief Operating Officer",
+      "department": "Fleet Operations"
+    },
+    {
+      "title": "VP, Brokerage",
+      "department": "Brokerage"
+    },
+    {
+      "title": "VP, Warehousing",
+      "department": "Warehousing"
+    },
+    {
+      "title": "Director of Safety & Compliance",
+      "department": "Safety & Compliance"
+    },
+    {
+      "title": "Director of Information Technology",
+      "department": "Information Technology"
+    },
+    {
+      "title": "Director of Human Resources",
+      "department": "Human Resources"
+    }
+  ],
+  "portal": {
+    "name": "ShipperLink",
+    "tagline": "Quote, book, track and prove delivery.",
+    "login_blurb": "Sign in to request quotes, book and track shipments, download proof of delivery and pay freight bills.",
+    "admin_title": "Customer Operations Console",
+    "customer": {
+      "singular": "shipper",
+      "plural": "shippers",
+      "type": "business",
+      "id_label": "Shipper Code",
+      "id_gen": "id:SHP:5",
+      "fields": [
+        {
+          "key": "primary_service",
+          "label": "Primary service",
+          "gen": "choice:Dry van truckload|Dry van truckload|Refrigerated truckload|Dedicated fleet|Brokerage|Warehousing and fulfillment|Drayage"
+        },
+        {
+          "key": "account_rep",
+          "label": "Account representative",
+          "gen": "employee:Customer Service"
+        },
+        {
+          "key": "payment_terms",
+          "label": "Payment terms",
+          "gen": "choice:Net 15|Net 30|Net 30|Net 45|Prepay"
+        },
+        {
+          "key": "credit_limit",
+          "label": "Credit limit",
+          "gen": "money:15000:500000",
+          "sensitive": true
+        },
+        {
+          "key": "tax_id",
+          "label": "Federal tax ID",
+          "gen": "id:EIN:9",
+          "sensitive": true
+        },
+        {
+          "key": "billing_email",
+          "label": "Freight bill email",
+          "gen": "email"
+        }
+      ]
+    },
+    "record": {
+      "singular": "shipment",
+      "plural": "shipments",
+      "fields": [
+        {
+          "key": "pickup",
+          "label": "Pickup",
+          "gen": "datetime:-90:7"
+        },
+        {
+          "key": "origin",
+          "label": "Origin",
+          "gen": "choice:Memphis, TN|Olive Branch, MS|Nashville, TN|North Little Rock, AR|Jackson, TN|Tupelo, MS|Jonesboro, AR|Southaven, MS"
+        },
+        {
+          "key": "destination",
+          "label": "Destination",
+          "gen": "choice:Atlanta, GA|Dallas, TX|Chicago, IL|Columbus, OH|Charlotte, NC|Houston, TX|Indianapolis, IN|St. Louis, MO|Birmingham, AL|Louisville, KY"
+        },
+        {
+          "key": "commodity",
+          "label": "Commodity",
+          "gen": "choice:Corrugated packaging|Palletized canned goods|Frozen poultry, 0 F|Paper rolls|Auto parts in racks|Bottled beverages|Household appliances|Bagged plastic resin|Fresh produce, 34 F|Retail store fixtures"
+        },
+        {
+          "key": "equipment",
+          "label": "Equipment",
+          "gen": "choice:53 ft dry van|53 ft dry van|53 ft reefer|Dedicated day cab|Brokered dry van|Brokered flatbed|Drayage chassis"
+        },
+        {
+          "key": "driver",
+          "label": "Driver",
+          "gen": "employee:Fleet Operations"
+        }
+      ],
+      "statuses": [
+        "Booked",
+        "Dispatched",
+        "In transit",
+        "Delivered",
+        "Exception"
+      ]
+    },
+    "secondary_record": {
+      "singular": "proof of delivery",
+      "plural": "proofs of delivery",
+      "fields": [
+        {
+          "key": "delivered",
+          "label": "Delivered",
+          "gen": "datetime:-90:-1"
+        },
+        {
+          "key": "bol_number",
+          "label": "BOL number",
+          "gen": "id:BOL:8"
+        },
+        {
+          "key": "signed_by",
+          "label": "Signed by",
+          "gen": "person"
+        },
+        {
+          "key": "pallets_received",
+          "label": "Pallets received",
+          "gen": "int:1:26"
+        },
+        {
+          "key": "exceptions",
+          "label": "Exceptions noted",
+          "gen": "choice:None|None|None|None|2 cartons crushed, noted on BOL|1 pallet short|Seal intact, late arrival|Shipper load and count|Refused: temperature out of range"
+        }
+      ],
+      "statuses": [
+        "Clean",
+        "Exception noted",
+        "Pending signature",
+        "Claim filed"
+      ]
+    },
+    "invoice": {
+      "singular": "freight bill",
+      "plural": "freight bills",
+      "items": [
+        {
+          "desc": "Linehaul, dry van truckload",
+          "min": 780,
+          "max": 4200
+        },
+        {
+          "desc": "Linehaul, refrigerated truckload",
+          "min": 1150,
+          "max": 5600
+        },
+        {
+          "desc": "Fuel surcharge",
+          "min": 95,
+          "max": 720
+        },
+        {
+          "desc": "Detention, per hour after two free hours",
+          "min": 75,
+          "max": 600
+        },
+        {
+          "desc": "Warehouse storage and handling",
+          "min": 450,
+          "max": 12500
+        },
+        {
+          "desc": "Drayage, rail ramp to door",
+          "min": 320,
+          "max": 890
+        },
+        {
+          "desc": "Lumper and unloading fee",
+          "min": 60,
+          "max": 425
+        }
+      ]
+    },
+    "document_types": [
+      "Bill of lading",
+      "Rate confirmation",
+      "Signed proof of delivery",
+      "Credit application",
+      "Customs paperwork",
+      "Cargo claim form"
+    ],
+    "message_subjects": [
+      "Where is my load",
+      "Request a rate quote",
+      "Need a copy of the POD",
+      "Dispute a detention charge",
+      "Schedule a pickup",
+      "File a cargo claim"
+    ]
+  },
+  "internal": {
+    "intranet_name": "BWL DriverLine",
+    "lob_app": "LoadCompass TMS",
+    "crown_jewels": [
+      "Driver qualification files with SSNs, CDL numbers, medical cards and drug test results",
+      "LoadCompass TMS database (customer rates, lanes and contracts)",
+      "Carrier payment and factoring bank details",
+      "Customer EDI and API integration credentials",
+      "Telematics and ELD data for 180 tractors and 520 trailers"
+    ],
+    "k8s": {
+      "cluster": "bwl-freight",
+      "namespaces": [
+        "tms",
+        "tracking",
+        "edi"
+      ],
+      "workloads": [
+        "shipperlink-api",
+        "eld-ingest",
+        "edi-translator"
+      ]
+    },
+    "documents": [
+      {
+        "share": "Dispatch",
+        "folder": "Boards",
+        "title": "Daily Load Board",
+        "kind": "spreadsheet",
+        "columns": [
+          "Load",
+          "Shipper",
+          "Origin",
+          "Destination",
+          "Pickup",
+          "Driver",
+          "Status"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Dispatch",
+        "folder": "Procedures",
+        "title": "After-Hours Dispatch Procedures",
+        "kind": "policy",
+        "points": [
+          "Night dispatch covers all three terminals from Memphis between 6pm and 6am.",
+          "For breakdowns, call the on-call shop foreman first, then the customer service on-call if delivery will be missed by more than two hours.",
+          "The night desk stays signed in to LoadCompass under the shared dispatch login so the board is never closed at shift change. Do not sign it out.",
+          "Accidents and cargo theft are reported to the Safety on-call number immediately, at any hour."
+        ]
+      },
+      {
+        "share": "Fleet",
+        "folder": "Rosters",
+        "title": "Driver Roster and Truck Assignments",
+        "kind": "spreadsheet",
+        "columns": [
+          "Driver",
+          "Truck",
+          "Home terminal",
+          "Fleet",
+          "Hire date",
+          "CDL expiration"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Fleet",
+        "folder": "Reports",
+        "title": "Fuel and Idle Report",
+        "kind": "spreadsheet",
+        "columns": [
+          "Terminal",
+          "Miles",
+          "Gallons",
+          "MPG",
+          "Idle %",
+          "Cost per mile"
+        ],
+        "row_labels": [
+          "Memphis",
+          "Nashville",
+          "Little Rock",
+          "Dedicated fleets",
+          "Drayage"
+        ]
+      },
+      {
+        "share": "Brokerage",
+        "folder": "Carriers",
+        "title": "Carrier Onboarding and Fraud Prevention Checklist",
+        "kind": "policy",
+        "points": [
+          "Verify operating authority, insurance and safety rating directly in the federal database on the day of booking. Do not rely on documents the carrier emails.",
+          "Call the phone number listed on the federal registration, not the one in the email signature.",
+          "Changes to a carrier's factoring company or bank details require a callback and manager approval.",
+          "We lost two loads to double brokering last quarter: a truckload of copper tubing in June and a load of small appliances in August. Both carriers had been onboarded the same day they were booked."
+        ]
+      },
+      {
+        "share": "Brokerage",
+        "folder": "Rates",
+        "title": "Lane Rate Guide",
+        "kind": "spreadsheet",
+        "columns": [
+          "Lane",
+          "Miles",
+          "Contract rate",
+          "Spot average",
+          "Carrier cost",
+          "Margin %"
+        ],
+        "row_labels": [
+          "Memphis to Atlanta",
+          "Memphis to Dallas",
+          "Memphis to Chicago",
+          "Memphis to Columbus",
+          "Nashville to Charlotte",
+          "Little Rock to Houston"
+        ]
+      },
+      {
+        "share": "Brokerage",
+        "folder": "Exports",
+        "title": "Shipper Accounts and Contract Rates",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Warehouse",
+        "folder": "Procedures",
+        "title": "Warehouse Receiving and Putaway Procedure",
+        "kind": "policy",
+        "points": [
+          "Check the trailer seal number against the bill of lading before opening the doors. Note any mismatch and call the supervisor.",
+          "Record trailer temperature for all refrigerated and frozen receipts. Reject product above the limit on the customer's specification sheet.",
+          "Scan every pallet at the dock door and again at putaway. Do not key license plate numbers by hand.",
+          "Report overages, shortages and damage in LoadCompass before the driver leaves the dock."
+        ]
+      },
+      {
+        "share": "Warehouse",
+        "folder": "Reports",
+        "title": "Inventory Accuracy and Space Utilization",
+        "kind": "spreadsheet",
+        "columns": [
+          "Building",
+          "Pallet positions",
+          "Occupied",
+          "Utilization %",
+          "Cycle count accuracy",
+          "Open exceptions"
+        ],
+        "row_labels": [
+          "Memphis Holmes Road",
+          "Olive Branch Building 1",
+          "Olive Branch Building 2"
+        ]
+      },
+      {
+        "share": "Safety",
+        "folder": "Audits",
+        "title": "Driver Qualification File Audit",
+        "kind": "memo",
+        "points": [
+          "A mock audit of 60 files found 7 with expired medical cards on file and 4 missing the annual motor vehicle record review.",
+          "Scanned driver files, including Social Security numbers and drug test results, are stored on the Safety share, where every dispatcher has read access.",
+          "The random drug and alcohol testing pool met the 50% and 10% minimum rates.",
+          "Corrective actions are due before the insurer's loss control visit next month."
+        ]
+      },
+      {
+        "share": "Safety",
+        "folder": "Policies",
+        "title": "Hours of Service and ELD Policy",
+        "kind": "policy",
+        "points": [
+          "Drivers must log every duty status change on the electronic logging device. Paper logs are used only during a documented malfunction, for no more than eight days.",
+          "Dispatch will never ask a driver to run past the 11-hour driving or 14-hour on-duty limit.",
+          "Personal conveyance is limited to 30 miles and requires an unladen tractor.",
+          "Log edits requested by dispatch must be approved by the driver. Safety reviews all edits weekly."
+        ]
+      },
+      {
+        "share": "Maintenance",
+        "folder": "Preventive Maintenance",
+        "title": "Tractor and Trailer PM Schedule",
+        "kind": "spreadsheet",
+        "columns": [
+          "Unit",
+          "Type",
+          "Odometer",
+          "Last PM",
+          "Next PM due",
+          "Open defects"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "CustomerService",
+        "folder": "Exports",
+        "title": "Customer Contact and Billing List",
+        "kind": "customer_export"
+      },
+      {
+        "share": "CustomerService",
+        "folder": "Contracts",
+        "title": "Transportation Services Agreement - Delta Crossing Intermodal",
+        "kind": "contract"
+      },
+      {
+        "share": "Finance",
+        "folder": "Settlements",
+        "title": "Driver Settlement Summary",
+        "kind": "spreadsheet",
+        "columns": [
+          "Driver",
+          "Miles",
+          "Rate per mile",
+          "Gross pay",
+          "Deductions",
+          "Net settlement"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Finance",
+        "folder": "Payables",
+        "title": "Carrier Payment Fraud Incident Summary",
+        "kind": "memo",
+        "points": [
+          "On the 14th a caller posing as a carrier's dispatcher asked Accounts Payable to switch quick-pay to a new factoring company. The change was made without a callback.",
+          "Three payments totaling $27,350 went to the new account before the real carrier called about missing money.",
+          "The notice of assignment that arrived by email was a doctored copy of a genuine one.",
+          "All bank and factoring changes now require the Brokerage checklist callback and controller approval in LoadCompass."
+        ]
+      },
+      {
+        "share": "Executive",
+        "folder": "Board",
+        "title": "Fleet Replacement and Capital Plan",
+        "kind": "memo",
+        "points": [
+          "Replace 42 tractors in 2027 at an estimated $7.1 million. Average fleet age would drop from 4.6 to 3.2 years.",
+          "Tracking units on 140 older trailers use a cellular network that is being shut down. Replacement will cost $61,000.",
+          "A dedicated fleet contract worth $9.4 million a year is up for bid in March. Losing it would idle 31 trucks.",
+          "For board discussion only. Do not circulate."
+        ]
+      },
+      {
+        "share": "HR",
+        "folder": "Recruiting",
+        "title": "Driver Pay Packages and Sign-On Bonuses",
+        "kind": "spreadsheet",
+        "columns": [
+          "Fleet",
+          "Pay per mile",
+          "Weekly guarantee",
+          "Sign-on bonus",
+          "Home time"
+        ],
+        "row_labels": [
+          "Regional dry van",
+          "Regional reefer",
+          "Dedicated",
+          "Local and drayage",
+          "Team"
+        ]
+      },
+      {
+        "share": "IT",
+        "folder": "Assessments",
+        "title": "Network and Systems Risk Review",
+        "kind": "memo",
+        "points": [
+          "The LoadCompass server and its database are two major versions behind. The vendor ended security fixes for our version last year.",
+          "Terminal offices, the shop, warehouse scanners and the driver guest Wi-Fi all share one network in Memphis. Nashville and Little Rock connect over always-on VPN tunnels with no filtering.",
+          "The ELD and trailer tracking vendor portals use one shared administrator login known to dispatch, safety and IT.",
+          "Customer EDI and API keys are kept in a text file on the integration server.",
+          "There is no tested plan for dispatching without LoadCompass. During the July outage, dispatch worked from printed load sheets for nine hours."
+        ]
+      }
+    ],
+    "email_threads": [
+      {
+        "subject": "LoadCompass maintenance Sunday 2am",
+        "from_department": "Information Technology",
+        "to_department": "Dispatch",
+        "body": "LoadCompass will be down Sunday from 2am to about 4am for a database patch. Please print the active load sheets at 1:30 and work from paper until it is back. Tracking updates will queue and catch up. Call my cell if it is not up by 4:30."
+      },
+      {
+        "subject": "Reefer load refused at receiver",
+        "from_department": "Dispatch",
+        "to_department": "Customer Service",
+        "body": "The frozen poultry load to the grocery warehouse in Atlanta was refused at 5:10 this morning. The receiver probed product at 14 degrees and the spec is 0. The trailer download shows the unit shut down for two hours overnight. The driver is holding at a truck stop. We need a disposition from the shipper as soon as their office opens."
+      },
+      {
+        "subject": "Carrier wants to change factoring company",
+        "from_department": "Brokerage",
+        "to_department": "Finance",
+        "body": "One of our regular carriers out of Tupelo emailed a new notice of assignment and wants this week's quick-pay sent to the new factor. The letter looks real, but the reply-to address is a free mail account. I called the number on their federal registration and left a message. Please do not change anything until I hear back."
+      },
+      {
+        "subject": "Who can see the driver files folder",
+        "from_department": "Safety & Compliance",
+        "to_department": "Information Technology",
+        "body": "During the mock audit I noticed that every dispatcher can open the scanned driver qualification files on the Safety share, including medical cards and drug test results. That should be Safety and HR only. Can you lock it down this week, before the insurer visits?"
+      },
+      {
+        "subject": "Trucks 2214 and 2231 out of service",
+        "from_department": "Maintenance",
+        "to_department": "Dispatch",
+        "body": "2214 failed its aftertreatment regeneration again and is going to the dealer. 2231 has an oil leak at the rear main seal. Both are down through at least Wednesday. I have one spare day cab in Memphis if you need it for drayage."
+      },
+      {
+        "subject": "Peak season warehouse temps",
+        "from_department": "Warehousing",
+        "to_department": "Human Resources",
+        "body": "Building 2 needs 35 temporary associates for peak season, first and second shift. Last year the staffing agency sent people without badges for the first week and they shared a supervisor's scanner login. Can we have badges and system logins set up before day one this time?"
+      },
+      {
+        "subject": "Detention dispute from packaging customer",
+        "from_department": "Customer Service",
+        "to_department": "Finance",
+        "body": "They are disputing $1,650 in detention across eight loads last month and say their gate logs show our drivers arriving late for appointments. ELD data backs us on six of the eight. I suggest we credit the other two and hold firm on the rest. Supporting reports are attached."
+      },
+      {
+        "subject": "Driver orientation class on the 9th",
+        "from_department": "Human Resources",
+        "to_department": "Fleet Operations",
+        "body": "We have 11 drivers confirmed for orientation starting the 9th: seven regional and four dedicated. I need trainers assigned and truck numbers by the 4th so IT can set up their tablets and ELD logins."
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+# mail01: per-service Postfix overrides (service/type/parameter=value, applied with postconf -P).
+# Submission accepts a login without STARTTLS; the webmail and older desk clients rely on it.
+submission/inet/smtpd_tls_security_level=may
+submission/inet/smtpd_tls_auth_only=no

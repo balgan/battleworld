@@ -1,0 +1,132 @@
+# Source control (Gitea) and CI (Jenkins) for the IT team.
+#
+# Settings that differ per host live in the .env file next to this file.
+# Apply changes with:  docker compose up -d
+#
+# Images are pinned on purpose. Do not bump a tag without testing the upgrade on a copy of
+# the data directories first (Gitea runs database migrations on start, Jenkins plugins are
+# matched to the controller version).
+name: ci
+
+networks:
+  default:
+    driver_opts:
+      # Same MTU as the host's uplink, otherwise large packets from the containers get lost on the way out.
+      com.docker.network.driver.mtu: "${CI_MTU:-1500}"
+
+services:
+  gitea:
+    image: gitea/gitea:1.19.4
+    container_name: ${GITEA_CONTAINER:-gitea}
+    hostname: gitea
+    restart: unless-stopped
+    environment:
+      USER_UID: "1000"
+      USER_GID: "1000"
+      APP_NAME: ${GITEA_APP_NAME:-Gitea}
+      RUN_MODE: prod
+      GITEA__database__DB_TYPE: sqlite3
+      GITEA__database__PATH: /data/gitea/gitea.db
+      GITEA__server__DOMAIN: ${GITEA_DOMAIN:-localhost}
+      GITEA__server__ROOT_URL: ${GITEA_ROOT_URL:-http://localhost:3000/}
+      GITEA__server__HTTP_PORT: "3000"
+      GITEA__server__SSH_DOMAIN: ${GITEA_DOMAIN:-localhost}
+      GITEA__server__SSH_PORT: ${GITEA_SSH_PORT:-2222}
+      GITEA__server__SSH_LISTEN_PORT: "22"
+      GITEA__server__OFFLINE_MODE: "true"
+      GITEA__server__LANDING_PAGE: explore
+      GITEA__security__INSTALL_LOCK: "true"
+      GITEA__security__SECRET_KEY: ${GITEA_SECRET_KEY:?set GITEA_SECRET_KEY in .env}
+      GITEA__security__MIN_PASSWORD_LENGTH: "6"
+      GITEA__security__PASSWORD_COMPLEXITY: "off"
+      GITEA__security__PASSWORD_CHECK_PWN: "false"
+      # The proxy in front of git.<domain> passes the visitor's address in X-Forwarded-For;
+      # trusting it puts the real address into the access log.
+      GITEA__security__REVERSE_PROXY_LIMIT: "1"
+      GITEA__security__REVERSE_PROXY_TRUSTED_PROXIES: ${GITEA_TRUSTED_PROXIES:-127.0.0.0/8,::1/128}
+      # Self-service accounts so contractors and new starters do not have to wait for IT.
+      GITEA__service__DISABLE_REGISTRATION: "false"
+      GITEA__service__REGISTER_EMAIL_CONFIRM: "false"
+      GITEA__service__ENABLE_CAPTCHA: "false"
+      GITEA__service__REQUIRE_SIGNIN_VIEW: "false"
+      GITEA__service__ENABLE_NOTIFY_MAIL: "false"
+      GITEA__service__DEFAULT_KEEP_EMAIL_PRIVATE: "false"
+      GITEA__service__DEFAULT_ALLOW_CREATE_ORGANIZATION: "true"
+      GITEA__service__DEFAULT_ORG_VISIBILITY: public
+      GITEA__service_0X2E_explore__REQUIRE_SIGNIN_VIEW: "false"
+      GITEA__service_0X2E_explore__DISABLE_USERS_PAGE: "false"
+      GITEA__openid__ENABLE_OPENID_SIGNIN: "false"
+      GITEA__openid__ENABLE_OPENID_SIGNUP: "false"
+      GITEA__mailer__ENABLED: "false"
+      GITEA__repository__DEFAULT_BRANCH: main
+      GITEA__repository__DEFAULT_PRIVATE: public
+      GITEA__ui__DEFAULT_THEME: auto
+      GITEA__ui__SHOW_USER_EMAIL: "true"
+      GITEA__api__ENABLE_SWAGGER: "true"
+      GITEA__cron_0X2E_update_checker__ENABLED: "false"
+      GITEA__log__MODE: file
+      GITEA__log__LEVEL: Info
+      GITEA__log__ROOT_PATH: /data/gitea/log
+      GITEA__log__ROUTER: file
+      GITEA__log__ENABLE_ACCESS_LOG: "true"
+      GITEA__log__ACCESS: file
+      GITEA__log__ENABLE_SSH_LOG: "true"
+    volumes:
+      - ${GITEA_DATA:-/srv/gitea}:/data
+      - ${GITEA_LOGS:-/var/log/gitea}:/data/gitea/log
+    ports:
+      - "${CI_BIND:-0.0.0.0}:${GITEA_HTTP_PORT:-3000}:3000"
+      - "${CI_BIND:-0.0.0.0}:${GITEA_SSH_PORT:-2222}:22"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:3000/api/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
+
+  jenkins:
+    image: jenkins/jenkins:2.426.2-lts-jdk17
+    container_name: ${JENKINS_CONTAINER:-jenkins}
+    hostname: jenkins
+    restart: unless-stopped
+    user: "1000:1000"
+    # Jobs build and run containers through the host's Docker daemon.
+    group_add:
+      - "${DOCKER_GID:-999}"
+    environment:
+      JAVA_OPTS: >-
+        -Djenkins.install.runSetupWizard=false
+        -Djava.awt.headless=true
+        -Xms256m -Xmx${JENKINS_HEAP:-1536m}
+      JENKINS_OPTS: >-
+        --logfile=/var/log/jenkins/jenkins.log
+        --accessLoggerClassName=winstone.accesslog.SimpleAccessLogger
+        --simpleAccessLogger.format=combined
+        --simpleAccessLogger.file=/var/log/jenkins/access.log
+      JENKINS_ADMIN_USER: ${JENKINS_ADMIN_USER:-admin}
+      JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD:?set JENKINS_ADMIN_PASSWORD in .env}
+      JENKINS_PUBLIC_URL: ${JENKINS_PUBLIC_URL:-http://localhost:8080/}
+      JENKINS_ADMIN_EMAIL: ${JENKINS_ADMIN_EMAIL:-}
+      TZ: ${CI_TZ:-Etc/UTC}
+    volumes:
+      - ${JENKINS_DATA:-/srv/jenkins}:/var/jenkins_home
+      - ${JENKINS_LOGS:-/var/log/jenkins}:/var/log/jenkins
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - "${CI_BIND:-0.0.0.0}:${JENKINS_HTTP_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8080/login"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 120s
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"

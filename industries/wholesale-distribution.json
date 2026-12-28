@@ -1,0 +1,1001 @@
+{
+  "slug": "wholesale-distribution",
+  "name": "Wholesale Distribution",
+  "sector_label": "Wholesale distribution of industrial, electrical & MRO supplies",
+  "regulatory": [
+    "PCI DSS",
+    "OSHA Hazard Communication Standard",
+    "DOT hazardous materials regulations (49 CFR)",
+    "State sales and use tax compliance"
+  ],
+  "data_classes": [
+    "PCI",
+    "PII",
+    "Financial",
+    "Customer contract pricing"
+  ],
+  "threat_context": "Distributors run on thin margins and high transaction volume, with EDI links, punchout catalogs and vendor portals that connect them to hundreds of customers and suppliers, so one compromised account can reach many other companies. Ageing ERP systems, shared warehouse logins and stored payment details make them attractive targets for ransomware, payment fraud and supply chain pivoting.",
+  "company": {
+    "name": "Battleworld Supply",
+    "legal_name": "Battleworld Supply Company, Inc.",
+    "tagline": "The part you need, on the truck today.",
+    "description": "Battleworld Supply is a family-owned wholesale distributor of electrical, industrial and MRO products serving contractors, manufacturers and energy producers from five branches in Oklahoma, Kansas, Arkansas and Missouri.",
+    "about_long": [
+      "Battleworld Supply opened in 1962 as Tulsa Bearing & Belt, a single counter selling power transmission parts to the machine shops and oilfield service yards of east Tulsa. Still family owned in its third generation, the company now stocks more than 78,000 items from 640 manufacturers and serves about 9,400 active accounts.",
+      "We carry what keeps plants and jobsites running: wire, conduit, breakers and lighting for electrical contractors; bearings, belts, fasteners, cutting tools and safety products for maintenance teams; and hydraulic hose assemblies built while you wait. For larger customers we manage storerooms and vending machines on site, so nobody has to count bins.",
+      "Order by 4pm and in-stock items ship the same day from our 220,000-square-foot distribution center in Tulsa. Thirty-one company trucks run next-day routes across Oklahoma, southern Kansas, western Arkansas and southwest Missouri, and the SupplyLine portal shows your contract pricing and live branch inventory around the clock."
+    ],
+    "mission": "To keep our customers' plants, jobsites and crews running by having the right product on the shelf and getting it there faster than anyone else.",
+    "founded": 1962,
+    "employee_count": 240,
+    "hq": {
+      "street": "11400 East Pine Street",
+      "city": "Tulsa",
+      "state": "OK",
+      "zip": "74116",
+      "area_code": "918"
+    },
+    "offices": [
+      {
+        "name": "Oklahoma City Branch",
+        "city": "Oklahoma City",
+        "state": "OK"
+      },
+      {
+        "name": "Wichita Branch",
+        "city": "Wichita",
+        "state": "KS"
+      },
+      {
+        "name": "Fort Smith Branch",
+        "city": "Fort Smith",
+        "state": "AR"
+      },
+      {
+        "name": "Springfield Branch",
+        "city": "Springfield",
+        "state": "MO"
+      }
+    ],
+    "values": [
+      {
+        "title": "In stock",
+        "text": "Inventory is our promise. We invest in depth on the shelf so you do not have to."
+      },
+      {
+        "title": "Know the product",
+        "text": "Our counter and inside sales teams average 14 years of experience and can tell you what will actually work."
+      },
+      {
+        "title": "Do what we said",
+        "text": "If we give you a delivery time, we own it."
+      },
+      {
+        "title": "Family owned",
+        "text": "Three generations of the same family have answered for every order."
+      }
+    ],
+    "stats": [
+      {
+        "value": "78,000",
+        "label": "items in stock"
+      },
+      {
+        "value": "640",
+        "label": "manufacturer lines"
+      },
+      {
+        "value": "98.1%",
+        "label": "same-day fill rate"
+      },
+      {
+        "value": "31",
+        "label": "delivery trucks on daily routes"
+      }
+    ],
+    "history": [
+      {
+        "year": 1962,
+        "text": "Founded as Tulsa Bearing & Belt with one counter and four employees."
+      },
+      {
+        "year": 1979,
+        "text": "Added electrical supplies and opened a second branch in Oklahoma City."
+      },
+      {
+        "year": 1994,
+        "text": "Acquired Arkansas River Electric Supply, adding branches in Fort Smith and Wichita."
+      },
+      {
+        "year": 2006,
+        "text": "Renamed Battleworld Supply and opened the central distribution center in Tulsa."
+      },
+      {
+        "year": 2014,
+        "text": "Launched vendor-managed inventory and on-site storeroom programs."
+      },
+      {
+        "year": 2020,
+        "text": "Introduced the SupplyLine online ordering portal with contract pricing."
+      },
+      {
+        "year": 2026,
+        "text": "Opened our fifth branch in Springfield, Missouri."
+      }
+    ],
+    "certifications": [
+      "ISO 9001:2015 (Tulsa distribution center)",
+      "PCI DSS compliant payment processing",
+      "DOT hazmat certified shipping",
+      "OSHA 10-hour trained warehouse and counter staff"
+    ],
+    "partners": [
+      "Meridian Electrical Products",
+      "Tallgrass Bearing & Drive",
+      "Redbud Wire & Cable",
+      "Sentinel Safety Gear",
+      "Heartland Distributors Buying Group"
+    ]
+  },
+  "theme": {
+    "primary": "#B91C1C",
+    "secondary": "#1F2937",
+    "accent": "#FBBF24",
+    "background": "#F9FAFB",
+    "style": "corporate",
+    "hero_pattern": "dots",
+    "font_heading": "'Roboto Condensed', 'Arial Narrow', Arial, sans-serif",
+    "font_body": "'Roboto', 'Helvetica Neue', Arial, sans-serif"
+  },
+  "services": [
+    {
+      "slug": "electrical-supplies",
+      "name": "Electrical Supplies",
+      "icon": "bolt",
+      "summary": "Wire, conduit, distribution equipment, lighting and controls for contractors and plants.",
+      "description": "We stock more than 21,000 electrical items, from building wire cut to length to breakers, motor controls and LED fixtures. Project quotes, gear packages and jobsite staging are handled by dedicated quotations teams in Tulsa and Oklahoma City."
+    },
+    {
+      "slug": "industrial-mro",
+      "name": "Industrial MRO",
+      "icon": "cog",
+      "summary": "Bearings, belts, fasteners, cutting tools and maintenance supplies.",
+      "description": "Our roots are in power transmission. Branch specialists cross-reference bearings and belts by number or by sample, and our Tulsa shop builds hydraulic hose assemblies up to 2 inches while you wait."
+    },
+    {
+      "slug": "safety-ppe",
+      "name": "Safety & PPE",
+      "icon": "shield",
+      "summary": "Head-to-toe protection, fall arrest, gas detection and site safety supplies.",
+      "description": "We carry gloves, eyewear, hard hats, flame-resistant clothing, harnesses and lockout kits. Our safety specialists perform respirator fit testing and annual harness inspections at your site."
+    },
+    {
+      "slug": "vendor-managed-inventory",
+      "name": "Vendor-Managed Inventory",
+      "icon": "chart",
+      "summary": "We count, order and stock your storeroom so you never run out.",
+      "description": "A Battleworld Supply representative scans your bins every week and replenishes to agreed minimums. Customers on the program typically cut storeroom inventory value by 20 percent and all but eliminate emergency orders. Industrial vending machines are available for high-use items."
+    },
+    {
+      "slug": "delivery",
+      "name": "Same-Day & Next-Day Delivery",
+      "icon": "truck",
+      "summary": "Thirty-one trucks on daily routes across four states.",
+      "description": "Orders placed by 4pm ship the same day. Scheduled routes cover the Tulsa, Oklahoma City, Wichita, Fort Smith and Springfield areas every weekday, with hot-shot delivery for line-down emergencies at any hour."
+    },
+    {
+      "slug": "online-ordering",
+      "name": "Online Ordering & Punchout",
+      "icon": "cart",
+      "summary": "Contract pricing, live stock and order history in SupplyLine.",
+      "description": "Order from any device at your negotiated pricing and see which branch has the item on the shelf. SupplyLine connects to purchasing systems through punchout and EDI, and saved job lists turn a reorder into a single click."
+    }
+  ],
+  "news": [
+    {
+      "title": "Battleworld Supply opens Springfield, Missouri branch",
+      "days_ago": 25,
+      "summary": "The 38,000-square-foot branch brings counter service and next-day delivery to southwest Missouri.",
+      "body": [
+        "Battleworld Supply has opened its fifth branch at 2940 East Kearney Street in Springfield. The 38,000-square-foot location stocks 14,000 electrical and industrial items and has a will-call counter that opens at 6:30am.",
+        "\"We have delivered into Springfield from Tulsa for years,\" said the company's chief executive. \"Customers told us they wanted a counter, local inventory and people who know their plants. Now they have all three.\"",
+        "The branch opens with 16 employees and three delivery routes covering Springfield, Joplin and Branson."
+      ]
+    },
+    {
+      "title": "SupplyLine adds live branch inventory and saved job lists",
+      "days_ago": 63,
+      "summary": "Customers can now see stock by branch and reorder a whole job with one click.",
+      "body": [
+        "The latest SupplyLine release shows on-hand quantities at every branch and at the Tulsa distribution center, updated every fifteen minutes.",
+        "Saved job lists let contractors build a bill of material once and reorder it for the next project. Quotes from your sales representative now appear in the portal and can be converted to an order without a phone call."
+      ]
+    },
+    {
+      "title": "Tulsa distribution center adds 40,000 square feet and a second shift",
+      "days_ago": 118,
+      "summary": "The expansion raises capacity to 78,000 stocked items and extends the same-day cutoff to 4pm.",
+      "body": [
+        "A 40,000-square-foot addition to the Tulsa distribution center is now in service, with narrow-aisle racking for 9,000 additional pallet positions and an expanded wire-cutting area.",
+        "A second shift now picks orders until 10pm, which allowed the same-day shipping cutoff to move from 2pm to 4pm."
+      ]
+    },
+    {
+      "title": "Counter Days return to all five branches",
+      "days_ago": 170,
+      "summary": "Manufacturer demonstrations, training sessions and lunch for customers at every branch.",
+      "body": [
+        "Counter Days bring more than 40 manufacturers to our branches for hands-on demonstrations and product training. Attendance last year topped 2,300 customers.",
+        "Sessions this year include arc flash safety, bearing failure analysis and code changes for commercial lighting controls."
+      ]
+    },
+    {
+      "title": "Battleworld Supply named distributor of the year by Meridian Electrical Products",
+      "days_ago": 265,
+      "summary": "The award recognizes sales growth, inventory investment and technical training.",
+      "body": [
+        "Meridian Electrical Products has named Battleworld Supply its South Central distributor of the year. The award is based on sales growth, stocking commitment and completion of the manufacturer's technical certification program.",
+        "Twenty-two Battleworld Supply employees completed the certification this year."
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "A gearbox bearing failed at two in the morning. Their on-call guy met my mechanic at the Fort Smith branch at three and we were running by six.",
+      "name": "Ray H.",
+      "role": "Maintenance Manager, poultry processing plant"
+    },
+    {
+      "quote": "I price jobs at night. Having my real pricing and their real stock on the screen means my bids are right and my crews are not waiting on material.",
+      "name": "Angela V.",
+      "role": "Owner, electrical contractor, Tulsa"
+    },
+    {
+      "quote": "They took over our storeroom in 2021. We have cut stock value by a quarter and have not run out of a critical spare since.",
+      "name": "Curtis W.",
+      "role": "Purchasing Manager, oilfield equipment manufacturer"
+    }
+  ],
+  "jobs": [
+    {
+      "title": "Inside Sales Representative, Electrical",
+      "department": "Sales",
+      "location": "Oklahoma City, OK",
+      "type": "Full-time",
+      "summary": "Quote and enter orders for electrical contractors, and work with outside sales on project bids."
+    },
+    {
+      "title": "Warehouse Associate, 2nd Shift",
+      "department": "Warehouse & Distribution",
+      "location": "Tulsa, OK",
+      "type": "Full-time",
+      "summary": "Pick, pack and load orders in the distribution center from 1pm to 10pm. Forklift certification provided."
+    },
+    {
+      "title": "Delivery Driver",
+      "department": "Warehouse & Distribution",
+      "location": "Wichita, KS",
+      "type": "Full-time",
+      "summary": "Run a daily route of 15 to 20 stops in a 26-foot box truck. Home every night, no weekends."
+    },
+    {
+      "title": "ERP Systems Analyst",
+      "department": "Information Technology",
+      "location": "Tulsa, OK",
+      "type": "Full-time",
+      "summary": "Support and improve the Keystock ERP, EDI connections and reporting for sales, purchasing and finance."
+    },
+    {
+      "title": "Purchasing Agent",
+      "department": "Purchasing",
+      "location": "Tulsa, OK",
+      "type": "Full-time",
+      "summary": "Manage replenishment and vendor relationships for the bearing and power transmission product lines."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I open a credit account?",
+      "a": "Complete the credit application in SupplyLine or at any branch counter. Most applications are approved within one business day, and you can pay by card in the meantime."
+    },
+    {
+      "q": "What is the cutoff for same-day shipping?",
+      "a": "Orders for in-stock items placed by 4pm Central ship the same day from Tulsa. Branch will-call orders are usually ready within one hour."
+    },
+    {
+      "q": "Can I see my contract pricing online?",
+      "a": "Yes. Sign in to SupplyLine and every price you see is your negotiated price. If an item shows list price, ask your sales representative to add it to your agreement."
+    },
+    {
+      "q": "What is your return policy?",
+      "a": "Stock items in original packaging can be returned within 30 days for full credit. Cut wire, hose assemblies and special orders are not returnable. Start a return in SupplyLine or call your branch."
+    },
+    {
+      "q": "Do you support punchout or EDI ordering?",
+      "a": "Yes. SupplyLine connects to most purchasing systems through punchout, and we exchange purchase orders, acknowledgments and invoices by EDI with more than 140 trading partners."
+    }
+  ],
+  "departments": [
+    {
+      "name": "Executive",
+      "share": "Executive",
+      "weight": 3,
+      "titles": [
+        "Executive Assistant",
+        "Director of Corporate Development",
+        "Director of Vendor Relations"
+      ]
+    },
+    {
+      "name": "Sales",
+      "share": "Sales",
+      "weight": 22,
+      "titles": [
+        "Inside Sales Representative",
+        "Outside Sales Representative",
+        "Counter Sales Associate",
+        "Quotations Specialist",
+        "Account Manager",
+        "Branch Manager",
+        "Regional Sales Manager"
+      ]
+    },
+    {
+      "name": "Warehouse & Distribution",
+      "share": "Warehouse",
+      "weight": 28,
+      "titles": [
+        "Warehouse Associate",
+        "Forklift Operator",
+        "Shipping Clerk",
+        "Receiving Clerk",
+        "Delivery Driver",
+        "Inventory Control Specialist",
+        "Warehouse Supervisor",
+        "Distribution Center Manager"
+      ]
+    },
+    {
+      "name": "Purchasing",
+      "share": "Purchasing",
+      "weight": 8,
+      "titles": [
+        "Buyer",
+        "Purchasing Agent",
+        "Replenishment Analyst",
+        "Purchasing Manager"
+      ]
+    },
+    {
+      "name": "Customer Service",
+      "share": "CustomerService",
+      "weight": 8,
+      "titles": [
+        "Customer Service Representative",
+        "Order Entry Specialist",
+        "Returns Coordinator",
+        "Customer Service Supervisor"
+      ]
+    },
+    {
+      "name": "Pricing & Product Data",
+      "share": "Pricing",
+      "weight": 5,
+      "titles": [
+        "Pricing Analyst",
+        "Product Data Specialist",
+        "Rebate Analyst",
+        "Pricing Manager"
+      ]
+    },
+    {
+      "name": "Finance",
+      "share": "Finance",
+      "weight": 8,
+      "titles": [
+        "Credit Analyst",
+        "Accounts Receivable Specialist",
+        "Accounts Payable Specialist",
+        "Staff Accountant",
+        "Credit Manager",
+        "Controller"
+      ]
+    },
+    {
+      "name": "Human Resources",
+      "share": "HR",
+      "weight": 4,
+      "titles": [
+        "HR Generalist",
+        "Recruiter",
+        "Payroll and Benefits Administrator",
+        "HR Manager"
+      ]
+    },
+    {
+      "name": "Information Technology",
+      "share": "IT",
+      "weight": 6,
+      "titles": [
+        "Systems Administrator",
+        "ERP Analyst",
+        "EDI Coordinator",
+        "Help Desk Technician",
+        "Web Developer",
+        "IT Manager"
+      ]
+    },
+    {
+      "name": "Marketing & E-Commerce",
+      "share": "Marketing",
+      "weight": 4,
+      "titles": [
+        "E-Commerce Manager",
+        "Marketing Coordinator",
+        "Digital Content Specialist"
+      ]
+    },
+    {
+      "name": "Fleet & Safety",
+      "share": "Fleet",
+      "weight": 4,
+      "titles": [
+        "Fleet Manager",
+        "Route Dispatcher",
+        "Safety Coordinator",
+        "Fleet Mechanic"
+      ]
+    }
+  ],
+  "executives": [
+    {
+      "title": "President & CEO",
+      "department": "Executive"
+    },
+    {
+      "title": "Chief Financial Officer",
+      "department": "Finance"
+    },
+    {
+      "title": "VP, Sales",
+      "department": "Sales"
+    },
+    {
+      "title": "VP, Operations",
+      "department": "Warehouse & Distribution"
+    },
+    {
+      "title": "Director of Purchasing",
+      "department": "Purchasing"
+    },
+    {
+      "title": "Director of Information Technology",
+      "department": "Information Technology"
+    },
+    {
+      "title": "Director of Human Resources",
+      "department": "Human Resources"
+    }
+  ],
+  "portal": {
+    "name": "SupplyLine",
+    "tagline": "Your pricing, your orders, live inventory.",
+    "login_blurb": "Sign in to see contract pricing, check branch stock, place and track orders, request quotes and pay invoices.",
+    "admin_title": "Branch & Account Administration",
+    "customer": {
+      "singular": "account",
+      "plural": "accounts",
+      "type": "business",
+      "id_label": "Account No.",
+      "id_gen": "id:BWS:6",
+      "fields": [
+        {
+          "key": "account_type",
+          "label": "Account type",
+          "gen": "choice:Electrical contractor|Industrial maintenance|Mechanical contractor|Oil and gas service|Municipal or school|OEM manufacturer|Dealer or reseller"
+        },
+        {
+          "key": "home_branch",
+          "label": "Home branch",
+          "gen": "choice:Tulsa|Tulsa|Oklahoma City|Wichita|Fort Smith|Springfield"
+        },
+        {
+          "key": "sales_rep",
+          "label": "Sales representative",
+          "gen": "employee:Sales"
+        },
+        {
+          "key": "credit_limit",
+          "label": "Credit limit",
+          "gen": "money:5000:250000",
+          "sensitive": true
+        },
+        {
+          "key": "tax_exempt_no",
+          "label": "Sales tax exemption no.",
+          "gen": "id:TX:8",
+          "sensitive": true
+        },
+        {
+          "key": "ach_account",
+          "label": "ACH debit account",
+          "gen": "id:ACH:10",
+          "sensitive": true
+        }
+      ]
+    },
+    "record": {
+      "singular": "order",
+      "plural": "orders",
+      "fields": [
+        {
+          "key": "order_date",
+          "label": "Order date",
+          "gen": "datetime:-180:0"
+        },
+        {
+          "key": "customer_po",
+          "label": "Customer PO",
+          "gen": "id:PO:6"
+        },
+        {
+          "key": "items",
+          "label": "Items",
+          "gen": "choice:500 ft 12 AWG THHN copper wire, black|24 x 6205-2RS deep groove ball bearing|10 x 3/4 in. EMT conduit, 10 ft bundle|6 x 20 amp single-pole breaker|B68 V-belt, qty 12|Class 3 safety vests, case of 50|1/2 in. two-wire hydraulic hose assembly, 48 in.|2x4 LED troffer, 4000K, qty 30|Grade 8 hex cap screw assortment|NEMA 4X enclosure, 24 x 20 x 8"
+        },
+        {
+          "key": "order_total",
+          "label": "Order total",
+          "gen": "money:85:18500"
+        },
+        {
+          "key": "fulfillment",
+          "label": "Fulfillment",
+          "gen": "choice:Branch will-call|Next-day truck route|Same-day hot shot|Parcel ground|LTL freight|Direct ship from manufacturer"
+        },
+        {
+          "key": "entered_by",
+          "label": "Entered by",
+          "gen": "employee:Customer Service"
+        }
+      ],
+      "statuses": [
+        "Open",
+        "Picking",
+        "Shipped",
+        "Delivered",
+        "Backordered"
+      ]
+    },
+    "secondary_record": {
+      "singular": "quote",
+      "plural": "quotes",
+      "fields": [
+        {
+          "key": "quoted",
+          "label": "Quoted",
+          "gen": "date:-120:-1"
+        },
+        {
+          "key": "job_name",
+          "label": "Job or project",
+          "gen": "choice:Spring plant shutdown|School gym lighting retrofit|Compressor station panel build|Conveyor line 3 rebuild|New tenant build-out|Annual PPE blanket order|Water plant motor replacements|Stock quote"
+        },
+        {
+          "key": "quote_total",
+          "label": "Quote total",
+          "gen": "money:400:96000"
+        },
+        {
+          "key": "valid_until",
+          "label": "Valid until",
+          "gen": "date:1:45"
+        },
+        {
+          "key": "quoted_by",
+          "label": "Quoted by",
+          "gen": "employee:Sales"
+        }
+      ],
+      "statuses": [
+        "Open",
+        "Won",
+        "Lost",
+        "Expired"
+      ]
+    },
+    "invoice": {
+      "singular": "invoice",
+      "plural": "invoices",
+      "items": [
+        {
+          "desc": "Electrical supplies: wire, conduit and fittings",
+          "min": 120,
+          "max": 14500
+        },
+        {
+          "desc": "Lighting and controls",
+          "min": 180,
+          "max": 9800
+        },
+        {
+          "desc": "Bearings and power transmission",
+          "min": 65,
+          "max": 6800
+        },
+        {
+          "desc": "Cutting tools and abrasives",
+          "min": 55,
+          "max": 4100
+        },
+        {
+          "desc": "Safety and PPE",
+          "min": 40,
+          "max": 3200
+        },
+        {
+          "desc": "Hydraulic hose assemblies",
+          "min": 90,
+          "max": 2700
+        },
+        {
+          "desc": "Delivery and fuel surcharge",
+          "min": 15,
+          "max": 185
+        }
+      ]
+    },
+    "document_types": [
+      "Credit application",
+      "Sales tax exemption certificate",
+      "Purchase order",
+      "Signed delivery ticket",
+      "Return authorization",
+      "W-9"
+    ],
+    "message_subjects": [
+      "Where is my order",
+      "Request a quote",
+      "Return or credit request",
+      "Question about my invoice",
+      "Update tax exemption certificate",
+      "Add a user to our account"
+    ]
+  },
+  "internal": {
+    "intranet_name": "BWS Branch Board",
+    "lob_app": "Keystock ERP",
+    "crown_jewels": [
+      "Customer master with contract pricing, credit limits and tax IDs for 9,400 accounts",
+      "Manufacturer cost files and rebate agreements",
+      "Stored payment tokens and ACH debit authorizations",
+      "EDI and punchout credentials for 140 trading partners",
+      "Keystock ERP database and nightly backups"
+    ],
+    "k8s": {
+      "cluster": "bws-commerce",
+      "namespaces": [
+        "storefront",
+        "edi",
+        "pricing"
+      ],
+      "workloads": [
+        "supplyline-web",
+        "edi-gateway",
+        "pricing-engine"
+      ]
+    },
+    "documents": [
+      {
+        "share": "Sales",
+        "folder": "Exports",
+        "title": "Customer Master with Contract Pricing Tiers",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Sales",
+        "folder": "Reports",
+        "title": "Branch Sales Scorecard",
+        "kind": "spreadsheet",
+        "columns": [
+          "Branch",
+          "Sales MTD",
+          "Gross margin %",
+          "Lines per order",
+          "Quote win rate",
+          "Open backorders"
+        ],
+        "row_labels": [
+          "Tulsa",
+          "Oklahoma City",
+          "Wichita",
+          "Fort Smith",
+          "Springfield"
+        ]
+      },
+      {
+        "share": "Pricing",
+        "folder": "Matrices",
+        "title": "Contract Pricing Matrix",
+        "kind": "spreadsheet",
+        "columns": [
+          "Product group",
+          "List multiplier",
+          "Tier 1",
+          "Tier 2",
+          "Tier 3",
+          "Floor margin %"
+        ],
+        "row_labels": [
+          "Wire and cable",
+          "Conduit and fittings",
+          "Distribution equipment",
+          "Lighting",
+          "Bearings",
+          "Belts and chain",
+          "Fasteners",
+          "PPE"
+        ]
+      },
+      {
+        "share": "Pricing",
+        "folder": "Reviews",
+        "title": "Margin Leakage Review",
+        "kind": "memo",
+        "points": [
+          "Manual price overrides at the counter reduced gross margin by 1.4 points in Q3. Fort Smith and Wichita account for two thirds of it.",
+          "Any inside or counter salesperson can override a price down to cost in Keystock. There is no approval step.",
+          "112 accounts are still on special pricing agreements that expired more than a year ago.",
+          "Recommendation: set an override floor of 12% margin and send a monthly exception report to branch managers."
+        ]
+      },
+      {
+        "share": "Warehouse",
+        "folder": "Procedures",
+        "title": "Cycle Count and Inventory Adjustment Procedure",
+        "kind": "policy",
+        "points": [
+          "Every bin location in the distribution center is counted at least four times a year. A items are counted monthly.",
+          "Variances over $250 are recounted by a second person before the adjustment is posted in Keystock.",
+          "Handheld scanners share one warehouse login per shift, so adjustments cannot be traced to an individual. The auditors flagged this for the second year in a row.",
+          "Branch managers approve all adjustments over $1,000."
+        ]
+      },
+      {
+        "share": "Warehouse",
+        "folder": "Shipping",
+        "title": "Hazmat Shipping Guide",
+        "kind": "policy",
+        "points": [
+          "Aerosols, adhesives, batteries and compressed gas cylinders must be checked against the hazmat table in Keystock before packing.",
+          "Only employees with current DOT hazmat training may sign shipping papers. Training is renewed every three years.",
+          "Parcel shipments of limited quantities require the limited quantity mark on two sides of the carton.",
+          "Emergency response information travels with the driver on every company truck carrying a placarded load."
+        ]
+      },
+      {
+        "share": "Warehouse",
+        "folder": "Routes",
+        "title": "Daily Truck Route Manifest",
+        "kind": "spreadsheet",
+        "columns": [
+          "Route",
+          "Driver",
+          "Stops",
+          "Pieces",
+          "Weight",
+          "Departure"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Purchasing",
+        "folder": "Vendors",
+        "title": "Vendor Rebate Tracker",
+        "kind": "spreadsheet",
+        "columns": [
+          "Vendor",
+          "Program",
+          "Threshold",
+          "Purchases YTD",
+          "Rebate %",
+          "Accrued rebate"
+        ],
+        "row_labels": [
+          "Meridian Electrical Products",
+          "Tallgrass Bearing & Drive",
+          "Redbud Wire & Cable",
+          "Sentinel Safety Gear",
+          "Heartland Distributors Buying Group"
+        ]
+      },
+      {
+        "share": "Purchasing",
+        "folder": "Contracts",
+        "title": "Distributor Agreement - Meridian Electrical Products",
+        "kind": "contract"
+      },
+      {
+        "share": "Purchasing",
+        "folder": "Planning",
+        "title": "Supplier Lead Time and Allocation Update",
+        "kind": "memo",
+        "points": [
+          "Molded case breakers from Meridian remain on allocation. Lead times are 14 to 18 weeks for 400 amp frames and above.",
+          "Copper building wire is up 11% since the start of the quarter. Wire quotes are now valid for seven days only.",
+          "Tallgrass has moved bearing production to a new plant and expects fill rates to recover to 95% next month.",
+          "Buyers have added eight weeks of safety stock on 220 critical items. Inventory will run about $1.6 million over plan through Q1."
+        ]
+      },
+      {
+        "share": "CustomerService",
+        "folder": "Procedures",
+        "title": "Returns and Restocking Policy",
+        "kind": "policy",
+        "points": [
+          "Stock items in resalable condition may be returned within 30 days with no restocking fee.",
+          "Returns between 31 and 90 days carry a 15% restocking fee. Nothing is accepted after 90 days without manager approval.",
+          "Cut wire, hose assemblies, special orders and opened safety products are not returnable.",
+          "Credits over $2,500 require approval from the Customer Service Supervisor before they are issued in Keystock."
+        ]
+      },
+      {
+        "share": "CustomerService",
+        "folder": "Exports",
+        "title": "Open Orders and Backorders by Account",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Fleet",
+        "folder": "Compliance",
+        "title": "Driver Qualification File Checklist",
+        "kind": "policy",
+        "points": [
+          "Each driver file must contain the application, motor vehicle record, road test certificate and current medical card.",
+          "Motor vehicle records are pulled every 12 months and reviewed by the Fleet Manager.",
+          "Drivers of the three tractor-trailers are enrolled in the random drug and alcohol testing pool.",
+          "Paper files are kept in the locked cabinet in the fleet office. Scanned copies go to the Fleet share."
+        ]
+      },
+      {
+        "share": "Marketing",
+        "folder": "Web",
+        "title": "SupplyLine Relaunch Project Notes",
+        "kind": "memo",
+        "points": [
+          "Punchout connections are live for 23 customers. Each uses a shared secret that was set at onboarding and has never been rotated.",
+          "The old storefront is still online at its original address because four customers have it bookmarked. It runs the 2019 release and no longer receives patches.",
+          "Search conversion rose from 2.1% to 3.4% after the product data cleanup.",
+          "Phase 2 scope: quote-to-order, branch pickup lockers and a mobile app for counter customers."
+        ]
+      },
+      {
+        "share": "Finance",
+        "folder": "Credit",
+        "title": "Credit and Collections Policy",
+        "kind": "policy",
+        "points": [
+          "New accounts receive a credit limit based on trade references and a commercial credit report. Limits over $50,000 require approval from the Credit Manager.",
+          "Accounts more than 45 days past due are placed on hold automatically. Only Credit can release a held order.",
+          "Card numbers are entered only in the payment terminal or the tokenized SupplyLine payment page. Never write them on order pads or type them into Keystock order notes.",
+          "The last PCI scan found 340 order notes containing full card numbers going back to 2018. Customer Service is working through the cleanup."
+        ]
+      },
+      {
+        "share": "Finance",
+        "folder": "Receivables",
+        "title": "Accounts Receivable Aging by Branch",
+        "kind": "spreadsheet",
+        "columns": [
+          "Branch",
+          "Current",
+          "31-60 days",
+          "61-90 days",
+          "Over 90 days",
+          "Total"
+        ],
+        "row_labels": [
+          "Tulsa",
+          "Oklahoma City",
+          "Wichita",
+          "Fort Smith",
+          "Springfield"
+        ]
+      },
+      {
+        "share": "Executive",
+        "folder": "Board",
+        "title": "Acquisition Review - Panhandle Industrial Supply",
+        "kind": "memo",
+        "points": [
+          "The target is a two-branch distributor in Amarillo and Lubbock with $31 million in sales and 54 employees.",
+          "The asking price is 5.8 times trailing EBITDA. Our offer range is 4.9 to 5.3.",
+          "Their ERP is a 1990s system on a single server. Conversion to Keystock is estimated at nine months.",
+          "Strictly confidential. The seller has not told employees."
+        ]
+      },
+      {
+        "share": "HR",
+        "folder": "Compensation",
+        "title": "Sales Commission Plan",
+        "kind": "spreadsheet",
+        "columns": [
+          "Role",
+          "Base salary",
+          "Commission rate",
+          "Margin threshold",
+          "Quarterly bonus"
+        ],
+        "row_labels": [
+          "Outside sales",
+          "Inside sales",
+          "Counter sales",
+          "Branch manager"
+        ]
+      },
+      {
+        "share": "IT",
+        "folder": "Audits",
+        "title": "PCI Self-Assessment and Network Review",
+        "kind": "memo",
+        "points": [
+          "The card terminals at the five branch counters are on the same network as the counter PCs and the warehouse scanners. Segmentation is planned but not funded.",
+          "The Keystock application server runs an operating system that left vendor support two years ago. The ERP vendor has not certified a newer one for our version.",
+          "EDI and punchout partner credentials are kept in a spreadsheet on the IT share.",
+          "The branch managers group has local administrator rights on all counter PCs so they can install label printer drivers.",
+          "Owners and target dates are in the remediation tracker. The goal is to close the high findings before the Q2 scan."
+        ]
+      }
+    ],
+    "email_threads": [
+      {
+        "subject": "Keystock crawling at month end",
+        "from_department": "Sales",
+        "to_department": "Information Technology",
+        "body": "Order entry is taking 30 to 40 seconds a line at the Tulsa counter this afternoon, and customers are standing there watching. It happens every month end when Finance runs statements. Can statements run after 6pm, or is this the old server again?"
+      },
+      {
+        "subject": "Copper price change effective Monday",
+        "from_department": "Pricing & Product Data",
+        "to_department": "Sales",
+        "body": "Building wire and bare copper go up 6% Monday morning. The new cost file loads Sunday night. Any open wire quote older than seven days needs to be requoted. Please do not override to hold old pricing unless your branch manager signs off."
+      },
+      {
+        "subject": "Credit hold - mechanical contractor in Oklahoma City",
+        "from_department": "Finance",
+        "to_department": "Sales",
+        "body": "This account is at $84,200 against a $60,000 limit, with $31,000 past 60 days. I have put it on hold. They say a payment is coming once their general contractor pays them. I will release will-call orders under $1,000 if you ask, but nothing ships on a truck until we see a check."
+      },
+      {
+        "subject": "Short ship on route 6 yesterday",
+        "from_department": "Customer Service",
+        "to_department": "Warehouse & Distribution",
+        "body": "Three customers on the Wichita route called about missing boxes this morning. All three orders show fully picked in Keystock. Can someone check the dock and the truck? One of them is a plant with a shutdown starting tomorrow, and they need the breakers today."
+      },
+      {
+        "subject": "Meridian breaker allocation",
+        "from_department": "Purchasing",
+        "to_department": "Sales",
+        "body": "Meridian has cut our allocation of 400 amp and larger breakers by 30% through next quarter. Please check with me before promising a delivery date on any gear package. I have 26 units unallocated in Tulsa and they will go to committed project orders first."
+      },
+      {
+        "subject": "New EDI trading partner goes live Monday",
+        "from_department": "Information Technology",
+        "to_department": "Customer Service",
+        "body": "A food manufacturer in Springfield goes live on EDI purchase orders Monday. Their orders will drop into the Keystock queue under the EDI user and will not show a buyer name. If one errors out you will get an email from the gateway. Forward it to me and do not re-key the order, or it will duplicate."
+      },
+      {
+        "subject": "Card numbers in order notes again",
+        "from_department": "Finance",
+        "to_department": "Customer Service",
+        "body": "I found four orders from last week with full card numbers typed into the notes field. I know customers read them over the phone and it is faster, but those notes print on the pick ticket and everyone in the warehouse can see them. Please use the terminal or send the customer the SupplyLine payment link."
+      },
+      {
+        "subject": "Springfield branch staffing",
+        "from_department": "Sales",
+        "to_department": "Human Resources",
+        "body": "Springfield is open with 16 people and already needs two more counter sales associates and a second driver. Can we post those this week? The branch manager can interview on Thursdays."
+      }
+    ]
+  }
+}

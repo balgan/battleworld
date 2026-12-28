@@ -1,0 +1,80 @@
+# dev01 Gitea (gitea.log, access.log) and Jenkins (access.log, audit.log.N, jenkins.log).
+#! location=/var/log/gitea/gitea.log agent=dev01
+
+@@ gitea failed sign-in | rule=100681 
+2026/12/27 19:00:00 ...eb/auth/auth.go:197:SignInPost() [I] [658c7d1e-%N%] Failed authentication attempt for admin from 10.10.30.11:0: user does not exist [uid: 0, name: admin]
+
+@@ gitea password guessing | rule=100682 repeat=8
+2026/12/27 19:00:00 ...eb/auth/auth.go:197:SignInPost() [I] [658c7d1e-%N%] Failed authentication attempt for admin from 10.10.30.11:0: user does not exist [uid: 0, name: admin]
+
+@@ gitea error | rule=100683 
+2026/12/27 19:00:00 ...ules/context/repo.go:455:RepoAssignment() [E] [658c7d1e-22] GetRepositoryByName: repository does not exist [id: 0, uid: 3, owner_name: platform, name: infra-secret]
+
+#! location=/var/log/gitea/access.log agent=dev01
+
+@@ gitea access token added | rule=100685 
+10.10.30.11 - tburton [27/Dec/2026:19:00:00 +0000] "POST /user/settings/applications HTTP/1.1" 303 2100 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+
+@@ gitea hook changed | rule=100686 
+10.10.30.11 - tburton [27/Dec/2026:19:00:00 +0000] "POST /platform/deploy-scripts/settings/hooks/git/pre-receive HTTP/1.1" 303 2100 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+
+@@ gitea registration | rule=100687 
+10.10.30.11 - - [27/Dec/2026:19:00:00 +0000] "POST /user/sign_up HTTP/1.1" 303 2100 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+
+@@ gitea credential file opened | rule=100688 
+10.10.30.11 - - [27/Dec/2026:19:00:00 +0000] "GET /platform/portal/raw/branch/main/.env HTTP/1.1" 200 412 "-" "curl/8.5.0"
+
+@@ gitea repository fetched | rule=100689 
+10.10.30.11 - - [27/Dec/2026:19:00:00 +0000] "GET /platform/repo%N%/archive/main.zip HTTP/1.1" 200 884211 "-" "curl/8.5.0"
+
+@@ gitea source harvesting | rule=100690 repeat=8
+10.10.30.11 - - [27/Dec/2026:19:00:00 +0000] "GET /platform/repo%N%/archive/main.zip HTTP/1.1" 200 884211 "-" "curl/8.5.0"
+
+@@ gitea enumeration | rule=100691 
+10.10.30.11 - - [27/Dec/2026:19:00:00 +0000] "GET /api/v1/users/search?q=a&limit=50 HTTP/1.1" 200 2100 "-" "python-requests/2.32.3"
+
+#! location=/var/log/jenkins/access.log agent=dev01
+
+@@ jenkins script console executed | rule=100700 
+10.10.30.11 - admin [27/Dec/2026:19:00:00 +0000] "POST /scriptText HTTP/1.1" 200 54 "-" "curl/8.5.0"
+
+@@ jenkins script console opened | rule=100701 
+10.10.30.11 - admin [27/Dec/2026:19:00:00 +0000] "GET /manage/script HTTP/1.1" 200 2100 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+
+@@ jenkins failed sign-in | rule=100702 
+10.10.30.11 - - [27/Dec/2026:19:00:00 +0000] "GET /loginError HTTP/1.1" 401 2100 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+
+@@ jenkins password guessing | rule=100703 repeat=8
+10.10.30.11 - - [27/Dec/2026:19:00:00 +0000] "GET /loginError HTTP/1.1" 401 2100 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+
+@@ jenkins cli endpoint | rule=100704 
+10.10.30.11 - - [27/Dec/2026:19:00:00 +0000] "POST /cli?remoting=false HTTP/1.1" 200 0 "-" "Java/17.0.9"
+
+@@ jenkins job changed | rule=100705 
+10.10.30.11 - admin [27/Dec/2026:19:00:00 +0000] "POST /job/deploy-portal/config.xml HTTP/1.1" 200 2100 "-" "curl/8.5.0"
+
+@@ jenkins credentials read | rule=100706 
+10.10.30.11 - admin [27/Dec/2026:19:00:00 +0000] "GET /manage/credentials/store/system/domain/_/ HTTP/1.1" 200 2100 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+
+@@ jenkins build started | rule=100707 
+10.10.30.11 - tburton [27/Dec/2026:19:00:00 +0000] "POST /job/deploy-portal/build?delay=0sec HTTP/1.1" 201 2100 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+
+#! location=/var/log/jenkins/audit.log.0 agent=dev01
+
+@@ jenkins audit trail entry | rule=100711 
+Dec 27, 2026 7:00:00,123 PM /job/deploy-portal/build by tburton from 10.10.30.11
+
+@@ jenkins audit trail: script console | rule=100712 
+Dec 27, 2026 7:00:00,123 PM /scriptText by admin from 10.10.30.11
+
+@@ jenkins audit trail: configuration changed | rule=100713 
+Dec 27, 2026 7:00:01,004 PM /job/deploy-portal/configSubmit by admin from 10.10.30.11
+
+#! location=/var/log/jenkins/jenkins.log agent=dev01
+
+@@ jenkins warning | rule=100716 
+2026-12-27 19:00:00.123+0000 [id=42]	WARNING	h.model.UpdateCenter#updateDefaultSite: Upgrading Jenkins is not possible: update site is offline
+
+@@ jenkins security message | rule=100717 
+2026-12-27 19:00:00.123+0000 [id=57]	WARNING	o.j.p.s.s.g.s.SandboxInterceptor#onStaticCall: org.jenkinsci.plugins.scriptsecurity.sandbox.RejectedAccessException: Scripts not permitted to use staticMethod java.lang.Runtime getRuntime
+

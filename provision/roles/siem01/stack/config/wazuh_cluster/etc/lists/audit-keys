@@ -1,0 +1,16 @@
+audit-wazuh-w:write
+audit-wazuh-r:read
+audit-wazuh-a:attribute
+audit-wazuh-x:execute
+audit-wazuh-c:command
+exec:command
+identity:write
+privilege:write
+persistence:write
+ssh_keys:write
+home_write:write
+sshd:write
+webroot_write:write
+audit_tamper:write
+agent_tamper:write
+cred_read:read

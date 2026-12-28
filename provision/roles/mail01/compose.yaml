@@ -1,0 +1,101 @@
+# mail01: mail server (Postfix + Dovecot) and webmail (Roundcube).
+#
+# Every ${VARIABLE} comes from the .env file next to this file, written by mail_write_env in lib/stack.sh.
+# This file publishes no ports: compose.ports.yaml adds the ones used on the host, tests/compose.test.yaml the
+# ones used by the local test.
+services:
+  mailserver:
+    image: ${MAIL_IMAGE}
+    container_name: ${MAIL_CONTAINER}
+    hostname: mail.${MAIL_DOMAIN}
+    restart: unless-stopped
+    stop_grace_period: 1m
+    logging: &logging
+      driver: json-file
+      options:
+        max-size: 20m
+        max-file: "3"
+    environment:
+      LOG_LEVEL: info
+      POSTMASTER_ADDRESS: postmaster@${MAIL_DOMAIN}
+      # Postfix and Dovecot only. No content filtering, no reputation checks, no banning of repeat offenders.
+      ENABLE_CLAMAV: "0"
+      ENABLE_AMAVIS: "0"
+      ENABLE_SPAMASSASSIN: "0"
+      ENABLE_RSPAMD: "0"
+      ENABLE_FAIL2BAN: "0"
+      ENABLE_POSTGREY: "0"
+      ENABLE_DNSBL: "0"
+      ENABLE_OPENDKIM: "0"
+      ENABLE_OPENDMARC: "0"
+      ENABLE_POLICYD_SPF: "0"
+      ENABLE_SRS: "0"
+      ENABLE_QUOTAS: "0"
+      ENABLE_POP3: "0"
+      ENABLE_MANAGESIEVE: "0"
+      ENABLE_UPDATE_CHECK: "0"
+      # Port 25 keeps postscreen in front but it only logs.
+      POSTSCREEN_ACTION: ignore
+      # Any authenticated user may put any address in From.
+      SPOOF_PROTECTION: "0"
+      # Trusted networks are set in dms/postfix-main.cf, not derived from the container's interfaces.
+      PERMIT_DOCKER: none
+      # Self-signed certificate created by mail_make_cert.
+      SSL_TYPE: manual
+      SSL_CERT_PATH: /tmp/docker-mailserver/ssl/mail.crt
+      SSL_KEY_PATH: /tmp/docker-mailserver/ssl/mail.key
+      TLS_LEVEL: intermediate
+      POSTFIX_MESSAGE_SIZE_LIMIT: "26214400"
+    volumes:
+      - ${MAIL_DATA}:/var/mail
+      - ${MAIL_STATE}:/var/mail-state
+      - ${MAIL_LOGS}:/var/log/mail
+      - ${MAIL_ETC}/dms:/tmp/docker-mailserver
+    networks:
+      mail:
+        ipv4_address: ${MAIL_SERVER_IP}
+    healthcheck:
+      test: ["CMD-SHELL", "ss -lnt | grep -q ':25 ' && ss -lnt | grep -q ':143 '"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 180s
+
+  webmail:
+    image: ${WEBMAIL_IMAGE}
+    container_name: ${WEBMAIL_CONTAINER}
+    hostname: webmail
+    restart: unless-stopped
+    logging: *logging
+    depends_on:
+      - mailserver
+    environment:
+      ROUNDCUBEMAIL_DB_TYPE: sqlite
+      ROUNDCUBEMAIL_DEFAULT_HOST: mailserver
+      ROUNDCUBEMAIL_DEFAULT_PORT: "143"
+      ROUNDCUBEMAIL_SMTP_SERVER: mailserver
+      ROUNDCUBEMAIL_SMTP_PORT: "587"
+      ROUNDCUBEMAIL_USERNAME_DOMAIN: ${MAIL_DOMAIN}
+      ROUNDCUBEMAIL_PLUGINS: archive,zipdownload
+      ROUNDCUBEMAIL_DES_KEY: ${WEBMAIL_DES_KEY}
+      ROUNDCUBEMAIL_UPLOAD_MAX_FILESIZE: 25M
+      # Read by apache/webmail.conf: the one address whose X-Forwarded-For is believed in the request log.
+      RC_PROXY_IP: ${MAIL_PROXY_IP}
+    volumes:
+      - ${WEBMAIL_DB}:/var/roundcube/db
+      - ${WEBMAIL_LOGS}:/var/log/roundcube
+      - ${MAIL_ETC}/roundcube:/var/roundcube/config:ro
+      - ${MAIL_ETC}/apache/webmail.conf:/etc/apache2/conf-enabled/zz-webmail.conf:ro
+    networks:
+      mail:
+        ipv4_address: ${WEBMAIL_IP}
+
+networks:
+  mail:
+    name: ${MAIL_NETWORK}
+    driver: bridge
+    driver_opts:
+      com.docker.network.driver.mtu: ${MAIL_MTU}
+    ipam:
+      config:
+        - subnet: ${MAIL_SUBNET}

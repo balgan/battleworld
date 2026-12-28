@@ -1,0 +1,22 @@
+  <localfile>
+    <log_format>audit</log_format>
+    <location>/var/log/audit/audit.log</location>
+  </localfile>
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/shell-commands.log</location>
+  </localfile>
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/auth.log</location>
+  </localfile>
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/syslog</location>
+  </localfile>
+  <localfile>
+    <log_format>full_command</log_format>
+    <command>ss -lntup | sed 1d | sort</command>
+    <alias>listening-sockets</alias>
+    <frequency>300</frequency>
+  </localfile>

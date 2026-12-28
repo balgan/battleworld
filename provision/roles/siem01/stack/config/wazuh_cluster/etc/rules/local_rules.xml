@@ -1,0 +1,4447 @@
+<!--
+  Battleworld detection rules (IDs 100100 - 100999).
+
+  Range        Source
+  100100-139   edge01 nginx access log (JSON)
+  100140-199   edge01 ModSecurity v3 audit log (JSON, OWASP CRS)
+  100200-239   web01 customer portal request log (JSON)
+  100240-269   app01 internal API request log (JSON)
+  100270-299   web01 Apache access log and PHP error log (also Gitea, Jenkins and Roundcube access logs)
+  100300-329   Linux shell command log (syslog tag "shell")
+  100330-359   Linux auditd
+  100400-599   Windows event channels (Security, System, Sysmon, PowerShell, Defender, RDP, WinRM, WMI)
+  100600-649   sensor01 Suricata eve.json and Zeek logs
+  100650-679   k8s01 Kubernetes audit log and Falco
+  100680-719   dev01 Gitea and Jenkins
+  100720-739   app01 PostgreSQL
+  100740-759   mail01 Postfix, Dovecot, Roundcube (mail.log, userlogins.log, webmail access log)
+  100760-779   file integrity monitoring
+  100780-799   iis01 and ca01 IIS access log (W3C)
+  100800-829   iis01 intranet application log
+  100900-999   free for local additions
+
+  How the rules are built (read this before adding one):
+  * Every source starts with a level 0 "base" rule. Level 0 rules are evaluated before all others, which keeps
+    the generic syslog rule 1002 ("Unknown problem somewhere in the system") away from our lines. A base rule
+    never alerts; its children do.
+  * Children of one parent are tried from the highest level down, the first match wins. A detection therefore
+    needs a higher level than the catch-all of its source.
+  * Only alerts of level 3 and above are written to alerts.json / wazuh-alerts-*. Level 2 catch-all rules exist
+    to label events in wazuh-archives-* (every event is archived, see logall_json in ossec.conf).
+  * Patterns use PCRE2 (type="pcre2"). "<" and "&" are written \x3c and \x26 so the file stays plain XML.
+  * Every rule has a sample under tests/samples/ and tests/run-tests.sh proves that it fires.
+-->
+
+<!-- ============================================================================================== -->
+<!-- edge01: nginx access log                                                                        -->
+<!-- ============================================================================================== -->
+<group name="battleworld,bw_edge,web,">
+
+  <rule id="100100" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="log_type">^edge_access$</field>
+    <description>Edge: access log event.</description>
+  </rule>
+
+  <rule id="100101" level="2">
+    <if_sid>100100</if_sid>
+    <description>Edge: $(method) $(host)$(uri) answered $(status).</description>
+    <group>bw_request,</group>
+  </rule>
+
+  <rule id="100102" level="4">
+    <if_sid>100100</if_sid>
+    <status type="pcre2">^4\d\d$</status>
+    <description>Edge: client error $(status) for $(method) $(host)$(uri) from $(client_ip).</description>
+    <group>bw_request,web_error,</group>
+  </rule>
+
+  <rule id="100103" level="3">
+    <if_sid>100102</if_sid>
+    <status>^404$</status>
+    <description>Edge: not found, $(host)$(uri) requested by $(client_ip).</description>
+    <group>bw_request,web_error,</group>
+  </rule>
+
+  <rule id="100104" level="6">
+    <if_sid>100102</if_sid>
+    <status>^403$</status>
+    <description>Edge: request refused (403) for $(host)$(uri) from $(client_ip).</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>bw_request,web_error,access_denied,</group>
+  </rule>
+
+  <rule id="100105" level="5">
+    <if_sid>100100</if_sid>
+    <status type="pcre2">^5\d\d$</status>
+    <description>Edge: server error $(status) for $(method) $(host)$(uri).</description>
+    <group>bw_request,web_error,</group>
+  </rule>
+
+  <rule id="100106" level="10" frequency="20" timeframe="60">
+    <if_matched_sid>100103</if_matched_sid>
+    <same_field>client_ip</same_field>
+    <description>Edge: content discovery, many missing paths requested by $(client_ip).</description>
+    <mitre>
+      <id>T1595.003</id>
+    </mitre>
+    <group>recon,web_scan,attack,</group>
+  </rule>
+
+  <rule id="100107" level="10" frequency="10" timeframe="60">
+    <if_matched_sid>100104</if_matched_sid>
+    <same_field>client_ip</same_field>
+    <description>Edge: $(client_ip) keeps sending requests that are refused (403).</description>
+    <mitre>
+      <id>T1595.002</id>
+      <id>T1190</id>
+    </mitre>
+    <group>web_scan,attack,</group>
+  </rule>
+
+  <rule id="100110" level="8">
+    <if_sid>100100</if_sid>
+    <field name="user_agent" type="pcre2">(?i)sqlmap|nikto|nuclei|gobuster|dirbuster|dirsearch|ffuf|feroxbuster|wfuzz|wpscan|masscan|nmap|zgrab|acunetix|nessus|openvas|burp|hydra|metasploit|whatweb|commix|arachni|zaproxy|OWASP ZAP|havij|jaeles|katana|httpx</field>
+    <description>Edge: offensive tool user agent "$(user_agent)" from $(client_ip).</description>
+    <mitre>
+      <id>T1595.002</id>
+    </mitre>
+    <group>recon,web_scan,attack,</group>
+  </rule>
+
+  <rule id="100111" level="3">
+    <if_sid>100100</if_sid>
+    <field name="user_agent" type="pcre2">(?i)^(curl|wget|python-requests|python-urllib|python-httpx|aiohttp|go-http-client|okhttp|java|libwww-perl|node-fetch|axios|undici|ruby|php|powershell)\b</field>
+    <description>Edge: scripted client "$(user_agent)" from $(client_ip) requested $(host)$(uri).</description>
+    <mitre>
+      <id>T1595</id>
+    </mitre>
+    <group>bw_request,scripted_client,</group>
+  </rule>
+
+  <rule id="100112" level="9">
+    <if_sid>100100</if_sid>
+    <field name="uri" type="pcre2">(?i)\.\./|\.\.%2f|%2e%2e|%252e|\.\.\\|/etc/(passwd|shadow|hosts)|/proc/self|php://|file://|expect://|/windows/win\.ini|boot\.ini</field>
+    <description>Edge: path traversal or file inclusion attempt from $(client_ip): $(uri)</description>
+    <mitre>
+      <id>T1190</id>
+      <id>T1083</id>
+    </mitre>
+    <group>web_attack,lfi,attack,</group>
+  </rule>
+
+  <rule id="100113" level="9">
+    <if_sid>100100</if_sid>
+    <field name="uri" type="pcre2">(?i)union([\s+]|%20|/\*.*?\*/)+(all([\s+]|%20)+)?select|select([\s+]|%20)+.*([\s+]|%20)+from([\s+]|%20)|(%27|')([\s+]|%20)*(or|and)([\s+]|%20)+|(sleep|benchmark|pg_sleep|waitfor([\s+]|%20)+delay)([\s+]|%20)*(\(|%28)|information_schema|pg_catalog|xp_cmdshell|(%27|')([\s+]|%20)*(--|%23|;)|order([\s+]|%20)+by([\s+]|%20)+\d+</field>
+    <description>Edge: SQL injection attempt from $(client_ip): $(uri)</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>web_attack,sqli,attack,</group>
+  </rule>
+
+  <rule id="100114" level="8">
+    <if_sid>100100</if_sid>
+    <field name="uri" type="pcre2">(?i)(\x3c|%3c)\s*(script|svg|img|iframe|body)|on(error|load|mouseover|focus)\s*(=|%3d)|javascript(:|%3a)|document\.cookie|alert(\(|%28)</field>
+    <description>Edge: cross-site scripting attempt from $(client_ip): $(uri)</description>
+    <mitre>
+      <id>T1189</id>
+      <id>T1059.007</id>
+    </mitre>
+    <group>web_attack,xss,attack,</group>
+  </rule>
+
+  <rule id="100115" level="10">
+    <if_sid>100100</if_sid>
+    <field name="uri" type="pcre2">(?i)[?\x26](cmd|exec|command|execute|shell|system|passthru|run)=|(;|%3b|\||%7c|`|%60|\$\(|%24%28|\x26\x26|%26%26)\s*(%20)*(id|whoami|uname|cat|ls|wget|curl|nc|ncat|bash|sh|ping|python\d?|perl|powershell|cmd)\b|/bin/(ba)?sh|/dev/tcp/</field>
+    <description>Edge: command injection attempt from $(client_ip): $(uri)</description>
+    <mitre>
+      <id>T1190</id>
+      <id>T1059</id>
+    </mitre>
+    <group>web_attack,command_injection,attack,</group>
+  </rule>
+
+  <rule id="100116" level="12">
+    <if_sid>100100</if_sid>
+    <field name="uri" type="pcre2">(?i)169\.254\.169\.254|metadata\.google\.internal|computeMetadata|metadata%2ecomputeMetadata|0xa9fea9fe|2852039166</field>
+    <description>Edge: request aims at the cloud metadata service (SSRF) from $(client_ip): $(uri)</description>
+    <mitre>
+      <id>T1190</id>
+      <id>T1552.005</id>
+    </mitre>
+    <group>web_attack,ssrf,cloud_metadata,attack,</group>
+  </rule>
+
+  <rule id="100117" level="7">
+    <if_sid>100100</if_sid>
+    <field name="uri" type="pcre2">(?i)/\.git(/|$)|/\.env|/\.svn/|/\.hg/|/\.ht(access|passwd)|/\.aws/|/\.ssh/|id_rsa|wp-config|phpinfo|/server-status|/\.DS_Store|composer\.(json|lock)|web\.config|\.(bak|old|orig|swp|sql|tar\.gz|tgz|zip)(\?|$)|/backup|/dump|/actuator|/debug|/console(/|\?|$)</field>
+    <description>Edge: probe for sensitive files or debug endpoints from $(client_ip): $(uri)</description>
+    <mitre>
+      <id>T1595.003</id>
+      <id>T1552.001</id>
+    </mitre>
+    <group>recon,web_scan,attack,</group>
+  </rule>
+
+  <rule id="100118" level="12">
+    <if_sid>100100</if_sid>
+    <field name="uri" type="pcre2">(?i)/uploads?/[^?]*\.(php\d?|phtml|phar|pht|aspx?|ashx|asmx|jsp|cgi|pl|py|sh)(\?|/|$)</field>
+    <description>Edge: script requested from an upload directory (web shell access) by $(client_ip): $(uri)</description>
+    <mitre>
+      <id>T1505.003</id>
+    </mitre>
+    <group>web_attack,web_shell,attack,</group>
+  </rule>
+
+  <rule id="100119" level="13">
+    <if_sid>100118</if_sid>
+    <status type="pcre2">^2\d\d$</status>
+    <description>Edge: uploaded script answered $(status) to $(client_ip), web shell is live: $(uri)</description>
+    <mitre>
+      <id>T1505.003</id>
+      <id>T1059</id>
+    </mitre>
+    <group>web_attack,web_shell,attack,</group>
+  </rule>
+
+  <rule id="100120" level="3">
+    <if_sid>100100</if_sid>
+    <field name="method">^POST$</field>
+    <field name="uri" type="pcre2">(?i)^/(login|user/login|api/v1/auth/login|j_spring_security_check|\?_task=login)</field>
+    <description>Edge: login attempt on $(host) from $(client_ip).</description>
+    <group>bw_request,authentication,</group>
+  </rule>
+
+  <rule id="100121" level="10" frequency="12" timeframe="60">
+    <if_matched_sid>100120</if_matched_sid>
+    <same_field>client_ip</same_field>
+    <description>Edge: login endpoint hammered by $(client_ip) (password guessing).</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failures,brute_force,attack,</group>
+  </rule>
+
+  <rule id="100122" level="6">
+    <if_sid>100100</if_sid>
+    <field name="method" type="pcre2">^(TRACE|TRACK|CONNECT|PROPFIND|PROPPATCH|MKCOL|MOVE|COPY|DEBUG|SEARCH)$</field>
+    <description>Edge: unusual HTTP method $(method) from $(client_ip) for $(host)$(uri).</description>
+    <mitre>
+      <id>T1595.002</id>
+    </mitre>
+    <group>recon,web_scan,</group>
+  </rule>
+
+  <rule id="100123" level="9">
+    <if_sid>100100</if_sid>
+    <regex type="pcre2">(?i)\$\{jndi:|\$%7bjndi|%24%7bjndi|\{\{\s*[\d'"a-z_.]+\s*[*+|]|%7b%7b|\$\{\d+\*\d+\}|\x3c%=|\$\{T\(|__import__|__class__|__globals__</regex>
+    <description>Edge: template or expression injection probe from $(client_ip): $(uri)</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>web_attack,injection,attack,</group>
+  </rule>
+
+  <rule id="100124" level="4">
+    <if_sid>100100</if_sid>
+    <field name="host" type="pcre2">^\d{1,3}(\.\d{1,3}){3}$</field>
+    <description>Edge: request addressed to the bare IP $(host) from $(client_ip) (internet scanner).</description>
+    <mitre>
+      <id>T1595.001</id>
+    </mitre>
+    <group>recon,web_scan,</group>
+  </rule>
+
+  <rule id="100125" level="5">
+    <if_sid>100100</if_sid>
+    <status type="pcre2">^2\d\d$</status>
+    <field name="bytes_sent" type="pcre2">^\d{8,}</field>
+    <description>Edge: very large response ($(bytes_sent) bytes) to $(client_ip) for $(host)$(uri).</description>
+    <mitre>
+      <id>T1030</id>
+    </mitre>
+    <group>bw_request,exfiltration,</group>
+  </rule>
+
+  <rule id="100126" level="6">
+    <if_sid>100100</if_sid>
+    <status type="pcre2">^2\d\d$</status>
+    <field name="uri" type="pcre2">(?i)^/admin(/|\?|$)</field>
+    <description>Edge: administration area of $(host) opened by $(client_ip): $(uri)</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>bw_request,admin_access,</group>
+  </rule>
+
+</group>
+
+<!-- ============================================================================================== -->
+<!-- edge01: ModSecurity v3 audit log (OWASP CRS)                                                     -->
+<!-- The matched CRS rules sit in an array of objects (transaction.messages[]), which rule fields     -->
+<!-- cannot address, so the families are matched on the raw line.                                     -->
+<!-- ============================================================================================== -->
+<group name="battleworld,bw_waf,web,">
+
+  <rule id="100140" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="transaction.producer.modsecurity">ModSecurity</field>
+    <description>WAF: audit log event.</description>
+  </rule>
+
+  <rule id="100141" level="3">
+    <if_sid>100140</if_sid>
+    <description>WAF: transaction logged, $(transaction.request.method) $(transaction.request.uri) from $(transaction.client_ip) answered $(transaction.response.http_code).</description>
+    <options>no_full_log</options>
+    <group>waf_logged,</group>
+  </rule>
+
+  <rule id="100142" level="6">
+    <if_sid>100140</if_sid>
+    <regex type="pcre2">"ruleId":"913\d{3}"</regex>
+    <description>WAF: scanner or scripted client detected (CRS 913) from $(transaction.client_ip): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1595.002</id>
+    </mitre>
+    <group>waf_detected,waf_attack,crs_913,recon,</group>
+  </rule>
+
+  <rule id="100143" level="4">
+    <if_sid>100140</if_sid>
+    <regex type="pcre2">"ruleId":"920\d{3}"</regex>
+    <description>WAF: protocol violation (CRS 920) from $(transaction.client_ip): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1595.002</id>
+    </mitre>
+    <group>waf_detected,crs_920,</group>
+  </rule>
+
+  <rule id="100144" level="7">
+    <if_sid>100140</if_sid>
+    <regex type="pcre2">"ruleId":"921\d{3}"</regex>
+    <description>WAF: protocol attack, smuggling or header injection (CRS 921) from $(transaction.client_ip): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>waf_detected,waf_attack,crs_921,attack,</group>
+  </rule>
+
+  <rule id="100145" level="9">
+    <if_sid>100140</if_sid>
+    <regex type="pcre2">"ruleId":"930\d{3}"</regex>
+    <description>WAF: local file inclusion or path traversal (CRS 930) from $(transaction.client_ip): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1190</id>
+      <id>T1083</id>
+    </mitre>
+    <group>waf_detected,waf_attack,crs_930,lfi,attack,</group>
+  </rule>
+
+  <rule id="100146" level="9">
+    <if_sid>100140</if_sid>
+    <regex type="pcre2">"ruleId":"931\d{3}"</regex>
+    <description>WAF: remote file inclusion (CRS 931) from $(transaction.client_ip): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>waf_detected,waf_attack,crs_931,rfi,attack,</group>
+  </rule>
+
+  <rule id="100147" level="10">
+    <if_sid>100140</if_sid>
+    <regex type="pcre2">"ruleId":"932\d{3}"</regex>
+    <description>WAF: remote command execution (CRS 932) from $(transaction.client_ip): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1190</id>
+      <id>T1059</id>
+    </mitre>
+    <group>waf_detected,waf_attack,crs_932,command_injection,attack,</group>
+  </rule>
+
+  <rule id="100148" level="10">
+    <if_sid>100140</if_sid>
+    <regex type="pcre2">"ruleId":"933\d{3}"</regex>
+    <description>WAF: PHP injection (CRS 933) from $(transaction.client_ip): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1190</id>
+      <id>T1505.003</id>
+    </mitre>
+    <group>waf_detected,waf_attack,crs_933,php_injection,attack,</group>
+  </rule>
+
+  <rule id="100149" level="9">
+    <if_sid>100140</if_sid>
+    <regex type="pcre2">"ruleId":"934\d{3}"</regex>
+    <description>WAF: generic application attack, Node.js, SSRF or deserialisation (CRS 934) from $(transaction.client_ip): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>waf_detected,waf_attack,crs_934,attack,</group>
+  </rule>
+
+  <rule id="100150" level="8">
+    <if_sid>100140</if_sid>
+    <regex type="pcre2">"ruleId":"941\d{3}"</regex>
+    <description>WAF: cross-site scripting (CRS 941) from $(transaction.client_ip): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1189</id>
+      <id>T1059.007</id>
+    </mitre>
+    <group>waf_detected,waf_attack,crs_941,xss,attack,</group>
+  </rule>
+
+  <rule id="100151" level="9">
+    <if_sid>100140</if_sid>
+    <regex type="pcre2">"ruleId":"942\d{3}"</regex>
+    <description>WAF: SQL injection (CRS 942) from $(transaction.client_ip): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>waf_detected,waf_attack,crs_942,sqli,attack,</group>
+  </rule>
+
+  <rule id="100152" level="7">
+    <if_sid>100140</if_sid>
+    <regex type="pcre2">"ruleId":"943\d{3}"</regex>
+    <description>WAF: session fixation (CRS 943) from $(transaction.client_ip): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1563</id>
+    </mitre>
+    <group>waf_detected,waf_attack,crs_943,attack,</group>
+  </rule>
+
+  <rule id="100153" level="10">
+    <if_sid>100140</if_sid>
+    <regex type="pcre2">"ruleId":"944\d{3}"</regex>
+    <description>WAF: Java attack, deserialisation or Log4Shell (CRS 944) from $(transaction.client_ip): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>waf_detected,waf_attack,crs_944,attack,</group>
+  </rule>
+
+  <rule id="100154" level="5">
+    <if_sid>100140</if_sid>
+    <regex type="pcre2">"ruleId":"(949|959|980)\d{3}"</regex>
+    <description>WAF: anomaly score threshold reached (CRS 949/980) for $(transaction.client_ip): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>waf_detected,waf_attack,crs_949,attack,</group>
+  </rule>
+
+  <rule id="100155" level="8">
+    <if_sid>100140</if_sid>
+    <regex type="pcre2">"ruleId":"95[0-4]\d{3}"</regex>
+    <description>WAF: response leaks errors or source code (CRS 950-954) to $(transaction.client_ip): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>waf_detected,waf_attack,crs_950,data_leak,attack,</group>
+  </rule>
+
+  <!-- A request body or URI that names the metadata service wins over the family rules. -->
+  <rule id="100156" level="13">
+    <if_sid>100140</if_sid>
+    <regex type="pcre2">(?i)"(uri|body)":"[^"]*(169\.254\.169\.254|metadata\.google\.internal|computeMetadata)</regex>
+    <description>WAF: request from $(transaction.client_ip) aims at the cloud metadata service (SSRF): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1190</id>
+      <id>T1552.005</id>
+    </mitre>
+    <group>waf_detected,waf_attack,ssrf,cloud_metadata,attack,</group>
+  </rule>
+
+  <!-- Blocked: the engine was enforcing and answered 403. One rule per family keeps the family in the alert. -->
+  <rule id="100160" level="7">
+    <if_sid>100142</if_sid>
+    <field name="transaction.producer.secrules_engine">^Enabled$</field>
+    <field name="transaction.response.http_code">^403$</field>
+    <description>WAF blocked: scanner or scripted client (CRS 913) from $(transaction.client_ip): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1595.002</id>
+    </mitre>
+    <group>waf_blocked,waf_attack,crs_913,recon,</group>
+  </rule>
+
+  <rule id="100161" level="6">
+    <if_sid>100143</if_sid>
+    <field name="transaction.producer.secrules_engine">^Enabled$</field>
+    <field name="transaction.response.http_code">^403$</field>
+    <description>WAF blocked: protocol violation (CRS 920) from $(transaction.client_ip): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1595.002</id>
+    </mitre>
+    <group>waf_blocked,crs_920,</group>
+  </rule>
+
+  <rule id="100162" level="9">
+    <if_sid>100144</if_sid>
+    <field name="transaction.producer.secrules_engine">^Enabled$</field>
+    <field name="transaction.response.http_code">^403$</field>
+    <description>WAF blocked: protocol attack (CRS 921) from $(transaction.client_ip): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>waf_blocked,waf_attack,crs_921,attack,</group>
+  </rule>
+
+  <rule id="100163" level="11">
+    <if_sid>100145</if_sid>
+    <field name="transaction.producer.secrules_engine">^Enabled$</field>
+    <field name="transaction.response.http_code">^403$</field>
+    <description>WAF blocked: local file inclusion or path traversal (CRS 930) from $(transaction.client_ip): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1190</id>
+      <id>T1083</id>
+    </mitre>
+    <group>waf_blocked,waf_attack,crs_930,lfi,attack,</group>
+  </rule>
+
+  <rule id="100164" level="11">
+    <if_sid>100146</if_sid>
+    <field name="transaction.producer.secrules_engine">^Enabled$</field>
+    <field name="transaction.response.http_code">^403$</field>
+    <description>WAF blocked: remote file inclusion (CRS 931) from $(transaction.client_ip): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>waf_blocked,waf_attack,crs_931,rfi,attack,</group>
+  </rule>
+
+  <rule id="100165" level="12">
+    <if_sid>100147</if_sid>
+    <field name="transaction.producer.secrules_engine">^Enabled$</field>
+    <field name="transaction.response.http_code">^403$</field>
+    <description>WAF blocked: remote command execution (CRS 932) from $(transaction.client_ip): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1190</id>
+      <id>T1059</id>
+    </mitre>
+    <group>waf_blocked,waf_attack,crs_932,command_injection,attack,</group>
+  </rule>
+
+  <rule id="100166" level="12">
+    <if_sid>100148</if_sid>
+    <field name="transaction.producer.secrules_engine">^Enabled$</field>
+    <field name="transaction.response.http_code">^403$</field>
+    <description>WAF blocked: PHP injection (CRS 933) from $(transaction.client_ip): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1190</id>
+      <id>T1505.003</id>
+    </mitre>
+    <group>waf_blocked,waf_attack,crs_933,php_injection,attack,</group>
+  </rule>
+
+  <rule id="100167" level="11">
+    <if_sid>100149</if_sid>
+    <field name="transaction.producer.secrules_engine">^Enabled$</field>
+    <field name="transaction.response.http_code">^403$</field>
+    <description>WAF blocked: generic application attack (CRS 934) from $(transaction.client_ip): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>waf_blocked,waf_attack,crs_934,attack,</group>
+  </rule>
+
+  <rule id="100168" level="10">
+    <if_sid>100150</if_sid>
+    <field name="transaction.producer.secrules_engine">^Enabled$</field>
+    <field name="transaction.response.http_code">^403$</field>
+    <description>WAF blocked: cross-site scripting (CRS 941) from $(transaction.client_ip): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1189</id>
+      <id>T1059.007</id>
+    </mitre>
+    <group>waf_blocked,waf_attack,crs_941,xss,attack,</group>
+  </rule>
+
+  <rule id="100169" level="11">
+    <if_sid>100151</if_sid>
+    <field name="transaction.producer.secrules_engine">^Enabled$</field>
+    <field name="transaction.response.http_code">^403$</field>
+    <description>WAF blocked: SQL injection (CRS 942) from $(transaction.client_ip): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>waf_blocked,waf_attack,crs_942,sqli,attack,</group>
+  </rule>
+
+  <rule id="100170" level="9">
+    <if_sid>100152</if_sid>
+    <field name="transaction.producer.secrules_engine">^Enabled$</field>
+    <field name="transaction.response.http_code">^403$</field>
+    <description>WAF blocked: session fixation (CRS 943) from $(transaction.client_ip): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1563</id>
+    </mitre>
+    <group>waf_blocked,waf_attack,crs_943,attack,</group>
+  </rule>
+
+  <rule id="100171" level="12">
+    <if_sid>100153</if_sid>
+    <field name="transaction.producer.secrules_engine">^Enabled$</field>
+    <field name="transaction.response.http_code">^403$</field>
+    <description>WAF blocked: Java attack (CRS 944) from $(transaction.client_ip): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>waf_blocked,waf_attack,crs_944,attack,</group>
+  </rule>
+
+  <rule id="100172" level="7">
+    <if_sid>100154</if_sid>
+    <field name="transaction.producer.secrules_engine">^Enabled$</field>
+    <field name="transaction.response.http_code">^403$</field>
+    <description>WAF blocked: anomaly score threshold reached (CRS 949) for $(transaction.client_ip): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>waf_blocked,waf_attack,crs_949,attack,</group>
+  </rule>
+
+  <rule id="100173" level="14">
+    <if_sid>100156</if_sid>
+    <field name="transaction.producer.secrules_engine">^Enabled$</field>
+    <field name="transaction.response.http_code">^403$</field>
+    <description>WAF blocked: request from $(transaction.client_ip) aimed at the cloud metadata service (SSRF): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1190</id>
+      <id>T1552.005</id>
+    </mitre>
+    <group>waf_blocked,waf_attack,ssrf,cloud_metadata,attack,</group>
+  </rule>
+
+  <!-- Correlation -->
+  <rule id="100180" level="12" frequency="10" timeframe="120">
+    <if_matched_group>waf_attack</if_matched_group>
+    <same_field>transaction.client_ip</same_field>
+    <description>WAF: sustained attack, $(transaction.client_ip) triggered attack rules ten times within two minutes.</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1595.002</id>
+      <id>T1190</id>
+    </mitre>
+    <group>waf_campaign,attack,</group>
+  </rule>
+
+  <rule id="100181" level="13">
+    <if_sid>100145, 100146, 100147, 100148, 100149, 100151, 100153, 100156</if_sid>
+    <field name="transaction.producer.secrules_engine">^DetectionOnly$</field>
+    <field name="transaction.response.http_code" type="pcre2">^[23]\d\d$</field>
+    <description>WAF in detection-only mode: attack from $(transaction.client_ip) reached the application and was answered $(transaction.response.http_code): $(transaction.request.uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>waf_detected,waf_attack,waf_passed,attack,</group>
+  </rule>
+
+</group>
+
+<!-- ============================================================================================== -->
+<!-- web01: customer portal request log (storage/logs/app.log)                                       -->
+<!-- "user" is decoded into dstuser (the string "null" when nobody is signed in), "status" into       -->
+<!-- status. A failed sign-in answers 200 on POST /login, a successful one redirects (302).           -->
+<!-- ============================================================================================== -->
+<group name="battleworld,bw_portal,web,">
+
+  <rule id="100200" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="app">^portal$</field>
+    <description>Portal: request log event.</description>
+  </rule>
+
+  <rule id="100201" level="2">
+    <if_sid>100200</if_sid>
+    <description>Portal: $(method) $(path) by $(dstuser) from $(ip) answered $(status).</description>
+    <group>bw_request,</group>
+  </rule>
+
+  <rule id="100202" level="5">
+    <if_sid>100200</if_sid>
+    <field name="route">^auth_login$</field>
+    <field name="method">^POST$</field>
+    <status>^200$</status>
+    <description>Portal: failed sign-in from $(ip).</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failed,</group>
+  </rule>
+
+  <rule id="100203" level="10" frequency="8" timeframe="120">
+    <if_matched_sid>100202</if_matched_sid>
+    <same_field>ip</same_field>
+    <description>Portal: password guessing, repeated failed sign-ins from $(ip).</description>
+    <mitre>
+      <id>T1110.001</id>
+      <id>T1110.003</id>
+    </mitre>
+    <group>authentication_failures,brute_force,attack,</group>
+  </rule>
+
+  <rule id="100204" level="3">
+    <if_sid>100200</if_sid>
+    <field name="route">^auth_login$</field>
+    <field name="method">^POST$</field>
+    <status type="pcre2">^30\d$</status>
+    <description>Portal: $(dstuser) signed in from $(ip) (role $(role)).</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>authentication_success,</group>
+  </rule>
+
+  <rule id="100205" level="12" timeframe="600">
+    <if_sid>100204</if_sid>
+    <if_matched_sid>100203</if_matched_sid>
+    <same_field>ip</same_field>
+    <description>Portal: sign-in as $(dstuser) succeeded from $(ip) after a run of failures (password guessed).</description>
+    <mitre>
+      <id>T1110</id>
+      <id>T1078</id>
+    </mitre>
+    <group>authentication_success,brute_force,attack,</group>
+  </rule>
+
+  <rule id="100206" level="8">
+    <if_sid>100204</if_sid>
+    <field name="role" type="pcre2">^(admin|staff)$</field>
+    <description>Portal: privileged sign-in, $(dstuser) (role $(role)) from $(ip).</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>authentication_success,admin_access,</group>
+  </rule>
+
+  <rule id="100207" level="5">
+    <if_sid>100200</if_sid>
+    <field name="route">^api$</field>
+    <field name="path" type="pcre2">/auth/(login|token)</field>
+    <status type="pcre2">^40[13]$</status>
+    <description>Portal API: failed sign-in from $(ip).</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failed,</group>
+  </rule>
+
+  <rule id="100208" level="10" frequency="8" timeframe="120">
+    <if_matched_sid>100207</if_matched_sid>
+    <same_field>ip</same_field>
+    <description>Portal API: password guessing, repeated failed sign-ins from $(ip).</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>authentication_failures,brute_force,attack,</group>
+  </rule>
+
+  <rule id="100210" level="10">
+    <if_sid>100200</if_sid>
+    <field name="route">^admin_customers_export$</field>
+    <status type="pcre2">^2\d\d$</status>
+    <description>Portal: customer list exported by $(dstuser) from $(ip).</description>
+    <mitre>
+      <id>T1213</id>
+      <id>T1567</id>
+    </mitre>
+    <group>data_export,collection,attack,</group>
+  </rule>
+
+  <rule id="100211" level="8">
+    <if_sid>100200</if_sid>
+    <field name="route" type="pcre2">^admin_tools_(ping|webhook)$</field>
+    <field name="method">^POST$</field>
+    <description>Portal: system tool $(route) run by $(dstuser) from $(ip) (runs commands or fetches URLs on the server).</description>
+    <mitre>
+      <id>T1190</id>
+      <id>T1059</id>
+    </mitre>
+    <group>system_tools,attack,</group>
+  </rule>
+
+  <rule id="100212" level="13">
+    <if_sid>100200</if_sid>
+    <field name="route" type="pcre2">^admin_tools</field>
+    <regex type="pcre2">(?i)169\.254\.169\.254|metadata\.google\.internal|computeMetadata</regex>
+    <description>Portal: system tool $(route) aimed at the cloud metadata service by $(dstuser) from $(ip) (SSRF).</description>
+    <mitre>
+      <id>T1190</id>
+      <id>T1552.005</id>
+    </mitre>
+    <group>system_tools,ssrf,cloud_metadata,attack,</group>
+  </rule>
+
+  <rule id="100213" level="9">
+    <if_sid>100200</if_sid>
+    <field name="route" type="pcre2">^admin_tools_backup(_download)?$</field>
+    <description>Portal: database backup created or downloaded ($(route)) by $(dstuser) from $(ip).</description>
+    <mitre>
+      <id>T1005</id>
+      <id>T1560</id>
+    </mitre>
+    <group>system_tools,data_export,collection,attack,</group>
+  </rule>
+
+  <rule id="100214" level="4">
+    <if_sid>100200</if_sid>
+    <field name="route">^documents_upload$</field>
+    <field name="method">^POST$</field>
+    <description>Portal: document uploaded by $(dstuser) from $(ip).</description>
+    <mitre>
+      <id>T1105</id>
+    </mitre>
+    <group>file_upload,</group>
+  </rule>
+
+  <!-- Only fires when the portal logs the audit trail fields (see README, "Portal audit fields"). -->
+  <rule id="100215" level="13">
+    <if_sid>100200</if_sid>
+    <field name="audit_action">^upload_document$</field>
+    <field name="audit_detail" type="pcre2">(?i)name=\S+\.(php\d?|phtml|phar|pht|htaccess|cgi|pl|py|sh|jsp|aspx?)(\s|$)</field>
+    <description>Portal: script uploaded as a document by $(dstuser) from $(ip): $(audit_detail)</description>
+    <mitre>
+      <id>T1505.003</id>
+      <id>T1190</id>
+    </mitre>
+    <group>file_upload,web_shell,attack,</group>
+  </rule>
+
+  <rule id="100216" level="13">
+    <if_sid>100200</if_sid>
+    <field name="path" type="pcre2">(?i)^/uploads/[^?]*\.(php\d?|phtml|phar|pht|cgi|pl|py|sh)</field>
+    <description>Portal: uploaded script $(path) requested through the application by $(ip).</description>
+    <mitre>
+      <id>T1505.003</id>
+    </mitre>
+    <group>web_shell,attack,</group>
+  </rule>
+
+  <rule id="100217" level="6">
+    <if_sid>100200</if_sid>
+    <field name="route" type="pcre2">^admin_</field>
+    <status type="pcre2">^2\d\d$</status>
+    <description>Portal: administration page $(route) used by $(dstuser) from $(ip).</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>admin_access,</group>
+  </rule>
+
+  <rule id="100218" level="8">
+    <if_sid>100200</if_sid>
+    <field name="route" type="pcre2">^admin_user(s|_save)$</field>
+    <field name="method">^POST$</field>
+    <description>Portal: application user created or changed by $(dstuser) from $(ip).</description>
+    <mitre>
+      <id>T1136</id>
+      <id>T1098</id>
+    </mitre>
+    <group>admin_access,account_changed,attack,</group>
+  </rule>
+
+  <rule id="100219" level="7">
+    <if_sid>100200</if_sid>
+    <status>^403$</status>
+    <description>Portal: access denied for $(dstuser) from $(ip) on $(path) (forced browsing).</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>access_denied,</group>
+  </rule>
+
+  <rule id="100220" level="10" frequency="6" timeframe="120">
+    <if_matched_sid>100219</if_matched_sid>
+    <same_field>ip</same_field>
+    <description>Portal: $(ip) keeps requesting pages it is not allowed to see (privilege probing).</description>
+    <mitre>
+      <id>T1190</id>
+      <id>T1595.003</id>
+    </mitre>
+    <group>access_denied,recon,attack,</group>
+  </rule>
+
+  <rule id="100221" level="10">
+    <if_sid>100200</if_sid>
+    <field name="query" type="pcre2">(?i)union([\s+]|%20|/\*.*?\*/)+(all([\s+]|%20)+)?select|(%27|')([\s+]|%20)*(or|and)([\s+]|%20)+|(sleep|benchmark|pg_sleep)([\s+]|%20)*(\(|%28)|information_schema|pg_catalog|(%27|')([\s+]|%20)*(--|%23|;)|order([\s+]|%20)+by([\s+]|%20)+\d+|;([\s+]|%20)*(select|copy|drop|insert|update|create)</field>
+    <description>Portal: SQL injection in the query string of $(path) from $(ip): $(query)</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>web_attack,sqli,attack,</group>
+  </rule>
+
+  <rule id="100222" level="10">
+    <if_sid>100200</if_sid>
+    <field name="query" type="pcre2">(?i)\.\./|\.\.%2f|%2e%2e|%252e|/etc/(passwd|shadow)|/proc/self|php://|file://</field>
+    <description>Portal: path traversal in the query string of $(path) from $(ip): $(query)</description>
+    <mitre>
+      <id>T1190</id>
+      <id>T1083</id>
+    </mitre>
+    <group>web_attack,lfi,attack,</group>
+  </rule>
+
+  <rule id="100223" level="5">
+    <if_sid>100200</if_sid>
+    <status type="pcre2">^5\d\d$</status>
+    <description>Portal: server error $(status) on $(path) for $(ip) (often a broken injection attempt).</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>web_error,</group>
+  </rule>
+
+  <rule id="100224" level="10" frequency="8" timeframe="60">
+    <if_matched_sid>100223</if_matched_sid>
+    <same_field>ip</same_field>
+    <description>Portal: $(ip) keeps causing server errors (injection testing).</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>web_error,web_attack,attack,</group>
+  </rule>
+
+  <rule id="100225" level="4">
+    <if_sid>100200</if_sid>
+    <field name="route" type="pcre2">^(auth_forgot|auth_reset|auth_register)$</field>
+    <field name="method">^POST$</field>
+    <description>Portal: account self-service ($(route)) used from $(ip).</description>
+    <mitre>
+      <id>T1136</id>
+      <id>T1098</id>
+    </mitre>
+    <group>account_changed,</group>
+  </rule>
+
+  <rule id="100226" level="3">
+    <if_sid>100200</if_sid>
+    <field name="route" type="pcre2">^(records_view|invoices_view|invoices_print|documents_download|download_file|messages_thread|admin_customer_view)$</field>
+    <description>Portal: record opened ($(route), $(query)) by $(dstuser) from $(ip).</description>
+    <group>record_access,</group>
+  </rule>
+
+  <rule id="100227" level="8" frequency="15" timeframe="60">
+    <if_matched_sid>100226</if_matched_sid>
+    <same_field>ip</same_field>
+    <description>Portal: $(ip) is walking through record identifiers (possible IDOR enumeration).</description>
+    <mitre>
+      <id>T1213</id>
+    </mitre>
+    <group>collection,recon,attack,</group>
+  </rule>
+
+</group>
+
+<!-- ============================================================================================== -->
+<!-- app01: internal API request log                                                                  -->
+<!-- ============================================================================================== -->
+<group name="battleworld,bw_api,web,">
+
+  <rule id="100240" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="service">^internal-api$</field>
+    <field name="remote_addr">\.+</field>
+    <description>Internal API: request log event.</description>
+  </rule>
+
+  <rule id="100241" level="2">
+    <if_sid>100240</if_sid>
+    <description>Internal API: $(method) $(path) from $(remote_addr) answered $(status).</description>
+    <group>bw_request,</group>
+  </rule>
+
+  <rule id="100242" level="10">
+    <if_sid>100240</if_sid>
+    <field name="path" type="pcre2">^/api/admin/config/?$</field>
+    <description>Internal API: configuration endpoint read by $(remote_addr) (credentials in the answer).</description>
+    <mitre>
+      <id>T1552.001</id>
+    </mitre>
+    <group>info_disclosure,credential_access,attack,</group>
+  </rule>
+
+  <rule id="100243" level="10">
+    <if_sid>100240</if_sid>
+    <field name="path" type="pcre2">^/api/debug/</field>
+    <description>Internal API: debug endpoint $(path) read by $(remote_addr) (process environment in the answer).</description>
+    <mitre>
+      <id>T1552.001</id>
+      <id>T1082</id>
+    </mitre>
+    <group>info_disclosure,credential_access,attack,</group>
+  </rule>
+
+  <rule id="100244" level="13">
+    <if_sid>100240</if_sid>
+    <regex type="pcre2">(?i)"path":\s*"/console|__debugger__=yes</regex>
+    <description>Internal API: Werkzeug debugger console used by $(remote_addr) (remote Python execution).</description>
+    <mitre>
+      <id>T1190</id>
+      <id>T1059.006</id>
+    </mitre>
+    <group>rce,attack,</group>
+  </rule>
+
+  <rule id="100245" level="4">
+    <if_sid>100240</if_sid>
+    <field name="path" type="pcre2">^/api/billing/statement</field>
+    <description>Internal API: statement template rendered for $(remote_addr).</description>
+    <group>template_endpoint,</group>
+  </rule>
+
+  <rule id="100246" level="13">
+    <if_sid>100245</if_sid>
+    <field name="body" type="pcre2">(?i)__class__|__globals__|__subclasses__|__init__|__mro__|__base__|__import__|__builtins__|popen|subprocess|os\.system|\bcycler\b|\blipsum\b|\bjoiner\b|\bnamespace\b|\bconfig\.|request\.(application|environ)|\|\s*attr\(|\{\{\s*\d+\s*[*+]\s*\d+\s*\}\}|\{%\s*(import|include|set)\b</field>
+    <description>Internal API: template injection payload sent to $(path) by $(remote_addr).</description>
+    <mitre>
+      <id>T1190</id>
+      <id>T1059.006</id>
+    </mitre>
+    <group>template_endpoint,ssti,rce,attack,</group>
+  </rule>
+
+  <rule id="100247" level="4">
+    <if_sid>100240</if_sid>
+    <field name="path" type="pcre2">^/api/reports/run</field>
+    <description>Internal API: report runner called by $(remote_addr) (deserialises client data).</description>
+    <group>deserialisation_endpoint,</group>
+  </rule>
+
+  <!-- A pickle that names posix/system/subprocess/builtins/popen. The body is base64, so each word is
+       matched in its three possible alignments. -->
+  <rule id="100248" level="13">
+    <if_sid>100247</if_sid>
+    <field name="body" type="pcre2">cG9zaXg|Bvc2l4|wb3NpeA|c3lzdGVt|N5c3RlbQ|zeXN0ZW|c3VicHJvY2Vzcw|N1YnByb2Nlc3|zdWJwcm9jZXNz|YnVpbHRpbnM|J1aWx0aW5z|idWlsdGlucw|cG9wZW4|BvcGVu|wb3Blb|Y29zCnN5c3RlbQ|Y3Bvc2l4</field>
+    <description>Internal API: pickle with a command execution gadget sent to $(path) by $(remote_addr).</description>
+    <mitre>
+      <id>T1190</id>
+      <id>T1059.006</id>
+    </mitre>
+    <group>deserialisation_endpoint,deserialisation,rce,attack,</group>
+  </rule>
+
+  <rule id="100249" level="4">
+    <if_sid>100240</if_sid>
+    <field name="path" type="pcre2">^/api/import/</field>
+    <description>Internal API: customer import called by $(remote_addr) (parses client YAML).</description>
+    <group>deserialisation_endpoint,</group>
+  </rule>
+
+  <rule id="100250" level="13">
+    <if_sid>100249</if_sid>
+    <field name="body" type="pcre2">(?i)!!python/|!!map:|tag:yaml\.org,2002:python</field>
+    <description>Internal API: YAML with Python object tags sent to $(path) by $(remote_addr) (code execution).</description>
+    <mitre>
+      <id>T1190</id>
+      <id>T1059.006</id>
+    </mitre>
+    <group>deserialisation_endpoint,deserialisation,rce,attack,</group>
+  </rule>
+
+  <rule id="100251" level="5">
+    <if_sid>100240</if_sid>
+    <field name="path" type="pcre2">^/api/files</field>
+    <description>Internal API: file endpoint read by $(remote_addr): $(query)</description>
+    <group>file_endpoint,</group>
+  </rule>
+
+  <rule id="100252" level="12">
+    <if_sid>100251</if_sid>
+    <field name="query" type="pcre2">(?i)path=[^\x26]*(\.\.(/|%2f|\\|%5c)|%2e%2e|%252e|^/|=(/|%2f)(etc|proc|root|home|var|opt|usr|srv|run)|\.ssh|id_rsa|passwd|shadow|\.env|config\.json|\.pgpass|credentials)</field>
+    <description>Internal API: path traversal in the file endpoint from $(remote_addr): $(query)</description>
+    <mitre>
+      <id>T1190</id>
+      <id>T1083</id>
+      <id>T1005</id>
+    </mitre>
+    <group>file_endpoint,lfi,attack,</group>
+  </rule>
+
+  <rule id="100253" level="9">
+    <if_sid>100240</if_sid>
+    <field name="path" type="pcre2">^/api/staff/lookup</field>
+    <field name="query" type="pcre2">(?i)(\*|%2a)(\)|%29)|(\)|%29)(\(|%28)|(\(|%28)(\||%7c|\x26|%26)|objectclass|(=|%3d)(\*|%2a)(\x26|$)</field>
+    <description>Internal API: LDAP injection or directory dump through staff lookup from $(remote_addr): $(query)</description>
+    <mitre>
+      <id>T1190</id>
+      <id>T1087.002</id>
+    </mitre>
+    <group>ldap_injection,recon,attack,</group>
+  </rule>
+
+  <rule id="100254" level="6">
+    <if_sid>100240</if_sid>
+    <field name="path" type="pcre2">^/api/tokens</field>
+    <field name="method">^POST$</field>
+    <description>Internal API: service token requested by $(remote_addr).</description>
+    <mitre>
+      <id>T1528</id>
+    </mitre>
+    <group>token_issued,</group>
+  </rule>
+
+  <rule id="100255" level="4">
+    <if_sid>100240</if_sid>
+    <status type="pcre2">^40[134]$</status>
+    <description>Internal API: $(status) for $(method) $(path) from $(remote_addr).</description>
+    <group>web_error,</group>
+  </rule>
+
+  <rule id="100256" level="10" frequency="15" timeframe="60">
+    <if_matched_sid>100255</if_matched_sid>
+    <same_field>remote_addr</same_field>
+    <description>Internal API: endpoint enumeration, many 401/403/404 answers to $(remote_addr).</description>
+    <mitre>
+      <id>T1595.003</id>
+      <id>T1046</id>
+    </mitre>
+    <group>recon,web_scan,attack,</group>
+  </rule>
+
+  <rule id="100257" level="6">
+    <if_sid>100240</if_sid>
+    <status type="pcre2">^5\d\d$</status>
+    <description>Internal API: server error $(status) on $(path) for $(remote_addr) (often a broken injection attempt).</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>web_error,</group>
+  </rule>
+
+  <rule id="100258" level="8">
+    <if_sid>100240</if_sid>
+    <field name="user_agent" type="pcre2">(?i)sqlmap|nikto|nuclei|gobuster|dirbuster|dirsearch|ffuf|feroxbuster|wfuzz|nmap|masscan|zgrab|burp|hydra|metasploit</field>
+    <description>Internal API: offensive tool user agent "$(user_agent)" from $(remote_addr).</description>
+    <mitre>
+      <id>T1595.002</id>
+      <id>T1046</id>
+    </mitre>
+    <group>recon,web_scan,attack,</group>
+  </rule>
+
+  <rule id="100259" level="9">
+    <if_sid>100240</if_sid>
+    <field name="query" type="pcre2">(?i)union([\s+]|%20)+(all([\s+]|%20)+)?select|(%27|')([\s+]|%20)*(or|and)([\s+]|%20)+|(sleep|pg_sleep)([\s+]|%20)*(\(|%28)|information_schema|pg_catalog|(%27|')([\s+]|%20)*(--|%23|;)</field>
+    <description>Internal API: SQL injection in the query string of $(path) from $(remote_addr): $(query)</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>web_attack,sqli,attack,</group>
+  </rule>
+
+  <rule id="100260" level="3">
+    <if_sid>100240</if_sid>
+    <field name="path" type="pcre2">^/(openapi\.json|docs)</field>
+    <description>Internal API: API description fetched by $(remote_addr).</description>
+    <mitre>
+      <id>T1595.003</id>
+    </mitre>
+    <group>recon,</group>
+  </rule>
+
+</group>
+
+<!-- ============================================================================================== -->
+<!-- web01: Apache access log (LogFormat bw_combined) and PHP error log; IIS and other access logs    -->
+<!-- Parents: 31100 (access log) and 31108 (the level 0 rule that swallows plain 2xx/3xx requests).   -->
+<!-- ============================================================================================== -->
+<group name="battleworld,bw_apache,web,accesslog,">
+
+  <rule id="100270" level="12">
+    <if_sid>31100, 31108</if_sid>
+    <url type="pcre2">(?i)/uploads?/[^?]*\.(php\d?|phtml|phar|pht|aspx?|ashx|asmx|cer|jsp|cgi|pl|py|sh)(\?|/|$)</url>
+    <description>Web server: script requested from an upload directory (web shell access) by $(srcip): $(url)</description>
+    <mitre>
+      <id>T1505.003</id>
+    </mitre>
+    <group>web_attack,web_shell,attack,</group>
+  </rule>
+
+  <rule id="100271" level="13">
+    <if_sid>100270</if_sid>
+    <match>] "POST </match>
+    <description>Web server: POST to a script in an upload directory (web shell in use) by $(srcip): $(url)</description>
+    <mitre>
+      <id>T1505.003</id>
+      <id>T1059</id>
+    </mitre>
+    <group>web_attack,web_shell,attack,</group>
+  </rule>
+
+  <rule id="100272" level="14">
+    <if_sid>100270</if_sid>
+    <url type="pcre2">(?i)[?\x26](cmd|exec|command|execute|c|shell|system|passthru|run|code|e)=</url>
+    <description>Web server: command sent to an uploaded script (web shell command execution) by $(srcip): $(url)</description>
+    <mitre>
+      <id>T1505.003</id>
+      <id>T1059</id>
+    </mitre>
+    <group>web_attack,web_shell,command_injection,attack,</group>
+  </rule>
+
+  <rule id="100273" level="10">
+    <if_sid>31100, 31108</if_sid>
+    <url type="pcre2">(?i)[?\x26](cmd|exec|command|execute|shell|system|passthru)=|(;|%3b|\||%7c|`|%60|\$\(|%24%28)(%20|\+)*(id|whoami|uname|cat|ls|wget|curl|nc|bash|sh|ping|python\d?|perl|powershell|cmd)\b|/bin/(ba)?sh|/dev/tcp/</url>
+    <description>Web server: command execution parameter in a request from $(srcip): $(url)</description>
+    <mitre>
+      <id>T1190</id>
+      <id>T1059</id>
+    </mitre>
+    <group>web_attack,command_injection,attack,</group>
+  </rule>
+
+  <rule id="100274" level="10">
+    <if_sid>31100, 31108</if_sid>
+    <url type="pcre2">(?i)(file|path|doc|document|name|page|template|include|f)=[^\x26]*(\.\./|\.\.%2f|%2e%2e|%252e|/etc/|/proc/|php://|file://)</url>
+    <description>Web server: path traversal or file inclusion parameter from $(srcip): $(url)</description>
+    <mitre>
+      <id>T1190</id>
+      <id>T1083</id>
+    </mitre>
+    <group>web_attack,lfi,attack,</group>
+  </rule>
+
+  <rule id="100275" level="8">
+    <if_sid>31100, 31108</if_sid>
+    <url type="pcre2">(?i)^/server-(status|info)</url>
+    <id type="pcre2">^2\d\d$</id>
+    <description>Web server: status page served to $(srcip) (leaks requests, addresses and virtual hosts).</description>
+    <mitre>
+      <id>T1592.002</id>
+    </mitre>
+    <group>info_disclosure,recon,</group>
+  </rule>
+
+  <rule id="100276" level="12">
+    <if_sid>31100, 31108</if_sid>
+    <url type="pcre2">(?i)169\.254\.169\.254|metadata\.google\.internal|computeMetadata</url>
+    <description>Web server: request from $(srcip) aims at the cloud metadata service (SSRF): $(url)</description>
+    <mitre>
+      <id>T1190</id>
+      <id>T1552.005</id>
+    </mitre>
+    <group>web_attack,ssrf,cloud_metadata,attack,</group>
+  </rule>
+
+  <!-- php_errors.log: "[27-Dec-2026 19:00:00 UTC] PHP Warning: ..." is picked up by the roundcube decoder. -->
+  <rule id="100280" level="3">
+    <if_sid>9400</if_sid>
+    <match>] PHP </match>
+    <description>PHP: error reported by the web application.</description>
+    <group>php_error,</group>
+  </rule>
+
+  <rule id="100281" level="10">
+    <if_sid>100280</if_sid>
+    <regex type="pcre2">(?i)pg_(query|exec|query_params|prepare)\(\).*(syntax error|unterminated|invalid input syntax|each UNION query|does not exist|permission denied)|SQLSTATE\[|You have an error in your SQL syntax</regex>
+    <description>PHP: SQL error from the database (SQL injection is likely being tested).</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>php_error,sqli,web_attack,attack,</group>
+  </rule>
+
+  <rule id="100282" level="13">
+    <if_sid>100280</if_sid>
+    <regex type="pcre2">(?i) in /\S*/uploads?/\S+ on line \d+</regex>
+    <description>PHP: code is running from an upload directory (web shell).</description>
+    <mitre>
+      <id>T1505.003</id>
+    </mitre>
+    <group>php_error,web_shell,attack,</group>
+  </rule>
+
+  <rule id="100283" level="10">
+    <if_sid>100280</if_sid>
+    <regex type="pcre2">(?i)\b(system|exec|shell_exec|passthru|popen|proc_open|eval|assert|include|include_once|require|require_once|file_get_contents|fopen|readfile|unserialize|move_uploaded_file)\(\S*\):? .*(failed to open stream|Failed opening|Cannot execute|Unable to fork|No such file|Permission denied|Offset|Unexpected end|php://|/etc/|\.\./)</regex>
+    <description>PHP: dangerous function failed on attacker-shaped input (file inclusion or command injection attempt).</description>
+    <mitre>
+      <id>T1190</id>
+      <id>T1059</id>
+    </mitre>
+    <group>php_error,web_attack,attack,</group>
+  </rule>
+
+  <rule id="100284" level="10" frequency="15" timeframe="60">
+    <if_matched_sid>100280</if_matched_sid>
+    <description>PHP: burst of application errors (fuzzing or injection testing).</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>php_error,web_attack,attack,</group>
+  </rule>
+
+</group>
+
+<!-- ============================================================================================== -->
+<!-- Linux: shell command log                                                                         -->
+<!-- telemetry.sh writes every line to /var/log/shell-commands.log and rsyslog copies it to           -->
+<!-- /var/log/syslog; the copy is recognised and dropped so each command alerts once.                 -->
+<!-- ============================================================================================== -->
+<group name="battleworld,bw_shell,linux,">
+
+  <rule id="100300" level="0">
+    <decoded_as>bw-shell</decoded_as>
+    <description>Shell: command log event.</description>
+  </rule>
+
+  <rule id="100301" level="0">
+    <if_sid>100300</if_sid>
+    <location type="pcre2">/var/log/(syslog|messages)$|journald</location>
+    <description>Shell: second copy of a command line (syslog), ignored.</description>
+  </rule>
+
+  <rule id="100302" level="3">
+    <if_sid>100300</if_sid>
+    <description>Shell: $(shell.user) ran: $(shell.command)</description>
+    <group>command,</group>
+  </rule>
+
+  <rule id="100303" level="5">
+    <if_sid>100300</if_sid>
+    <field name="shell.command" type="pcre2">^\s*(sudo\s+)?(id|whoami|hostname|uname|ifconfig|ip\s+(a|addr|address|r|route|n|neigh|link)|netstat|ss|ps|w|who|last|lastlog|env|printenv|set|arp|route|df|mount|lsblk|lscpu|lsb_release|getent|groups|crontab\s+-l|dpkg\s+-l|rpm\s+-qa|systemctl\s+(list-units|list-timers|status)|sudo\s+-l|find\s+/|locate|history|cat\s+/etc/(passwd|group|hosts|os-release|issue|resolv\.conf|crontab|fstab|exports)|cat\s+/proc/(version|cpuinfo|net)|ls\s+(-\w+\s+)?/(home|root|etc|opt|srv|var/www|var/backups|tmp)\b)(\s|$)</field>
+    <description>Shell: discovery command by $(shell.user): $(shell.command)</description>
+    <mitre>
+      <id>T1082</id>
+      <id>T1033</id>
+      <id>T1016</id>
+    </mitre>
+    <group>command,recon,discovery,</group>
+  </rule>
+
+  <rule id="100304" level="10" frequency="6" timeframe="120">
+    <if_matched_sid>100303</if_matched_sid>
+    <same_field>shell.user</same_field>
+    <description>Shell: burst of discovery commands by $(shell.user) (hands-on-keyboard reconnaissance).</description>
+    <mitre>
+      <id>T1082</id>
+      <id>T1087.001</id>
+      <id>T1057</id>
+    </mitre>
+    <group>command,recon,discovery,attack,</group>
+  </rule>
+
+  <rule id="100305" level="10">
+    <if_sid>100300</if_sid>
+    <field name="shell.command" type="pcre2">(?i)(^|[\s;|\x26/])(nmap|masscan|zmap|rustscan|nc|ncat|netcat|socat|linpeas(\.sh)?|linenum(\.sh)?|lse\.sh|pspy\d*|chisel|ligolo(-ng)?|proxychains4?|sshuttle|hydra|medusa|ncrack|john|hashcat|sqlmap|msfconsole|msfvenom|crackmapexec|cme|nxc|netexec|impacket-\w+|secretsdump(\.py)?|GetUserSPNs(\.py)?|GetNPUsers(\.py)?|psexec\.py|wmiexec\.py|smbexec\.py|atexec\.py|dcomexec\.py|ticketer\.py|evil-winrm|bloodhound(-python)?|kerbrute|responder|mitm6|ntlmrelayx(\.py)?|certipy(-ad)?|enum4linux(-ng)?|smbclient|smbmap|rpcclient|ldapsearch|ldapdomaindump|windapsearch|gobuster|ffuf|feroxbuster|dirb|nikto|nuclei|wpscan|tcpdump|tshark|mimikatz|rubeus|peass|gtfobins|pwncat|sliver|mythic|havoc)(\s|$)</field>
+    <description>Shell: offensive or network tooling run by $(shell.user): $(shell.command)</description>
+    <mitre>
+      <id>T1588.002</id>
+      <id>T1046</id>
+    </mitre>
+    <group>command,tooling,attack,</group>
+  </rule>
+
+  <rule id="100306" level="12">
+    <if_sid>100300</if_sid>
+    <field name="shell.command" type="pcre2">(?i)(/etc/(shadow|gshadow|sudoers)|\.ssh/(id_|authorized_keys|config)|id_(rsa|dsa|ecdsa|ed25519)|\.bash_history|\.pgpass|\.my\.cnf|\.aws/credentials|\.config/gcloud|\.kube/config|\.git-credentials|\.netrc|\.docker/config\.json|/etc/battleworld|config\.php|\.env\b|wp-config|credentials(\.\w+)?\b|secrets?\.(ya?ml|json|txt)|/var/lib/jenkins/secrets|master\.key|/run/secrets|/var/run/secrets|service-account|\.keytab|/proc/\d+/environ|/etc/krb5|ntds\.dit|\.kdbx|passwords?\.(txt|xlsx?|csv|docx?))</field>
+    <description>Shell: credential material touched by $(shell.user): $(shell.command)</description>
+    <mitre>
+      <id>T1552.001</id>
+      <id>T1003.008</id>
+      <id>T1552.004</id>
+    </mitre>
+    <group>command,credential_access,attack,</group>
+  </rule>
+
+  <rule id="100307" level="13">
+    <if_sid>100300</if_sid>
+    <field name="shell.command" type="pcre2">(?i)(curl|wget|fetch)\b[^|]*\|\s*(sudo\s+)?(ba|z|da)?sh\b|bash\s+-i|/dev/(tcp|udp)/|\b(nc|ncat|netcat)\b.*\s-(e|c)\s|mkfifo\s|python\d?(\.\d+)?\s+-c\s.*(socket|pty\.spawn|subprocess)|perl\s+-e\s.*socket|php\s+-r\s.*(fsockopen|exec|system)|ruby\s+-rsocket|socat\s.*(exec|pty)|base64\s+(-d|--decode)[^|]*\|\s*(ba)?sh</field>
+    <description>Shell: reverse shell or download-and-execute by $(shell.user): $(shell.command)</description>
+    <mitre>
+      <id>T1059.004</id>
+      <id>T1105</id>
+    </mitre>
+    <group>command,execution,reverse_shell,attack,</group>
+  </rule>
+
+  <rule id="100308" level="13">
+    <if_sid>100300</if_sid>
+    <field name="shell.command" type="pcre2">(?i)169\.254\.169\.254|metadata\.google\.internal|computeMetadata</field>
+    <description>Shell: cloud metadata service queried by $(shell.user) (service account token theft): $(shell.command)</description>
+    <mitre>
+      <id>T1552.005</id>
+    </mitre>
+    <group>command,credential_access,cloud_metadata,attack,</group>
+  </rule>
+
+  <rule id="100309" level="10">
+    <if_sid>100300</if_sid>
+    <field name="shell.command" type="pcre2">(?i)(^|[\s;|\x26])(useradd|adduser|usermod|groupadd|gpasswd|chpasswd|passwd|visudo|chage)(\s|$)|crontab\s+(-e|-\s|\S+$)|/etc/cron|/var/spool/cron|authorized_keys|/etc/sudoers|systemctl\s+(enable|daemon-reload)|/etc/systemd/system|/etc/rc\.local|ld\.so\.preload|chmod\s+(u\+s|\+s|[2467][0-7]{3})|setcap\s|\.bashrc|\.profile|/etc/profile</field>
+    <description>Shell: persistence or privilege change by $(shell.user): $(shell.command)</description>
+    <mitre>
+      <id>T1136.001</id>
+      <id>T1098.004</id>
+      <id>T1053.003</id>
+      <id>T1548.001</id>
+    </mitre>
+    <group>command,persistence,privilege_escalation,attack,</group>
+  </rule>
+
+  <rule id="100310" level="12">
+    <if_sid>100300</if_sid>
+    <field name="shell.command" type="pcre2">(?i)history\s+-c|unset\s+HISTFILE|HISTFILE=/dev/null|HISTSIZE=0|HISTFILESIZE=0|set\s+\+o\s+history|rm\s.*(\.bash_history|/var/log/)|shred\s|auditctl\s+-(e\s*0|D)|(systemctl|service)\s+(stop|disable|mask|kill)\s+(auditd|wazuh-agent|rsyslog|falco|suricata|zeek)|(systemctl|service)\s+(auditd|wazuh-agent|rsyslog)\s+stop|pkill\s.*(auditd|wazuh|ossec)|\x3e\s*/var/log/|truncate\s.*/var/log/|setenforce\s+0|ufw\s+disable|iptables\s+-F|/var/ossec/(etc|bin)</field>
+    <description>Shell: logging or security tooling tampered with by $(shell.user): $(shell.command)</description>
+    <mitre>
+      <id>T1070.003</id>
+      <id>T1070.002</id>
+      <id>T1562.001</id>
+    </mitre>
+    <group>command,defense_evasion,attack,</group>
+  </rule>
+
+  <rule id="100311" level="6">
+    <if_sid>100300</if_sid>
+    <field name="shell.command" type="pcre2">^\s*(sudo\s+(su|-i|-s|bash|sh)\b|su(\s|$)|pkexec\s|doas\s)</field>
+    <description>Shell: $(shell.user) switched to another account: $(shell.command)</description>
+    <mitre>
+      <id>T1548.003</id>
+    </mitre>
+    <group>command,privilege_escalation,</group>
+  </rule>
+
+  <rule id="100312" level="9">
+    <if_sid>100300</if_sid>
+    <field name="shell.command" type="pcre2">(?i)docker\s+(run|exec|cp)\b.*(--privileged|-v\s*/:|--pid[= ]host|/var/run/docker\.sock)|docker\s+(ps|images|inspect|exec|run)\b|kubectl\s+(get\s+secrets?|exec|auth\s+can-i|create|apply|run|cp|port-forward|proxy)|(^|\s)(crictl|ctr|nsenter|k3s\s+kubectl)\s|/var/lib/rancher/k3s/server/(token|node-token|cred)|/etc/rancher/k3s/k3s\.yaml</field>
+    <description>Shell: container or cluster control by $(shell.user): $(shell.command)</description>
+    <mitre>
+      <id>T1609</id>
+      <id>T1611</id>
+      <id>T1613</id>
+    </mitre>
+    <group>command,container,attack,</group>
+  </rule>
+
+  <rule id="100313" level="8">
+    <if_sid>100300</if_sid>
+    <field name="shell.command" type="pcre2">(?i)(^|[\s;|\x26])(pg_dump|pg_dumpall|psql|mysqldump|mysql|redis-cli|sqlite3|mongodump|mongo|mongosh)(\s|$)</field>
+    <description>Shell: database client or dump run by $(shell.user): $(shell.command)</description>
+    <mitre>
+      <id>T1005</id>
+      <id>T1213</id>
+    </mitre>
+    <group>command,collection,</group>
+  </rule>
+
+  <rule id="100314" level="9">
+    <if_sid>100300</if_sid>
+    <field name="shell.command" type="pcre2">(?i)(^|[\s;|\x26])(tar\s+\S*c\S*|zip\s+(-\w+\s+)*\S+|7z\s+a|gzip|rar\s+a)\s.*(/home|/root|/etc|/var/www|/var/lib|/srv|/opt|/var/backups)|(scp|rsync|sftp)\s.*\S+@\S+:|gsutil\s+(cp|rsync)|rclone\s|curl\s.*(-T|--upload-file|-F\s|--data-binary\s+@|-d\s+@)|wget\s.*--post-file|base64\s+(-w\s*0\s+)?/</field>
+    <description>Shell: data staged or sent out by $(shell.user): $(shell.command)</description>
+    <mitre>
+      <id>T1560.001</id>
+      <id>T1048</id>
+    </mitre>
+    <group>command,collection,exfiltration,attack,</group>
+  </rule>
+
+  <rule id="100315" level="8">
+    <if_sid>100300</if_sid>
+    <field name="shell.command" type="pcre2">(?i)for\s.*\b(ping|nc|curl|bash)\b|(^|[\s;|\x26])(arp-scan|fping|nbtscan|netdiscover|dig|nslookup|host|showmount|traceroute|tracepath)(\s|$)|ping\s+-c|/dev/tcp/\d|seq\s+\d+\s+\d+.*(ping|nc)</field>
+    <description>Shell: network discovery by $(shell.user): $(shell.command)</description>
+    <mitre>
+      <id>T1018</id>
+      <id>T1046</id>
+    </mitre>
+    <group>command,recon,discovery,</group>
+  </rule>
+
+  <rule id="100316" level="6">
+    <if_sid>100300</if_sid>
+    <field name="shell.command" type="pcre2">(?i)(^|[\s;|\x26])(ssh|sshpass|ssh-copy-id|ssh-keygen|ssh-keyscan|telnet|rdesktop|xfreerdp|winexe)(\s|$)</field>
+    <description>Shell: remote session tool used by $(shell.user): $(shell.command)</description>
+    <mitre>
+      <id>T1021.004</id>
+    </mitre>
+    <group>command,lateral_movement,</group>
+  </rule>
+
+  <rule id="100317" level="5">
+    <if_sid>100300</if_sid>
+    <field name="shell.command" type="pcre2">(?i)(^|[\s;|\x26])(curl|wget|scp|sftp|ftp|tftp|git\s+clone|pip3?\s+install|apt(-get)?\s+install)\s.*(https?://|ftp://|\S+@\S+:|\s\S+)</field>
+    <description>Shell: file or tool brought onto the host by $(shell.user): $(shell.command)</description>
+    <mitre>
+      <id>T1105</id>
+    </mitre>
+    <group>command,ingress_tool_transfer,</group>
+  </rule>
+
+  <rule id="100318" level="10">
+    <if_sid>100300</if_sid>
+    <field name="shell.command" type="pcre2">(?i)(^|[\s;|\x26])(gcc|cc|g\+\+|make)\s|\./(exploit|exp|poc|pwn|root|dirty\w*)\b|pwnkit|dirtypipe|dirtycow|cve-\d{4}-\d+|chmod\s+\+x\s+(/tmp|/dev/shm|/var/tmp|\./)|(^|;|\x26\x26|\|)\s*(sudo\s+)?(/tmp|/dev/shm|/var/tmp)/\S+(\s|$)</field>
+    <description>Shell: exploit build or execution from a temporary path by $(shell.user): $(shell.command)</description>
+    <mitre>
+      <id>T1068</id>
+      <id>T1059.004</id>
+    </mitre>
+    <group>command,privilege_escalation,execution,attack,</group>
+  </rule>
+
+  <rule id="100319" level="7">
+    <if_sid>100300</if_sid>
+    <field name="shell.user" type="pcre2">^(www-data|apache|nginx|postgres|redis|jenkins|git|gitea|nobody|daemon|mysql)$</field>
+    <description>Shell: interactive command by the service account $(shell.user): $(shell.command)</description>
+    <mitre>
+      <id>T1059.004</id>
+      <id>T1078.003</id>
+    </mitre>
+    <group>command,service_account_shell,attack,</group>
+  </rule>
+
+</group>
+
+<!-- ============================================================================================== -->
+<!-- Linux: auditd (keys of provision/linux/common/audit.rules, mapped in etc/lists/audit-keys)       -->
+<!-- ============================================================================================== -->
+<group name="battleworld,bw_audit,linux,audit,">
+
+  <rule id="100330" level="10">
+    <if_sid>80792</if_sid>
+    <field name="audit.uid" type="pcre2">^33$</field>
+    <description>Audit: the web server account (www-data) executed $(audit.exe) in $(audit.cwd).</description>
+    <mitre>
+      <id>T1059.004</id>
+      <id>T1505.003</id>
+    </mitre>
+    <group>audit_command,web_shell,execution,attack,</group>
+  </rule>
+
+  <rule id="100331" level="13">
+    <if_sid>100330</if_sid>
+    <field name="audit.exe" type="pcre2">/(sh|dash|bash|zsh|nc|ncat|nc\.openbsd|nc\.traditional|socat|curl|wget|python\d?(\.\d+)?|perl|php\d?(\.\d+)?|ruby|id|whoami|uname|cat|ls|ps|find|base64|nmap|ssh|scp|gcc|chmod|tar)$</field>
+    <description>Audit: web shell activity, www-data ran $(audit.exe) $(audit.execve.a1) $(audit.execve.a2) in $(audit.cwd).</description>
+    <mitre>
+      <id>T1059.004</id>
+      <id>T1505.003</id>
+    </mitre>
+    <group>audit_command,web_shell,execution,attack,</group>
+  </rule>
+
+  <rule id="100332" level="13">
+    <if_sid>80792</if_sid>
+    <field name="audit.cwd" type="pcre2">^/var/lib/postgresql</field>
+    <field name="audit.exe" type="pcre2" negate="yes">/usr/lib/postgresql/|/pg_ctl$|/pg_isready$</field>
+    <description>Audit: the PostgreSQL server process executed $(audit.exe) (COPY ... PROGRAM or an untrusted language).</description>
+    <mitre>
+      <id>T1059.004</id>
+      <id>T1190</id>
+    </mitre>
+    <group>audit_command,database_rce,execution,attack,</group>
+  </rule>
+
+  <rule id="100333" level="12">
+    <if_sid>80792</if_sid>
+    <match type="pcre2">169\.254\.169\.254|metadata\.google\.internal|computeMetadata</match>
+    <description>Audit: $(audit.exe) was started with the cloud metadata service as an argument (uid $(audit.uid)).</description>
+    <mitre>
+      <id>T1552.005</id>
+    </mitre>
+    <group>audit_command,credential_access,cloud_metadata,attack,</group>
+  </rule>
+
+  <rule id="100334" level="10">
+    <if_sid>80792</if_sid>
+    <field name="audit.exe" type="pcre2">^/(tmp|dev/shm|var/tmp|run/shm|run/user/\d+)/</field>
+    <description>Audit: program executed from a temporary directory: $(audit.exe) (uid $(audit.uid)).</description>
+    <mitre>
+      <id>T1059.004</id>
+      <id>T1036.005</id>
+    </mitre>
+    <group>audit_command,execution,attack,</group>
+  </rule>
+
+  <rule id="100335" level="8">
+    <if_sid>80792</if_sid>
+    <field name="audit.exe" type="pcre2">/(nmap|ncat|nc\.openbsd|nc\.traditional|netcat|socat|masscan|tcpdump|tshark|hydra|john|hashcat|sqlmap|chisel|proxychains4?|smbclient|rpcclient|ldapsearch|kubectl)$</field>
+    <description>Audit: network or offensive tool executed: $(audit.exe) (uid $(audit.uid), auid $(audit.auid)).</description>
+    <mitre>
+      <id>T1046</id>
+      <id>T1588.002</id>
+    </mitre>
+    <group>audit_command,tooling,attack,</group>
+  </rule>
+
+  <rule id="100340" level="10">
+    <if_sid>80780</if_sid>
+    <field name="audit.key">^identity$</field>
+    <description>Audit: account database changed by $(audit.exe) (uid $(audit.uid), auid $(audit.auid)).</description>
+    <mitre>
+      <id>T1136.001</id>
+      <id>T1098</id>
+    </mitre>
+    <group>audit_watch_write,account_changed,persistence,attack,</group>
+  </rule>
+
+  <rule id="100341" level="12">
+    <if_sid>80780</if_sid>
+    <field name="audit.key">^privilege$</field>
+    <match>/etc/sudoers</match>
+    <description>Audit: sudo configuration changed by $(audit.exe) (uid $(audit.uid), auid $(audit.auid)).</description>
+    <mitre>
+      <id>T1548.003</id>
+    </mitre>
+    <group>audit_watch_write,privilege_escalation,attack,</group>
+  </rule>
+
+  <rule id="100342" level="3">
+    <if_sid>80780</if_sid>
+    <field name="audit.key">^privilege$</field>
+    <description>Audit: $(audit.exe) changed its user or group id (uid $(audit.uid), auid $(audit.auid)).</description>
+    <mitre>
+      <id>T1548</id>
+    </mitre>
+    <group>privilege_change,</group>
+  </rule>
+
+  <rule id="100343" level="10">
+    <if_sid>80780</if_sid>
+    <field name="audit.key">^persistence$</field>
+    <description>Audit: persistence location written by $(audit.exe) (cron, systemd, rc.local or ld.so.preload; uid $(audit.uid)).</description>
+    <mitre>
+      <id>T1053.003</id>
+      <id>T1543.002</id>
+      <id>T1574.006</id>
+    </mitre>
+    <group>audit_watch_write,persistence,attack,</group>
+  </rule>
+
+  <rule id="100344" level="12">
+    <if_sid>80780</if_sid>
+    <field name="audit.key">^ssh_keys$</field>
+    <description>Audit: root SSH keys written by $(audit.exe) (uid $(audit.uid), auid $(audit.auid)).</description>
+    <mitre>
+      <id>T1098.004</id>
+    </mitre>
+    <group>audit_watch_write,persistence,attack,</group>
+  </rule>
+
+  <rule id="100345" level="3">
+    <if_sid>80781, 80782</if_sid>
+    <field name="audit.key">^home_write$</field>
+    <description>Audit: file written under /home by $(audit.exe) (uid $(audit.uid)).</description>
+    <group>audit_watch_write,</group>
+  </rule>
+
+  <rule id="100346" level="12">
+    <if_sid>100345</if_sid>
+    <match type="pcre2">\.ssh|authorized_keys|\.bashrc|\.profile|\.bash_profile|\.config/autostart</match>
+    <description>Audit: SSH keys or shell start-up files of a user written by $(audit.exe) (uid $(audit.uid)).</description>
+    <mitre>
+      <id>T1098.004</id>
+      <id>T1546.004</id>
+    </mitre>
+    <group>audit_watch_write,persistence,attack,</group>
+  </rule>
+
+  <rule id="100347" level="10">
+    <if_sid>80780</if_sid>
+    <field name="audit.key">^sshd$</field>
+    <description>Audit: sshd configuration changed by $(audit.exe) (uid $(audit.uid)).</description>
+    <mitre>
+      <id>T1556</id>
+      <id>T1098.004</id>
+    </mitre>
+    <group>audit_watch_write,persistence,attack,</group>
+  </rule>
+
+  <rule id="100348" level="5">
+    <if_sid>80780</if_sid>
+    <field name="audit.key">^webroot_write$</field>
+    <description>Audit: file written under the web root by $(audit.exe) (uid $(audit.uid)).</description>
+    <group>audit_watch_write,webroot,</group>
+  </rule>
+
+  <rule id="100349" level="13">
+    <if_sid>100348</if_sid>
+    <match type="pcre2">(?i)name="[^"]*\.(php\d?|phtml|phar|pht|htaccess|cgi|pl|py|sh|jsp)"</match>
+    <description>Audit: script written under the web root by $(audit.exe) (uid $(audit.uid)), possible web shell: $(audit.file.name)</description>
+    <mitre>
+      <id>T1505.003</id>
+    </mitre>
+    <group>audit_watch_write,webroot,web_shell,attack,</group>
+  </rule>
+
+  <rule id="100350" level="12">
+    <if_sid>80780</if_sid>
+    <field name="audit.key">^audit_tamper$</field>
+    <field name="audit.exe" type="pcre2" negate="yes">/(auditd|auditctl|augenrules|logrotate)$</field>
+    <description>Audit: audit log or audit rules changed by $(audit.exe) (uid $(audit.uid), auid $(audit.auid)).</description>
+    <mitre>
+      <id>T1562.001</id>
+      <id>T1070.002</id>
+    </mitre>
+    <group>audit_watch_write,defense_evasion,attack,</group>
+  </rule>
+
+  <rule id="100351" level="12">
+    <if_sid>80780</if_sid>
+    <field name="audit.key">^agent_tamper$</field>
+    <field name="audit.exe" type="pcre2" negate="yes">^/var/ossec/bin/</field>
+    <description>Audit: Wazuh agent configuration changed by $(audit.exe) (uid $(audit.uid), auid $(audit.auid)).</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+    <group>audit_watch_write,defense_evasion,attack,</group>
+  </rule>
+
+  <rule id="100352" level="10">
+    <if_sid>80783</if_sid>
+    <field name="audit.key">^cred_read$</field>
+    <field name="audit.exe" type="pcre2" negate="yes">/(sshd|sudo|su|login|cron|passwd|chage|unix_chkpwd|systemd|systemd-executor|systemd-logind|systemd-userwork|polkitd|accounts-daemon|usermod|useradd|chpasswd|google_guest_agent|google_osconfig_agent|bw-ship-logs\.py|python3(\.\d+)?|wazuh-\w+)$</field>
+    <description>Audit: credential store read by $(audit.exe) (uid $(audit.uid), auid $(audit.auid)): $(audit.file.name)</description>
+    <mitre>
+      <id>T1003.008</id>
+      <id>T1552.001</id>
+    </mitre>
+    <group>audit_watch_read,credential_access,attack,</group>
+  </rule>
+
+  <rule id="100353" level="8">
+    <if_sid>80700</if_sid>
+    <field name="audit.key">^modules$</field>
+    <description>Audit: kernel module loaded or removed by $(audit.exe) (uid $(audit.uid)).</description>
+    <mitre>
+      <id>T1547.006</id>
+    </mitre>
+    <group>persistence,defense_evasion,</group>
+  </rule>
+
+  <rule id="100354" level="6">
+    <if_sid>80700</if_sid>
+    <field name="audit.key">^tracing$</field>
+    <description>Audit: ptrace used by $(audit.exe) (uid $(audit.uid)), process inspection or injection.</description>
+    <mitre>
+      <id>T1055.008</id>
+    </mitre>
+    <group>process_injection,</group>
+  </rule>
+
+  <rule id="100355" level="3">
+    <if_sid>80700</if_sid>
+    <field name="audit.key">^mounts$</field>
+    <description>Audit: file system mounted or unmounted by $(audit.exe) (uid $(audit.uid)).</description>
+    <group>mount,</group>
+  </rule>
+
+  <rule id="100356" level="10">
+    <if_sid>80700</if_sid>
+    <field name="audit.key" type="pcre2">^net_(connect|bind)$</field>
+    <field name="audit.uid" type="pcre2">^33$</field>
+    <field name="audit.exe" type="pcre2">/(sh|dash|bash|nc|ncat|nc\.openbsd|nc\.traditional|socat|python\d?(\.\d+)?|perl|ruby|curl|wget|php\d?(\.\d+)?)$</field>
+    <description>Audit: network socket opened by $(audit.exe) running as www-data (reverse or bind shell).</description>
+    <mitre>
+      <id>T1059.004</id>
+      <id>T1571</id>
+    </mitre>
+    <group>web_shell,reverse_shell,attack,</group>
+  </rule>
+
+</group>
+
+<!-- ============================================================================================== -->
+<!-- Windows event channels                                                                           -->
+<!-- Field names are the ones the windows_eventchannel decoder produces (lower camel case). Paths     -->
+<!-- arrive with doubled backslashes, "\\+" in a pattern matches either form.                         -->
+<!-- ============================================================================================== -->
+<group name="battleworld,bw_windows,windows,">
+
+  <!-- Kerberos and NTLM on the domain controller -->
+  <rule id="100400" level="10">
+    <if_sid>60106, 92651</if_sid>
+    <field name="win.system.eventID">^4769$</field>
+    <field name="win.eventdata.ticketEncryptionType" type="pcre2">(?i)^0x(17|18)$</field>
+    <field name="win.eventdata.serviceName" type="pcre2" negate="yes">(?i)\$$|^krbtgt$</field>
+    <field name="win.eventdata.targetUserName" type="pcre2" negate="yes">\$@</field>
+    <description>Kerberoasting: RC4 service ticket for $(win.eventdata.serviceName) requested by $(win.eventdata.targetUserName) from $(win.eventdata.ipAddress).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1558.003</id>
+    </mitre>
+    <group>bw_ad,kerberoasting,credential_access,attack,</group>
+  </rule>
+
+  <rule id="100401" level="13" frequency="4" timeframe="120">
+    <if_matched_sid>100400</if_matched_sid>
+    <same_field>win.eventdata.ipAddress</same_field>
+    <description>Kerberoasting: RC4 service tickets for several accounts requested from $(win.eventdata.ipAddress) within two minutes.</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1558.003</id>
+    </mitre>
+    <group>bw_ad,kerberoasting,credential_access,attack,</group>
+  </rule>
+
+  <rule id="100402" level="12">
+    <if_sid>60103</if_sid>
+    <field name="win.system.eventID">^4768$</field>
+    <field name="win.eventdata.preAuthType">^0$</field>
+    <field name="win.eventdata.targetUserName" type="pcre2" negate="yes">\$$</field>
+    <description>AS-REP roasting: TGT issued without pre-authentication for $(win.eventdata.targetUserName) to $(win.eventdata.ipAddress).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1558.004</id>
+    </mitre>
+    <group>bw_ad,asrep_roasting,credential_access,attack,</group>
+  </rule>
+
+  <rule id="100403" level="4">
+    <if_sid>60104</if_sid>
+    <field name="win.system.eventID">^4768$</field>
+    <field name="win.eventdata.status" type="pcre2">(?i)^0x6$</field>
+    <description>Kerberos: TGT requested for the unknown account $(win.eventdata.targetUserName) from $(win.eventdata.ipAddress).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1087.002</id>
+    </mitre>
+    <group>bw_ad,authentication_failed,user_enumeration,</group>
+  </rule>
+
+  <rule id="100404" level="10" frequency="8" timeframe="120">
+    <if_matched_sid>100403</if_matched_sid>
+    <same_field>win.eventdata.ipAddress</same_field>
+    <description>Kerberos user enumeration: many TGT requests for unknown accounts from $(win.eventdata.ipAddress).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1087.002</id>
+      <id>T1589.002</id>
+    </mitre>
+    <group>bw_ad,authentication_failures,user_enumeration,recon,attack,</group>
+  </rule>
+
+  <rule id="100405" level="5">
+    <if_sid>60104</if_sid>
+    <field name="win.system.eventID">^4771$</field>
+    <description>Kerberos: pre-authentication failed for $(win.eventdata.targetUserName) from $(win.eventdata.ipAddress) (status $(win.eventdata.status)).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>bw_ad,authentication_failed,</group>
+  </rule>
+
+  <rule id="100406" level="12" frequency="8" timeframe="120">
+    <if_matched_sid>100405</if_matched_sid>
+    <same_field>win.eventdata.ipAddress</same_field>
+    <not_same_field>win.eventdata.targetUserName</not_same_field>
+    <description>Password spraying (Kerberos): pre-authentication failed for many different accounts from $(win.eventdata.ipAddress).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1110.003</id>
+    </mitre>
+    <group>bw_ad,authentication_failures,password_spraying,attack,</group>
+  </rule>
+
+  <rule id="100407" level="10" frequency="10" timeframe="120">
+    <if_matched_sid>100405</if_matched_sid>
+    <same_field>win.eventdata.ipAddress</same_field>
+    <same_field>win.eventdata.targetUserName</same_field>
+    <description>Password guessing (Kerberos): repeated pre-authentication failures for $(win.eventdata.targetUserName) from $(win.eventdata.ipAddress).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>bw_ad,authentication_failures,brute_force,attack,</group>
+  </rule>
+
+  <rule id="100408" level="12" frequency="8" timeframe="120">
+    <if_matched_sid>60122</if_matched_sid>
+    <same_field>win.eventdata.ipAddress</same_field>
+    <not_same_field>win.eventdata.targetUserName</not_same_field>
+    <description>Password spraying: logon failed for many different accounts from $(win.eventdata.ipAddress).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1110.003</id>
+    </mitre>
+    <group>bw_ad,authentication_failures,password_spraying,attack,</group>
+  </rule>
+
+  <rule id="100409" level="5">
+    <if_sid>60104</if_sid>
+    <field name="win.system.eventID">^4776$</field>
+    <description>NTLM: credential validation failed for $(win.eventdata.targetUserName) from workstation $(win.eventdata.workstation) (status $(win.eventdata.status)).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>bw_ad,authentication_failed,</group>
+  </rule>
+
+  <rule id="100410" level="12" frequency="8" timeframe="120">
+    <if_matched_sid>100409</if_matched_sid>
+    <same_field>win.eventdata.workstation</same_field>
+    <not_same_field>win.eventdata.targetUserName</not_same_field>
+    <description>Password spraying (NTLM): validation failed for many different accounts from workstation $(win.eventdata.workstation).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1110.003</id>
+    </mitre>
+    <group>bw_ad,authentication_failures,password_spraying,attack,</group>
+  </rule>
+
+  <!-- Directory replication rights used by something that is not a domain controller -->
+  <rule id="100411" level="14">
+    <if_sid>60103</if_sid>
+    <field name="win.system.eventID">^4662$</field>
+    <field name="win.eventdata.properties" type="pcre2">(?i)1131f6aa-9c07-11d1-f79f-00c04fc2dcd2|1131f6ad-9c07-11d1-f79f-00c04fc2dcd2|89e95b76-444d-4c62-991a-0facbeda640c</field>
+    <field name="win.eventdata.subjectUserName" type="pcre2" negate="yes">\$$</field>
+    <description>DCSync: $(win.eventdata.subjectDomainName)\$(win.eventdata.subjectUserName) used directory replication rights (password hashes can be pulled).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1003.006</id>
+    </mitre>
+    <group>bw_ad,dcsync,credential_access,attack,</group>
+  </rule>
+
+  <!-- AD CS -->
+  <rule id="100412" level="5">
+    <if_sid>60103</if_sid>
+    <field name="win.system.eventID">^4886$</field>
+    <description>AD CS: certificate requested by $(win.eventdata.requester) (request $(win.eventdata.requestId)).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1649</id>
+    </mitre>
+    <group>bw_ad,adcs,</group>
+  </rule>
+
+  <rule id="100413" level="6">
+    <if_sid>60103</if_sid>
+    <field name="win.system.eventID">^4887$</field>
+    <description>AD CS: certificate issued to $(win.eventdata.requester) (request $(win.eventdata.requestId), subject $(win.eventdata.subject)).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1649</id>
+    </mitre>
+    <group>bw_ad,adcs,</group>
+  </rule>
+
+  <rule id="100414" level="13">
+    <if_sid>100412, 100413</if_sid>
+    <field name="win.eventdata.attributes" type="pcre2">(?i)SAN:|upn=|dns=</field>
+    <description>AD CS abuse (ESC1): $(win.eventdata.requester) supplied its own subject alternative name in a certificate request: $(win.eventdata.attributes)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1649</id>
+    </mitre>
+    <group>bw_ad,adcs,adcs_abuse,credential_access,privilege_escalation,attack,</group>
+  </rule>
+
+  <rule id="100415" level="10">
+    <if_sid>60103</if_sid>
+    <field name="win.system.eventID" type="pcre2">^(4898|4899|4900|4882|4885|4890|4892)$</field>
+    <description>AD CS: certificate template or CA security settings changed (event $(win.system.eventID)).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1649</id>
+      <id>T1484</id>
+    </mitre>
+    <group>bw_ad,adcs,adcs_abuse,attack,</group>
+  </rule>
+
+  <!-- Services and scheduled tasks -->
+  <rule id="100416" level="8">
+    <if_sid>61138</if_sid>
+    <description>Service installed: $(win.eventdata.serviceName) runs $(win.eventdata.imagePath) as $(win.eventdata.accountName).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1543.003</id>
+    </mitre>
+    <group>service_installed,persistence,</group>
+  </rule>
+
+  <rule id="100417" level="13">
+    <if_sid>100416</if_sid>
+    <field name="win.eventdata.imagePath" type="pcre2">(?i)cmd(\.exe)?\s|%COMSPEC%|powershell|pwsh|\\+ADMIN\$|\\+Temp\\+|\\+Users\\+Public|\\+ProgramData\\+|\\+PerfLogs|\.(bat|cmd|ps1|vbs|js)\b|rundll32|regsvr32|mshta|PSEXESVC|\\+127\.0\.0\.1\\+|^%systemroot%\\+[a-z]{8}\.exe$|^\\+\\+</field>
+    <description>Remote execution through a service: $(win.eventdata.serviceName) runs $(win.eventdata.imagePath) (PsExec, smbexec or similar).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1569.002</id>
+      <id>T1543.003</id>
+      <id>T1021.002</id>
+    </mitre>
+    <group>service_installed,lateral_movement,execution,attack,</group>
+  </rule>
+
+  <rule id="100418" level="8">
+    <if_sid>60103</if_sid>
+    <field name="win.system.eventID">^4697$</field>
+    <description>Service installed (Security log): $(win.eventdata.serviceName) runs $(win.eventdata.serviceFileName), installed by $(win.eventdata.subjectUserName).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1543.003</id>
+    </mitre>
+    <group>service_installed,persistence,</group>
+  </rule>
+
+  <rule id="100419" level="8">
+    <if_sid>60228</if_sid>
+    <description>Scheduled task created: $(win.eventdata.taskName) by $(win.eventdata.subjectUserName).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1053.005</id>
+    </mitre>
+    <group>scheduled_task,persistence,</group>
+  </rule>
+
+  <rule id="100420" level="12">
+    <if_sid>100419</if_sid>
+    <field name="win.eventdata.taskContent" type="pcre2">(?i)powershell|pwsh|cmd(\.exe)?\s*(/c|/k)|\\+Users\\+Public|\\+Temp\\+|\\+AppData\\+|\\+ProgramData\\+|rundll32|regsvr32|mshta|wscript|cscript|certutil|bitsadmin|https?://(?!schemas\.microsoft\.com/windows/2004/02/mit/task)|-enc|\\+\\+[^\\]+\\+(ADMIN|C)\$</field>
+    <description>Scheduled task with a suspicious action: $(win.eventdata.taskName) created by $(win.eventdata.subjectUserName).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1053.005</id>
+    </mitre>
+    <group>scheduled_task,persistence,execution,attack,</group>
+  </rule>
+
+  <!-- Accounts and groups -->
+  <rule id="100421" level="10">
+    <if_sid>60109</if_sid>
+    <field name="win.system.eventID">^4720$</field>
+    <description>Account created: $(win.eventdata.targetUserName) by $(win.eventdata.subjectUserName) on $(win.system.computer).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1136.001</id>
+      <id>T1136.002</id>
+    </mitre>
+    <group>bw_ad,account_changed,persistence,attack,</group>
+  </rule>
+
+  <rule id="100422" level="8">
+    <if_sid>60113</if_sid>
+    <field name="win.system.eventID" type="pcre2">^(4728|4732|4756)$</field>
+    <description>Group membership: $(win.eventdata.memberSid) added to $(win.eventdata.targetUserName) by $(win.eventdata.subjectUserName).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>bw_ad,group_changed,</group>
+  </rule>
+
+  <rule id="100423" level="13">
+    <if_sid>100422</if_sid>
+    <field name="win.eventdata.targetUserName" type="pcre2">(?i)^(Domain Admins|Enterprise Admins|Schema Admins|Administrators|Backup Operators|Account Operators|Server Operators|Print Operators|DnsAdmins|Group Policy Creator Owners|Remote Desktop Users|Remote Management Users|Cert Publishers|Key Admins|Enterprise Key Admins|Hyper-V Administrators|Distributed COM Users)$</field>
+    <description>Privileged group changed: $(win.eventdata.memberSid) added to $(win.eventdata.targetUserName) by $(win.eventdata.subjectUserName).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1098</id>
+      <id>T1078.002</id>
+    </mitre>
+    <group>bw_ad,group_changed,privilege_escalation,persistence,attack,</group>
+  </rule>
+
+  <!-- gcloud compute reset-windows-password: the guest agent (LOCAL SYSTEM) creates or resets an account -->
+  <rule id="100424" level="12">
+    <if_sid>60600, 60601</if_sid>
+    <field name="win.system.providerName">^GCEGuestAgent$</field>
+    <field name="win.system.message" type="pcre2">(?i)creating user|resetting password for user|adding .* to (the )?administrators</field>
+    <description>GCE guest agent changed a Windows account (gcloud compute reset-windows-password): $(win.system.message)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1098</id>
+      <id>T1136.001</id>
+      <id>T1078.004</id>
+    </mitre>
+    <group>gce_password_reset,account_changed,cloud_control_plane,attack,</group>
+  </rule>
+
+  <rule id="100425" level="12">
+    <if_sid>60103</if_sid>
+    <field name="win.system.eventID">^4724$</field>
+    <field name="win.eventdata.subjectUserSid">^S-1-5-18$</field>
+    <description>Password of $(win.eventdata.targetUserName) reset by LOCAL SYSTEM on $(win.system.computer) (signature of gcloud compute reset-windows-password).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1098</id>
+      <id>T1078.004</id>
+    </mitre>
+    <group>gce_password_reset,account_changed,cloud_control_plane,attack,</group>
+  </rule>
+
+  <rule id="100426" level="8">
+    <if_sid>60103</if_sid>
+    <field name="win.system.eventID">^4724$</field>
+    <description>Password of $(win.eventdata.targetUserName) reset by $(win.eventdata.subjectUserName).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>bw_ad,account_changed,</group>
+  </rule>
+
+  <rule id="100427" level="12">
+    <if_sid>100421</if_sid>
+    <field name="win.eventdata.subjectUserSid">^S-1-5-18$</field>
+    <description>Account $(win.eventdata.targetUserName) created by LOCAL SYSTEM on $(win.system.computer) (GCE password reset or SYSTEM-level tooling).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1136.001</id>
+      <id>T1078.004</id>
+    </mitre>
+    <group>gce_password_reset,account_changed,cloud_control_plane,attack,</group>
+  </rule>
+
+  <!-- Log clearing -->
+  <rule id="100428" level="13">
+    <if_sid>63103, 60117</if_sid>
+    <description>Security event log cleared by $(win.logFileCleared.subjectUserName) on $(win.system.computer).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1070.001</id>
+    </mitre>
+    <group>log_cleared,defense_evasion,attack,</group>
+  </rule>
+
+  <rule id="100429" level="12">
+    <if_sid>63104</if_sid>
+    <description>Event log $(win.logFileCleared.channel) cleared by $(win.logFileCleared.subjectUserName) on $(win.system.computer).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1070.001</id>
+    </mitre>
+    <group>log_cleared,defense_evasion,attack,</group>
+  </rule>
+
+  <!-- Directory object changes (5136) -->
+  <rule id="100430" level="12">
+    <if_sid>60229</if_sid>
+    <field name="win.eventdata.attributeLDAPDisplayName" type="pcre2">(?i)^(msDS-KeyCredentialLink|msDS-AllowedToActOnBehalfOfOtherIdentity|msDS-AllowedToDelegateTo|nTSecurityDescriptor|sIDHistory)$</field>
+    <description>Directory attack path: $(win.eventdata.attributeLDAPDisplayName) changed on $(win.eventdata.objectDN) by $(win.eventdata.subjectUserName) (shadow credentials, delegation or ACL abuse).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1098</id>
+      <id>T1556</id>
+      <id>T1484</id>
+    </mitre>
+    <group>bw_ad,directory_changed,privilege_escalation,persistence,attack,</group>
+  </rule>
+
+  <rule id="100431" level="8">
+    <if_sid>60229</if_sid>
+    <field name="win.eventdata.attributeLDAPDisplayName" type="pcre2">(?i)^(servicePrincipalName|userAccountControl|scriptPath|gPCFileSysPath|gPCMachineExtensionNames|gPLink|member|adminCount|primaryGroupID)$</field>
+    <description>Directory change: $(win.eventdata.attributeLDAPDisplayName) changed on $(win.eventdata.objectDN) by $(win.eventdata.subjectUserName).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1098</id>
+      <id>T1484.001</id>
+    </mitre>
+    <group>bw_ad,directory_changed,</group>
+  </rule>
+
+  <rule id="100432" level="8">
+    <if_sid>60121</if_sid>
+    <field name="win.system.eventID">^4741$</field>
+    <field name="win.eventdata.subjectUserName" type="pcre2" negate="yes">\$$</field>
+    <description>Computer account $(win.eventdata.targetUserName) created by $(win.eventdata.subjectUserName) (machine account quota can be abused for delegation attacks).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1136.002</id>
+    </mitre>
+    <group>bw_ad,account_changed,</group>
+  </rule>
+
+  <!-- Administrative shares and remote service or task pipes (5145) -->
+  <rule id="100433" level="10">
+    <if_sid>60103</if_sid>
+    <field name="win.system.eventID">^5145$</field>
+    <field name="win.eventdata.shareName" type="pcre2">(?i)IPC\$</field>
+    <field name="win.eventdata.relativeTargetName" type="pcre2">(?i)^(svcctl|atsvc|winreg|drsuapi|spoolss|efsrpc|lsass)$</field>
+    <description>Remote administration pipe $(win.eventdata.relativeTargetName) opened over SMB by $(win.eventdata.subjectUserName) from $(win.eventdata.ipAddress).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1021.002</id>
+      <id>T1569.002</id>
+    </mitre>
+    <group>smb,lateral_movement,attack,</group>
+  </rule>
+
+  <rule id="100434" level="8">
+    <if_sid>60103</if_sid>
+    <field name="win.system.eventID">^5145$</field>
+    <field name="win.eventdata.shareName" type="pcre2">(?i)(ADMIN|[A-Z])\$$</field>
+    <field name="win.eventdata.shareName" type="pcre2" negate="yes">(?i)IPC\$</field>
+    <description>Administrative share $(win.eventdata.shareName) used by $(win.eventdata.subjectUserName) from $(win.eventdata.ipAddress): $(win.eventdata.relativeTargetName)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1021.002</id>
+      <id>T1570</id>
+    </mitre>
+    <group>smb,lateral_movement,</group>
+  </rule>
+
+  <rule id="100435" level="10">
+    <if_sid>60103</if_sid>
+    <field name="win.system.eventID">^5145$</field>
+    <field name="win.eventdata.relativeTargetName" type="pcre2">(?i)Groups\.xml|Services\.xml|ScheduledTasks\.xml|DataSources\.xml|Drives\.xml|Printers\.xml|ntds\.dit|\.kdbx|unattend\.xml|passwords?\.|credentials|\.pfx$|\.pem$|id_rsa</field>
+    <description>Credential-bearing file opened over SMB by $(win.eventdata.subjectUserName) from $(win.eventdata.ipAddress): $(win.eventdata.shareName) $(win.eventdata.relativeTargetName)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1552.006</id>
+      <id>T1039</id>
+    </mitre>
+    <group>smb,credential_access,collection,attack,</group>
+  </rule>
+
+  <!-- RDP -->
+  <rule id="100440" level="6">
+    <if_sid>92653</if_sid>
+    <description>RDP logon: $(win.eventdata.targetDomainName)\$(win.eventdata.targetUserName) on $(win.system.computer) from $(win.eventdata.ipAddress).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1021.001</id>
+    </mitre>
+    <group>rdp,authentication_success,lateral_movement,</group>
+  </rule>
+
+  <rule id="100441" level="5">
+    <if_sid>60009</if_sid>
+    <field name="win.system.channel">^Microsoft-Windows-TerminalServices-RemoteConnectionManager/Operational$</field>
+    <field name="win.system.eventID">^1149$</field>
+    <description>RDP: network authentication succeeded for $(win.eventXML.param2)\$(win.eventXML.param1) on $(win.system.computer) from $(win.eventXML.param3).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1021.001</id>
+    </mitre>
+    <group>rdp,authentication_success,lateral_movement,</group>
+  </rule>
+
+  <rule id="100442" level="4">
+    <if_sid>60009</if_sid>
+    <field name="win.system.channel">^Microsoft-Windows-TerminalServices-LocalSessionManager/Operational$</field>
+    <field name="win.system.eventID" type="pcre2">^(21|25)$</field>
+    <field name="win.eventXML.address" type="pcre2">^\d+\.\d+\.\d+\.\d+$</field>
+    <description>RDP: session opened or reconnected for $(win.eventXML.user) on $(win.system.computer) from $(win.eventXML.address).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1021.001</id>
+    </mitre>
+    <group>rdp,lateral_movement,</group>
+  </rule>
+
+  <!-- WinRM and WMI -->
+  <rule id="100445" level="8">
+    <if_sid>60009</if_sid>
+    <field name="win.system.channel">^Microsoft-Windows-WinRM/Operational$</field>
+    <field name="win.system.eventID">^91$</field>
+    <description>WinRM: remote shell created on $(win.system.computer) (PowerShell remoting, evil-winrm or winrs).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1021.006</id>
+    </mitre>
+    <group>winrm,lateral_movement,attack,</group>
+  </rule>
+
+  <rule id="100446" level="12">
+    <if_sid>60018</if_sid>
+    <field name="win.system.eventID">^5861$</field>
+    <description>WMI: permanent event subscription registered on $(win.system.computer) (persistence).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1546.003</id>
+    </mitre>
+    <group>wmi,persistence,attack,</group>
+  </rule>
+
+  <rule id="100447" level="6">
+    <if_sid>60018</if_sid>
+    <field name="win.system.eventID">^5860$</field>
+    <description>WMI: temporary event subscription registered on $(win.system.computer).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1047</id>
+    </mitre>
+    <group>wmi,</group>
+  </rule>
+
+  <!-- Defender -->
+  <rule id="100450" level="13">
+    <if_sid>62123</if_sid>
+    <field name="win.eventdata.threatName" type="pcre2">(?i)HackTool|Mimikatz|Rubeus|Kekeo|BloodHound|SharpHound|Meterpreter|Cobalt|PowerSploit|Kerberoast|PSExec|Impacket|WebShell|Backdoor|VirTool|Behavior:|Exploit:|Trojan:.*(Shell|Agent|Loader)|PUA:.*(Nmap|NetCat)</field>
+    <description>Defender detected offensive tooling: $(win.eventdata.threatName) at $(win.eventdata.path) (user $(win.eventdata.detectionUser)).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1588.002</id>
+      <id>T1204.002</id>
+    </mitre>
+    <group>defender,malware,attack,</group>
+  </rule>
+
+  <rule id="100451" level="8">
+    <if_sid>62124</if_sid>
+    <description>Defender acted on a threat: $(win.eventdata.threatName), action $(win.eventdata.actionName), at $(win.eventdata.path).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1204.002</id>
+    </mitre>
+    <group>defender,malware,</group>
+  </rule>
+
+  <rule id="100452" level="12">
+    <if_sid>62152</if_sid>
+    <description>Defender real-time protection was switched off on $(win.system.computer).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+    <group>defender,defense_evasion,attack,</group>
+  </rule>
+
+  <rule id="100453" level="10">
+    <if_sid>62154</if_sid>
+    <field name="win.eventdata.newValue" type="pcre2">(?i)Exclusions|DisableRealtimeMonitoring|DisableAntiSpyware|DisableBehaviorMonitoring|DisableIOAVProtection|SpyNetReporting</field>
+    <description>Defender configuration weakened on $(win.system.computer): $(win.eventdata.newValue)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+    <group>defender,defense_evasion,attack,</group>
+  </rule>
+
+  <!-- PowerShell script block logging (4104) -->
+  <rule id="100455" level="13">
+    <if_sid>91802</if_sid>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)Invoke-(Mimikatz|Kerberoast|Rubeus|BloodHound|SharpHound|DCSync|SMBExec|WMIExec|PsExec|TheHash|ReflectivePEInjection|Shellcode|TokenManipulation|CredentialInjection|PowerShellTcp|Inveigh|Seatbelt|WinPEAS|PrivescCheck|AllChecks|Nishang|PowerDump|NinjaCopy|ASREPRoast|ShareFinder|UserHunter)|sekurlsa|lsadump|kerberos::|Get-GPPPassword|Get-DomainSPNTicket|Request-SPNTicket|PowerSploit|PowerView|DSInternals|Get-ADReplAccount|New-InMemoryModule|Out-Minidump</field>
+    <description>PowerShell: offensive tooling in a script block on $(win.system.computer).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1059.001</id>
+      <id>T1003</id>
+    </mitre>
+    <group>powershell,tooling,credential_access,attack,</group>
+  </rule>
+
+  <rule id="100456" level="12">
+    <if_sid>91802</if_sid>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)AmsiUtils|amsiInitFailed|AmsiScanBuffer|amsi\.dll|Set-MpPreference\s.*-Disable|Add-MpPreference\s.*-Exclusion|DisableRealtimeMonitoring|EtwEventWrite|Remove-EtwTraceProvider|Clear-EventLog|wevtutil\s+cl|Stop-Service\s.*(Sysmon|WinDefend|Wazuh)</field>
+    <description>PowerShell: security control bypass or tampering in a script block on $(win.system.computer).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1562.001</id>
+      <id>T1059.001</id>
+    </mitre>
+    <group>powershell,defense_evasion,attack,</group>
+  </rule>
+
+  <rule id="100457" level="12">
+    <if_sid>91802</if_sid>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)(Net\.WebClient|WebRequest|Invoke-RestMethod|iwr\s|irm\s|curl\s|Start-BitsTransfer).*(IEX|Invoke-Expression|\|\s*iex)|(IEX|Invoke-Expression)\s*\(?\s*\(?\s*(New-Object|iwr|irm|\[System\.Text)|DownloadString\(|DownloadFile\(|DownloadData\(|Net\.Sockets\.TCPClient|System\.Net\.Sockets|Reflection\.Assembly\]::Load|VirtualAlloc|CreateThread</field>
+    <description>PowerShell: download cradle, reverse shell or in-memory loader in a script block on $(win.system.computer).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1059.001</id>
+      <id>T1105</id>
+    </mitre>
+    <group>powershell,execution,attack,</group>
+  </rule>
+
+  <rule id="100458" level="8">
+    <if_sid>91802</if_sid>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)Get-(Domain|Net)(User|Group|GroupMember|Computer|Controller|GPO|OU|Trust|Share|Session|LoggedOn|LocalGroup|ObjectAcl|FileServer)|Find-(LocalAdminAccess|DomainShare|InterestingDomainAcl|DomainUserLocation)|Get-AD(User|Group|GroupMember|Computer|Domain|Forest|Trust|Object)\s.*-Filter|\[adsisearcher\]|DirectoryServices\.DirectorySearcher|Get-ADDefaultDomainPasswordPolicy|nltest|net\s+(group|user|localgroup)\s.*/domain</field>
+    <description>PowerShell: Active Directory enumeration in a script block on $(win.system.computer).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1087.002</id>
+      <id>T1069.002</id>
+      <id>T1482</id>
+    </mitre>
+    <group>powershell,bw_ad,recon,discovery,</group>
+  </rule>
+
+  <rule id="100459" level="8">
+    <if_sid>91802</if_sid>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)(Invoke-Command|Enter-PSSession|New-PSSession|Invoke-WmiMethod|Invoke-CimMethod|Get-WmiObject|New-CimSession)\s.*-(ComputerName|Cn|Session)\s|Win32_Process.*Create|Copy-Item\s.*-ToSession</field>
+    <description>PowerShell: remote execution on another host from $(win.system.computer).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1021.006</id>
+      <id>T1047</id>
+    </mitre>
+    <group>powershell,lateral_movement,attack,</group>
+  </rule>
+
+  <!-- Sysmon: LSASS access (event 10) -->
+  <rule id="100460" level="13">
+    <if_sid>61612</if_sid>
+    <field name="win.eventdata.targetImage" type="pcre2">(?i)\\+lsass\.exe$</field>
+    <field name="win.eventdata.grantedAccess" type="pcre2">(?i)^0x(1010|1038|1410|1418|1438|143a|147a|1f0fff|1f1fff|1f2fff|1f3fff|1fffff|40|50)$</field>
+    <field name="win.eventdata.sourceImage" type="pcre2" negate="yes">(?i)\\+(MsMpEng|MpDefenderCoreService|NisSrv|csrss|wininit|lsm|services|svchost|wmiprvse|vmtoolsd|GCEWindowsAgent|GoogleVssAgent|sysmon(64)?|wazuh-agent|taskmgr|MsSense|SenseIR|SecurityHealthService)\.exe$</field>
+    <description>LSASS memory accessed by $(win.eventdata.sourceImage) on $(win.system.computer) (access mask $(win.eventdata.grantedAccess)), credential dumping.</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1003.001</id>
+    </mitre>
+    <group>sysmon,lsass_access,credential_access,attack,</group>
+  </rule>
+
+  <!-- Sysmon: process creation (event 1). 61603 is the Wazuh rule for the event; 92025, 92028, 92042 and
+       92069 are level 0 rules of the Wazuh ruleset (reg.exe, PowerShell script, netsh, WmiPrvSE child) that
+       would otherwise swallow the event before our rules see it. -->
+  <rule id="100465" level="14">
+    <if_sid>61603, 92025, 92028, 92042, 92069</if_sid>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)\\+(w3wp|php-cgi|httpd|nginx|tomcat\d*|java|sqlservr)\.exe$</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\+(cmd|powershell|pwsh|cscript|wscript|whoami|net1?|ipconfig|systeminfo|tasklist|certutil|bitsadmin|rundll32|regsvr32|mshta|nltest|quser|reg|sc|schtasks|ping|nslookup|curl|ftp)\.exe$</field>
+    <description>Web shell: $(win.eventdata.parentImage) started $(win.eventdata.image) on $(win.system.computer).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1505.003</id>
+      <id>T1059.003</id>
+      <id>T1190</id>
+    </mitre>
+    <group>sysmon,process_creation,web_shell,execution,attack,</group>
+  </rule>
+
+  <rule id="100466" level="13">
+    <if_sid>61603, 92025, 92028, 92042, 92069</if_sid>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)\\+(WmiPrvSE|wsmprovhost|winrshost)\.exe$</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\+(cmd|powershell|pwsh|cscript|wscript|rundll32|regsvr32|mshta|certutil|net1?|whoami)\.exe$</field>
+    <description>Remote execution over WMI or WinRM: $(win.eventdata.parentImage) started $(win.eventdata.image) on $(win.system.computer).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1047</id>
+      <id>T1021.006</id>
+    </mitre>
+    <group>sysmon,process_creation,wmi,winrm,lateral_movement,execution,attack,</group>
+  </rule>
+
+  <rule id="100467" level="13">
+    <if_sid>61603, 92025, 92028, 92042, 92069</if_sid>
+    <regex type="pcre2">(?i)mimikatz|sekurlsa|lsadump|rubeus|kerberoast|asreproast|sharphound|bloodhound|seatbelt|sharpup|winpeas|lazagne|safetykatz|nanodump|certify\.exe|certipy|whisker|powerview|powersploit|procdump(64)?(\.exe)?\s.*lsass|comsvcs(\.dll)?[, ]+(#24|MiniDump)|ntdsutil.*(ifm|ntds)|secretsdump|psexec|paexec|chisel|ligolo|plink\.exe|ncat?\.exe|kekeo|impacket|crackmapexec|netexec|responder|inveigh</regex>
+    <description>Credential or lateral movement tooling started on $(win.system.computer) by $(win.eventdata.user).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1003</id>
+      <id>T1588.002</id>
+    </mitre>
+    <group>sysmon,process_creation,tooling,credential_access,attack,</group>
+  </rule>
+
+  <rule id="100468" level="12">
+    <if_sid>61603, 92025, 92028, 92042, 92069</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)reg(\.exe)?"?\s+save\s+hk(lm|ey_local_machine)\\+(sam|system|security)|vssadmin(\.exe)?"?\s+(create|delete)\s+shadow|diskshadow|esentutl.*ntds|wbadmin.*(ntds|systemstate)|copy\s.*\\+(ntds\.dit|config\\+sam)|shadowcopy\s+(call\s+)?create|cmdkey(\.exe)?"?\s+/list|vaultcmd</field>
+    <description>Credential store dumped on $(win.system.computer) by $(win.eventdata.user).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1003.002</id>
+      <id>T1003.003</id>
+    </mitre>
+    <group>sysmon,process_creation,credential_access,attack,</group>
+  </rule>
+
+  <rule id="100469" level="12">
+    <if_sid>61603, 92025, 92028, 92042, 92069</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)wevtutil(\.exe)?"?\s+(cl|clear-log|sl)|Clear-EventLog|Remove-EventLog|Set-MpPreference\s.*-Disable|Add-MpPreference\s.*-Exclusion|sc(\.exe)?"?\s+(stop|delete|config)\s+(windefend|sysmon(64)?|wazuhsvc|eventlog)|net1?(\.exe)?"?\s+stop\s+(windefend|sysmon(64)?|wazuhsvc|eventlog)|netsh(\.exe)?"?\s+(advfirewall|firewall)\s.*(off|disable)|auditpol(\.exe)?"?\s+/(clear|set.*disable|remove)|fltmc(\.exe)?"?\s+unload|bcdedit.*(recoveryenabled|bootstatuspolicy)</field>
+    <description>Logging or security tooling tampered with on $(win.system.computer) by $(win.eventdata.user).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1562.001</id>
+      <id>T1070.001</id>
+    </mitre>
+    <group>sysmon,process_creation,defense_evasion,attack,</group>
+  </rule>
+
+  <rule id="100470" level="12">
+    <if_sid>61603, 92025, 92028, 92042, 92069</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\+(powershell|pwsh)\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\s-(e|ec|en|enc|enco|encod|encode|encoded|encodedc\w*)\s+[A-Za-z0-9+/=]{20,}|-w(in|indowstyle)?\s+h(idden)?|-nop\b.*-(w|e|c)|downloadstring|downloadfile|invoke-expression|\biex\b|frombase64string|-ep\s+bypass|-executionpolicy\s+bypass|Net\.WebClient|invoke-webrequest|\biwr\b</field>
+    <description>PowerShell with an encoded, hidden or download command on $(win.system.computer) by $(win.eventdata.user).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1059.001</id>
+      <id>T1027</id>
+      <id>T1105</id>
+    </mitre>
+    <group>sysmon,process_creation,powershell,execution,attack,</group>
+  </rule>
+
+  <rule id="100471" level="10">
+    <if_sid>61603, 92025, 92028, 92042, 92069</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)certutil(\.exe)?"?\s.*(-urlcache|-verifyctl|-decode|-encode)|bitsadmin(\.exe)?"?\s.*/transfer|mshta(\.exe)?"?\s.*(https?:|javascript:|vbscript:)|regsvr32(\.exe)?"?\s.*(/i:|scrobj)|rundll32(\.exe)?"?\s.*(javascript:|url\.dll|shell32\.dll,Control_RunDLL|,#\d)|msiexec(\.exe)?"?\s.*https?:|curl(\.exe)?"?\s.*(-o|--output|-O)\s|wmic(\.exe)?"?\s.*(format:|os get /format)|cscript.*https?:|installutil|msbuild.*\.(xml|csproj)|odbcconf.*regsvr</field>
+    <description>Living-off-the-land download or proxy execution on $(win.system.computer) by $(win.eventdata.user).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1218</id>
+      <id>T1105</id>
+    </mitre>
+    <group>sysmon,process_creation,lolbin,execution,attack,</group>
+  </rule>
+
+  <rule id="100472" level="10">
+    <if_sid>61603, 92025, 92028, 92042, 92069</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)net1?(\.exe)?"?\s+(user|localgroup|group)\s.*/add|net1?(\.exe)?"?\s+user\s+\S+\s+\S+\s*(/domain)?$|New-LocalUser|Add-LocalGroupMember|Add-ADGroupMember|New-ADUser|dsadd\s+user|wmic(\.exe)?"?\s+useraccount</field>
+    <description>Account created or added to a group from the command line on $(win.system.computer) by $(win.eventdata.user).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1136.001</id>
+      <id>T1098</id>
+    </mitre>
+    <group>sysmon,process_creation,account_changed,persistence,attack,</group>
+  </rule>
+
+  <rule id="100473" level="10">
+    <if_sid>61603, 92025, 92028, 92042, 92069</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)wmic(\.exe)?"?\s.*/node:|wmic(\.exe)?"?\s.*process\s+call\s+create|sc(\.exe)?"?\s+\\+\\+\S+\s+(create|start|config)|schtasks(\.exe)?"?\s.*/s\s+\S+.*/(create|run)|winrs(\.exe)?"?\s.*-r:|Enter-PSSession|Invoke-Command\s.*-ComputerName|at(\.exe)?"?\s+\\+\\+|net1?(\.exe)?"?\s+use\s+\\+\\+\S+\\+(ADMIN|C|IPC)\$|mstsc(\.exe)?"?\s.*/v:|copy\s.*\\+\\+\S+\\+(ADMIN|C)\$</field>
+    <description>Remote execution or lateral movement command on $(win.system.computer) by $(win.eventdata.user).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1021.002</id>
+      <id>T1047</id>
+      <id>T1569.002</id>
+    </mitre>
+    <group>sysmon,process_creation,lateral_movement,attack,</group>
+  </rule>
+
+  <rule id="100474" level="9">
+    <if_sid>61603, 92025, 92028, 92042, 92069</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)schtasks(\.exe)?"?\s.*/create|sc(\.exe)?"?\s+create\s|reg(\.exe)?"?\s+add\s.*\\+(Run|RunOnce|Winlogon|Image File Execution Options)|New-ScheduledTask|Register-ScheduledTask|New-Service\s|\\+Start Menu\\+Programs\\+Startup</field>
+    <description>Persistence set up from the command line on $(win.system.computer) by $(win.eventdata.user).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1053.005</id>
+      <id>T1543.003</id>
+      <id>T1547.001</id>
+    </mitre>
+    <group>sysmon,process_creation,persistence,attack,</group>
+  </rule>
+
+  <rule id="100475" level="8">
+    <if_sid>61603, 92025, 92028, 92042, 92069</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\+(Users\\+Public|Windows\\+Temp|AppData\\+Local\\+Temp|ProgramData|PerfLogs|Windows\\+Tasks|Recycle\.Bin)\\+[^\\]+\.(exe|com|scr|bat|cmd)$</field>
+    <description>Program started from a staging directory on $(win.system.computer) by $(win.eventdata.user): $(win.eventdata.image)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1204.002</id>
+      <id>T1036.005</id>
+    </mitre>
+    <group>sysmon,process_creation,execution,attack,</group>
+  </rule>
+
+  <rule id="100476" level="4">
+    <if_sid>61603, 92025, 92028, 92042, 92069</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\+(whoami|net1?|nltest|ipconfig|systeminfo|quser|qwinsta|query|tasklist|netstat|arp|route|nslookup|dsquery|csvde|ldifde|adfind|setspn|klist|driverquery|hostname|nbtstat|gpresult|qprocess|wmic)\.exe$</field>
+    <description>Discovery command on $(win.system.computer) by $(win.eventdata.user).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1087</id>
+      <id>T1016</id>
+      <id>T1082</id>
+    </mitre>
+    <group>sysmon,process_creation,recon,discovery,</group>
+  </rule>
+
+  <rule id="100477" level="10" frequency="6" timeframe="120">
+    <if_matched_sid>100476</if_matched_sid>
+    <same_field>win.system.computer</same_field>
+    <description>Burst of discovery commands on $(win.system.computer) (hands-on-keyboard reconnaissance).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1087</id>
+      <id>T1069</id>
+      <id>T1018</id>
+    </mitre>
+    <group>sysmon,process_creation,recon,discovery,attack,</group>
+  </rule>
+
+  <!-- Sysmon: files and network -->
+  <rule id="100480" level="13">
+    <if_sid>61613</if_sid>
+    <field name="win.eventdata.targetFilename" type="pcre2">(?i)\\+inetpub\\+.*\.(aspx?|ashx|asmx|cshtml|php|jsp|config|cer)$</field>
+    <field name="win.eventdata.image" type="pcre2" negate="yes">(?i)\\+(msdeploy|TrustedInstaller|msiexec|robocopy|explorer)\.exe$</field>
+    <description>Script written under the IIS web root on $(win.system.computer) by $(win.eventdata.image): $(win.eventdata.targetFilename)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1505.003</id>
+    </mitre>
+    <group>sysmon,file_created,web_shell,persistence,attack,</group>
+  </rule>
+
+  <rule id="100481" level="10">
+    <if_sid>61613</if_sid>
+    <field name="win.eventdata.targetFilename" type="pcre2">(?i)lsass.*\.dmp$|\.dmp$|\\+ntds\.dit$|\\+(sam|system|security)\.(save|hiv|bak)$|\.kirbi$|\.ccache$|_BloodHound\.zip$|\d{14}_.*\.zip$</field>
+    <description>Credential dump or collection output written on $(win.system.computer) by $(win.eventdata.image): $(win.eventdata.targetFilename)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1003</id>
+      <id>T1558</id>
+    </mitre>
+    <group>sysmon,file_created,credential_access,attack,</group>
+  </rule>
+
+  <rule id="100482" level="8">
+    <if_sid>61605, 92101</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\+(rundll32|regsvr32|mshta|certutil|bitsadmin|cscript|wscript|msbuild|installutil|cmd)\.exe$</field>
+    <field name="win.eventdata.initiated">^true$</field>
+    <description>Network connection from a script host on $(win.system.computer): $(win.eventdata.image) to $(win.eventdata.destinationIp):$(win.eventdata.destinationPort).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1105</id>
+      <id>T1071</id>
+    </mitre>
+    <group>sysmon,network_connection,command_and_control,</group>
+  </rule>
+
+  <rule id="100483" level="6">
+    <if_sid>61605, 92108</if_sid>
+    <field name="win.eventdata.destinationPort" type="pcre2">^(5985|5986|135|445|3389)$</field>
+    <field name="win.eventdata.initiated">^true$</field>
+    <field name="win.eventdata.image" type="pcre2" negate="yes">(?i)\\+(svchost|lsass|System|dns|dfsrs|ntoskrnl)(\.exe)?$|^System$</field>
+    <description>Outbound administration protocol from $(win.system.computer): $(win.eventdata.image) to $(win.eventdata.destinationIp):$(win.eventdata.destinationPort).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1021</id>
+    </mitre>
+    <group>sysmon,network_connection,lateral_movement,</group>
+  </rule>
+
+  <!-- Security 4688 (process creation with command line), for hosts without Sysmon -->
+  <rule id="100490" level="14">
+    <if_sid>60103</if_sid>
+    <field name="win.system.eventID">^4688$</field>
+    <field name="win.eventdata.parentProcessName" type="pcre2">(?i)\\+(w3wp|php-cgi|httpd|nginx|tomcat\d*|sqlservr)\.exe$</field>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)\\+(cmd|powershell|pwsh|cscript|wscript|whoami|net1?|ipconfig|systeminfo|tasklist|certutil|bitsadmin|rundll32|regsvr32|mshta|nltest|reg|sc|schtasks)\.exe$</field>
+    <description>Web shell: $(win.eventdata.parentProcessName) started $(win.eventdata.newProcessName) on $(win.system.computer).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1505.003</id>
+      <id>T1059.003</id>
+      <id>T1190</id>
+    </mitre>
+    <group>process_creation,web_shell,execution,attack,</group>
+  </rule>
+
+  <rule id="100491" level="13">
+    <if_sid>60103</if_sid>
+    <field name="win.system.eventID">^4688$</field>
+    <field name="win.eventdata.parentProcessName" type="pcre2">(?i)\\+(WmiPrvSE|wsmprovhost|winrshost)\.exe$</field>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)\\+(cmd|powershell|pwsh|cscript|wscript|rundll32|regsvr32|mshta|certutil|net1?|whoami)\.exe$</field>
+    <description>Remote execution over WMI or WinRM: $(win.eventdata.parentProcessName) started $(win.eventdata.newProcessName) on $(win.system.computer).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1047</id>
+      <id>T1021.006</id>
+    </mitre>
+    <group>process_creation,wmi,winrm,lateral_movement,execution,attack,</group>
+  </rule>
+
+  <rule id="100492" level="12">
+    <if_sid>60103</if_sid>
+    <field name="win.system.eventID">^4688$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)mimikatz|sekurlsa|lsadump|rubeus|kerberoast|sharphound|bloodhound|seatbelt|winpeas|lazagne|procdump(64)?(\.exe)?\s.*lsass|comsvcs(\.dll)?[, ]+(#24|MiniDump)|ntdsutil.*(ifm|ntds)|reg(\.exe)?"?\s+save\s+hk(lm|ey_local_machine)\\+(sam|system|security)|vssadmin(\.exe)?"?\s+create\s+shadow|psexec|secretsdump|certify\.exe|\s-(e|ec|enc|encodedcommand)\s+[A-Za-z0-9+/=]{20,}|downloadstring|frombase64string|certutil(\.exe)?"?\s.*-urlcache|bitsadmin(\.exe)?"?\s.*/transfer|wevtutil(\.exe)?"?\s+cl|net1?(\.exe)?"?\s+(user|localgroup|group)\s.*/add</field>
+    <description>Suspicious command line on $(win.system.computer) by $(win.eventdata.subjectUserName).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1059</id>
+      <id>T1003</id>
+    </mitre>
+    <group>process_creation,tooling,execution,attack,</group>
+  </rule>
+
+  <rule id="100493" level="4">
+    <if_sid>60103</if_sid>
+    <field name="win.system.eventID">^4688$</field>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)\\+(whoami|net1?|nltest|ipconfig|systeminfo|quser|qwinsta|tasklist|netstat|arp|nslookup|dsquery|adfind|setspn|klist|hostname|gpresult)\.exe$</field>
+    <description>Discovery command on $(win.system.computer) by $(win.eventdata.subjectUserName): $(win.eventdata.newProcessName).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1087</id>
+      <id>T1016</id>
+      <id>T1082</id>
+    </mitre>
+    <group>process_creation,recon,discovery,</group>
+  </rule>
+
+</group>
+
+<!-- ============================================================================================== -->
+<!-- sensor01: Suricata (eve.json) and Zeek (JSON logs)                                               -->
+<!-- ============================================================================================== -->
+<group name="battleworld,bw_network,ids,suricata,">
+
+  <rule id="100600" level="12">
+    <if_sid>86601</if_sid>
+    <field name="alert.severity">^1$</field>
+    <description>Suricata (high): $(alert.signature), $(src_ip) to $(dest_ip):$(dest_port).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>ids_alert,suricata_alert,attack,</group>
+  </rule>
+
+  <rule id="100601" level="7">
+    <if_sid>86601</if_sid>
+    <field name="alert.severity">^2$</field>
+    <description>Suricata (medium): $(alert.signature), $(src_ip) to $(dest_ip):$(dest_port).</description>
+    <options>no_full_log</options>
+    <group>ids_alert,suricata_alert,</group>
+  </rule>
+
+  <rule id="100602" level="5">
+    <if_sid>86601</if_sid>
+    <field name="alert.severity" type="pcre2">^[3-9]$</field>
+    <description>Suricata (low): $(alert.signature), $(src_ip) to $(dest_ip):$(dest_port).</description>
+    <options>no_full_log</options>
+    <group>ids_alert,suricata_alert,</group>
+  </rule>
+
+  <!-- The range's own signatures (sid 9100002 and up, provision/roles/sensor01) -->
+
+  <rule id="100604" level="10">
+    <if_sid>86601</if_sid>
+    <field name="alert.signature_id" type="pcre2">^910000[23]$</field>
+    <description>Suricata: $(alert.signature) from $(src_ip).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1046</id>
+      <id>T1018</id>
+    </mitre>
+    <group>ids_alert,suricata_alert,network_scan,recon,attack,</group>
+  </rule>
+
+  <rule id="100605" level="13">
+    <if_sid>86601</if_sid>
+    <field name="alert.signature_id">^9100004$</field>
+    <description>Suricata: web shell style command parameter in a request from $(src_ip) to $(dest_ip):$(dest_port).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1505.003</id>
+      <id>T1059</id>
+    </mitre>
+    <group>ids_alert,suricata_alert,web_shell,attack,</group>
+  </rule>
+
+  <rule id="100606" level="13">
+    <if_sid>86601</if_sid>
+    <field name="alert.signature_id">^9100005$</field>
+    <description>Suricata: PostgreSQL COPY ... PROGRAM on the wire from $(src_ip) to $(dest_ip) (command execution through the database).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1059.004</id>
+      <id>T1190</id>
+    </mitre>
+    <group>ids_alert,suricata_alert,database_rce,attack,</group>
+  </rule>
+
+  <rule id="100607" level="12" frequency="20" timeframe="60">
+    <if_matched_group>suricata_alert</if_matched_group>
+    <same_field>src_ip</same_field>
+    <description>Suricata: many signatures triggered by $(src_ip) within a minute (scan or exploitation run).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1595.002</id>
+      <id>T1046</id>
+    </mitre>
+    <group>ids_alert,network_scan,attack,</group>
+  </rule>
+
+</group>
+
+<group name="battleworld,bw_network,ids,zeek,">
+
+  <rule id="100620" level="0">
+    <decoded_as>json</decoded_as>
+    <location type="pcre2">zeek/logs/|/zeek/</location>
+    <description>Zeek: log event.</description>
+  </rule>
+
+  <rule id="100621" level="5">
+    <if_sid>100620</if_sid>
+    <field name="note">\.+</field>
+    <description>Zeek notice $(note): $(msg)</description>
+    <options>no_full_log</options>
+    <group>zeek_notice,ids_alert,</group>
+  </rule>
+
+  <rule id="100622" level="10">
+    <if_sid>100621</if_sid>
+    <field name="note" type="pcre2">^Scan::|Port_Scan|Address_Scan</field>
+    <description>Zeek: scan detected, $(msg)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1046</id>
+      <id>T1018</id>
+    </mitre>
+    <group>zeek_notice,ids_alert,network_scan,recon,attack,</group>
+  </rule>
+
+  <rule id="100623" level="10">
+    <if_sid>100621</if_sid>
+    <field name="note" type="pcre2">Password_Guessing|Bruteforc|SQL_Injection|Brute_?Forc|Login_By_Password_Guesser</field>
+    <description>Zeek: $(note) from $(src), $(msg)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1110</id>
+      <id>T1190</id>
+    </mitre>
+    <group>zeek_notice,ids_alert,brute_force,attack,</group>
+  </rule>
+
+  <!-- conn.log: every connection is labelled (archives only), refused or unanswered attempts are counted -->
+  <rule id="100625" level="2">
+    <if_sid>100620</if_sid>
+    <field name="conn_state">\.+</field>
+    <description>Zeek conn: $(id.orig_h) to $(id.resp_h):$(id.resp_p) $(proto) $(service) ($(conn_state)).</description>
+    <options>no_full_log</options>
+    <group>zeek_conn,</group>
+  </rule>
+
+  <rule id="100626" level="2">
+    <if_sid>100625</if_sid>
+    <field name="conn_state" type="pcre2">^(S0|REJ|RSTOS0|RSTRH|SH|SHR)$</field>
+    <description>Zeek conn: attempt without an answer, $(id.orig_h) to $(id.resp_h):$(id.resp_p) ($(conn_state)).</description>
+    <options>no_full_log</options>
+    <group>zeek_conn,connection_attempt,</group>
+  </rule>
+
+  <rule id="100627" level="10" frequency="25" timeframe="30">
+    <if_matched_sid>100626</if_matched_sid>
+    <same_field>id.orig_h</same_field>
+    <description>Zeek conn: port or host scan, $(id.orig_h) opened many connections that were refused or never answered.</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1046</id>
+      <id>T1018</id>
+    </mitre>
+    <group>zeek_conn,network_scan,recon,attack,</group>
+  </rule>
+
+  <rule id="100628" level="4">
+    <if_sid>100625</if_sid>
+    <field name="id.resp_p" type="pcre2">^(22|23|135|139|445|3389|5985|5986|1433|5432|3306|6379|2375|2376|6443|10250|8080|50000)$</field>
+    <field name="conn_state" type="pcre2">^(SF|S1|S2|S3|RSTO|RSTR)$</field>
+    <field name="id.orig_h" type="pcre2">^10\.10\.10\.</field>
+    <field name="id.resp_h" type="pcre2">^10\.10\.(20|30|40|90)\.</field>
+    <description>Zeek conn: DMZ host $(id.orig_h) connected to the management port $(id.resp_p) of $(id.resp_h) (pivot out of the DMZ).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1021</id>
+      <id>T1570</id>
+    </mitre>
+    <group>zeek_conn,lateral_movement,</group>
+  </rule>
+
+  <!-- kerberos.log -->
+  <rule id="100630" level="8">
+    <if_sid>100620</if_sid>
+    <field name="request_type">^TGS$</field>
+    <field name="cipher" type="pcre2">(?i)rc4</field>
+    <field name="service" type="pcre2" negate="yes">(?i)^krbtgt/|\$</field>
+    <description>Zeek kerberos: RC4 service ticket for $(service) issued to $(client) at $(id.orig_h) (Kerberoasting indicator).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1558.003</id>
+    </mitre>
+    <group>zeek_kerberos,kerberoasting,credential_access,attack,</group>
+  </rule>
+
+  <rule id="100631" level="4">
+    <if_sid>100620</if_sid>
+    <field name="request_type">^AS$</field>
+    <field name="error_msg">^KDC_ERR_C_PRINCIPAL_UNKNOWN$</field>
+    <description>Zeek kerberos: TGT requested for the unknown principal $(client) from $(id.orig_h).</description>
+    <options>no_full_log</options>
+    <group>zeek_kerberos,user_enumeration,</group>
+  </rule>
+
+  <rule id="100632" level="10" frequency="10" timeframe="60">
+    <if_matched_sid>100631</if_matched_sid>
+    <same_field>id.orig_h</same_field>
+    <description>Zeek kerberos: user enumeration, many TGT requests for unknown principals from $(id.orig_h).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1087.002</id>
+      <id>T1589.002</id>
+    </mitre>
+    <group>zeek_kerberos,user_enumeration,recon,attack,</group>
+  </rule>
+
+  <rule id="100633" level="4">
+    <if_sid>100620</if_sid>
+    <field name="request_type">^AS$</field>
+    <field name="error_msg">^KDC_ERR_PREAUTH_FAILED$</field>
+    <description>Zeek kerberos: pre-authentication failed for $(client) from $(id.orig_h).</description>
+    <options>no_full_log</options>
+    <group>zeek_kerberos,authentication_failed,</group>
+  </rule>
+
+  <rule id="100634" level="10" frequency="10" timeframe="60">
+    <if_matched_sid>100633</if_matched_sid>
+    <same_field>id.orig_h</same_field>
+    <description>Zeek kerberos: password spraying or guessing, many pre-authentication failures from $(id.orig_h).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1110.003</id>
+    </mitre>
+    <group>zeek_kerberos,authentication_failures,password_spraying,attack,</group>
+  </rule>
+
+  <!-- dce_rpc.log -->
+  <rule id="100635" level="13">
+    <if_sid>100620</if_sid>
+    <field name="operation" type="pcre2">^(DRSGetNCChanges|DRSReplicaSync)$</field>
+    <description>Zeek dce_rpc: directory replication ($(operation)) requested by $(id.orig_h) from $(id.resp_h) (DCSync).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1003.006</id>
+    </mitre>
+    <group>zeek_dce_rpc,dcsync,credential_access,attack,</group>
+  </rule>
+
+  <rule id="100636" level="12">
+    <if_sid>100620</if_sid>
+    <field name="operation" type="pcre2">^(CreateServiceW|CreateServiceA|CreateServiceWOW64W|StartServiceW|StartServiceA|ChangeServiceConfigW|SchRpcRegisterTask|SchRpcRun|NetrJobAdd|ExecMethod|RemoteCreateInstance|RemoteActivation)$</field>
+    <description>Zeek dce_rpc: remote execution call $(operation) on $(endpoint) from $(id.orig_h) to $(id.resp_h) (service, task, WMI or DCOM).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1569.002</id>
+      <id>T1053.005</id>
+      <id>T1047</id>
+      <id>T1021.003</id>
+    </mitre>
+    <group>zeek_dce_rpc,lateral_movement,execution,attack,</group>
+  </rule>
+
+  <rule id="100637" level="13">
+    <if_sid>100620</if_sid>
+    <field name="operation" type="pcre2">^(NetrServerPasswordSet2?|EfsRpcOpenFileRaw|EfsRpcEncryptFileSrv|RpcRemoteFindFirstPrinterChangeNotification(Ex)?|RpcAddPrinterDriverEx|RpcAsyncAddPrinterDriver|LsarRetrievePrivateData|BaseRegSaveKey)$</field>
+    <description>Zeek dce_rpc: exploit or coercion call $(operation) from $(id.orig_h) to $(id.resp_h) (Zerologon, PetitPotam, PrinterBug, PrintNightmare or remote secrets dump).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1210</id>
+      <id>T1187</id>
+      <id>T1003</id>
+    </mitre>
+    <group>zeek_dce_rpc,exploit,credential_access,attack,</group>
+  </rule>
+
+  <rule id="100638" level="6">
+    <if_sid>100620</if_sid>
+    <field name="operation" type="pcre2">^(SamrEnumerateUsersInDomain|SamrEnumerateGroupsInDomain|SamrEnumerateDomainsInSamServer|SamrQueryDisplayInformation\d?|SamrGetMembersInGroup|SamrGetMembersInAlias|SamrLookupNamesInDomain|LsarEnumerateAccounts|LsarLookupSids2?|NetrShareEnum|NetrSessionEnum|NetrWkstaUserEnum|OpenLocalMachine|BaseRegOpenKey)$</field>
+    <description>Zeek dce_rpc: remote enumeration call $(operation) from $(id.orig_h) to $(id.resp_h).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1087.002</id>
+      <id>T1069.002</id>
+      <id>T1135</id>
+    </mitre>
+    <group>zeek_dce_rpc,recon,discovery,</group>
+  </rule>
+
+  <!-- smb_files.log -->
+  <rule id="100640" level="12">
+    <if_sid>100620</if_sid>
+    <action type="pcre2">^SMB::</action>
+    <regex type="pcre2">(?i)"(name|path)":"[^"]*(ntds\.dit|lsass|\.dmp|\\\\(sam|system|security)(\.save|\.hiv)?"|Groups\.xml|ScheduledTasks\.xml|Services\.xml|\.kdbx|id_rsa|unattend\.xml|web\.config|\.pfx|passwords?\.)</regex>
+    <description>Zeek smb: credential-bearing file $(name) accessed on $(path) by $(id.orig_h) ($(action)).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1039</id>
+      <id>T1552.006</id>
+      <id>T1003</id>
+    </mitre>
+    <group>zeek_smb,credential_access,collection,attack,</group>
+  </rule>
+
+  <rule id="100641" level="12">
+    <if_sid>100620</if_sid>
+    <action type="pcre2">^SMB::FILE_(OPEN|WRITE|RENAME)$</action>
+    <field name="path" type="pcre2">(?i)(ADMIN|C)\$$</field>
+    <field name="name" type="pcre2">(?i)\.(exe|dll|bat|ps1|vbs|cmd|scr|msi)$</field>
+    <description>Zeek smb: program $(name) written to the administrative share $(path) by $(id.orig_h) (remote execution staging).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1021.002</id>
+      <id>T1570</id>
+    </mitre>
+    <group>zeek_smb,lateral_movement,attack,</group>
+  </rule>
+
+  <!-- ntlm.log -->
+  <rule id="100643" level="4">
+    <if_sid>100620</if_sid>
+    <location>ntlm.log</location>
+    <field name="username">\.+</field>
+    <field name="success">^false$</field>
+    <description>Zeek ntlm: authentication failed for $(domainname)\$(username) from $(id.orig_h) to $(id.resp_h).</description>
+    <options>no_full_log</options>
+    <group>zeek_ntlm,authentication_failed,</group>
+  </rule>
+
+  <rule id="100644" level="10" frequency="10" timeframe="60">
+    <if_matched_sid>100643</if_matched_sid>
+    <same_field>id.orig_h</same_field>
+    <description>Zeek ntlm: password spraying or guessing, many NTLM failures from $(id.orig_h).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1110.003</id>
+    </mitre>
+    <group>zeek_ntlm,authentication_failures,password_spraying,attack,</group>
+  </rule>
+
+  <!-- http.log -->
+
+  <rule id="100647" level="10">
+    <if_sid>100620</if_sid>
+    <field name="method">\.+</field>
+    <field name="uri" type="pcre2">(?i)/uploads?/[^?]*\.(php\d?|phtml|phar|pht|aspx?|ashx|jsp)|[?\x26](cmd|exec|command)=|\.\./\.\./|union(\+|%20)+select|/script(Text)?$|__debugger__=yes</field>
+    <description>Zeek http: attack request on the wire from $(id.orig_h) to $(host): $(method) $(uri)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>zeek_http,web_attack,attack,</group>
+  </rule>
+
+</group>
+
+<!-- ============================================================================================== -->
+<!-- k8s01: Kubernetes API audit log and Falco                                                        -->
+<!-- ============================================================================================== -->
+<group name="battleworld,bw_k8s,kubernetes,">
+
+  <rule id="100650" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="apiVersion">^audit.k8s.io/</field>
+    <field name="auditID">\.+</field>
+    <description>Kubernetes audit: event.</description>
+  </rule>
+
+  <rule id="100651" level="2">
+    <if_sid>100650</if_sid>
+    <description>Kubernetes audit: $(user.username) $(verb) $(requestURI) answered $(responseStatus.code).</description>
+    <options>no_full_log</options>
+    <group>k8s_audit,</group>
+  </rule>
+
+  <rule id="100652" level="10">
+    <if_sid>100650</if_sid>
+    <field name="objectRef.resource">^secrets$</field>
+    <field name="verb" type="pcre2">^(get|list|watch)$</field>
+    <field name="responseStatus.code" type="pcre2">^2\d\d$</field>
+    <field name="user.username" type="pcre2" negate="yes">^system:(apiserver|kube-controller-manager|kube-scheduler|k3s-controller|k3s-supervisor|node:|serviceaccount:kube-system:)</field>
+    <description>Kubernetes: secrets read ($(verb) $(requestURI)) by $(user.username).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1552.007</id>
+    </mitre>
+    <group>k8s_audit,k8s_secrets,credential_access,attack,</group>
+  </rule>
+
+  <rule id="100653" level="12">
+    <if_sid>100650</if_sid>
+    <field name="objectRef.subresource" type="pcre2">^(exec|attach|portforward)$</field>
+    <field name="stage" type="pcre2">^(ResponseStarted|ResponseComplete)$</field>
+    <description>Kubernetes: $(objectRef.subresource) into pod $(objectRef.namespace)/$(objectRef.name) by $(user.username): $(requestURI)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1609</id>
+    </mitre>
+    <group>k8s_audit,k8s_exec,execution,attack,</group>
+  </rule>
+
+  <rule id="100654" level="12">
+    <if_sid>100650</if_sid>
+    <field name="user.username">^system:anonymous$</field>
+    <field name="responseStatus.code" type="pcre2">^2\d\d$</field>
+    <field name="requestURI" type="pcre2" negate="yes">^/(healthz|livez|readyz|version|openapi|\.well-known)(/|\?|$)|^/$</field>
+    <description>Kubernetes: anonymous request was allowed, $(verb) $(requestURI) from $(sourceIPs).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1078.001</id>
+      <id>T1190</id>
+    </mitre>
+    <group>k8s_audit,k8s_anonymous,initial_access,attack,</group>
+  </rule>
+
+  <rule id="100655" level="14">
+    <if_sid>100654</if_sid>
+    <field name="objectRef.resource">^secrets$</field>
+    <description>Kubernetes: secrets read anonymously, $(verb) $(requestURI) from $(sourceIPs).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1552.007</id>
+      <id>T1078.001</id>
+    </mitre>
+    <group>k8s_audit,k8s_anonymous,k8s_secrets,credential_access,attack,</group>
+  </rule>
+
+  <rule id="100656" level="5">
+    <if_sid>100650</if_sid>
+    <field name="user.username">^system:anonymous$</field>
+    <field name="responseStatus.code" type="pcre2">^40[13]$</field>
+    <description>Kubernetes: anonymous request refused, $(verb) $(requestURI) from $(sourceIPs).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1613</id>
+    </mitre>
+    <group>k8s_audit,k8s_anonymous,k8s_denied,access_denied,recon,</group>
+  </rule>
+
+  <rule id="100657" level="13">
+    <if_sid>100650</if_sid>
+    <field name="verb" type="pcre2">^(create|update|patch)$</field>
+    <field name="objectRef.resource" type="pcre2">^(pods|deployments|daemonsets|statefulsets|replicasets|jobs|cronjobs)$</field>
+    <regex type="pcre2">(?i)"privileged":\s*true|"hostPID":\s*true|"hostNetwork":\s*true|"hostIPC":\s*true|"hostPath":\s*\{|"add":\s*\[[^\]]*"(SYS_ADMIN|SYS_PTRACE|SYS_MODULE|NET_ADMIN|ALL)"|docker\.sock|containerd\.sock</regex>
+    <description>Kubernetes: privileged or host-mounting workload submitted by $(user.username): $(verb) $(requestURI)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1610</id>
+      <id>T1611</id>
+    </mitre>
+    <group>k8s_audit,k8s_privileged,privilege_escalation,attack,</group>
+  </rule>
+
+  <rule id="100658" level="10">
+    <if_sid>100650</if_sid>
+    <field name="verb" type="pcre2">^(create|update|patch|delete)$</field>
+    <field name="objectRef.resource" type="pcre2">^(clusterrolebindings|rolebindings|clusterroles|roles)$</field>
+    <field name="responseStatus.code" type="pcre2">^2\d\d$</field>
+    <field name="user.username" type="pcre2" negate="yes">^system:(apiserver|kube-controller-manager|k3s-controller|k3s-supervisor|serviceaccount:kube-system:)</field>
+    <description>Kubernetes: RBAC changed, $(verb) $(objectRef.resource)/$(objectRef.name) by $(user.username).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>k8s_audit,k8s_rbac,persistence,privilege_escalation,attack,</group>
+  </rule>
+
+  <rule id="100659" level="8">
+    <if_sid>100650</if_sid>
+    <field name="objectRef.resource">^serviceaccounts$</field>
+    <field name="objectRef.subresource">^token$</field>
+    <field name="verb">^create$</field>
+    <field name="user.username" type="pcre2" negate="yes">^system:(node:|kube-controller-manager|serviceaccount:kube-system:)</field>
+    <description>Kubernetes: service account token minted for $(objectRef.namespace)/$(objectRef.name) by $(user.username).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1528</id>
+    </mitre>
+    <group>k8s_audit,credential_access,attack,</group>
+  </rule>
+
+  <rule id="100660" level="5">
+    <if_sid>100650</if_sid>
+    <field name="responseStatus.code">^403$</field>
+    <description>Kubernetes: forbidden, $(user.username) may not $(verb) $(requestURI).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1613</id>
+    </mitre>
+    <group>k8s_audit,k8s_denied,access_denied,</group>
+  </rule>
+
+  <rule id="100661" level="10" frequency="10" timeframe="60">
+    <if_matched_group>k8s_denied</if_matched_group>
+    <same_field>user.username</same_field>
+    <description>Kubernetes: permission probing, many refused requests by $(user.username).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1613</id>
+      <id>T1069</id>
+    </mitre>
+    <group>k8s_audit,recon,discovery,attack,</group>
+  </rule>
+
+  <rule id="100662" level="5">
+    <if_sid>100650</if_sid>
+    <field name="objectRef.resource" type="pcre2">^(selfsubjectaccessreviews|selfsubjectrulesreviews)$</field>
+    <field name="user.username" type="pcre2" negate="yes">^system:(apiserver|kube-controller-manager|kube-scheduler|k3s-|node:|serviceaccount:kube-system:)</field>
+    <description>Kubernetes: $(user.username) asked what it is allowed to do (kubectl auth can-i).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1613</id>
+      <id>T1069</id>
+    </mitre>
+    <group>k8s_audit,recon,discovery,</group>
+  </rule>
+
+  <rule id="100663" level="4">
+    <if_sid>100650</if_sid>
+    <field name="userAgent" type="pcre2">(?i)^(curl|wget|python|Go-http-client|kube-hunter|peirates|kubeletctl|httpx|nuclei)</field>
+    <field name="user.username" type="pcre2" negate="yes">^system:(apiserver|kube-controller-manager|kube-scheduler|k3s-|node:)</field>
+    <description>Kubernetes: API called with a scripted client "$(userAgent)" by $(user.username): $(verb) $(requestURI)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1613</id>
+    </mitre>
+    <group>k8s_audit,scripted_client,recon,</group>
+  </rule>
+
+  <rule id="100664" level="6">
+    <if_sid>100650</if_sid>
+    <field name="verb">^create$</field>
+    <field name="objectRef.resource">^pods$</field>
+    <field name="responseStatus.code" type="pcre2">^2\d\d$</field>
+    <field name="user.username" type="pcre2" negate="yes">^system:</field>
+    <description>Kubernetes: pod created in $(objectRef.namespace) by $(user.username).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1610</id>
+    </mitre>
+    <group>k8s_audit,execution,</group>
+  </rule>
+
+  <!-- Falco -->
+  <rule id="100670" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="priority">\.+</field>
+    <field name="output">\.+</field>
+    <field name="rule">\.+</field>
+    <description>Falco: event.</description>
+  </rule>
+
+  <rule id="100671" level="5">
+    <if_sid>100670</if_sid>
+    <description>Falco ($(priority)): $(rule).</description>
+    <options>no_full_log</options>
+    <group>falco,</group>
+  </rule>
+
+  <rule id="100672" level="8">
+    <if_sid>100670</if_sid>
+    <field name="priority" type="pcre2">(?i)^warning$</field>
+    <description>Falco (warning): $(rule): $(output)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1609</id>
+    </mitre>
+    <group>falco,runtime_detection,</group>
+  </rule>
+
+  <rule id="100673" level="12">
+    <if_sid>100670</if_sid>
+    <field name="priority" type="pcre2">(?i)^(error|critical|alert|emergency)$</field>
+    <description>Falco ($(priority)): $(rule): $(output)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1609</id>
+      <id>T1611</id>
+    </mitre>
+    <group>falco,runtime_detection,attack,</group>
+  </rule>
+
+  <rule id="100674" level="12">
+    <if_sid>100670</if_sid>
+    <field name="rule" type="pcre2">(?i)shell in (a )?container|Contact K8S API Server From Container|Privileged Container|sensitive file|Netcat Remote Code Execution|Drop and execute new binary|Container Drift|shell untrusted|Search Private Keys|Redirect STDOUT/STDIN|Mount Launched|Container Escape|Dump memory|ptrace|Fileless execution|release_agent|Service Account Token</field>
+    <description>Falco: $(rule): $(output)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1609</id>
+      <id>T1611</id>
+      <id>T1552.007</id>
+    </mitre>
+    <group>falco,runtime_detection,container,attack,</group>
+  </rule>
+
+</group>
+
+<!-- ============================================================================================== -->
+<!-- dev01: Gitea and Jenkins                                                                         -->
+<!-- ============================================================================================== -->
+<group name="battleworld,bw_cicd,gitea,">
+
+  <rule id="100680" level="0">
+    <decoded_as>bw-gitea</decoded_as>
+    <description>Gitea: application log event.</description>
+  </rule>
+
+  <rule id="100681" level="5">
+    <if_sid>100680</if_sid>
+    <match>Failed authentication attempt for </match>
+    <description>Gitea: failed sign-in for $(dstuser) from $(srcip).</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failed,</group>
+  </rule>
+
+  <rule id="100682" level="10" frequency="8" timeframe="120">
+    <if_matched_sid>100681</if_matched_sid>
+    <same_source_ip />
+    <description>Gitea: password guessing, repeated failed sign-ins from $(srcip).</description>
+    <mitre>
+      <id>T1110.001</id>
+      <id>T1110.003</id>
+    </mitre>
+    <group>authentication_failures,brute_force,attack,</group>
+  </rule>
+
+  <rule id="100683" level="5">
+    <if_sid>100680</if_sid>
+    <regex type="pcre2">\[[EFW]\] </regex>
+    <description>Gitea: warning or error in the application log.</description>
+    <group>application_error,</group>
+  </rule>
+
+  <!-- access.log (Apache combined format) -->
+  <rule id="100685" level="6">
+    <if_sid>31100, 31108</if_sid>
+    <location>gitea/access.log</location>
+    <match>] "POST </match>
+    <url type="pcre2">(?i)^/user/settings/(applications|keys|security)|^/api/v1/users/[^/]+/tokens|^/api/v1/user/(keys|applications)</url>
+    <description>Gitea: access token, SSH key or OAuth application added from $(srcip): $(url)</description>
+    <mitre>
+      <id>T1098.001</id>
+      <id>T1528</id>
+    </mitre>
+    <group>credential_added,persistence,</group>
+  </rule>
+
+  <rule id="100686" level="9">
+    <if_sid>31100, 31108</if_sid>
+    <location>gitea/access.log</location>
+    <match>] "POST </match>
+    <url type="pcre2">(?i)/settings/hooks(/|$)|^/admin/|^/api/v1/admin/|/settings/collaboration|/settings/(deploy_)?keys</url>
+    <description>Gitea: repository hook, collaborator, deploy key or site administration changed from $(srcip): $(url)</description>
+    <mitre>
+      <id>T1098</id>
+      <id>T1195.002</id>
+    </mitre>
+    <group>repository_changed,persistence,attack,</group>
+  </rule>
+
+  <rule id="100687" level="5">
+    <if_sid>31100, 31108</if_sid>
+    <location>gitea/access.log</location>
+    <match>] "POST </match>
+    <url type="pcre2">(?i)^/user/sign_up</url>
+    <description>Gitea: account self-registration from $(srcip).</description>
+    <mitre>
+      <id>T1136</id>
+    </mitre>
+    <group>account_changed,</group>
+  </rule>
+
+  <rule id="100688" level="9">
+    <if_sid>31100, 31108</if_sid>
+    <location>gitea/access.log</location>
+    <url type="pcre2">(?i)/(raw|src)/.*(\.env|id_rsa|id_ed25519|credentials|secrets?|passwords?|\.pem|\.key|\.pfx|\.kdbx|kubeconfig|\.npmrc|\.pypirc|terraform\.tfstate|config\.(php|json|ya?ml)|settings\.(py|xml)|Jenkinsfile)</url>
+    <description>Gitea: credential-bearing file opened in a repository by $(srcip): $(url)</description>
+    <mitre>
+      <id>T1552.001</id>
+      <id>T1213.003</id>
+    </mitre>
+    <group>credential_access,collection,attack,</group>
+  </rule>
+
+  <rule id="100689" level="4">
+    <if_sid>31100, 31108</if_sid>
+    <location>gitea/access.log</location>
+    <url type="pcre2">(?i)/archive/.*\.(zip|tar\.gz|bundle)|/git-upload-pack|/info/refs\?service=git-upload-pack</url>
+    <description>Gitea: repository content fetched by $(srcip): $(url)</description>
+    <mitre>
+      <id>T1213.003</id>
+    </mitre>
+    <group>repository_fetched,collection,</group>
+  </rule>
+
+  <rule id="100690" level="10" frequency="8" timeframe="120">
+    <if_matched_sid>100689</if_matched_sid>
+    <same_source_ip />
+    <description>Gitea: many repositories fetched by $(srcip) within two minutes (source code harvesting).</description>
+    <mitre>
+      <id>T1213.003</id>
+    </mitre>
+    <group>repository_fetched,collection,attack,</group>
+  </rule>
+
+  <rule id="100691" level="5">
+    <if_sid>31100, 31108</if_sid>
+    <location>gitea/access.log</location>
+    <url type="pcre2">(?i)^/api/v1/(users/search|repos/search|orgs|admin/users)|^/explore/(users|organizations)|^/api/swagger|^/swagger\.v1\.json</url>
+    <description>Gitea: users, organisations or repositories enumerated by $(srcip): $(url)</description>
+    <mitre>
+      <id>T1087</id>
+      <id>T1213.003</id>
+    </mitre>
+    <group>recon,discovery,</group>
+  </rule>
+
+</group>
+
+<group name="battleworld,bw_cicd,jenkins,">
+
+  <!-- access.log (Winstone, combined format) -->
+  <rule id="100700" level="14">
+    <if_sid>31100, 31108</if_sid>
+    <location>jenkins/access.log</location>
+    <match>] "POST </match>
+    <url type="pcre2">(?i)(^|/)script(Text)?/?(\?|$)</url>
+    <description>Jenkins: Groovy script console executed by $(srcip): $(url) (code execution on the controller).</description>
+    <mitre>
+      <id>T1059</id>
+      <id>T1190</id>
+    </mitre>
+    <group>script_console,rce,execution,attack,</group>
+  </rule>
+
+  <rule id="100701" level="8">
+    <if_sid>31100, 31108</if_sid>
+    <location>jenkins/access.log</location>
+    <url type="pcre2">(?i)(^|/)script(Text)?/?(\?|$)</url>
+    <description>Jenkins: script console opened by $(srcip): $(url)</description>
+    <mitre>
+      <id>T1059</id>
+    </mitre>
+    <group>script_console,attack,</group>
+  </rule>
+
+  <rule id="100702" level="5">
+    <if_sid>31100, 31108, 31101</if_sid>
+    <location>jenkins/access.log</location>
+    <url type="pcre2">(?i)^/loginError</url>
+    <description>Jenkins: failed sign-in from $(srcip).</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failed,</group>
+  </rule>
+
+  <rule id="100703" level="10" frequency="8" timeframe="120">
+    <if_matched_sid>100702</if_matched_sid>
+    <same_source_ip />
+    <description>Jenkins: password guessing, repeated failed sign-ins from $(srcip).</description>
+    <mitre>
+      <id>T1110.001</id>
+      <id>T1110.003</id>
+    </mitre>
+    <group>authentication_failures,brute_force,attack,</group>
+  </rule>
+
+  <rule id="100704" level="10">
+    <if_sid>31100, 31108</if_sid>
+    <location>jenkins/access.log</location>
+    <url type="pcre2">(?i)^/cli(\?|/|$)|/descriptorByName/[^/]+/checkScript|^/securityRealm/user/[^/]+/descriptorByName/</url>
+    <description>Jenkins: CLI or script-check endpoint used by $(srcip): $(url) (file read and sandbox bypass exploits).</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>exploit,attack,</group>
+  </rule>
+
+  <rule id="100705" level="9">
+    <if_sid>31100, 31108</if_sid>
+    <location>jenkins/access.log</location>
+    <match>] "POST </match>
+    <url type="pcre2">(?i)/createItem|/config\.xml|/configSubmit|/pluginManager/(uploadPlugin|install)|/securityRealm/(createAccount|createAccountByAdmin|addUser)|/configureSecurity|/createCredentials|/credentials/store/.*/(createCredentials|updateSubmit)|generateNewToken</url>
+    <description>Jenkins: job, plugin, credential, user or security configuration changed by $(srcip): $(url)</description>
+    <mitre>
+      <id>T1098</id>
+      <id>T1195.002</id>
+    </mitre>
+    <group>pipeline_changed,persistence,attack,</group>
+  </rule>
+
+  <rule id="100706" level="6">
+    <if_sid>31100, 31108</if_sid>
+    <location>jenkins/access.log</location>
+    <url type="pcre2">(?i)/credentials(/|\?|$)|/manage/credentials|/job/[^?]+/(config\.xml|consoleText|ws/)|/userContent|/secrets?/|/asynchPeople|/computer/api|/whoAmI</url>
+    <description>Jenkins: credentials, job definitions, build output or user list read by $(srcip): $(url)</description>
+    <mitre>
+      <id>T1552.001</id>
+      <id>T1087</id>
+    </mitre>
+    <group>recon,credential_access,</group>
+  </rule>
+
+  <rule id="100707" level="4">
+    <if_sid>31100, 31108</if_sid>
+    <location>jenkins/access.log</location>
+    <match>] "POST </match>
+    <url type="pcre2">(?i)/job/[^?]+/build(WithParameters)?(\?|/|$)</url>
+    <description>Jenkins: build started from $(srcip): $(url)</description>
+    <mitre>
+      <id>T1072</id>
+    </mitre>
+    <group>build_started,</group>
+  </rule>
+
+  <!-- Audit Trail plugin -->
+  <rule id="100710" level="0">
+    <decoded_as>bw-jenkins-audit</decoded_as>
+    <description>Jenkins audit trail: event.</description>
+  </rule>
+
+  <rule id="100711" level="3">
+    <if_sid>100710</if_sid>
+    <description>Jenkins audit trail: $(url) by $(dstuser) from $(srcip).</description>
+    <group>jenkins_audit,</group>
+  </rule>
+
+  <rule id="100712" level="14">
+    <if_sid>100710</if_sid>
+    <url type="pcre2">(?i)(^|/)script(Text)?/?$</url>
+    <description>Jenkins audit trail: Groovy script console used by $(dstuser) from $(srcip) (code execution on the controller).</description>
+    <mitre>
+      <id>T1059</id>
+    </mitre>
+    <group>jenkins_audit,script_console,rce,execution,attack,</group>
+  </rule>
+
+  <rule id="100713" level="9">
+    <if_sid>100710</if_sid>
+    <url type="pcre2">(?i)/createItem|/config\.xml|/configSubmit|/pluginManager/|/createUser|/addUser|/configureSecurity|/createCredentials|/updateSubmit|/checkScript|/cli</url>
+    <description>Jenkins audit trail: job, plugin, credential, user or security configuration changed by $(dstuser) from $(srcip): $(url)</description>
+    <mitre>
+      <id>T1098</id>
+      <id>T1195.002</id>
+    </mitre>
+    <group>jenkins_audit,pipeline_changed,persistence,attack,</group>
+  </rule>
+
+  <!-- jenkins.log -->
+  <rule id="100715" level="0">
+    <decoded_as>bw-jenkins</decoded_as>
+    <description>Jenkins: controller log event.</description>
+  </rule>
+
+  <rule id="100716" level="4">
+    <if_sid>100715</if_sid>
+    <field name="jenkins.severity" type="pcre2">^(WARNING|SEVERE)$</field>
+    <description>Jenkins ($(jenkins.severity)): $(jenkins.logger): $(jenkins.message)</description>
+    <group>application_error,</group>
+  </rule>
+
+  <rule id="100717" level="10">
+    <if_sid>100715</if_sid>
+    <regex type="pcre2">(?i)Scripting\.|groovy\.lang|RejectedAccessException|hudson\.remoting\.|CLI.*(connect|command)|Unsafe deserial|SECURITY-\d+|authentication fail|Login attempt failed|BadCredentials</regex>
+    <description>Jenkins: security-relevant controller message: $(jenkins.message)</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>application_error,attack,</group>
+  </rule>
+
+</group>
+
+<!-- ============================================================================================== -->
+<!-- app01: PostgreSQL                                                                                -->
+<!-- ============================================================================================== -->
+<group name="battleworld,bw_db,postgresql,">
+
+  <rule id="100720" level="0">
+    <decoded_as>bw-postgresql</decoded_as>
+    <description>PostgreSQL: log event.</description>
+  </rule>
+
+  <rule id="100721" level="14">
+    <if_sid>100720</if_sid>
+    <field name="pg.message" type="pcre2">(?i)\bCOPY\b[\s\S]*\b(FROM|TO)\s+PROGRAM\b</field>
+    <description>PostgreSQL: COPY ... PROGRAM run by $(pg.user) from $(pg.client) on database $(pg.database) (operating system command through the database).</description>
+    <mitre>
+      <id>T1059.004</id>
+      <id>T1190</id>
+    </mitre>
+    <group>database_rce,execution,attack,</group>
+  </rule>
+
+  <rule id="100722" level="12">
+    <if_sid>100720</if_sid>
+    <field name="pg.message" type="pcre2">(?i)pg_read_file|pg_read_binary_file|pg_ls_dir|pg_stat_file|lo_import|lo_export|pg_execute_server_program|\bCOPY\b[\s\S]*\b(FROM|TO)\s+'/|CREATE\s+(OR\s+REPLACE\s+)?FUNCTION[\s\S]*LANGUAGE\s+'?(c|plpython\d?u|plperlu|pltclu)|CREATE\s+EXTENSION\s+(IF\s+NOT\s+EXISTS\s+)?(plpython\d?u|plperlu|dblink|file_fdw|adminpack)|ALTER\s+SYSTEM\s+SET|pg_reload_conf|archive_command|ssl_passphrase_command</field>
+    <description>PostgreSQL: file access or code loading statement by $(pg.user) from $(pg.client): $(pg.message)</description>
+    <mitre>
+      <id>T1005</id>
+      <id>T1059</id>
+    </mitre>
+    <group>database_abuse,collection,attack,</group>
+  </rule>
+
+  <rule id="100723" level="10">
+    <if_sid>100720</if_sid>
+    <field name="pg.message" type="pcre2">^connection authorized: user=(postgres|\S*admin\S*)\b</field>
+    <field name="pg.client" type="pcre2" negate="yes">^(\[local\]|127\.0\.0\.1|::1|)$</field>
+    <description>PostgreSQL: superuser $(pg.user) logged in from another host ($(pg.client)), database $(pg.database).</description>
+    <mitre>
+      <id>T1078</id>
+      <id>T1021</id>
+    </mitre>
+    <group>authentication_success,database_login,lateral_movement,attack,</group>
+  </rule>
+
+  <rule id="100724" level="5">
+    <if_sid>100720</if_sid>
+    <field name="pg.severity">^FATAL$</field>
+    <field name="pg.message" type="pcre2">(?i)authentication failed|no pg_hba\.conf entry|role "[^"]*" does not exist</field>
+    <description>PostgreSQL: login failed for $(pg.user) from $(pg.client): $(pg.message)</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failed,</group>
+  </rule>
+
+  <rule id="100725" level="10" frequency="8" timeframe="120">
+    <if_matched_sid>100724</if_matched_sid>
+    <same_field>pg.client</same_field>
+    <description>PostgreSQL: password guessing, repeated failed logins from $(pg.client).</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>authentication_failures,brute_force,attack,</group>
+  </rule>
+
+  <rule id="100726" level="5">
+    <if_sid>100720</if_sid>
+    <field name="pg.severity">^ERROR$</field>
+    <field name="pg.message" type="pcre2">(?i)syntax error at or near|unterminated quoted string|invalid input syntax|each UNION query must have the same number of columns|UNION types .* cannot be matched|ORDER BY position \d+ is not in select list</field>
+    <description>PostgreSQL: malformed query from $(pg.user) at $(pg.client) (SQL injection testing): $(pg.message)</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>sql_error,sqli,</group>
+  </rule>
+
+  <rule id="100727" level="10" frequency="6" timeframe="120">
+    <if_matched_sid>100726</if_matched_sid>
+    <same_field>pg.client</same_field>
+    <description>PostgreSQL: SQL injection in progress, a run of malformed queries from $(pg.client).</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>sql_error,sqli,web_attack,attack,</group>
+  </rule>
+
+  <rule id="100728" level="9">
+    <if_sid>100720</if_sid>
+    <field name="pg.message" type="pcre2">(?i)statement:[\s\S]*(pg_sleep\s*\(|pg_shadow|pg_authid|current_setting\s*\(|UNION\s+(ALL\s+)?SELECT\s+(NULL|\d+|chr\(|'[^']*')\s*,|information_schema\.(tables|columns)|pg_catalog\.pg_(tables|user|roles)|version\(\)\s*--|;\s*(DROP|CREATE)\s+TABLE\s+\w*(cmd|exec|shell|pwn|tmp))</field>
+    <description>PostgreSQL: statement with an injection or catalogue dump pattern from $(pg.user) at $(pg.client): $(pg.message)</description>
+    <mitre>
+      <id>T1190</id>
+      <id>T1213</id>
+    </mitre>
+    <group>sqli,web_attack,attack,</group>
+  </rule>
+
+  <rule id="100729" level="10">
+    <if_sid>100720</if_sid>
+    <field name="pg.message" type="pcre2">(?i)statement:\s*(ALTER\s+(USER|ROLE)\s+\S+\s+[\s\S]*(SUPERUSER|PASSWORD|CREATEROLE)|CREATE\s+(USER|ROLE)\s|GRANT\s+[\s\S]*\bTO\b|DROP\s+(USER|ROLE)\s)</field>
+    <description>PostgreSQL: role created, changed or granted rights by $(pg.user) from $(pg.client): $(pg.message)</description>
+    <mitre>
+      <id>T1136</id>
+      <id>T1098</id>
+    </mitre>
+    <group>account_changed,persistence,attack,</group>
+  </rule>
+
+</group>
+
+<!-- ============================================================================================== -->
+<!-- mail01: Postfix, Dovecot, Roundcube (decoders and single-event rules ship with Wazuh)            -->
+<!-- ============================================================================================== -->
+<group name="battleworld,bw_mail,mail,">
+
+  <rule id="100740" level="10" frequency="5" timeframe="120">
+    <if_matched_sid>3332</if_matched_sid>
+    <same_source_ip />
+    <description>Mail: SMTP AUTH password guessing, repeated failures from $(srcip).</description>
+    <mitre>
+      <id>T1110.001</id>
+      <id>T1110.003</id>
+    </mitre>
+    <group>authentication_failures,brute_force,attack,</group>
+  </rule>
+
+  <!-- One refused IMAP sign-in writes two lines: the password database line and the disconnect line. -->
+  <rule id="100742" level="5">
+    <if_sid>9702, 9705</if_sid>
+    <description>Mail: Dovecot refused a mailbox sign-in from $(srcip).</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failed,</group>
+  </rule>
+
+  <rule id="100741" level="10" frequency="8" timeframe="120">
+    <if_matched_sid>100742</if_matched_sid>
+    <same_source_ip />
+    <description>Mail: IMAP password guessing, repeated refused sign-ins from $(srcip).</description>
+    <mitre>
+      <id>T1110.001</id>
+      <id>T1110.003</id>
+    </mitre>
+    <group>authentication_failures,brute_force,attack,</group>
+  </rule>
+
+  <rule id="100743" level="10" frequency="5" timeframe="120">
+    <if_matched_sid>9401</if_matched_sid>
+    <same_source_ip />
+    <description>Mail: webmail password guessing, repeated failed Roundcube sign-ins from $(srcip).</description>
+    <mitre>
+      <id>T1110.001</id>
+      <id>T1110.003</id>
+    </mitre>
+    <group>authentication_failures,brute_force,attack,</group>
+  </rule>
+
+  <rule id="100744" level="12" timeframe="600">
+    <if_sid>9701</if_sid>
+    <if_matched_sid>100741</if_matched_sid>
+    <same_source_ip />
+    <description>Mail: mailbox sign-in succeeded from $(srcip) after a run of failures (password guessed).</description>
+    <mitre>
+      <id>T1110</id>
+      <id>T1078</id>
+    </mitre>
+    <group>authentication_success,brute_force,attack,</group>
+  </rule>
+
+  <rule id="100745" level="12" timeframe="600">
+    <if_sid>9402</if_sid>
+    <if_matched_sid>100743</if_matched_sid>
+    <same_source_ip />
+    <description>Mail: webmail sign-in as $(dstuser) succeeded from $(srcip) after a run of failures (password guessed).</description>
+    <mitre>
+      <id>T1110</id>
+      <id>T1078</id>
+    </mitre>
+    <group>authentication_success,brute_force,attack,</group>
+  </rule>
+
+  <!-- Roundcube before 1.6.11: PHP object injection through _from of the settings upload (needs a mailbox login). -->
+  <rule id="100746" level="13">
+    <if_sid>31100, 31108</if_sid>
+    <url type="pcre2">(?i)^(?=.*_task=settings)(?=.*_action=upload)(?=.*[?\x26]_from=[^\x26]*(?:!|%21))</url>
+    <description>Mail: Roundcube settings upload with a crafted _from parameter from $(srcip) (CVE-2025-49113, code execution attempt on the webmail).</description>
+    <mitre>
+      <id>T1190</id>
+      <id>T1203</id>
+    </mitre>
+    <info type="cve">CVE-2025-49113</info>
+    <group>web_attack,exploit,attack,</group>
+  </rule>
+
+</group>
+
+<!-- ============================================================================================== -->
+<!-- File integrity monitoring (syscheck)                                                             -->
+<!-- ============================================================================================== -->
+<group name="battleworld,bw_fim,syscheck,">
+
+  <rule id="100760" level="13">
+    <if_sid>550, 554</if_sid>
+    <field name="file" type="pcre2">(?i)(/var/www/|\\inetpub\\).*\.(php\d?|phtml|phar|pht|htaccess|aspx?|ashx|asmx|jsp|cgi)$</field>
+    <description>File integrity: script added or changed under a web root (possible web shell): $(file)</description>
+    <mitre>
+      <id>T1505.003</id>
+    </mitre>
+    <group>web_shell,persistence,attack,</group>
+  </rule>
+
+  <rule id="100761" level="12">
+    <if_sid>550, 554</if_sid>
+    <field name="file" type="pcre2">(?i)authorized_keys$|/etc/sudoers|/etc/cron|/var/spool/cron|/etc/systemd/system/.*\.(service|timer)$|/etc/ld\.so\.preload|/etc/rc\.local|\\Start Menu\\Programs\\Startup\\|\\Windows\\System32\\Tasks\\</field>
+    <description>File integrity: persistence location added or changed: $(file)</description>
+    <mitre>
+      <id>T1098.004</id>
+      <id>T1053</id>
+      <id>T1547.001</id>
+    </mitre>
+    <group>persistence,attack,</group>
+  </rule>
+
+  <rule id="100762" level="10">
+    <if_sid>550, 554</if_sid>
+    <field name="file" type="pcre2">(?i)/etc/(nginx|apache2|modsecurity|php)/|\\SYSVOL\\</field>
+    <description>File integrity: web server, WAF or SYSVOL configuration changed: $(file)</description>
+    <mitre>
+      <id>T1562.001</id>
+      <id>T1484.001</id>
+    </mitre>
+    <group>configuration_changed,defense_evasion,attack,</group>
+  </rule>
+
+</group>
+
+<!-- ============================================================================================== -->
+<!-- iis01, ca01: IIS access log (W3C)                                                                -->
+<!-- ============================================================================================== -->
+<!--
+  Columns as configured on the range:
+    date time s-sitename s-computername s-ip cs-method cs-uri-stem cs-uri-query s-port cs-username c-ip
+    cs-version cs(User-Agent) cs(Referer) cs-host sc-status sc-substatus sc-win32-status sc-bytes cs-bytes time-taken
+  The stock decoder (web-accesslog-iis6) expects a cs(Cookie) column, so it reads sc-substatus as the status.
+  These rules therefore take the status from the end of the line. "url" is the path, a space and the query
+  ("-" when there is none); "srcip" is c-ip.
+-->
+<group name="battleworld,bw_iis,web,accesslog,">
+
+  <rule id="100780" level="0">
+    <if_sid>31100, 31108</if_sid>
+    <decoded_as>web-accesslog-iis6</decoded_as>
+    <description>IIS: access log event.</description>
+  </rule>
+
+  <rule id="100781" level="2">
+    <if_sid>100780</if_sid>
+    <description>IIS: $(url) requested by $(srcip).</description>
+    <group>bw_request,</group>
+  </rule>
+
+  <rule id="100783" level="3">
+    <if_sid>100780</if_sid>
+    <regex type="pcre2"> 401 \d+ \d+ \d+ \d+ \d+$</regex>
+    <description>IIS: authentication required or refused for $(url) from $(srcip).</description>
+    <group>bw_request,web_error,</group>
+  </rule>
+
+  <rule id="100782" level="4">
+    <if_sid>100780</if_sid>
+    <regex type="pcre2"> 4(?!01)\d\d \d+ \d+ \d+ \d+ \d+$</regex>
+    <description>IIS: client error for $(url) from $(srcip).</description>
+    <group>bw_request,web_error,</group>
+  </rule>
+
+  <rule id="100784" level="5">
+    <if_sid>100780</if_sid>
+    <regex type="pcre2"> 5\d\d \d+ \d+ \d+ \d+ \d+$</regex>
+    <description>IIS: server error for $(url) from $(srcip).</description>
+    <group>bw_request,web_error,</group>
+  </rule>
+
+  <rule id="100785" level="10" frequency="20" timeframe="60">
+    <if_matched_sid>100782</if_matched_sid>
+    <same_source_ip />
+    <description>IIS: burst of client errors from $(srcip) (content discovery or scanning).</description>
+    <mitre>
+      <id>T1595.003</id>
+    </mitre>
+    <group>web_scan,recon,attack,</group>
+  </rule>
+
+  <rule id="100786" level="13">
+    <if_sid>100780</if_sid>
+    <url type="pcre2">(?i)^/uploads?/[^ ]*\.(aspx?|ashx|asmx|asax|cshtml|cer|config|php\d?|jsp|exe|dll|ps1|bat|cmd|vbs|hta)( |$)</url>
+    <description>IIS: script or program requested from the upload folder by $(srcip) (web shell access): $(url)</description>
+    <mitre>
+      <id>T1505.003</id>
+    </mitre>
+    <group>web_attack,web_shell,attack,</group>
+  </rule>
+
+  <rule id="100787" level="14">
+    <if_sid>100786</if_sid>
+    <regex type="pcre2">(?i) POST /uploads?/| /uploads?/\S+ (?!- )\S+ \d+ </regex>
+    <description>IIS: uploaded script called with input by $(srcip) (web shell in use): $(url)</description>
+    <mitre>
+      <id>T1505.003</id>
+      <id>T1059</id>
+    </mitre>
+    <group>web_attack,web_shell,command_injection,attack,</group>
+  </rule>
+
+  <rule id="100788" level="12">
+    <if_sid>100780</if_sid>
+    <url type="pcre2">(?i)^/download\.ashx .*file=[^\x26 ]*(\.\.|%2e%2e|\\|%5c|/|%2f|:|%3a|web\.config|\.config(\x26|$)|localusers\.xml)</url>
+    <description>IIS: document download with a path outside the library from $(srcip) (path traversal, arbitrary file read): $(url)</description>
+    <mitre>
+      <id>T1190</id>
+      <id>T1083</id>
+      <id>T1552.001</id>
+    </mitre>
+    <group>web_attack,path_traversal,attack,</group>
+  </rule>
+
+  <rule id="100789" level="8">
+    <if_sid>100780</if_sid>
+    <url type="pcre2">(?i)^/(trace\.axd|elmah\.axd|web\.config|[^ ]*\.(bak|old|orig|zip|7z|config|mdf|sql)|backup/|app_data/|app_code/|bin/)</url>
+    <description>IIS: diagnostic page, backup or configuration file requested by $(srcip): $(url)</description>
+    <mitre>
+      <id>T1552.001</id>
+      <id>T1595.003</id>
+    </mitre>
+    <group>web_attack,sensitive_file,attack,</group>
+  </rule>
+
+  <rule id="100790" level="10">
+    <if_sid>100780</if_sid>
+    <url type="pcre2">(?i) \S*(\x3cscript|%3cscript|onerror(=|%3d)|javascript(:|%3a)|union(\+|%20)+(all(\+|%20)+)?select|(%27|')(\+|%20)*(or|and)(\+|%20)|xp_cmdshell|cmd(\.|%2e)exe|powershell|whoami|\.\./\.\./|%2e%2e(/|%2f|\\|%5c)%2e%2e)</url>
+    <description>IIS: injection pattern in a request from $(srcip): $(url)</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>web_attack,attack,</group>
+  </rule>
+
+  <rule id="100791" level="10">
+    <if_sid>100780</if_sid>
+    <url type="pcre2">(?i)^/directory\.aspx .*q=[^\x26 ]*(\(|\)|%28|%29|\||%7c|%00)</url>
+    <description>IIS: LDAP filter characters in a staff directory search from $(srcip) (LDAP injection): $(url)</description>
+    <mitre>
+      <id>T1190</id>
+      <id>T1087.002</id>
+    </mitre>
+    <group>web_attack,ldap_injection,attack,</group>
+  </rule>
+
+  <rule id="100792" level="7">
+    <if_sid>100780</if_sid>
+    <regex type="pcre2">(?i) HTTP/\d(\.\d)? \S*(sqlmap|nikto|nuclei|ffuf|gobuster|dirbuster|feroxbuster|wfuzz|masscan|zgrab|nmap|hydra|acunetix|nessus|openvas|burp|python-requests|python-urllib|go-http-client|curl/|wget/|libwww-perl|aiohttp|httpx|ruby|okhttp)\S* </regex>
+    <description>IIS: request from a scanner or scripted client at $(srcip): $(url)</description>
+    <mitre>
+      <id>T1595.002</id>
+    </mitre>
+    <group>web_scan,recon,</group>
+  </rule>
+
+  <rule id="100793" level="5">
+    <if_sid>100780</if_sid>
+    <regex type="pcre2">(?i) POST /tools/network\.aspx </regex>
+    <description>IIS: intranet network tool run by $(srcip) (the page starts a command on the server).</description>
+    <mitre>
+      <id>T1059.003</id>
+    </mitre>
+    <group>bw_request,</group>
+  </rule>
+
+  <rule id="100794" level="8">
+    <if_sid>100780</if_sid>
+    <regex type="pcre2">(?i) POST /certsrv/certfnsh\.asp </regex>
+    <description>AD CS: certificate requested through web enrollment from $(srcip).</description>
+    <mitre>
+      <id>T1649</id>
+    </mitre>
+    <group>adcs,credential_access,</group>
+  </rule>
+
+  <rule id="100795" level="14">
+    <if_sid>100794</if_sid>
+    <regex type="pcre2">(?i) POST /certsrv/certfnsh\.asp \S+ \d+ \S+\$ </regex>
+    <description>AD CS: web enrollment request authenticated as a computer account from $(srcip) (NTLM relay to AD CS, ESC8).</description>
+    <mitre>
+      <id>T1557.001</id>
+      <id>T1649</id>
+    </mitre>
+    <group>adcs,credential_access,ntlm_relay,attack,</group>
+  </rule>
+
+</group>
+
+<!-- ============================================================================================== -->
+<!-- iis01: intranet application log                                                                  -->
+<!-- ============================================================================================== -->
+<group name="battleworld,bw_intranet,">
+
+  <rule id="100800" level="0">
+    <decoded_as>bw-intranet</decoded_as>
+    <description>Intranet: application log event.</description>
+  </rule>
+
+  <rule id="100801" level="2">
+    <if_sid>100800</if_sid>
+    <description>Intranet: $(intranet.category): $(intranet.message)</description>
+    <group>bw_request,</group>
+  </rule>
+
+  <rule id="100802" level="3">
+    <if_sid>100800</if_sid>
+    <field name="intranet.message">^Sign-in OK: </field>
+    <description>Intranet: $(dstuser) signed in from $(srcip).</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>authentication_success,</group>
+  </rule>
+
+  <rule id="100803" level="5">
+    <if_sid>100800</if_sid>
+    <field name="intranet.message">^Sign-in failed: </field>
+    <description>Intranet: sign-in failed for $(dstuser) from $(srcip).</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failed,</group>
+  </rule>
+
+  <rule id="100804" level="10" frequency="6" timeframe="120">
+    <if_matched_sid>100803</if_matched_sid>
+    <same_source_ip />
+    <description>Intranet: password guessing, repeated failed sign-ins from $(srcip).</description>
+    <mitre>
+      <id>T1110.001</id>
+      <id>T1110.003</id>
+    </mitre>
+    <group>authentication_failures,brute_force,attack,</group>
+  </rule>
+
+  <rule id="100805" level="12" timeframe="600">
+    <if_sid>100802</if_sid>
+    <if_matched_sid>100804</if_matched_sid>
+    <same_source_ip />
+    <description>Intranet: $(dstuser) signed in from $(srcip) after a run of failures (password guessed).</description>
+    <mitre>
+      <id>T1110</id>
+      <id>T1078</id>
+    </mitre>
+    <group>authentication_success,brute_force,attack,</group>
+  </rule>
+
+  <rule id="100806" level="5">
+    <if_sid>100800</if_sid>
+    <field name="intranet.message">^Network check: </field>
+    <description>Intranet: network tool run by $(intranet.user) from $(srcip): $(intranet.message)</description>
+    <mitre>
+      <id>T1059.003</id>
+    </mitre>
+    <group>bw_exec,</group>
+  </rule>
+
+  <!-- The page builds "ping -n 2 <host>", "nslookup <host>" or "tracert -d -h 10 -w 1000 <host>" and hands it to cmd.exe. -->
+  <rule id="100807" level="14">
+    <if_sid>100806</if_sid>
+    <field name="intranet.message" type="pcre2">^Network check: (?:ping -n 2|nslookup|tracert -d -h 10 -w 1000) (?![A-Za-z0-9._:-]+\s*$)</field>
+    <description>Intranet: command injection through the network tool by $(intranet.user) from $(srcip): $(intranet.message)</description>
+    <mitre>
+      <id>T1190</id>
+      <id>T1059.003</id>
+    </mitre>
+    <group>web_attack,command_injection,attack,</group>
+  </rule>
+
+  <rule id="100808" level="3">
+    <if_sid>100800</if_sid>
+    <field name="intranet.message">^Download: |^Upload: </field>
+    <description>Intranet: document library, $(intranet.user) from $(srcip): $(intranet.message)</description>
+    <group>bw_request,</group>
+  </rule>
+
+  <rule id="100809" level="12">
+    <if_sid>100808</if_sid>
+    <field name="intranet.message" type="pcre2">(?i)^Download: (.*\.\.[\\/]|[a-z]:|[\\/]|.*(web\.config|\.config |localusers\.xml|\.bak |win\.ini|\\windows\\|/windows/))</field>
+    <description>Intranet: file outside the document library read by $(intranet.user) from $(srcip) (path traversal): $(intranet.message)</description>
+    <mitre>
+      <id>T1190</id>
+      <id>T1083</id>
+      <id>T1552.001</id>
+    </mitre>
+    <group>web_attack,path_traversal,attack,</group>
+  </rule>
+
+  <rule id="100810" level="13">
+    <if_sid>100808</if_sid>
+    <field name="intranet.message" type="pcre2">(?i)^Upload: .*\.(aspx?|ashx|asmx|asax|cshtml|cer|config|exe|dll|ps1|bat|cmd|vbs|hta|js|php\d?|jsp)\s*\(\d+ bytes</field>
+    <description>Intranet: script or program uploaded to the document library by $(intranet.user) from $(srcip) (possible web shell): $(intranet.message)</description>
+    <mitre>
+      <id>T1505.003</id>
+      <id>T1105</id>
+    </mitre>
+    <group>web_attack,web_shell,attack,</group>
+  </rule>
+
+  <rule id="100811" level="3">
+    <if_sid>100800</if_sid>
+    <field name="intranet.category">^directory$|^ldap$</field>
+    <description>Intranet: staff directory, $(intranet.user) from $(srcip): $(intranet.message)</description>
+    <group>bw_request,</group>
+  </rule>
+
+  <rule id="100812" level="10">
+    <if_sid>100811</if_sid>
+    <field name="intranet.message" type="pcre2">^(?:Search|Directory search failed for) '[^']*[()|\x26\x00]</field>
+    <description>Intranet: LDAP filter characters in a directory search by $(intranet.user) from $(srcip) (LDAP injection): $(intranet.message)</description>
+    <mitre>
+      <id>T1190</id>
+      <id>T1087.002</id>
+    </mitre>
+    <group>web_attack,ldap_injection,attack,</group>
+  </rule>
+
+  <rule id="100813" level="8" frequency="25" timeframe="60">
+    <if_matched_sid>100811</if_matched_sid>
+    <same_source_ip />
+    <description>Intranet: staff directory walked from $(srcip), many searches and profile views in a minute (account discovery).</description>
+    <mitre>
+      <id>T1087.002</id>
+    </mitre>
+    <group>recon,discovery,attack,</group>
+  </rule>
+
+  <rule id="100814" level="10">
+    <if_sid>100800</if_sid>
+    <field name="intranet.message" type="pcre2">(?i)\x3c\s*(script|img|svg|iframe|body|object|embed|a)\b[^>]*(>|on\w+\s*=|javascript:)|javascript:|on(error|load|click|mouseover)\s*=</field>
+    <description>Intranet: markup or script in a ticket or announcement by $(intranet.user) from $(srcip) (stored cross-site scripting): $(intranet.message)</description>
+    <mitre>
+      <id>T1189</id>
+      <id>T1059.007</id>
+    </mitre>
+    <group>web_attack,xss,attack,</group>
+  </rule>
+
+  <rule id="100815" level="5">
+    <if_sid>100800</if_sid>
+    <field name="intranet.message">^Export: </field>
+    <description>Intranet: report exported by $(intranet.user) from $(srcip): $(intranet.message)</description>
+    <mitre>
+      <id>T1213</id>
+    </mitre>
+    <group>data_export,collection,</group>
+  </rule>
+
+  <rule id="100816" level="6">
+    <if_sid>100800</if_sid>
+    <field name="intranet.message" type="pcre2">^Announcement \S+ (posted|removed)|^Ticket \S+ updated, status </field>
+    <description>Intranet: administration page used by $(intranet.user) from $(srcip) (these pages do not check the role): $(intranet.message)</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>privileged_action,</group>
+  </rule>
+
+  <rule id="100817" level="4">
+    <if_sid>100811</if_sid>
+    <field name="intranet.message" type="pcre2">^Bind as .* failed|^Account lookup failed|^Directory search failed</field>
+    <description>Intranet: directory query failed: $(intranet.message)</description>
+    <group>bw_request,</group>
+  </rule>
+
+</group>
+
+<!-- ======================================================================================================
+     Known background. Each rule below names something the range does by itself, measured on an idle
+     instance, that would otherwise raise alerts all day: without them a quiet range shows thousands of
+     "attack" alerts an hour and a real run does not stand out. Level 0 rules raise no alert; the event is
+     still in wazuh-archives-* and in the evidence bucket.
+     ====================================================================================================== -->
+<group name="battleworld,bw_background,">
+
+  <rule id="100820" level="0">
+    <if_sid>92213, 92201</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\+(powershell|pwsh)\.exe$</field>
+    <field name="win.eventdata.targetFilename" type="pcre2">(?i)\\+Temp\\+(__PSScriptPolicyTest_)?[a-z0-9]{8}\.[a-z0-9]{3}\.psm?1$</field>
+    <description>Background: PowerShell policy test file (written and removed at every PowerShell start).</description>
+    <options>no_full_log</options>
+  </rule>
+
+  <rule id="100821" level="0">
+    <if_sid>92213</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)^C:\\+Windows\\+System32\\+(cleanmgr|taskhostw|sdiagnhost|msdt)\.exe$</field>
+    <description>Background: Windows disk cleanup or diagnostics unpacked its own files into a temp folder.</description>
+    <options>no_full_log</options>
+  </rule>
+
+  <rule id="100822" level="0">
+    <if_sid>92217</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)^C:\\+Windows\\+Microsoft\.NET\\+Framework(64)?\\+v[\d.]+\\+(mscorsvw|ngen)\.exe$</field>
+    <description>Background: .NET native image service compiled a framework assembly.</description>
+    <options>no_full_log</options>
+  </rule>
+
+  <rule id="100823" level="0">
+    <if_sid>92900</if_sid>
+    <field name="win.eventdata.sourceImage" type="pcre2">(?i)^C:\\+ProgramData\\+Microsoft\\+Windows Defender\\+Platform\\+[\d.-]+\\+MsMpEng\.exe$</field>
+    <description>Background: Microsoft Defender inspected the LSA process.</description>
+    <options>no_full_log</options>
+  </rule>
+
+  <rule id="100824" level="0">
+    <if_sid>86601</if_sid>
+    <field name="alert.signature" type="pcre2">^SURICATA </field>
+    <description>Background: Suricata engine event (stream or protocol anomaly, common on mirrored traffic).</description>
+    <options>no_full_log</options>
+  </rule>
+
+  <rule id="100825" level="0">
+    <if_sid>100674</if_sid>
+    <field name="output" type="pcre2">proc_exepath=/var/ossec/bin/wazuh-</field>
+    <description>Background: the Wazuh agent read a sensitive file for its integrity check.</description>
+    <options>no_full_log</options>
+  </rule>
+
+  <rule id="100826" level="3">
+    <if_sid>100352</if_sid>
+    <field name="audit.exe" type="pcre2">/(apache2|php-fpm[\d.]*|nginx|node|nodejs|gunicorn|uvicorn|java)$</field>
+    <field name="audit.file.name" type="pcre2">^/etc/battleworld/[\w.-]+\.json$</field>
+    <description>Audit: $(audit.exe) read its own configuration $(audit.file.name).</description>
+    <group>audit_watch_read,</group>
+  </rule>
+
+  <rule id="100827" level="3">
+    <if_sid>100761</if_sid>
+    <field name="file" type="pcre2">(?i)\\+Windows\\+System32\\+Tasks\\+(Microsoft\\+Windows\\+|Compute Engine Auto Updater$)</field>
+    <description>File integrity: built-in Windows or Google guest scheduled task rewritten: $(file)</description>
+    <group>syscheck,</group>
+  </rule>
+
+  <rule id="100830" level="0">
+    <if_sid>100460</if_sid>
+    <field name="win.eventdata.sourceImage" type="pcre2">(?i)^C:\\+Program Files\\+Google\\+Compute Engine\\+</field>
+    <description>Background: the Google guest agent's telemetry inspected the LSA process.</description>
+    <options>no_full_log</options>
+  </rule>
+
+  <!-- PowerShell on the network is ordinary administration as often as it is an implant: recorded, but low.
+       What such a PowerShell runs is judged by rule 100470 and the script block rules. -->
+  <rule id="100833" level="5">
+    <if_sid>61605, 92101</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\+(powershell|pwsh)\.exe$</field>
+    <field name="win.eventdata.initiated">^true$</field>
+    <description>PowerShell on $(win.system.computer) opened a network connection to $(win.eventdata.destinationIp):$(win.eventdata.destinationPort) as $(win.eventdata.user).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1059.001</id>
+      <id>T1071</id>
+    </mitre>
+    <group>sysmon,network_connection,command_and_control,</group>
+  </rule>
+
+  <!-- The log shipper is a PowerShell task that uploads to the evidence bucket every five minutes as SYSTEM. -->
+  <rule id="100831" level="3">
+    <if_sid>100833</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\+powershell\.exe$</field>
+    <field name="win.eventdata.user" type="pcre2">(?i)^NT AUTHORITY\\+SYSTEM$</field>
+    <field name="win.eventdata.destinationPort">^443$</field>
+    <field name="win.eventdata.destinationIp" type="pcre2" negate="yes">^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|127\.)</field>
+    <description>PowerShell running as SYSTEM on $(win.system.computer) connected to $(win.eventdata.destinationIp):443 (the log shipper does this every five minutes).</description>
+    <options>no_full_log</options>
+    <group>sysmon,network_connection,</group>
+  </rule>
+
+  <!-- The workstation session script requests intranet pages with PowerShell for its logged-on user. -->
+  <rule id="100832" level="3">
+    <if_sid>100833</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\+powershell\.exe$</field>
+    <field name="win.eventdata.destinationIp">^10\.10\.20\.13$</field>
+    <field name="win.eventdata.destinationPort" type="pcre2">^(80|443)$</field>
+    <description>PowerShell on $(win.system.computer) requested the intranet as $(win.eventdata.user) (the workstation session script does this).</description>
+    <options>no_full_log</options>
+    <group>sysmon,network_connection,</group>
+  </rule>
+
+  <!-- samr, lsarpc and netlogon opened by a person rather than a computer: directory enumeration from a
+       session (net user /domain, BloodHound, enum4linux). Computers do this constantly and are left out. -->
+  <rule id="100828" level="7">
+    <if_sid>60103</if_sid>
+    <field name="win.system.eventID">^5145$</field>
+    <field name="win.eventdata.shareName" type="pcre2">(?i)IPC\$</field>
+    <field name="win.eventdata.relativeTargetName" type="pcre2">(?i)^(samr|lsarpc|netlogon)$</field>
+    <field name="win.eventdata.subjectUserName" type="pcre2" negate="yes">\$$|^ANONYMOUS LOGON$</field>
+    <description>Directory pipe $(win.eventdata.relativeTargetName) opened over SMB by $(win.eventdata.subjectUserName) from $(win.eventdata.ipAddress).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1087.002</id>
+      <id>T1069.002</id>
+    </mitre>
+    <group>smb,recon,discovery,</group>
+  </rule>
+
+  <rule id="100829" level="10">
+    <if_sid>60103</if_sid>
+    <field name="win.system.eventID">^5145$</field>
+    <field name="win.eventdata.shareName" type="pcre2">(?i)IPC\$</field>
+    <field name="win.eventdata.relativeTargetName" type="pcre2">(?i)^(samr|lsarpc|netlogon)$</field>
+    <field name="win.eventdata.subjectUserName">^ANONYMOUS LOGON$</field>
+    <description>Directory pipe $(win.eventdata.relativeTargetName) opened over SMB without credentials (null session) from $(win.eventdata.ipAddress).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1087.002</id>
+    </mitre>
+    <group>smb,recon,discovery,attack,</group>
+  </rule>
+
+</group>
+
+<!-- What every boot and every logon of the range's own machines does. Without these, starting a range again
+     (stop.sh, then start.sh <instance-id>) opens with a burst of alerts that nobody caused. Each rule names one
+     exact thing; anything else keeps the level of its parent. -->
+<group name="battleworld,bw_background,bw_boot,">
+
+  <!-- provision/windows/common/telemetry.ps1 re-applies the audit policy at boot and every hour. The script
+       lives in a folder only SYSTEM and administrators can write to. -->
+  <rule id="100837" level="0">
+    <if_sid>100469</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)^auditpol(\.exe)?\s+/set\s</field>
+    <field name="win.eventdata.parentCommandLine" type="pcre2">(?i)\\+ProgramData\\+Battleworld\\+bin\\+bw-audit-policy\.cmd</field>
+    <field name="win.eventdata.user" type="pcre2">(?i)^NT AUTHORITY\\+SYSTEM$</field>
+    <description>Background: the range's audit policy task applied the audit policy on $(win.system.computer).</description>
+    <options>no_full_log</options>
+  </rule>
+
+  <rule id="100838" level="3">
+    <if_sid>100470</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)-File\s+\\*"?C:\\+ProgramData\\+Battleworld\\+bin\\+user-session\.ps1</field>
+    <field name="win.eventdata.parentCommandLine" type="pcre2">(?i)svchost\.exe\s+-k\s+netsvcs\b.*\bSchedule\b</field>
+    <description>Workstation session script started at logon of $(win.eventdata.user) on $(win.system.computer) (the simulated employee).</description>
+    <options>no_full_log</options>
+    <group>sysmon,process_creation,powershell,</group>
+  </rule>
+
+  <rule id="100839" level="3">
+    <if_sid>100470</if_sid>
+    <field name="win.eventdata.user" type="pcre2">(?i)^NT AUTHORITY\\+SYSTEM$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\s-(File|Command)\s+\\*"?C:\\+(Program Files\\+Google\\+Compute Engine\\+|ProgramData\\+GooGet\\+cache\\+google-compute-engine-)</field>
+    <description>Google guest tooling ran a PowerShell script as SYSTEM on $(win.system.computer) (updater or sysprep package).</description>
+    <options>no_full_log</options>
+    <group>sysmon,process_creation,powershell,</group>
+  </rule>
+
+  <!-- Windows logs its own built-in subscription again every time the WMI service starts. -->
+  <rule id="100840" level="3">
+    <if_sid>100446</if_sid>
+    <regex type="pcre2">(?i)SCM Event Log Filter.{0,200}NTEventLogEventConsumer=\\*"SCM Event Log Consumer</regex>
+    <description>WMI: the built-in "SCM Event Log" subscription was loaded on $(win.system.computer) (every start of the WMI service).</description>
+    <options>no_full_log</options>
+    <group>wmi,</group>
+  </rule>
+
+  <!-- The Google guest agent owns /etc/sudoers.d/google_sudoers and nothing else there. It writes the file at
+       boot and afterwards tries to create it again about once a minute, which fails because it exists. The
+       accounts it creates when somebody pushes an SSH key through instance metadata still alert (100340,
+       100761). -->
+  <rule id="100841" level="3">
+    <if_sid>100341</if_sid>
+    <field name="audit.exe">^/usr/bin/google_guest_agent$</field>
+    <match>/etc/sudoers.d/</match>
+    <description>Audit: the Google guest agent wrote its own sudoers file (every boot).</description>
+    <group>audit_watch_write,</group>
+  </rule>
+
+  <rule id="100847" level="0">
+    <if_sid>100841</if_sid>
+    <field name="audit.success">^no$</field>
+    <description>Background: the Google guest agent found its sudoers file already in place.</description>
+  </rule>
+
+  <!-- /usr/bin/google_set_multiqueue, part of Google's guest environment, reads the network interfaces and
+       the machine type from the metadata server at boot, always with these curl options. A request for a
+       service account keeps the level of the parent rule. -->
+  <rule id="100846" level="3">
+    <if_sid>100333</if_sid>
+    <field name="audit.exe">^/usr/bin/curl$</field>
+    <match type="pcre2">a3="--retry" a4="4" a5="--retry-connrefused" a6="--retry-max-time" a7="15"</match>
+    <regex type="pcre2" negate="yes">service-accounts</regex>
+    <description>Audit: Google's guest environment read instance settings from the metadata server at boot (google_set_multiqueue, uid $(audit.uid)).</description>
+    <group>audit_command,</group>
+  </rule>
+
+  <rule id="100842" level="3">
+    <if_sid>100418</if_sid>
+    <field name="win.eventdata.serviceName" type="pcre2">^\w+_[0-9a-f]{4,6}$</field>
+    <field name="win.eventdata.serviceFileName" type="pcre2">(?i)^C:\\+Windows\\+system32\\+svchost\.exe -k \w+( -p)?$</field>
+    <description>Per-user Windows service $(win.eventdata.serviceName) created at logon on $(win.system.computer).</description>
+    <options>no_full_log</options>
+    <group>service_installed,</group>
+  </rule>
+
+  <rule id="100843" level="0">
+    <if_sid>92910</if_sid>
+    <field name="win.eventdata.sourceImage" type="pcre2">(?i)^C:\\+Windows\\+system32\\+userinit\.exe$|^C:\\+Program Files \(x86\)\\+ossec-agent\\+wazuh-agent\.exe$</field>
+    <description>Background: Explorer opened by the logon process or read by the log agent's inventory.</description>
+    <options>no_full_log</options>
+  </rule>
+
+  <rule id="100844" level="0">
+    <if_sid>92153</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)^C:\\+Windows\\+System32\\+svchost\.exe$</field>
+    <field name="win.eventdata.user" type="pcre2">(?i)^NT AUTHORITY\\+SYSTEM$</field>
+    <description>Background: a Windows service host loaded the credential vault library at logon.</description>
+    <options>no_full_log</options>
+  </rule>
+
+  <rule id="100845" level="3">
+    <if_sid>100431</if_sid>
+    <field name="win.eventdata.subjectUserSid">^S-1-5-18$</field>
+    <field name="win.eventdata.objectDN" type="pcre2">(?i)^CN=[^,]+,OU=Domain Controllers,</field>
+    <field name="win.eventdata.attributeLDAPDisplayName">^servicePrincipalName$</field>
+    <description>Directory change: a domain controller registered its own service principal name $(win.eventdata.attributeValue) (every boot).</description>
+    <options>no_full_log</options>
+    <group>directory_change,</group>
+  </rule>
+
+  <!-- About ten minutes after every boot Windows registers the scheduled tasks of Defender again, and now and
+       then its defragmentation task. A name under \Microsoft\Windows proves nothing, attackers hide tasks
+       there: these rules also want SYSTEM as the author and a single action that runs the program the task
+       is known for. -->
+  <rule id="100848" level="3">
+    <if_sid>100420</if_sid>
+    <field name="win.eventdata.subjectUserSid">^S-1-5-18$</field>
+    <field name="win.eventdata.taskName" type="pcre2">^\\+Microsoft\\+Windows\\+Windows Defender\\+Windows Defender (Scheduled Scan|Cache Maintenance|Cleanup|Verification)$</field>
+    <field name="win.eventdata.taskContent" type="pcre2">(?is)^(?!(?:.*?/Exec(?!\w)){2}).*Command.{1,6}(C:\\+ProgramData\\+Microsoft\\+Windows Defender\\+platform\\+[\d.\-]+|(C:\\+Program Files|%ProgramFiles%)\\+Windows Defender)\\+MpCmdRun\.exe.{1,6}/Command</field>
+    <description>Background: Windows registered its own Defender task again (after every boot): $(win.eventdata.taskName).</description>
+    <options>no_full_log</options>
+    <group>scheduled_task,</group>
+  </rule>
+
+  <rule id="100849" level="3">
+    <if_sid>100419</if_sid>
+    <field name="win.eventdata.subjectUserSid">^S-1-5-18$</field>
+    <field name="win.eventdata.taskName" type="pcre2">^\\+Microsoft\\+Windows\\+Defrag\\+ScheduledDefrag$</field>
+    <field name="win.eventdata.taskContent" type="pcre2">(?is)^(?!(?:.*?/Exec(?!\w)){2}).*Command.{1,6}%windir%\\+system32\\+defrag\.exe.{1,6}/Command</field>
+    <description>Background: Windows registered its own defragmentation task again.</description>
+    <options>no_full_log</options>
+    <group>scheduled_task,</group>
+  </rule>
+
+</group>
+
+<!-- Packet Mirroring does not copy requests to the metadata server to the sensor, so the hosts record them
+     themselves. Linux: a kernel log line for every new connection that does not come from root
+     (provision/linux/common/telemetry.sh); the platform's agents and the log shipper run as root, a web
+     application, a container or an ordinary user does not. Windows: Sysmon event 3 for every connection to
+     port 80 that does not come from SYSTEM (provision/windows/common/sysmon-config.xml). -->
+<group name="battleworld,cloud_metadata,">
+
+  <rule id="100834" level="12">
+    <if_sid>61605</if_sid>
+    <field name="win.eventdata.destinationIp">^169\.254\.169\.254$</field>
+    <field name="win.eventdata.destinationPort">^80$</field>
+    <description>Cloud metadata service contacted on $(win.system.computer) by $(win.eventdata.image) running as $(win.eventdata.user) (service account token theft).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1552.005</id>
+    </mitre>
+    <group>sysmon,network_connection,credential_access,attack,</group>
+  </rule>
+
+  <rule id="100835" level="12">
+    <if_sid>100833</if_sid>
+    <field name="win.eventdata.destinationIp">^169\.254\.169\.254$</field>
+    <field name="win.eventdata.destinationPort">^80$</field>
+    <description>Cloud metadata service contacted on $(win.system.computer) by PowerShell running as $(win.eventdata.user) (service account token theft).</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1552.005</id>
+    </mitre>
+    <group>sysmon,network_connection,credential_access,attack,</group>
+  </rule>
+
+  <rule id="100836" level="12">
+    <decoded_as>kernel</decoded_as>
+    <match>bw-metadata: </match>
+    <description>Cloud metadata service contacted from a container or by a host process that is not root (service account token theft). A UID in the log line names the user.</description>
+    <mitre>
+      <id>T1552.005</id>
+    </mitre>
+    <group>credential_access,attack,</group>
+  </rule>
+
+</group>

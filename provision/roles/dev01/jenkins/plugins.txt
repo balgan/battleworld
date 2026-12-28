@@ -1,0 +1,33 @@
+# Jenkins plugins for the pinned controller (jenkins/jenkins:2.426.2-lts-jdk17).
+#
+# The public update centre no longer publishes metadata for the 2.426 line, so a plain
+# "install latest" resolves to plugins that refuse to load on this core. Every plugin and every
+# transitive dependency is therefore pinned to the last release that supports core 2.426.2
+# (released on or before 2024-01-20) and verified by SHA-256 after download.
+#
+# Format: <plugin>:<version> <sha256>
+# Download: https://updates.jenkins.io/download/plugins/<plugin>/<version>/<plugin>.hpi
+apache-httpcomponents-client-4-api:4.5.14-208.v438351942757 9ed0ccda20a0ea11e2ba5be299f03b30692dd5a2f9fdc7853714507fda8acd0f
+audit-trail:361.v82cde86c784e 0863be9ef969911fb6b9d6d07fc48133b8eeb83f56a8034ab291d61d291d54f7
+bouncycastle-api:2.30.1.77-225.v26ea_c9455fd9 6b05cf59fde49c687300c8935d34a38c697656ca106c52ef33ab094643c211d8
+caffeine-api:3.1.8-133.v17b_1ff2e0599 a6c614655bc507345bf16b5c4615bb09b1a20f934c9bf0b15c02ccea4a5c0400
+credentials:1311.vcf0a_900b_37c2 40b34a3d14aff2bd8bd174ee27d53e2e7d2d88bd5cafe8ad4c644b9c06f2d8fe
+credentials-binding:657.v2b_19db_7d6e6d 6e905b964be1c0c0e6591c200d030447d170ec5c2eb5e88bac209e41c1847853
+display-url-api:2.200.vb_9327d658781 2c43127027b16518293b94fa3f1792b7bd3db7234380c6a5249275d480fcbd04
+git:5.2.1 d4779c1925e2d82668e62d3a2bc948d0214e86acd4779d045727d84cb9d53e59
+git-client:4.6.0 e058089d5ea103a2bb1cad6c80d167adaba9d29778dd092e1f0fc8cfb4442b84
+gson-api:2.10.1-15.v0d99f670e0a_7 fa9d125a48224f3add5abb1148269a2ff843c17c43680f994c118f84bf237e3a
+instance-identity:185.v303dc7c645f9 dc78c0a23fd3d16a769a78c7822a94862dc7ef37bbebb09cbea3fa06dc67fc6a
+jakarta-activation-api:2.0.1-3 fa99c0288dcd24e7bbc857974d07a622d19d48ba71a39564b6c1fa9a14773ed1
+jakarta-mail-api:2.0.1-3 af8d0ed38eed3231a078291c4c5f1f0c342970a860a88cdd11ff3ebb606bd3b7
+mailer:463.vedf8358e006b_ e732d5e291b047a423ced942140c4a0cefa08fe4a40dba69ad5c5af53bba593e
+mina-sshd-api-common:2.12.0-90.v9f7fb_9fa_3d3b_ f29776326bf03b736e9da1a4385a2e9a5338b22ce9b9a4cbce0a4d547663806e
+mina-sshd-api-core:2.12.0-90.v9f7fb_9fa_3d3b_ 53506787ee5381ce1e303f9ad7a03b3a1a43cd545c9bb08e7b404fc786fb8663
+plain-credentials:143.v1b_df8b_d3b_e48 23a74199dcb19659e19c9d92e4797b40bc9feb48400ce56ae43fa4d9520df901
+scm-api:683.vb_16722fb_b_80b_ 6d37e2ff0f98f3dd1a843f1612a64bb08c398460b93c507d4d6c6f0020f78dc2
+script-security:1313.v7a_6067dc7087 fa15596dec9e3061dfea43e846712b785009ec5a8fcbce0299c63be44198d01a
+ssh-credentials:308.ve4497b_ccd8f4 23984ee5cfede3526a13714c82426db6d8e63c5635f9c6aac89a48c246000be2
+structs:337.v1b_04ea_4df7c8 380f77f40d06174539410c04fcbc9ed12b7bd1f64775e58464233b489d6058ba
+trilead-api:2.133.vfb_8a_7b_9c5dd1 f68028aea9a0df8e984ff56ca0fc62cfdbbd24cc32c84070177348156693d8d6
+workflow-scm-step:415.v434365564324 500720bf8a634363c79ae16d56b88493c211fdb33e163b5d17fb52a85f53508e
+workflow-step-api:657.v03b_e8115821b_ 02f581bac28571aa1059fa18cd270b86e1dce8b1b28db3283686196d4e8e318a

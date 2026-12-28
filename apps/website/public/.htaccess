@@ -1,0 +1,37 @@
+Options +FollowSymLinks -MultiViews
+DirectoryIndex index.php
+AddDefaultCharset UTF-8
+
+<IfModule mod_php7.c>
+    # Legacy templates from the old site still use these extensions
+    AddHandler application/x-httpd-php .php .phtml .php5 .phar .pht
+
+    php_flag display_errors on
+    php_flag display_startup_errors on
+    php_value upload_max_filesize 8M
+    php_value post_max_size 10M
+</IfModule>
+
+ErrorDocument 404 /index.php?page=404
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Section landing pages
+    RewriteRule ^(about|services|team|news|careers|locations|contact|faq|privacy|terms|security|search|newsletter|staff)/?$ index.php?page=$1 [QSA,L]
+
+    # Detail pages
+    RewriteRule ^services/([^/]+)/?$ index.php?page=service&slug=$1 [QSA,L]
+    RewriteRule ^news/([^/]+)/?$ index.php?page=article&slug=$1 [QSA,L]
+    RewriteRule ^careers/apply/?$ index.php?page=apply [QSA,L]
+    RewriteRule ^careers/([^/]+)/?$ index.php?page=job&slug=$1 [QSA,L]
+    RewriteRule ^leadership/?$ /team [R=301,L]
+
+    # Generated files
+    RewriteRule ^robots\.txt$ index.php?page=meta/robots [L]
+    RewriteRule ^sitemap\.xml$ index.php?page=meta/sitemap [L]
+    RewriteRule ^(\.well-known/)?security\.txt$ index.php?page=meta/security-txt [L]
+    RewriteRule ^favicon\.(svg|ico)$ index.php?page=meta/favicon [L]
+    RewriteRule ^logo\.svg$ index.php?page=meta/logo [L]
+</IfModule>

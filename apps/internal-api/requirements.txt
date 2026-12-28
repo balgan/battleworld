@@ -1,0 +1,19 @@
+# Reference only. app01 does not use pip: these are the versions shipped by the
+# Ubuntu 20.04 (focal) apt packages the service is installed from.
+#
+#   apt-get install python3-flask python3-psycopg2 python3-redis python3-ldap3 \
+#                   python3-yaml python3-jwt python3-requests
+#
+Flask==1.1.1          # python3-flask
+Werkzeug==0.16.1      # python3-werkzeug   (dependency of python3-flask)
+Jinja2==2.10.1        # python3-jinja2     (dependency of python3-flask)
+MarkupSafe==1.1.0     # python3-markupsafe
+itsdangerous==1.1.0   # python3-itsdangerous
+click==7.0            # python3-click
+psycopg2==2.8.4       # python3-psycopg2
+redis==3.3.11         # python3-redis
+ldap3==2.4.1          # python3-ldap3
+pyasn1==0.4.2         # python3-pyasn1     (dependency of python3-ldap3)
+PyYAML==5.3.1         # python3-yaml
+PyJWT==1.7.1          # python3-jwt
+requests==2.22.0      # python3-requests   (not imported by the service; used by tooling)

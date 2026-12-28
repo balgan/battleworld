@@ -1,0 +1,971 @@
+{
+  "slug": "insurance",
+  "name": "Insurance",
+  "sector_label": "Insurance agencies, brokers & managing general agents",
+  "regulatory": [
+    "GLBA",
+    "SC Insurance Data Security Act",
+    "NAIC Insurance Data Security Model Law",
+    "PCI DSS",
+    "HIPAA"
+  ],
+  "data_classes": [
+    "PII",
+    "NPI",
+    "PHI",
+    "PCI"
+  ],
+  "threat_context": "Insurance agencies and managing general agents sit on years of applications, loss runs and claim files packed with Social Security numbers, driver's license numbers, bank details and medical records for tens of thousands of policyholders. They move premium trust money and claim payments by ACH and check, depend on dozens of carrier portals with shared logins, and usually run a lean IT shop, which makes them attractive for both data-theft extortion and payment fraud.",
+  "company": {
+    "name": "Battleworld Insurance Group",
+    "legal_name": "Battleworld Insurance Group, LLC",
+    "tagline": "Local advice. Serious coverage.",
+    "description": "Battleworld Insurance Group is an independent insurance agency and managing general agent protecting more than 38,000 families and businesses across the Carolinas and Georgia.",
+    "about_long": [
+      "Battleworld Insurance Group started in 1974 as Reedy River Insurance Agency, a three-desk office on Main Street in Greenville writing auto and homeowners policies for mill families. Today our team of 172 places more than $214 million in annual premium for 38,000 policyholders in South Carolina, North Carolina and Georgia.",
+      "We are independent, which means we work for you and not for an insurance company. Our agents shop more than 40 carriers to find the right mix of coverage and price, and they review your policies every year so your protection keeps up with your life or your business.",
+      "Through Battleworld Specialty, our managing general agency, we also design and underwrite our own programs for artisan contractors, apartment owners and craft beverage producers. When something goes wrong, our in-house claims advocates stay on the file from the first phone call to the final payment."
+    ],
+    "mission": "To protect what our neighbors have built and to be the first call they make when something goes wrong.",
+    "founded": 1974,
+    "employee_count": 172,
+    "hq": {
+      "street": "310 Falls Park Terrace, Suite 500",
+      "city": "Greenville",
+      "state": "SC",
+      "zip": "29601",
+      "area_code": "864"
+    },
+    "offices": [
+      {
+        "name": "Spartanburg Office",
+        "city": "Spartanburg",
+        "state": "SC"
+      },
+      {
+        "name": "Anderson Office",
+        "city": "Anderson",
+        "state": "SC"
+      },
+      {
+        "name": "Columbia Commercial Center",
+        "city": "Columbia",
+        "state": "SC"
+      },
+      {
+        "name": "Asheville Office",
+        "city": "Asheville",
+        "state": "NC"
+      }
+    ],
+    "values": [
+      {
+        "title": "Independent advice",
+        "text": "We represent our clients to the insurance market, never the other way around."
+      },
+      {
+        "title": "Show up",
+        "text": "After a loss we answer the phone, come to the property and stay on the claim until it is paid."
+      },
+      {
+        "title": "Know the business",
+        "text": "Our producers specialize by industry so they can spot the gap before it becomes an uncovered loss."
+      },
+      {
+        "title": "Keep our word",
+        "text": "If we say coverage is bound, it is bound. If we do not know, we say so and find out."
+      }
+    ],
+    "stats": [
+      {
+        "value": "38,000+",
+        "label": "policyholders protected"
+      },
+      {
+        "value": "$214M",
+        "label": "in annual premium placed"
+      },
+      {
+        "value": "40+",
+        "label": "insurance carriers represented"
+      },
+      {
+        "value": "93%",
+        "label": "of clients renew with us each year"
+      }
+    ],
+    "history": [
+      {
+        "year": 1974,
+        "text": "Founded as Reedy River Insurance Agency on Main Street in Greenville."
+      },
+      {
+        "year": 1989,
+        "text": "Opened the Spartanburg office and formed a commercial lines department."
+      },
+      {
+        "year": 2001,
+        "text": "Launched our first managing general agency program, for artisan contractors."
+      },
+      {
+        "year": 2012,
+        "text": "Acquired family-owned agencies in Anderson and Columbia."
+      },
+      {
+        "year": 2018,
+        "text": "Rebranded as Battleworld Insurance Group and introduced the MyPolicy client portal."
+      },
+      {
+        "year": 2022,
+        "text": "Expanded into western North Carolina with the Asheville office."
+      },
+      {
+        "year": 2026,
+        "text": "Passed $200 million in placed premium and launched the craft beverage program."
+      }
+    ],
+    "certifications": [
+      "Licensed property and casualty agency in SC, NC, GA, TN and VA",
+      "Licensed managing general agent in SC, NC and GA",
+      "SOC 2 Type II (MyPolicy portal)",
+      "PCI DSS compliant premium payments"
+    ],
+    "partners": [
+      "Saluda Mutual Insurance",
+      "Carolina Harbor Indemnity",
+      "Foothills Fire & Marine",
+      "Graniteline Specialty",
+      "Tidewater Surety & Casualty"
+    ]
+  },
+  "theme": {
+    "primary": "#5B2C83",
+    "secondary": "#3B1A5A",
+    "accent": "#F5A524",
+    "background": "#FAF8FC",
+    "style": "warm",
+    "hero_pattern": "waves",
+    "font_heading": "'Poppins', 'Segoe UI', system-ui, sans-serif",
+    "font_body": "'Open Sans', 'Segoe UI', system-ui, sans-serif"
+  },
+  "services": [
+    {
+      "slug": "home-auto",
+      "name": "Home & Auto",
+      "icon": "home",
+      "summary": "Homeowners, renters, auto and umbrella coverage from carriers we trust.",
+      "description": "We compare more than a dozen personal lines carriers for every quote and bundle home, auto and umbrella where it saves you money. Flood, jewelry, boat and motorcycle policies are available too."
+    },
+    {
+      "slug": "business-insurance",
+      "name": "Business Insurance",
+      "icon": "briefcase",
+      "summary": "Property, liability, workers' compensation and commercial auto.",
+      "description": "Package policies, general liability, workers' compensation, commercial auto, cyber and management liability for companies from five employees to five hundred. Certificates of insurance are issued the same day."
+    },
+    {
+      "slug": "specialty-programs",
+      "name": "Specialty Programs",
+      "icon": "hardhat",
+      "summary": "Programs we underwrite ourselves for contractors, apartment owners and craft beverage makers.",
+      "description": "Battleworld Specialty holds binding authority from A-rated carriers for artisan contractors, habitational property, landscape and tree care, and breweries and distilleries. Retail agents across three states place business through our program desk."
+    },
+    {
+      "slug": "employee-benefits",
+      "name": "Employee Benefits",
+      "icon": "users",
+      "summary": "Group health, dental, life and disability plans for employers.",
+      "description": "Our benefits consultants design and renew group medical, dental, vision, life and disability plans, run open enrollment meetings and help your employees with claims questions all year."
+    },
+    {
+      "slug": "bonds-surety",
+      "name": "Bonds & Surety",
+      "icon": "document",
+      "summary": "Bid, performance, license and court bonds, often the same day.",
+      "description": "Contractors and business owners rely on our surety desk for bid and performance bonds, license and permit bonds, and probate and court bonds. Most license bonds are issued within two hours."
+    },
+    {
+      "slug": "claims-advocacy",
+      "name": "Claims Advocacy",
+      "icon": "shield",
+      "summary": "A local claims team that works for you, not the carrier.",
+      "description": "Report a loss by phone or portal at any hour. A Battleworld claims advocate opens the claim with the carrier, arranges emergency repairs and follows the file until you are paid what the policy owes."
+    }
+  ],
+  "news": [
+    {
+      "title": "Battleworld Specialty launches craft beverage program in three states",
+      "days_ago": 24,
+      "summary": "Breweries, distilleries and cideries in the Carolinas and Georgia can now buy package coverage built for their operations.",
+      "body": [
+        "Battleworld Specialty, the managing general agency of Battleworld Insurance Group, today introduced a package insurance program for craft breweries, distilleries and cideries in South Carolina, North Carolina and Georgia.",
+        "The program combines property, liquor liability, equipment breakdown, product contamination and tank leakage coverage on a single policy issued by Graniteline Specialty. Limits of up to $10 million are available.",
+        "\"Most small producers are insured on a restaurant form that was never written for a fermentation tank,\" said the president of Battleworld Specialty. \"We built this with brewers at the table.\""
+      ]
+    },
+    {
+      "title": "Claims team closes 1,240 hail claims in six weeks",
+      "days_ago": 62,
+      "summary": "Advocates worked extended hours after a hailstorm damaged roofs and vehicles across Greenville and Spartanburg counties.",
+      "body": [
+        "Battleworld Insurance Group has closed 1,240 of the 1,415 property and auto claims reported by clients after last quarter's Upstate hailstorm. The average claim was paid 17 days after it was reported.",
+        "The agency opened a temporary claims desk at its Spartanburg office and brought in advocates from Columbia and Asheville. Clients with open claims can check status under Claims in the MyPolicy portal."
+      ]
+    },
+    {
+      "title": "MyPolicy portal adds certificate requests and autopay",
+      "days_ago": 97,
+      "summary": "Business clients can issue certificates of insurance to standard holders in minutes, at any hour.",
+      "body": [
+        "The newest release of MyPolicy lets commercial clients request and download certificates of insurance without calling the office. Requests for standard certificate holders are filled automatically. Requests with special wording go to an account manager and are returned within one business day.",
+        "All clients can now enroll in autopay from a bank account, view installment schedules and store auto ID cards in a phone wallet."
+      ]
+    },
+    {
+      "title": "Notice: fraudulent emails requesting premium payment by wire",
+      "days_ago": 143,
+      "summary": "Several commercial clients received emails posing as Battleworld accounting staff with new payment instructions.",
+      "body": [
+        "Battleworld Insurance Group is aware of emails sent to some commercial clients that claim an overdue premium must be paid by wire to a new bank account. These messages did not come from us.",
+        "We do not change payment instructions by email and we do not ask for premium by wire. If you receive a request like this, do not reply. Call your account manager at the number printed on your policy or sign in to MyPolicy to see your real balance."
+      ]
+    },
+    {
+      "title": "Battleworld Insurance Group names Chief Underwriting Officer for specialty programs",
+      "days_ago": 221,
+      "summary": "The new role will oversee program pricing, carrier relationships and underwriting audits.",
+      "body": [
+        "Battleworld Insurance Group has appointed its first Chief Underwriting Officer to lead underwriting for Battleworld Specialty, which now writes more than $46 million in annual program premium.",
+        "The appointment follows two years in which the contractors program grew 31 percent while holding a loss ratio below 48 percent."
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "A pipe burst while we were at the beach. Our agent had a drying crew in the house before we got home, and the claim was paid in nineteen days.",
+      "name": "Angela M.",
+      "role": "Homeowner, Simpsonville"
+    },
+    {
+      "quote": "They found a gap in our general liability that three other agents missed, then saved us eleven percent on the whole package.",
+      "name": "Travis H.",
+      "role": "Owner, framing contractor, Spartanburg"
+    },
+    {
+      "quote": "I can pull a certificate of insurance from the portal at six in the morning on a job site. That used to take two days and three phone calls.",
+      "name": "Renee D.",
+      "role": "Office manager, mechanical contractor, Anderson"
+    }
+  ],
+  "jobs": [
+    {
+      "title": "Personal Lines Account Manager",
+      "department": "Personal Lines",
+      "location": "Greenville, SC",
+      "type": "Full-time",
+      "summary": "Service a book of 900 home and auto households: endorsements, renewals, remarketing and billing questions. SC property and casualty license required."
+    },
+    {
+      "title": "Commercial Lines Producer",
+      "department": "Commercial Lines",
+      "location": "Columbia, SC",
+      "type": "Full-time",
+      "summary": "Build a book of middle-market construction and manufacturing accounts in the Midlands. Salary plus commission, with a two-year validation period."
+    },
+    {
+      "title": "Program Underwriter, Contractors",
+      "department": "Specialty Programs",
+      "location": "Greenville, SC",
+      "type": "Full-time",
+      "summary": "Quote, bind and renew artisan contractor accounts within delegated authority and work with retail agents in three states."
+    },
+    {
+      "title": "Claims Advocate",
+      "department": "Claims",
+      "location": "Spartanburg, SC",
+      "type": "Full-time",
+      "summary": "Take first notice of loss, open claims with carriers and guide clients through property and auto claims. Storm duty rotation."
+    },
+    {
+      "title": "IT Support Specialist",
+      "department": "Information Technology",
+      "location": "Greenville, SC",
+      "type": "Full-time",
+      "summary": "Support 170 users across five offices, manage laptops and phones, and help administer our agency management system."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I report a claim?",
+      "a": "Call our claims line at any hour or choose Report a Claim in the MyPolicy portal. A Battleworld claims advocate will open the claim with your carrier and call you back, usually within two hours."
+    },
+    {
+      "q": "How do I get a certificate of insurance?",
+      "a": "Business clients can request one under Certificates in MyPolicy. Standard certificates are available immediately. Special wording is reviewed by your account manager and returned within one business day."
+    },
+    {
+      "q": "Can I pay my premium online?",
+      "a": "Yes. Sign in to MyPolicy to pay by bank account or card, or to set up autopay. Some policies are billed directly by the insurance carrier, and the portal will link you to the right place."
+    },
+    {
+      "q": "What does it mean that you are an independent agency?",
+      "a": "We are not owned by an insurance company. We represent more than 40 carriers and place your coverage with the one that fits best, then move it if a better option appears at renewal."
+    },
+    {
+      "q": "How do I add a vehicle or driver to my policy?",
+      "a": "Send a message through MyPolicy or call your account manager with the vehicle identification number or the driver's license details. Coverage can usually be bound the same day."
+    }
+  ],
+  "departments": [
+    {
+      "name": "Executive",
+      "share": "Executive",
+      "weight": 4,
+      "titles": [
+        "Executive Assistant",
+        "Chief of Staff",
+        "Director of Mergers and Acquisitions"
+      ]
+    },
+    {
+      "name": "Personal Lines",
+      "share": "PersonalLines",
+      "weight": 20,
+      "titles": [
+        "Personal Lines Account Manager",
+        "Personal Lines Agent",
+        "Customer Service Representative",
+        "Renewal Specialist",
+        "Personal Lines Team Lead"
+      ]
+    },
+    {
+      "name": "Commercial Lines",
+      "share": "CommercialLines",
+      "weight": 18,
+      "titles": [
+        "Commercial Lines Producer",
+        "Commercial Account Manager",
+        "Account Executive",
+        "Certificate Specialist",
+        "Marketing Placement Specialist",
+        "Surety Bond Specialist"
+      ]
+    },
+    {
+      "name": "Specialty Programs",
+      "share": "Programs",
+      "weight": 12,
+      "titles": [
+        "Program Underwriter",
+        "Underwriting Assistant",
+        "Program Manager",
+        "Premium Auditor",
+        "Regulatory Filings Analyst"
+      ]
+    },
+    {
+      "name": "Claims",
+      "share": "Claims",
+      "weight": 12,
+      "titles": [
+        "Claims Advocate",
+        "Claims Adjuster",
+        "First Notice of Loss Representative",
+        "Subrogation Specialist",
+        "Claims Supervisor"
+      ]
+    },
+    {
+      "name": "Employee Benefits",
+      "share": "Benefits",
+      "weight": 8,
+      "titles": [
+        "Benefits Consultant",
+        "Benefits Account Manager",
+        "Enrollment Specialist",
+        "Benefits Analyst"
+      ]
+    },
+    {
+      "name": "Agency Operations",
+      "share": "Operations",
+      "weight": 8,
+      "titles": [
+        "Policy Processing Specialist",
+        "Licensing Coordinator",
+        "Agency Systems Trainer",
+        "Imaging Clerk",
+        "Operations Manager"
+      ]
+    },
+    {
+      "name": "Finance",
+      "share": "Finance",
+      "weight": 6,
+      "titles": [
+        "Premium Accountant",
+        "Staff Accountant",
+        "Commission Analyst",
+        "Accounts Receivable Specialist",
+        "Controller"
+      ]
+    },
+    {
+      "name": "Human Resources",
+      "share": "HR",
+      "weight": 3,
+      "titles": [
+        "HR Generalist",
+        "Recruiter",
+        "HR Manager"
+      ]
+    },
+    {
+      "name": "Information Technology",
+      "share": "IT",
+      "weight": 5,
+      "titles": [
+        "Systems Administrator",
+        "Help Desk Technician",
+        "Agency Systems Analyst",
+        "IT Manager"
+      ]
+    },
+    {
+      "name": "Marketing",
+      "share": "Marketing",
+      "weight": 4,
+      "titles": [
+        "Marketing Coordinator",
+        "Digital Marketing Specialist",
+        "Community Relations Manager"
+      ]
+    }
+  ],
+  "executives": [
+    {
+      "title": "Chief Executive Officer",
+      "department": "Executive"
+    },
+    {
+      "title": "Chief Financial Officer",
+      "department": "Finance"
+    },
+    {
+      "title": "President, Battleworld Specialty",
+      "department": "Specialty Programs"
+    },
+    {
+      "title": "Chief Operating Officer",
+      "department": "Agency Operations"
+    },
+    {
+      "title": "VP, Claims",
+      "department": "Claims"
+    },
+    {
+      "title": "Director of Information Technology",
+      "department": "Information Technology"
+    },
+    {
+      "title": "VP, Personal Lines",
+      "department": "Personal Lines"
+    },
+    {
+      "title": "VP, Commercial Lines",
+      "department": "Commercial Lines"
+    }
+  ],
+  "portal": {
+    "name": "MyPolicy",
+    "tagline": "Your coverage, on your schedule.",
+    "login_blurb": "Sign in to view your policies, print ID cards, request a certificate of insurance, pay a premium or report a claim.",
+    "admin_title": "Agency Administration",
+    "customer": {
+      "singular": "policyholder",
+      "plural": "policyholders",
+      "type": "mixed",
+      "id_label": "Client number",
+      "id_gen": "id:BIG:7",
+      "fields": [
+        {
+          "key": "drivers_license",
+          "label": "Driver's license number",
+          "gen": "id:SC:9",
+          "sensitive": true
+        },
+        {
+          "key": "ssn_last4",
+          "label": "SSN (last 4)",
+          "gen": "int:1000:9999",
+          "sensitive": true
+        },
+        {
+          "key": "account_manager",
+          "label": "Account manager",
+          "gen": "employee:Personal Lines"
+        },
+        {
+          "key": "account_type",
+          "label": "Account type",
+          "gen": "choice:Personal|Personal|Personal|Commercial|Commercial|Specialty program"
+        },
+        {
+          "key": "autopay_account_last4",
+          "label": "Autopay bank account ending",
+          "gen": "int:1000:9999",
+          "sensitive": true
+        },
+        {
+          "key": "document_delivery",
+          "label": "Document delivery",
+          "gen": "choice:Paperless|Paperless|Mail"
+        }
+      ]
+    },
+    "record": {
+      "singular": "policy",
+      "plural": "policies",
+      "fields": [
+        {
+          "key": "policy_number",
+          "label": "Policy number",
+          "gen": "id:BWP:9",
+          "sensitive": true
+        },
+        {
+          "key": "line",
+          "label": "Line of business",
+          "gen": "choice:Personal auto|Homeowners|Renters|Personal umbrella|Commercial general liability|Business owners policy|Workers' compensation|Commercial auto|Commercial property|Artisan contractors program"
+        },
+        {
+          "key": "carrier",
+          "label": "Insurance carrier",
+          "gen": "choice:Saluda Mutual Insurance|Carolina Harbor Indemnity|Foothills Fire & Marine|Graniteline Specialty|Tidewater Surety & Casualty"
+        },
+        {
+          "key": "effective_date",
+          "label": "Effective date",
+          "gen": "date:-360:20"
+        },
+        {
+          "key": "annual_premium",
+          "label": "Annual premium",
+          "gen": "money:480:38500"
+        },
+        {
+          "key": "deductible",
+          "label": "Deductible",
+          "gen": "choice:$500|$1,000|$1,000|$2,500|$5,000|1% wind and hail"
+        }
+      ],
+      "statuses": [
+        "Active",
+        "Pending renewal",
+        "Cancelled",
+        "Expired",
+        "Non-renewed"
+      ]
+    },
+    "secondary_record": {
+      "singular": "claim",
+      "plural": "claims",
+      "fields": [
+        {
+          "key": "claim_number",
+          "label": "Claim number",
+          "gen": "id:CLM:8"
+        },
+        {
+          "key": "date_of_loss",
+          "label": "Date of loss",
+          "gen": "date:-500:-2"
+        },
+        {
+          "key": "loss_type",
+          "label": "Type of loss",
+          "gen": "choice:Auto collision|Wind and hail damage to roof|Water damage: burst pipe|Theft from vehicle|Slip and fall on premises|Kitchen fire|Tree fell on structure|Workplace injury: laceration|Rear-end collision, other party at fault|Vandalism"
+        },
+        {
+          "key": "advocate",
+          "label": "Claims advocate",
+          "gen": "employee:Claims"
+        },
+        {
+          "key": "paid_to_date",
+          "label": "Paid to date",
+          "gen": "money:250:48000"
+        },
+        {
+          "key": "notes",
+          "label": "Latest note",
+          "gen": "choice:Estimate received, awaiting carrier approval.|Field adjuster inspection scheduled.|Payment issued less deductible.|Rental car authorized for 14 days.|Subrogation opened against the other carrier.|Contractor supplement under review.|Recorded statement taken from insured."
+        }
+      ],
+      "statuses": [
+        "Open",
+        "Under review",
+        "Payment issued",
+        "Closed",
+        "Denied"
+      ]
+    },
+    "invoice": {
+      "singular": "premium invoice",
+      "plural": "premium invoices",
+      "items": [
+        {
+          "desc": "Personal auto premium installment",
+          "min": 85,
+          "max": 420
+        },
+        {
+          "desc": "Homeowners annual premium",
+          "min": 1150,
+          "max": 4800
+        },
+        {
+          "desc": "Commercial package premium installment",
+          "min": 640,
+          "max": 7200
+        },
+        {
+          "desc": "Workers' compensation premium installment",
+          "min": 380,
+          "max": 9400
+        },
+        {
+          "desc": "Premium audit additional premium",
+          "min": 210,
+          "max": 6800
+        },
+        {
+          "desc": "Surety bond premium",
+          "min": 100,
+          "max": 2500
+        },
+        {
+          "desc": "Policy fee",
+          "min": 25,
+          "max": 150
+        }
+      ]
+    },
+    "document_types": [
+      "Auto ID card",
+      "Declarations page",
+      "Certificate of insurance",
+      "Signed application",
+      "Driver's license",
+      "Proof of loss",
+      "Photos of damage"
+    ],
+    "message_subjects": [
+      "Add or remove a vehicle",
+      "Request a certificate of insurance",
+      "Question about my bill",
+      "Report a claim",
+      "Update my mortgage company",
+      "Change my payment method",
+      "Request a policy review"
+    ]
+  },
+  "internal": {
+    "intranet_name": "The Binder",
+    "lob_app": "AgencyKeel AMS",
+    "crown_jewels": [
+      "Policyholder database (38,000 clients with SSN, driver's license and bank account details)",
+      "Claim files with medical records and recorded statements",
+      "Premium trust account and carrier payables",
+      "Carrier portal credentials and binding authority agreements",
+      "Program underwriting models and loss data"
+    ],
+    "k8s": {
+      "cluster": "big-portal",
+      "namespaces": [
+        "mypolicy",
+        "rating",
+        "docs"
+      ],
+      "workloads": [
+        "policy-api",
+        "quote-engine",
+        "certificate-service"
+      ]
+    },
+    "documents": [
+      {
+        "share": "PersonalLines",
+        "folder": "Procedures",
+        "title": "Personal Lines Renewal Review Workflow",
+        "kind": "policy",
+        "points": [
+          "Renewals with a premium increase over 12 percent are remarketed to at least three carriers 45 days before expiration.",
+          "Every remarket is documented in AgencyKeel with the quotes obtained and the client's decision.",
+          "Coverage reductions requested by the client must be confirmed in writing before the change is processed.",
+          "Driver's license and payment details are entered in AgencyKeel only, never in the activity notes."
+        ]
+      },
+      {
+        "share": "PersonalLines",
+        "folder": "Exports",
+        "title": "Auto Policies Renewing Next 60 Days",
+        "kind": "customer_export"
+      },
+      {
+        "share": "PersonalLines",
+        "folder": "Carriers",
+        "title": "Carrier Portal Access List",
+        "kind": "spreadsheet",
+        "columns": [
+          "Carrier",
+          "Portal address",
+          "Agency code",
+          "Login owner",
+          "MFA enabled",
+          "Last password change"
+        ],
+        "row_labels": [
+          "Saluda Mutual Insurance",
+          "Carolina Harbor Indemnity",
+          "Foothills Fire & Marine",
+          "Graniteline Specialty",
+          "Tidewater Surety & Casualty"
+        ]
+      },
+      {
+        "share": "CommercialLines",
+        "folder": "Procedures",
+        "title": "Certificate of Insurance Issuance Policy",
+        "kind": "policy",
+        "points": [
+          "Certificates may only reflect coverage that is bound and shown in AgencyKeel on the day of issue.",
+          "Additional insured and waiver of subrogation wording requires an endorsement from the carrier before the certificate goes out.",
+          "Never alter a certificate at the request of the holder. Refer special wording to the account executive.",
+          "Certificates issued through MyPolicy are sampled monthly by Agency Operations."
+        ]
+      },
+      {
+        "share": "CommercialLines",
+        "folder": "Accounts",
+        "title": "Top 50 Commercial Accounts by Premium",
+        "kind": "spreadsheet",
+        "columns": [
+          "Account",
+          "Producer",
+          "Lines",
+          "Annual premium",
+          "Renewal date",
+          "Loss ratio"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "CommercialLines",
+        "folder": "Exports",
+        "title": "Commercial Book of Business Export",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Programs",
+        "folder": "Underwriting",
+        "title": "Contractors Program Underwriting Guidelines",
+        "kind": "policy",
+        "points": [
+          "Eligible classes: artisan trades with payroll under $2.5 million and no work above three stories.",
+          "Roofing, blasting and crane operations are prohibited. Refer any exposure not listed to the program manager.",
+          "Three years of currently valued loss runs are required before binding.",
+          "Underwriters may bind up to $2 million per occurrence. Higher limits require written carrier approval.",
+          "Files are audited by Graniteline Specialty twice a year against this document."
+        ]
+      },
+      {
+        "share": "Programs",
+        "folder": "Carriers",
+        "title": "Binding Authority Agreement - Graniteline Specialty",
+        "kind": "contract"
+      },
+      {
+        "share": "Programs",
+        "folder": "Reports",
+        "title": "Program Premium and Loss Bordereau",
+        "kind": "spreadsheet",
+        "columns": [
+          "Program",
+          "Written premium",
+          "Earned premium",
+          "Incurred losses",
+          "Loss ratio",
+          "Open claims"
+        ],
+        "row_labels": [
+          "Artisan contractors",
+          "Habitational property",
+          "Landscape and tree care",
+          "Craft beverage"
+        ]
+      },
+      {
+        "share": "Claims",
+        "folder": "Procedures",
+        "title": "Claim Payment Authority Levels",
+        "kind": "policy",
+        "points": [
+          "Claims advocates may issue program claim payments up to $5,000.",
+          "Payments from $5,000 to $25,000 require a claims supervisor. Anything higher is referred to the carrier.",
+          "A change to a payee's mailing address or bank details requires a callback to the insured at the number on file.",
+          "Two payments were redirected last year after emailed change requests were accepted without a callback. Do not skip this step."
+        ]
+      },
+      {
+        "share": "Claims",
+        "folder": "Exports",
+        "title": "Open Claims Contact List",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Claims",
+        "folder": "Reviews",
+        "title": "Large Loss Review",
+        "kind": "memo",
+        "points": [
+          "Apartment fire in Anderson: reserve raised to $1.4 million. The cause and origin report points to a tenant's space heater.",
+          "Contractors program bodily injury claim in Gaffney: demand of $850,000 received, mediation set for next month.",
+          "Hailstorm: 175 claims remain open, most waiting on roofing contractor supplements.",
+          "Medical records for the Gaffney claimant were emailed to the wrong adjuster at the carrier. Compliance has been notified."
+        ]
+      },
+      {
+        "share": "Benefits",
+        "folder": "Renewals",
+        "title": "Group Benefits Renewal Calendar",
+        "kind": "spreadsheet",
+        "columns": [
+          "Employer group",
+          "Enrolled employees",
+          "Medical carrier",
+          "Renewal date",
+          "Proposed increase",
+          "Consultant"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Operations",
+        "folder": "Licensing",
+        "title": "Producer License and Appointment Tracker",
+        "kind": "spreadsheet",
+        "columns": [
+          "Producer",
+          "Resident state",
+          "Non-resident states",
+          "License expires",
+          "CE hours due"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Operations",
+        "folder": "Audits",
+        "title": "Carrier Agency Audit Findings",
+        "kind": "memo",
+        "points": [
+          "The carrier's audit found 9 of 40 sampled personal lines files with no signed application in AgencyKeel.",
+          "Several account managers share one login to the Foothills Fire & Marine portal because the carrier limits our seats.",
+          "Scanned driver's licenses and voided checks are saved to the shared Scans folder and have never been purged.",
+          "Our errors and omissions carrier requires a written response within 30 days."
+        ]
+      },
+      {
+        "share": "Finance",
+        "folder": "Trust",
+        "title": "Premium Trust Account Reconciliation",
+        "kind": "spreadsheet",
+        "columns": [
+          "Carrier",
+          "Premium collected",
+          "Commission retained",
+          "Net due carrier",
+          "Remittance date"
+        ],
+        "row_labels": [
+          "Saluda Mutual Insurance",
+          "Carolina Harbor Indemnity",
+          "Foothills Fire & Marine",
+          "Graniteline Specialty",
+          "Tidewater Surety & Casualty"
+        ]
+      },
+      {
+        "share": "IT",
+        "folder": "Security",
+        "title": "Information Security Program Annual Report",
+        "kind": "memo",
+        "points": [
+          "Our annual certification to the South Carolina Department of Insurance is due February 15.",
+          "The AgencyKeel server is two major versions behind because the upgrade breaks the document imaging add-on.",
+          "Multi-factor authentication covers email but not the remote desktop gateway that producers use from home.",
+          "The phishing test click rate was 18 percent last quarter, up from 11 percent.",
+          "Backups are written to a storage appliance on the same network as the file server. An offsite copy is in next year's budget."
+        ]
+      },
+      {
+        "share": "Executive",
+        "folder": "Strategy",
+        "title": "Agency Acquisition Pipeline",
+        "kind": "memo",
+        "points": [
+          "Letter of intent signed with a $9 million premium agency in Rock Hill. Diligence should close next quarter.",
+          "Two Asheville-area agencies have asked for valuations. Both owners plan to retire within three years.",
+          "The asking multiple on the Rock Hill deal is 2.4 times revenue. Finance is modeling the earn-out.",
+          "This document is confidential. Do not discuss targets with carrier representatives."
+        ]
+      }
+    ],
+    "email_threads": [
+      {
+        "subject": "AgencyKeel slow again this morning",
+        "from_department": "Personal Lines",
+        "to_department": "Information Technology",
+        "body": "AgencyKeel is taking 30 to 40 seconds to open a client file in Spartanburg and Anderson. Greenville seems fine. We have renewals stacking up. Is this the same server problem as last week, and is there anything we should stop doing while you look?"
+      },
+      {
+        "subject": "Change of bank details on a claim payment",
+        "from_department": "Claims",
+        "to_department": "Finance",
+        "body": "The insured on the Anderson water damage claim emailed asking us to send the $18,400 payment to a different bank account than the one on file. The email address matches, but the wording is odd and it came in at 3am. I am holding the payment until I reach her by phone. Please do not release anything on this claim."
+      },
+      {
+        "subject": "Graniteline underwriting audit dates",
+        "from_department": "Specialty Programs",
+        "to_department": "Executive",
+        "body": "Graniteline confirmed their audit for the week of the 14th. They will pull 60 contractors files and 25 habitational files. Last time they flagged missing loss runs on nine accounts. I would like two underwriting assistants freed up next week to pre-audit the sample."
+      },
+      {
+        "subject": "Shared login for the Foothills portal",
+        "from_department": "Information Technology",
+        "to_department": "Personal Lines",
+        "body": "The carrier audit called out that six account managers use the same Foothills Fire & Marine login. Foothills has agreed to give us eight named seats. Please send me the names by Wednesday and stop using the shared account once your own login arrives."
+      },
+      {
+        "subject": "Premium trust shortfall on the September remittance",
+        "from_department": "Finance",
+        "to_department": "Commercial Lines",
+        "body": "We are $61,200 short on the Carolina Harbor remittance because three agency-billed accounts have not paid. Carolina Harbor will issue notices of cancellation on the 20th. Can the producers call these clients today? Account names are on the reconciliation in the Finance share."
+      },
+      {
+        "subject": "Storm duty this weekend",
+        "from_department": "Claims",
+        "to_department": "Human Resources",
+        "body": "The forecast has another line of severe storms coming through the Upstate on Saturday. I would like to pre-approve overtime for eight advocates and two first notice of loss representatives. Can you confirm we are fine on the overtime policy?"
+      },
+      {
+        "subject": "Certificate request volume",
+        "from_department": "Commercial Lines",
+        "to_department": "Agency Operations",
+        "body": "We processed 2,140 certificate requests last month, up 30 percent since the portal release. About one in five needs special wording and comes back to an account manager. Can we move one policy processor to certificates through year end?"
+      }
+    ]
+  }
+}

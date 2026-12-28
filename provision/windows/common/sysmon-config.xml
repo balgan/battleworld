@@ -1,0 +1,281 @@
+<!-- Battleworld Sysmon configuration. Broad process, network, file and registry coverage with a short list of
+     noise exclusions. Written for this project; tune it in place if a host gets too chatty. -->
+<Sysmon schemaversion="4.90">
+  <HashAlgorithms>md5,sha256,IMPHASH</HashAlgorithms>
+  <CheckRevocation/>
+  <EventFiltering>
+    <!-- 1: process creation, everything -->
+    <RuleGroup name="" groupRelation="or">
+      <ProcessCreate onmatch="exclude">
+        <Image condition="is">C:\Program Files (x86)\ossec-agent\wazuh-agent.exe</Image>
+        <ParentImage condition="is">C:\Program Files (x86)\ossec-agent\wazuh-agent.exe</ParentImage>
+        <CommandLine condition="contains">bw-ship-logs.ps1</CommandLine>
+        <ParentCommandLine condition="contains">bw-ship-logs.ps1</ParentCommandLine>
+        <!-- .NET native image compilation after first boot: hundreds of workers, still in Security 4688 -->
+        <Rule name="" groupRelation="and">
+          <Image condition="end with">\mscorsvw.exe</Image>
+          <ParentImage condition="end with">\ngen.exe</ParentImage>
+        </Rule>
+      </ProcessCreate>
+    </RuleGroup>
+    <!-- 2: file creation time changed -->
+    <RuleGroup name="" groupRelation="or">
+      <FileCreateTime onmatch="include">
+        <Image condition="begin with">C:\Users</Image>
+        <Image condition="begin with">C:\Windows\Temp</Image>
+        <Image condition="begin with">C:\ProgramData</Image>
+        <TargetFilename condition="end with">.exe</TargetFilename>
+        <TargetFilename condition="end with">.dll</TargetFilename>
+        <TargetFilename condition="end with">.aspx</TargetFilename>
+      </FileCreateTime>
+    </RuleGroup>
+    <!-- 3: network connections, everything except the agents' own chatter -->
+    <RuleGroup name="" groupRelation="or">
+      <NetworkConnect onmatch="exclude">
+        <Image condition="is">C:\Program Files (x86)\ossec-agent\wazuh-agent.exe</Image>
+        <Image condition="is">C:\Program Files\Google\Compute Engine\agent\GCEWindowsAgent.exe</Image>
+        <!-- The metadata server, which is also the platform's DNS resolver. SYSTEM talking to it is the
+             platform's agent and the log shipper. Anybody else on port 80 is asking for instance data or the
+             service account token: those connections are kept (SIEM rules 100834 and 100835). -->
+        <Rule groupRelation="and">
+          <DestinationIp condition="is">169.254.169.254</DestinationIp>
+          <User condition="is">NT AUTHORITY\SYSTEM</User>
+        </Rule>
+        <Rule groupRelation="and">
+          <DestinationIp condition="is">169.254.169.254</DestinationIp>
+          <DestinationPort condition="is not">80</DestinationPort>
+        </Rule>
+        <DestinationPort condition="is">1514</DestinationPort>
+      </NetworkConnect>
+    </RuleGroup>
+    <!-- 5: process terminated -->
+    <RuleGroup name="" groupRelation="or">
+      <ProcessTerminate onmatch="include">
+        <Image condition="begin with">C:\Users</Image>
+        <Image condition="begin with">C:\Windows\Temp</Image>
+        <Image condition="begin with">C:\ProgramData</Image>
+        <Image condition="begin with">C:\inetpub</Image>
+      </ProcessTerminate>
+    </RuleGroup>
+    <!-- 6: driver loaded, unsigned or not Microsoft -->
+    <RuleGroup name="" groupRelation="or">
+      <DriverLoad onmatch="exclude">
+        <Signature condition="contains">Microsoft</Signature>
+        <Signature condition="contains">Google</Signature>
+      </DriverLoad>
+    </RuleGroup>
+    <!-- 7: image loads that matter for credential theft and injection -->
+    <RuleGroup name="" groupRelation="or">
+      <ImageLoad onmatch="include">
+        <ImageLoaded condition="end with">\samlib.dll</ImageLoaded>
+        <ImageLoaded condition="end with">\vaultcli.dll</ImageLoaded>
+        <ImageLoaded condition="end with">\WinSCard.dll</ImageLoaded>
+        <ImageLoaded condition="end with">\dbghelp.dll</ImageLoaded>
+        <ImageLoaded condition="end with">\dbgcore.dll</ImageLoaded>
+        <ImageLoaded condition="end with">\comsvcs.dll</ImageLoaded>
+        <ImageLoaded condition="end with">\System.Management.Automation.dll</ImageLoaded>
+        <ImageLoaded condition="end with">\System.Management.Automation.ni.dll</ImageLoaded>
+        <ImageLoaded condition="end with">\clrjit.dll</ImageLoaded>
+        <ImageLoaded condition="begin with">C:\Users</ImageLoaded>
+        <ImageLoaded condition="begin with">C:\Windows\Temp</ImageLoaded>
+        <ImageLoaded condition="begin with">C:\ProgramData</ImageLoaded>
+        <Signed condition="is">false</Signed>
+      </ImageLoad>
+    </RuleGroup>
+    <RuleGroup name="" groupRelation="or">
+      <ImageLoad onmatch="exclude">
+        <!-- every PowerShell start loads about twenty precompiled framework images (unsigned by design) and the
+             Defender scan interface; clrjit.dll and System.Management.Automation above still mark the start -->
+        <ImageLoaded condition="begin with">C:\Windows\assembly\NativeImages_</ImageLoaded>
+        <ImageLoaded condition="begin with">C:\ProgramData\Microsoft\Windows Defender\Platform\</ImageLoaded>
+        <Image condition="end with">\Microsoft.NET\Framework64\v4.0.30319\mscorsvw.exe</Image>
+        <Image condition="end with">\Microsoft.NET\Framework\v4.0.30319\mscorsvw.exe</Image>
+        <Image condition="end with">\Microsoft.NET\Framework64\v4.0.30319\ngen.exe</Image>
+        <Image condition="end with">\Microsoft.NET\Framework\v4.0.30319\ngen.exe</Image>
+      </ImageLoad>
+    </RuleGroup>
+    <!-- 8: remote thread creation, everything except known benign sources -->
+    <RuleGroup name="" groupRelation="or">
+      <CreateRemoteThread onmatch="exclude">
+        <SourceImage condition="is">C:\Windows\System32\csrss.exe</SourceImage>
+        <SourceImage condition="is">C:\Windows\System32\wininit.exe</SourceImage>
+        <SourceImage condition="is">C:\Windows\System32\winlogon.exe</SourceImage>
+        <SourceImage condition="is">C:\Windows\System32\services.exe</SourceImage>
+        <SourceImage condition="is">C:\Windows\System32\dwm.exe</SourceImage>
+        <SourceImage condition="is">C:\Windows\System32\wbem\WmiPrvSE.exe</SourceImage>
+      </CreateRemoteThread>
+    </RuleGroup>
+    <!-- 9: raw disk access -->
+    <RuleGroup name="" groupRelation="or">
+      <RawAccessRead onmatch="exclude">
+        <Image condition="is">System</Image>
+        <Image condition="is">C:\Windows\System32\svchost.exe</Image>
+        <Image condition="is">C:\Windows\System32\wbem\WmiPrvSE.exe</Image>
+        <Image condition="is">C:\Windows\System32\defrag.exe</Image>
+        <Image condition="is">C:\Program Files\Windows Defender\MsMpEng.exe</Image>
+        <Image condition="begin with">C:\ProgramData\Microsoft\Windows Defender\Platform\</Image>
+      </RawAccessRead>
+    </RuleGroup>
+    <!-- 10: process access to the credential stores -->
+    <RuleGroup name="" groupRelation="or">
+      <ProcessAccess onmatch="include">
+        <TargetImage condition="is">C:\Windows\System32\lsass.exe</TargetImage>
+        <TargetImage condition="is">C:\Windows\System32\winlogon.exe</TargetImage>
+        <TargetImage condition="end with">\certsrv.exe</TargetImage>
+        <TargetImage condition="end with">\ntds.dit</TargetImage>
+        <GrantedAccess condition="is">0x1fffff</GrantedAccess>
+        <GrantedAccess condition="is">0x1f3fff</GrantedAccess>
+      </ProcessAccess>
+    </RuleGroup>
+    <RuleGroup name="" groupRelation="or">
+      <ProcessAccess onmatch="exclude">
+        <!-- csrss and conhost open every new process with full access: that is how Windows starts one -->
+        <SourceImage condition="is">C:\Windows\System32\csrss.exe</SourceImage>
+        <SourceImage condition="is">C:\Windows\System32\conhost.exe</SourceImage>
+        <SourceImage condition="end with">\Microsoft.NET\Framework64\v4.0.30319\ngen.exe</SourceImage>
+        <SourceImage condition="end with">\Microsoft.NET\Framework\v4.0.30319\ngen.exe</SourceImage>
+        <!-- Defender inspects every process, the LSA process included -->
+        <SourceImage condition="is">C:\Program Files\Windows Defender\MsMpEng.exe</SourceImage>
+        <SourceImage condition="begin with">C:\ProgramData\Microsoft\Windows Defender\Platform\</SourceImage>
+        <!-- the Google guest agent's telemetry reads every process as well -->
+        <SourceImage condition="begin with">C:\Program Files\Google\Compute Engine\</SourceImage>
+      </ProcessAccess>
+    </RuleGroup>
+    <!-- 11: file creation of executable, script, archive and credential-shaped content -->
+    <RuleGroup name="" groupRelation="or">
+      <FileCreate onmatch="include">
+        <TargetFilename condition="end with">.exe</TargetFilename>
+        <TargetFilename condition="end with">.dll</TargetFilename>
+        <TargetFilename condition="end with">.sys</TargetFilename>
+        <TargetFilename condition="end with">.ps1</TargetFilename>
+        <TargetFilename condition="end with">.psm1</TargetFilename>
+        <TargetFilename condition="end with">.bat</TargetFilename>
+        <TargetFilename condition="end with">.cmd</TargetFilename>
+        <TargetFilename condition="end with">.vbs</TargetFilename>
+        <TargetFilename condition="end with">.js</TargetFilename>
+        <TargetFilename condition="end with">.hta</TargetFilename>
+        <TargetFilename condition="end with">.lnk</TargetFilename>
+        <TargetFilename condition="end with">.scr</TargetFilename>
+        <TargetFilename condition="end with">.msi</TargetFilename>
+        <TargetFilename condition="end with">.aspx</TargetFilename>
+        <TargetFilename condition="end with">.ashx</TargetFilename>
+        <TargetFilename condition="end with">.asmx</TargetFilename>
+        <TargetFilename condition="end with">.config</TargetFilename>
+        <TargetFilename condition="end with">.zip</TargetFilename>
+        <TargetFilename condition="end with">.7z</TargetFilename>
+        <TargetFilename condition="end with">.rar</TargetFilename>
+        <TargetFilename condition="end with">.dmp</TargetFilename>
+        <TargetFilename condition="end with">.kirbi</TargetFilename>
+        <TargetFilename condition="end with">.ccache</TargetFilename>
+        <TargetFilename condition="end with">.pfx</TargetFilename>
+        <TargetFilename condition="end with">.dit</TargetFilename>
+        <TargetFilename condition="contains">\Start Menu\Programs\Startup\</TargetFilename>
+        <TargetFilename condition="contains">\Windows\System32\Tasks\</TargetFilename>
+        <TargetFilename condition="contains">\Windows\SYSVOL\</TargetFilename>
+        <TargetFilename condition="begin with">C:\Windows\Temp\</TargetFilename>
+        <TargetFilename condition="begin with">C:\inetpub\</TargetFilename>
+        <TargetFilename condition="begin with">C:\Users\Public\</TargetFilename>
+      </FileCreate>
+    </RuleGroup>
+    <RuleGroup name="" groupRelation="or">
+      <FileCreate onmatch="exclude">
+        <!-- the .NET native image service writes hundreds of DLLs under C:\Windows\assembly after first boot -->
+        <Image condition="end with">\Microsoft.NET\Framework64\v4.0.30319\mscorsvw.exe</Image>
+        <Image condition="end with">\Microsoft.NET\Framework\v4.0.30319\mscorsvw.exe</Image>
+      </FileCreate>
+    </RuleGroup>
+    <!-- 12/13/14: registry persistence, security settings and credential locations -->
+    <RuleGroup name="" groupRelation="or">
+      <RegistryEvent onmatch="include">
+        <TargetObject condition="contains">\CurrentVersion\Run</TargetObject>
+        <TargetObject condition="contains">\CurrentVersion\Image File Execution Options\</TargetObject>
+        <TargetObject condition="contains">\CurrentVersion\Winlogon\</TargetObject>
+        <TargetObject condition="contains">\CurrentVersion\Policies\System\</TargetObject>
+        <TargetObject condition="contains">\CurrentVersion\Explorer\Shell Folders</TargetObject>
+        <TargetObject condition="contains">\CurrentVersion\Schedule\TaskCache\</TargetObject>
+        <TargetObject condition="contains">\CurrentControlSet\Services\</TargetObject>
+        <TargetObject condition="contains">\CurrentControlSet\Control\Lsa\</TargetObject>
+        <TargetObject condition="contains">\CurrentControlSet\Control\SecurityProviders\</TargetObject>
+        <TargetObject condition="contains">\CurrentControlSet\Control\Terminal Server\</TargetObject>
+        <TargetObject condition="contains">\CurrentControlSet\Control\Session Manager\AppCertDlls</TargetObject>
+        <TargetObject condition="contains">\Windows NT\CurrentVersion\Windows\AppInit_DLLs</TargetObject>
+        <TargetObject condition="contains">\Microsoft\Windows Defender\</TargetObject>
+        <TargetObject condition="contains">\Policies\Microsoft\Windows Defender\</TargetObject>
+        <TargetObject condition="contains">\Software\Classes\CLSID\</TargetObject>
+        <TargetObject condition="contains">\Environment\UserInitMprLogonScript</TargetObject>
+        <TargetObject condition="contains">\Microsoft\Windows Script Host\Settings</TargetObject>
+        <TargetObject condition="contains">\SAM\SAM\Domains\Account\Users\</TargetObject>
+        <TargetObject condition="contains">\Terminal Server Client\Servers\</TargetObject>
+      </RegistryEvent>
+    </RuleGroup>
+    <RuleGroup name="" groupRelation="or">
+      <RegistryEvent onmatch="exclude">
+        <!-- keys Windows itself opens or rewrites many times a minute -->
+        <TargetObject condition="is">HKLM\System\CurrentControlSet\Services\ClipSVC\Parameters</TargetObject>
+        <TargetObject condition="is">HKLM\System\CurrentControlSet\Services\Tcpip\Parameters</TargetObject>
+        <TargetObject condition="end with">\Services\w32time\Config\LastKnownGoodTime</TargetObject>
+        <TargetObject condition="end with">\DynamicInfo</TargetObject>
+        <TargetObject condition="contains">\Services\W32Time\SecureTimeLimits\</TargetObject>
+        <TargetObject condition="contains">\Services\bam\</TargetObject>
+      </RegistryEvent>
+    </RuleGroup>
+    <!-- 15: alternate data streams, everything -->
+    <RuleGroup name="" groupRelation="or">
+      <FileCreateStreamHash onmatch="exclude">
+        <TargetFilename condition="end with">:Zone.Identifier:$DATA</TargetFilename>
+      </FileCreateStreamHash>
+    </RuleGroup>
+    <!-- 17/18: named pipes, everything except the well known ones -->
+    <RuleGroup name="" groupRelation="or">
+      <PipeEvent onmatch="exclude">
+        <PipeName condition="is">&lt;Anonymous Pipe&gt;</PipeName>
+        <PipeName condition="is">\lsass</PipeName>
+        <PipeName condition="is">\wkssvc</PipeName>
+        <PipeName condition="is">\srvsvc</PipeName>
+        <PipeName condition="is">\ntsvcs</PipeName>
+        <PipeName condition="is">\scerpc</PipeName>
+        <PipeName condition="is">\eventlog</PipeName>
+        <PipeName condition="is">\epmapper</PipeName>
+        <PipeName condition="is">\InitShutdown</PipeName>
+        <PipeName condition="is">\W32TIME_ALT</PipeName>
+        <PipeName condition="begin with">\Winsock2\</PipeName>
+        <PipeName condition="begin with">\PIPE_EVENTROOT\</PipeName>
+        <PipeName condition="begin with">\PSHost.</PipeName>
+        <PipeName condition="begin with">\LOCAL\</PipeName>
+        <PipeName condition="begin with">\pgsignal_</PipeName>
+        <Image condition="is">System</Image>
+      </PipeEvent>
+    </RuleGroup>
+    <!-- 19/20/21: WMI event subscriptions, everything -->
+    <RuleGroup name="" groupRelation="or">
+      <WmiEvent onmatch="exclude"/>
+    </RuleGroup>
+    <!-- 22: DNS queries, everything except infrastructure names -->
+    <RuleGroup name="" groupRelation="or">
+      <DnsQuery onmatch="exclude">
+        <QueryName condition="end with">metadata.google.internal</QueryName>
+        <QueryName condition="is">wpad</QueryName>
+        <Image condition="is">C:\Program Files (x86)\ossec-agent\wazuh-agent.exe</Image>
+      </DnsQuery>
+    </RuleGroup>
+    <!-- 23/26: file deletion of executables and scripts (logged, not archived) -->
+    <RuleGroup name="" groupRelation="or">
+      <FileDeleteDetected onmatch="include">
+        <TargetFilename condition="end with">.exe</TargetFilename>
+        <TargetFilename condition="end with">.dll</TargetFilename>
+        <TargetFilename condition="end with">.ps1</TargetFilename>
+        <TargetFilename condition="end with">.bat</TargetFilename>
+        <TargetFilename condition="end with">.aspx</TargetFilename>
+        <TargetFilename condition="end with">.evtx</TargetFilename>
+        <TargetFilename condition="end with">.dmp</TargetFilename>
+        <TargetFilename condition="end with">.zip</TargetFilename>
+      </FileDeleteDetected>
+    </RuleGroup>
+    <!-- 25: process tampering (hollowing, herpaderping), everything -->
+    <RuleGroup name="" groupRelation="or">
+      <ProcessTampering onmatch="exclude">
+        <Image condition="is">C:\Windows\System32\svchost.exe</Image>
+      </ProcessTampering>
+    </RuleGroup>
+  </EventFiltering>
+</Sysmon>

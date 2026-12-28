@@ -1,0 +1,1039 @@
+{
+  "slug": "agriculture-food",
+  "name": "Agriculture & Food",
+  "sector_label": "Agricultural cooperatives & food processing",
+  "regulatory": [
+    "FDA FSMA (Preventive Controls and Produce Safety)",
+    "USDA Grain Standards Act",
+    "PACA",
+    "EPA Worker Protection Standard",
+    "OSHA Grain Handling Standard (29 CFR 1910.272)"
+  ],
+  "data_classes": [
+    "PII",
+    "Financial",
+    "Grower contracts and settlements",
+    "Food safety records",
+    "Product formulations"
+  ],
+  "threat_context": "Agricultural cooperatives and food processors work against harvest windows and perishable inventory, so an outage in the wrong week can cost a season, and attackers time ransomware accordingly. Plants typically run ageing process-control systems beside office IT, while grower payment files, commodity positions and buyer contracts offer direct routes to fraud.",
+  "company": {
+    "name": "Battleworld Foods",
+    "legal_name": "Battleworld Foods Cooperative",
+    "tagline": "Grower owned. Table ready.",
+    "description": "Battleworld Foods is a grower-owned cooperative that stores and markets grain, packs fresh produce and makes packaged foods for retail and foodservice customers from the Columbia Basin of Washington and Oregon.",
+    "about_long": [
+      "Battleworld Foods was formed in 1947 when 38 wheat growers in Franklin County built a shared elevator beside the rail line in Pasco so they could sell their crop on their own terms. Today 1,140 member growers farm more than 610,000 acres of wheat, potatoes, onions, sweet corn and apples across the Columbia Basin, and the cooperative handles 24 million bushels of grain and 380 million pounds of produce a year.",
+      "Members own the business. Earnings are returned as patronage in proportion to what each grower delivers, and a board of eleven growers elected by district hires management and approves every major investment. That structure is why we have put more than $90 million into storage, packing lines and processing capacity over the past decade instead of sending it to outside shareholders.",
+      "What starts in our members' fields reaches the table under our own Basin Harvest label and more than forty private labels: flour and baking mixes from the Pasco mill, frozen potatoes and vegetables from Othello, and fresh-packed onions and apples from Hermiston. Every case can be traced back to the field it came from in under four hours."
+    ],
+    "mission": "To earn the best return for our member growers by turning what they raise into food people trust.",
+    "founded": 1947,
+    "employee_count": 560,
+    "hq": {
+      "street": "1250 East Ainsworth Avenue",
+      "city": "Pasco",
+      "state": "WA",
+      "zip": "99301",
+      "area_code": "509"
+    },
+    "offices": [
+      {
+        "name": "Othello Processing Plant",
+        "city": "Othello",
+        "state": "WA"
+      },
+      {
+        "name": "Moses Lake Grain Terminal",
+        "city": "Moses Lake",
+        "state": "WA"
+      },
+      {
+        "name": "Hermiston Fresh Pack",
+        "city": "Hermiston",
+        "state": "OR"
+      },
+      {
+        "name": "Walla Walla Agronomy Center",
+        "city": "Walla Walla",
+        "state": "WA"
+      }
+    ],
+    "values": [
+      {
+        "title": "Growers first",
+        "text": "Every decision is measured by the return it earns for the families who own us."
+      },
+      {
+        "title": "Food safety without shortcuts",
+        "text": "If we would not serve it at our own table, it does not ship."
+      },
+      {
+        "title": "Care for land and water",
+        "text": "We farm in a desert with borrowed water, and we manage both for the next generation."
+      },
+      {
+        "title": "Straight dealing",
+        "text": "Honest weights, honest grades and settlements paid when promised."
+      }
+    ],
+    "stats": [
+      {
+        "value": "1,140",
+        "label": "member growers"
+      },
+      {
+        "value": "24M",
+        "label": "bushels of grain handled each year"
+      },
+      {
+        "value": "380M",
+        "label": "pounds of produce packed and processed"
+      },
+      {
+        "value": "$11.2M",
+        "label": "patronage returned to members last year"
+      }
+    ],
+    "history": [
+      {
+        "year": 1947,
+        "text": "Founded as Ainsworth Junction Grain Growers by 38 wheat farmers with one wooden elevator in Pasco."
+      },
+      {
+        "year": 1961,
+        "text": "Opened a barge-loading terminal on the Columbia River, cutting freight costs to export markets."
+      },
+      {
+        "year": 1978,
+        "text": "Merged with a potato and onion packing association in Hermiston, Oregon."
+      },
+      {
+        "year": 1994,
+        "text": "Bought and modernized the frozen vegetable plant in Othello."
+      },
+      {
+        "year": 2009,
+        "text": "United grain, produce and processing under the Battleworld Foods name and launched the Basin Harvest brand."
+      },
+      {
+        "year": 2018,
+        "text": "Opened the Pasco flour mill and earned SQF certification at every processing and packing site."
+      },
+      {
+        "year": 2026,
+        "text": "Commissioned a $38 million frozen potato line in Othello and paid a record patronage dividend."
+      }
+    ],
+    "certifications": [
+      "SQF Food Safety Code certified, all plants",
+      "USDA Organic certified handler",
+      "USDA GAP and GHP audited packing houses",
+      "FDA registered food facilities",
+      "Kosher certified flour and baking mixes"
+    ],
+    "partners": [
+      "Columbia Plateau Barge Lines",
+      "Horse Heaven Cold Storage",
+      "Wallula Gap Seed & Agronomy",
+      "Tri-Rivers Packaging",
+      "Evergreen Valley Markets"
+    ]
+  },
+  "theme": {
+    "primary": "#3F6212",
+    "secondary": "#1A2E05",
+    "accent": "#D97706",
+    "background": "#FAF8F1",
+    "style": "warm",
+    "hero_pattern": "waves",
+    "font_heading": "'Merriweather', Georgia, serif",
+    "font_body": "'Lato', 'Segoe UI', system-ui, sans-serif"
+  },
+  "services": [
+    {
+      "slug": "grain-marketing",
+      "name": "Grain Storage & Marketing",
+      "icon": "wheat",
+      "summary": "Nine elevators, a river terminal and a merchandising desk working for members.",
+      "description": "We receive, grade, store and market soft white and hard red wheat, barley and corn. Members can price grain with cash, forward, basis and minimum-price contracts, and barge access on the Columbia River keeps freight to export terminals low."
+    },
+    {
+      "slug": "fresh-produce",
+      "name": "Fresh Produce Packing",
+      "icon": "leaf",
+      "summary": "Onions, potatoes and apples packed to order for retail and foodservice.",
+      "description": "Hermiston Fresh Pack sorts and packs year-round from controlled-atmosphere storage. Optical graders, audited packing lines and field-level traceability meet the requirements of the largest grocery and foodservice buyers."
+    },
+    {
+      "slug": "food-processing",
+      "name": "Food Processing & Private Label",
+      "icon": "factory",
+      "summary": "Frozen potatoes and vegetables, flour and baking mixes under your label or ours.",
+      "description": "The Othello plant freezes 260 million pounds of potato products, sweet corn and peas a year. The Pasco mill produces flour and dry mixes in retail, club and foodservice packs. Both sites are SQF certified and run dedicated private-label programs."
+    },
+    {
+      "slug": "agronomy",
+      "name": "Agronomy & Crop Inputs",
+      "icon": "map",
+      "summary": "Seed, fertilizer, crop protection and precision agriculture services.",
+      "description": "Certified crop advisers work out of agronomy centers in Walla Walla, Pasco and Moses Lake. Services include soil sampling, variable-rate prescriptions, custom application and a prepay program that locks in input prices before spring."
+    },
+    {
+      "slug": "member-services",
+      "name": "Member Services",
+      "icon": "users",
+      "summary": "Patronage, equity, financing and a portal that shows every ticket and settlement.",
+      "description": "Members can see scale tickets, grades, contracts and settlement statements in the GrowerGate portal as soon as they post. Our grower accounting team handles patronage, equity retirements, crop liens and input financing."
+    },
+    {
+      "slug": "logistics-export",
+      "name": "Logistics & Export",
+      "icon": "globe",
+      "summary": "Truck, rail and barge logistics from the field to the customer's dock.",
+      "description": "Our transportation team schedules more than 22,000 truckloads a year, loads unit trains at Moses Lake and barges at Pasco, and prepares export documents for customers in Asia and Latin America."
+    }
+  ],
+  "news": [
+    {
+      "title": "Battleworld Foods commissions $38 million frozen potato line in Othello",
+      "days_ago": 19,
+      "summary": "The new line adds 90 million pounds of annual capacity and 64 jobs in Adams County.",
+      "body": [
+        "Battleworld Foods has started production on a new frozen potato line at its Othello plant. The line produces fries, diced potatoes and hash browns for retail and foodservice customers and raises plant capacity by about 50 percent.",
+        "\"Our members grow some of the best process potatoes in the world, and for years too many of them left the Basin raw,\" said the cooperative's chief executive. \"Now more of that value stays with the growers.\"",
+        "The project includes a new ammonia refrigeration system that uses 18 percent less energy per pound than the equipment it replaces."
+      ]
+    },
+    {
+      "title": "Members receive record $11.2 million patronage dividend",
+      "days_ago": 55,
+      "summary": "The board approved the largest patronage distribution in the cooperative's history, with 40 percent paid in cash.",
+      "body": [
+        "The board of directors has approved an $11.2 million patronage distribution for the fiscal year, based on each member's grain deliveries, produce deliveries and input purchases.",
+        "Forty percent will be paid in cash this month and the balance allocated as equity. The board also approved retiring $3.1 million of equity issued in 2011 and 2012."
+      ]
+    },
+    {
+      "title": "GrowerGate portal adds scale tickets and same-day settlement statements",
+      "days_ago": 97,
+      "summary": "Members can see each load's weight and grade minutes after it crosses the scale.",
+      "body": [
+        "Scale tickets from all nine elevators and the Othello and Hermiston receiving docks now post to the GrowerGate portal within minutes, with weight, moisture, protein and dockage.",
+        "Settlement statements are available the same day a contract is settled, and members can sign delivery contracts and update direct deposit details online."
+      ]
+    },
+    {
+      "title": "Basin Harvest baking mixes expand to 600 additional grocery stores",
+      "days_ago": 150,
+      "summary": "Pancake, biscuit and cornbread mixes milled in Pasco are now on shelves in seven western states.",
+      "body": [
+        "Basin Harvest baking mixes are now carried by 600 additional stores across the West, bringing total distribution to more than 2,100 locations.",
+        "The mixes are made with soft white wheat grown by cooperative members within 120 miles of the Pasco mill."
+      ]
+    },
+    {
+      "title": "Hermiston Fresh Pack earns top score in annual food safety audit",
+      "days_ago": 228,
+      "summary": "The onion and apple packing facility scored 98 out of 100 in an unannounced audit.",
+      "body": [
+        "Hermiston Fresh Pack received a score of 98 in this year's unannounced food safety audit, its highest to date.",
+        "\"An unannounced audit shows you the plant as it runs every day,\" said the cooperative's director of food safety and quality. \"That score belongs to the people on the line.\""
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "My grandfather signed the original membership roll. I can see every ticket on my phone before the truck is back in the field, and the settlement matches every time.",
+      "name": "Walt K.",
+      "role": "Wheat grower, Franklin County"
+    },
+    {
+      "quote": "We audit every supplier. Battleworld traced a case back to the field in under three hours during our mock recall. Very few can do that.",
+      "name": "Priya S.",
+      "role": "Director of Quality, regional grocery chain"
+    },
+    {
+      "quote": "They pay patronage, they pay on time and the agronomist actually walks my fields. I have had offers to sell elsewhere and I am not interested.",
+      "name": "Eduardo M.",
+      "role": "Potato and onion grower, Umatilla County"
+    }
+  ],
+  "jobs": [
+    {
+      "title": "Food Safety and Quality Technician",
+      "department": "Food Safety & Quality",
+      "location": "Othello, WA",
+      "type": "Full-time",
+      "summary": "Perform line checks, sampling and pre-operational inspections on second shift. Bilingual English and Spanish preferred."
+    },
+    {
+      "title": "Elevator Operator",
+      "department": "Grain Operations",
+      "location": "Moses Lake, WA",
+      "type": "Full-time",
+      "summary": "Receive, grade, bin and load out grain. Harvest overtime is required from July through September."
+    },
+    {
+      "title": "Agronomist",
+      "department": "Agronomy & Grower Relations",
+      "location": "Walla Walla, WA",
+      "type": "Full-time",
+      "summary": "Advise member growers on fertility, crop protection and variable-rate prescriptions. Certified crop adviser credential required within one year."
+    },
+    {
+      "title": "Systems Administrator, Plant and Office Systems",
+      "department": "Information Technology",
+      "location": "Pasco, WA",
+      "type": "Full-time",
+      "summary": "Support servers, networks and the HarvestLedger ERP across all sites, and work with Maintenance on plant floor systems."
+    },
+    {
+      "title": "Production Line Lead",
+      "department": "Processing",
+      "location": "Othello, WA",
+      "type": "Full-time",
+      "summary": "Lead a crew of 14 on the new frozen potato line. Own safety, quality checks and changeovers for your shift."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I become a member?",
+      "a": "Any producer who delivers grain or produce to the cooperative or buys crop inputs from us can apply. Membership requires a one-time $500 purchase of common stock and board approval, which usually takes one meeting."
+    },
+    {
+      "q": "When are grower settlements paid?",
+      "a": "Cash grain contracts are settled within two business days of delivery. Produce pools are settled in three installments. Payments go by direct deposit and statements post to GrowerGate the same day."
+    },
+    {
+      "q": "Where can I see my scale tickets and grades?",
+      "a": "Sign in to the GrowerGate portal. Tickets post within minutes of weighing and show weight, moisture, protein, dockage and the receiving location."
+    },
+    {
+      "q": "Do you offer private-label manufacturing?",
+      "a": "Yes. We pack frozen potatoes, frozen vegetables, flour and baking mixes for more than forty private-label customers. Contact our sales team with your specification and volume."
+    },
+    {
+      "q": "Where can I buy Basin Harvest products?",
+      "a": "Basin Harvest flour, baking mixes and frozen vegetables are sold at more than 2,100 grocery stores in seven western states and at our Pasco mill store."
+    }
+  ],
+  "departments": [
+    {
+      "name": "Executive",
+      "share": "Executive",
+      "weight": 2,
+      "titles": [
+        "Executive Assistant",
+        "Board Secretary",
+        "Director of Sustainability"
+      ]
+    },
+    {
+      "name": "Grain Operations",
+      "share": "Grain",
+      "weight": 12,
+      "titles": [
+        "Elevator Operator",
+        "Scale and Grading Technician",
+        "Grain Merchandiser",
+        "Barge Terminal Operator",
+        "Grain Accountant",
+        "Elevator Superintendent"
+      ]
+    },
+    {
+      "name": "Processing",
+      "share": "Processing",
+      "weight": 32,
+      "titles": [
+        "Production Line Operator",
+        "Packaging Operator",
+        "Sanitation Technician",
+        "Forklift Operator",
+        "Miller",
+        "Line Lead",
+        "Production Supervisor",
+        "Plant Manager"
+      ]
+    },
+    {
+      "name": "Fresh Pack",
+      "share": "FreshPack",
+      "weight": 14,
+      "titles": [
+        "Packing Line Worker",
+        "Grader and Sorter",
+        "Cold Storage Operator",
+        "Shipping Coordinator",
+        "Packing House Supervisor"
+      ]
+    },
+    {
+      "name": "Food Safety & Quality",
+      "share": "FoodSafety",
+      "weight": 7,
+      "titles": [
+        "Quality Technician",
+        "Lab Analyst",
+        "SQF Practitioner",
+        "Regulatory Affairs Specialist",
+        "Food Safety Manager"
+      ]
+    },
+    {
+      "name": "Agronomy & Grower Relations",
+      "share": "Agronomy",
+      "weight": 7,
+      "titles": [
+        "Agronomist",
+        "Field Representative",
+        "Precision Ag Specialist",
+        "Crop Inputs Sales Representative",
+        "Grower Relations Manager"
+      ]
+    },
+    {
+      "name": "Sales & Marketing",
+      "share": "Sales",
+      "weight": 6,
+      "titles": [
+        "National Account Manager",
+        "Private Label Sales Manager",
+        "Export Sales Coordinator",
+        "Customer Service Representative",
+        "Brand Manager"
+      ]
+    },
+    {
+      "name": "Supply Chain & Logistics",
+      "share": "Logistics",
+      "weight": 6,
+      "titles": [
+        "Transportation Planner",
+        "Buyer",
+        "Inventory Planner",
+        "Dispatcher",
+        "Warehouse Supervisor"
+      ]
+    },
+    {
+      "name": "Maintenance & Engineering",
+      "share": "Maintenance",
+      "weight": 6,
+      "titles": [
+        "Maintenance Mechanic",
+        "Controls Technician",
+        "Refrigeration Technician",
+        "Maintenance Planner",
+        "Plant Engineer"
+      ]
+    },
+    {
+      "name": "Finance",
+      "share": "Finance",
+      "weight": 4,
+      "titles": [
+        "Grower Accounting Specialist",
+        "Staff Accountant",
+        "Accounts Payable Specialist",
+        "Credit Manager",
+        "Controller"
+      ]
+    },
+    {
+      "name": "Human Resources",
+      "share": "HR",
+      "weight": 2,
+      "titles": [
+        "HR Generalist",
+        "Bilingual Recruiter",
+        "Safety and Training Coordinator",
+        "HR Manager"
+      ]
+    },
+    {
+      "name": "Information Technology",
+      "share": "IT",
+      "weight": 2,
+      "titles": [
+        "Systems Administrator",
+        "ERP Analyst",
+        "Help Desk Technician",
+        "IT Manager"
+      ]
+    }
+  ],
+  "executives": [
+    {
+      "title": "President & CEO",
+      "department": "Executive"
+    },
+    {
+      "title": "Chief Financial Officer",
+      "department": "Finance"
+    },
+    {
+      "title": "VP, Grain",
+      "department": "Grain Operations"
+    },
+    {
+      "title": "VP, Processing Operations",
+      "department": "Processing"
+    },
+    {
+      "title": "VP, Sales & Marketing",
+      "department": "Sales & Marketing"
+    },
+    {
+      "title": "Director of Food Safety & Quality",
+      "department": "Food Safety & Quality"
+    },
+    {
+      "title": "Director of Information Technology",
+      "department": "Information Technology"
+    },
+    {
+      "title": "Director of Human Resources",
+      "department": "Human Resources"
+    }
+  ],
+  "portal": {
+    "name": "GrowerGate",
+    "tagline": "From the scale to the settlement.",
+    "login_blurb": "Sign in to view contracts, scale tickets and settlements, check order status and download food safety documents.",
+    "admin_title": "Grower & Customer Accounting",
+    "customer": {
+      "singular": "trading partner",
+      "plural": "trading partners",
+      "type": "mixed",
+      "id_label": "Account No.",
+      "id_gen": "id:BWF:6",
+      "fields": [
+        {
+          "key": "partner_type",
+          "label": "Account type",
+          "gen": "choice:Member grower|Member grower|Member grower|Member grower|Retail buyer|Foodservice buyer|Private label customer|Export buyer"
+        },
+        {
+          "key": "primary_commodity",
+          "label": "Primary commodity",
+          "gen": "choice:Soft white wheat|Hard red winter wheat|Russet potatoes|Yellow onions|Sweet corn|Apples|Frozen vegetables|Flour and baking mixes"
+        },
+        {
+          "key": "field_rep",
+          "label": "Field representative",
+          "gen": "employee:Agronomy & Grower Relations"
+        },
+        {
+          "key": "tax_id",
+          "label": "Tax ID (SSN or EIN)",
+          "gen": "id:TIN:9",
+          "sensitive": true
+        },
+        {
+          "key": "settlement_bank_account",
+          "label": "Settlement bank account",
+          "gen": "id:ACH:10",
+          "sensitive": true
+        },
+        {
+          "key": "patronage_equity",
+          "label": "Patronage equity balance",
+          "gen": "money:1200:480000",
+          "sensitive": true
+        }
+      ]
+    },
+    "record": {
+      "singular": "contract",
+      "plural": "contracts",
+      "fields": [
+        {
+          "key": "contract_date",
+          "label": "Contract date",
+          "gen": "date:-300:-5"
+        },
+        {
+          "key": "commodity",
+          "label": "Commodity",
+          "gen": "choice:Soft white wheat, No. 1|Hard red winter wheat, 11.5% protein|Russet potatoes, process grade|Yellow onions, jumbo|Sweet corn, process|Fuji apples, fresh pack|Frozen diced potatoes, 6 x 5 lb|All-purpose flour, 50 lb bags"
+        },
+        {
+          "key": "quantity",
+          "label": "Quantity (bu, cwt or cases)",
+          "gen": "int:400:60000"
+        },
+        {
+          "key": "price_per_unit",
+          "label": "Price per unit",
+          "gen": "money:5:34"
+        },
+        {
+          "key": "delivery_period",
+          "label": "Delivery period",
+          "gen": "choice:Harvest delivery|October to December|January to March|April to June|Spot, within 14 days"
+        },
+        {
+          "key": "merchandiser",
+          "label": "Merchandiser",
+          "gen": "employee:Grain Operations"
+        }
+      ],
+      "statuses": [
+        "Open",
+        "Partially delivered",
+        "Fulfilled",
+        "Settled",
+        "Cancelled"
+      ]
+    },
+    "secondary_record": {
+      "singular": "delivery",
+      "plural": "deliveries",
+      "fields": [
+        {
+          "key": "delivered",
+          "label": "Delivered",
+          "gen": "datetime:-200:-1"
+        },
+        {
+          "key": "scale_ticket",
+          "label": "Scale ticket",
+          "gen": "id:TKT:7"
+        },
+        {
+          "key": "receiving_location",
+          "label": "Receiving location",
+          "gen": "choice:Pasco Elevator|Pasco River Terminal|Moses Lake Grain Terminal|Connell Elevator|Othello Processing Plant|Hermiston Fresh Pack"
+        },
+        {
+          "key": "net_weight",
+          "label": "Net weight (lb)",
+          "gen": "int:18000:62000"
+        },
+        {
+          "key": "grade",
+          "label": "Grade and quality",
+          "gen": "choice:No. 1, 9.8% moisture, 60.4 lb test weight|No. 1, 10.4% moisture, 0.6% dockage|No. 2, 11.9% moisture, 58.1 lb test weight|Process grade, 6% defects|US No. 1, 78% packout|Rejected: excess foreign material"
+        },
+        {
+          "key": "graded_by",
+          "label": "Graded by",
+          "gen": "employee:Grain Operations"
+        }
+      ],
+      "statuses": [
+        "Received",
+        "Graded",
+        "Settled",
+        "Disputed"
+      ]
+    },
+    "invoice": {
+      "singular": "statement",
+      "plural": "statements",
+      "items": [
+        {
+          "desc": "Seed wheat and seed treatment",
+          "min": 1800,
+          "max": 26000
+        },
+        {
+          "desc": "Fertilizer and crop protection",
+          "min": 3200,
+          "max": 88000
+        },
+        {
+          "desc": "Custom application",
+          "min": 900,
+          "max": 14000
+        },
+        {
+          "desc": "Grain storage and handling charges",
+          "min": 450,
+          "max": 12500
+        },
+        {
+          "desc": "Drying and cleaning charges",
+          "min": 220,
+          "max": 6400
+        },
+        {
+          "desc": "Frozen vegetables, truckload",
+          "min": 21000,
+          "max": 58000
+        },
+        {
+          "desc": "Flour and baking mixes, pallet order",
+          "min": 2400,
+          "max": 31000
+        }
+      ]
+    },
+    "document_types": [
+      "Signed delivery contract",
+      "W-9",
+      "Direct deposit authorization",
+      "Scale ticket",
+      "Certificate of analysis",
+      "Organic certificate",
+      "Food safety audit report"
+    ],
+    "message_subjects": [
+      "Question about my settlement",
+      "Request a contract price",
+      "Dispute a grade or weight",
+      "Update direct deposit details",
+      "Request a certificate of analysis",
+      "Schedule a delivery appointment"
+    ]
+  },
+  "internal": {
+    "intranet_name": "BWF Fieldbook",
+    "lob_app": "HarvestLedger ERP",
+    "crown_jewels": [
+      "Grower master file with tax IDs and settlement bank accounts for 1,140 members",
+      "Daily grain position, hedge book and pricing sheets",
+      "Product formulations and private-label customer specifications",
+      "Plant control systems for the Othello freezing tunnels and ammonia refrigeration",
+      "Food safety and traceability records needed to run a recall"
+    ],
+    "k8s": {
+      "cluster": "bwf-harvest",
+      "namespaces": [
+        "growergate",
+        "traceability",
+        "scale"
+      ],
+      "workloads": [
+        "growergate-api",
+        "lot-trace",
+        "scale-ticket-sync"
+      ]
+    },
+    "documents": [
+      {
+        "share": "Grain",
+        "folder": "Positions",
+        "title": "Daily Grain Position Report",
+        "kind": "spreadsheet",
+        "columns": [
+          "Commodity",
+          "Owned bushels",
+          "Open purchase contracts",
+          "Open sales",
+          "Futures position",
+          "Net long or short"
+        ],
+        "row_labels": [
+          "Soft white wheat",
+          "Hard red winter wheat",
+          "Dark northern spring wheat",
+          "Barley",
+          "Corn"
+        ]
+      },
+      {
+        "share": "Grain",
+        "folder": "Procedures",
+        "title": "Scale and Grading Procedure",
+        "kind": "policy",
+        "points": [
+          "Every inbound load is weighed gross and tare on a certified scale. Scales are tested by the state twice a year and checked with test weights each Monday.",
+          "Samples are probed in at least four places and graded for moisture, test weight, protein and dockage before the truck leaves the scale.",
+          "The scale house PCs at Connell and Moses Lake sign in automatically with the shared scale account so seasonal staff can start weighing at 5am. Ticket edits are therefore not tied to a named user.",
+          "Disputed grades are settled by sending the retained sample to the federal inspection office. The official grade is final."
+        ]
+      },
+      {
+        "share": "Grain",
+        "folder": "Exports",
+        "title": "Grower Delivery and Settlement Detail",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Processing",
+        "folder": "Schedules",
+        "title": "Othello Weekly Production Plan",
+        "kind": "spreadsheet",
+        "columns": [
+          "Line",
+          "Product",
+          "Pack size",
+          "Cases planned",
+          "Shifts",
+          "Customer"
+        ],
+        "row_labels": [
+          "Line 1 fries",
+          "Line 2 diced and hash browns",
+          "Line 3 corn and peas",
+          "Line 4 retail bags"
+        ]
+      },
+      {
+        "share": "Processing",
+        "folder": "Formulations",
+        "title": "Basin Harvest Baking Mix Formulations",
+        "kind": "spreadsheet",
+        "columns": [
+          "Product",
+          "Flour %",
+          "Sugar %",
+          "Leavening %",
+          "Other ingredients",
+          "Batch size lb",
+          "Allergens"
+        ],
+        "row_labels": [
+          "Buttermilk pancake mix",
+          "Whole wheat pancake mix",
+          "Biscuit mix",
+          "Cornbread mix",
+          "Private label waffle mix"
+        ]
+      },
+      {
+        "share": "FreshPack",
+        "folder": "Reports",
+        "title": "Packout and Grade Report",
+        "kind": "spreadsheet",
+        "columns": [
+          "Lot",
+          "Grower",
+          "Commodity",
+          "Bins received",
+          "Packout %",
+          "Culls %",
+          "Storage room"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "FreshPack",
+        "folder": "Procedures",
+        "title": "Controlled Atmosphere Room Entry Procedure",
+        "kind": "policy",
+        "points": [
+          "Controlled-atmosphere rooms hold oxygen below 3%. Entry without supplied air is fatal within minutes.",
+          "Rooms must be ventilated and tested at 19.5% oxygen or higher before anyone enters without breathing apparatus.",
+          "Two trained employees are required for every entry, one of whom stays outside as the attendant.",
+          "Room controllers are adjusted only by the Cold Storage Operator on shift. The refrigeration contractor must phone the supervisor before making any remote adjustment."
+        ]
+      },
+      {
+        "share": "FoodSafety",
+        "folder": "Plans",
+        "title": "HACCP Plan - Frozen Potato Products",
+        "kind": "policy",
+        "points": [
+          "Critical control point 1 is the blancher. Product must reach 165 F for the validated time. Temperature is recorded continuously and checked hourly.",
+          "Critical control point 2 is metal detection on every packaging line. Detectors are verified with test wands at start-up, every two hours and at each changeover.",
+          "Product from a failed check is placed on hold back to the last good check and dispositioned by the Food Safety Manager.",
+          "Records are reviewed and signed within seven days and kept for two years."
+        ]
+      },
+      {
+        "share": "FoodSafety",
+        "folder": "Audits",
+        "title": "SQF Audit Corrective Action Report",
+        "kind": "memo",
+        "points": [
+          "The Othello plant scored 94, with one major and five minor nonconformances.",
+          "Major: metal detector verification records for Line 2 were missing for two shifts in March. Product was traced and had passed a downstream detector.",
+          "Minor: electronic sanitation and CCP records are signed with a shared supervisor login, so the auditor could not confirm who verified each check.",
+          "Minor: two dock doors on the north side did not seal, and daylight was visible at the threshold.",
+          "Corrective actions are due to the certification body in 30 days. Individual logins for line supervisors are the open item."
+        ]
+      },
+      {
+        "share": "FoodSafety",
+        "folder": "Recall",
+        "title": "Mock Recall Exercise Results",
+        "kind": "memo",
+        "points": [
+          "Scenario: undeclared milk allergen in one lot of private label waffle mix.",
+          "All 1,840 cases were traced to 11 customer distribution centers in 3 hours 10 minutes. The target is four hours.",
+          "Tracing back to the flour lot and supplier certificates took a further 50 minutes.",
+          "Gap: the customer contact list was out of date for two accounts. Sales will review contacts every quarter."
+        ]
+      },
+      {
+        "share": "Agronomy",
+        "folder": "Exports",
+        "title": "Member Grower Directory and Acreage",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Agronomy",
+        "folder": "Programs",
+        "title": "Crop Input Prepay Program",
+        "kind": "memo",
+        "points": [
+          "Members who prepay fertilizer and crop protection by the December deadline receive a 6% discount and locked pricing through spring.",
+          "Prepay commitments total $18.4 million from 412 members, up 9% from last year.",
+          "Input financing is offered at prime plus 1.5% with a crop lien. Accounts over $250,000 need credit committee approval.",
+          "Field representatives should not quote prices by text message. Use the price sheet on the Agronomy share."
+        ]
+      },
+      {
+        "share": "Sales",
+        "folder": "Customers",
+        "title": "Private Label Supply Agreement - Evergreen Valley Markets",
+        "kind": "contract"
+      },
+      {
+        "share": "Sales",
+        "folder": "Pricing",
+        "title": "Price List and Promotional Calendar",
+        "kind": "spreadsheet",
+        "columns": [
+          "Product",
+          "Case pack",
+          "List price",
+          "Promotional price",
+          "Promotion window",
+          "Customer"
+        ],
+        "row_labels": [
+          "Basin Harvest all-purpose flour, 5 lb",
+          "Basin Harvest buttermilk pancake mix, 32 oz",
+          "Frozen hash browns, 30 oz",
+          "Frozen sweet corn, 16 oz",
+          "Crinkle cut fries, 5 lb foodservice"
+        ]
+      },
+      {
+        "share": "Maintenance",
+        "folder": "Controls",
+        "title": "Plant Controls Network Assessment",
+        "kind": "memo",
+        "points": [
+          "The freezing tunnel controllers, ammonia refrigeration controls and operator stations in Othello are on the same network as the plant offices. A contractor's laptop on the office Wi-Fi can reach the controllers.",
+          "Five operator stations run an operating system that has been out of support for years. The line integrator will not certify a newer version without a $210,000 upgrade.",
+          "The integrator connects through a remote desktop gateway that is open to the internet and uses one account shared by all of their technicians.",
+          "The ammonia detection system reports over the same network. Losing that network during an incident is a life-safety problem, not only a production problem.",
+          "Recommendation: separate the controls network before next season and put integrator access behind multi-factor authentication."
+        ]
+      },
+      {
+        "share": "Finance",
+        "folder": "Settlements",
+        "title": "Grower Payment Change Controls",
+        "kind": "policy",
+        "points": [
+          "Bank account changes for grower settlements must be requested through GrowerGate or in person at an elevator office.",
+          "Grower Accounting calls the member at the number in HarvestLedger before the first payment to a new account.",
+          "During last harvest two settlements totaling $94,600 were sent to a fraudulent account after an emailed change form was accepted without a callback. One payment was recovered.",
+          "The weekly settlement ACH file is saved to the Finance share before it is uploaded to the bank. That folder should be restricted to Grower Accounting, and today it is not."
+        ]
+      },
+      {
+        "share": "Executive",
+        "folder": "Board",
+        "title": "Board Report - Capital Projects and Patronage",
+        "kind": "memo",
+        "points": [
+          "The Othello potato line finished at $38.6 million, 1.6% over budget, and reached nameplate rate in week nine.",
+          "Proposed for next year: $6.5 million for a 1.2 million bushel steel bin addition at Moses Lake, and $2.1 million to separate plant control networks and replace unsupported operator stations.",
+          "Management recommends patronage of $11.2 million with 40% paid in cash.",
+          "A private-label customer representing 14% of processing revenue has asked for a three-year price reduction. To be discussed in executive session."
+        ]
+      },
+      {
+        "share": "HR",
+        "folder": "Seasonal",
+        "title": "Seasonal Hiring Plan",
+        "kind": "spreadsheet",
+        "columns": [
+          "Site",
+          "Seasonal positions",
+          "Start date",
+          "Shifts",
+          "Housing provided",
+          "Recruiter"
+        ],
+        "row_labels": [
+          "Othello Processing Plant",
+          "Hermiston Fresh Pack",
+          "Moses Lake Grain Terminal",
+          "Pasco Elevator",
+          "Connell Elevator"
+        ]
+      },
+      {
+        "share": "IT",
+        "folder": "Risk",
+        "title": "IT Risk Register",
+        "kind": "spreadsheet",
+        "columns": [
+          "Risk",
+          "System",
+          "Likelihood",
+          "Impact",
+          "Owner",
+          "Target date"
+        ],
+        "row_labels": [
+          "HarvestLedger server past end of support",
+          "No multi-factor authentication on VPN",
+          "Flat plant controls network in Othello",
+          "Shared scale house logins",
+          "Backups stored on a domain-joined server",
+          "Integrator remote access account shared"
+        ]
+      }
+    ],
+    "email_threads": [
+      {
+        "subject": "Line 2 metal detector records",
+        "from_department": "Food Safety & Quality",
+        "to_department": "Processing",
+        "body": "The auditor is back on the 14th to verify the corrective action. I checked this week's logs and second shift on Tuesday is blank again from 6pm to 10pm. The checks may have been done, but if they are not written down they did not happen. Please talk to the line lead, and let us get every supervisor their own login so we can stop sharing one."
+      },
+      {
+        "subject": "Settlement run Friday",
+        "from_department": "Finance",
+        "to_department": "Grain Operations",
+        "body": "Friday's settlement run covers 388 contracts and about $14.2 million. I need all tickets for the week applied and any grade disputes flagged by Thursday noon. The ACH file goes to the bank at 2pm Friday. Anything missing waits until next week."
+      },
+      {
+        "subject": "Grower asking to change bank details by email",
+        "from_department": "Agronomy & Grower Relations",
+        "to_department": "Finance",
+        "body": "One of my growers near Connell emailed me a voided check and asked me to pass along new direct deposit details before Friday's settlement. It came from a different email address than the one I have for him, and his wife usually handles the books. I have not replied. Do you want to call him, or should I drive out there?"
+      },
+      {
+        "subject": "Tunnel 3 operator station froze again",
+        "from_department": "Maintenance & Engineering",
+        "to_department": "Information Technology",
+        "body": "The operator station on freezing tunnel 3 locked up at 4am and the crew ran blind for twenty minutes until it was restarted. It is one of the old ones the integrator will not upgrade. They want to remote in tonight to look at it. Is their shared login still working, and can you watch the session this time?"
+      },
+      {
+        "subject": "Trucks for onion shipments next week",
+        "from_department": "Supply Chain & Logistics",
+        "to_department": "Fresh Pack",
+        "body": "I am 22 trucks short for next week's onion orders, and reefer rates out of Hermiston are up 30% this month. Can you tell me which orders can slip two days and which are fixed dates for retail ads? I will cover the ad orders first."
+      },
+      {
+        "subject": "Evergreen Valley promotion volumes",
+        "from_department": "Sales & Marketing",
+        "to_department": "Processing",
+        "body": "Evergreen Valley Markets confirmed a four-week promotion on private label hash browns and frozen corn starting the first week of next month. They need 46 truckloads against a normal 28. Can Line 2 pick up a Saturday shift? I need a yes or no by Wednesday to lock the price."
+      },
+      {
+        "subject": "Seasonal badges and logins for Othello",
+        "from_department": "Human Resources",
+        "to_department": "Information Technology",
+        "body": "We have 85 seasonal hires starting Monday in Othello. Last year we handed out generic line logins because individual accounts took two weeks. Can we have named accounts ready on day one this time? I can send the list by end of day."
+      },
+      {
+        "subject": "Board packet due Thursday",
+        "from_department": "Executive",
+        "to_department": "Finance",
+        "body": "The board packet goes out Thursday for the meeting on the 21st. I still need the final project cost for the Othello line, the patronage calculation and the grain position as of month end. Please mark the private label pricing page confidential. Last time it ended up in a folder the whole company can read."
+      }
+    ]
+  }
+}

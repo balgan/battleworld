@@ -1,0 +1,7 @@
+
+<ossec_config>
+  <localfile><location>Microsoft-Windows-SMBServer/Audit</location><log_format>eventchannel</log_format></localfile>
+  <syscheck>
+    <directories check_all="yes" realtime="yes" report_changes="no">C:\Shares</directories>
+  </syscheck>
+</ossec_config>

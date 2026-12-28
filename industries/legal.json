@@ -1,0 +1,973 @@
+{
+  "slug": "legal",
+  "name": "Legal",
+  "sector_label": "Law firms & legal services",
+  "regulatory": [
+    "ABA Model Rule 1.6",
+    "ABA Model Rule 1.15",
+    "Virginia Rules of Professional Conduct",
+    "GLBA",
+    "HIPAA"
+  ],
+  "data_classes": [
+    "Privileged",
+    "PII",
+    "PHI",
+    "MNPI"
+  ],
+  "threat_context": "Law firms concentrate the most sensitive material of many clients in one place: litigation strategy, unannounced deals, trade secrets, medical records and estate plans, all protected by a privilege that attackers can turn into leverage. Firms also move large sums through trust accounts for closings and settlements, which makes wire instruction fraud from a compromised mailbox a constant threat.",
+  "company": {
+    "name": "Battleworld Law",
+    "legal_name": "Battleworld Law, P.C.",
+    "tagline": "Counsel that stands with you.",
+    "description": "Battleworld Law is a full-service Virginia law firm of 96 attorneys advising businesses, institutions and families on litigation, corporate, real estate and estate planning matters.",
+    "about_long": [
+      "Battleworld Law traces its roots to 1958, when three trial lawyers opened an office two blocks from the federal courthouse in Richmond. The firm has grown to 96 attorneys and 140 professional staff in Richmond, Norfolk, Charlottesville and Roanoke, and is regularly named among the leading mid-size firms in the Commonwealth.",
+      "Our clients range from family-owned manufacturers and community banks to hospital systems, developers, universities and individuals facing the most important legal matters of their lives. They come to us because they want senior attention: partners here try their own cases and negotiate their own deals.",
+      "We organize around four core practices, litigation, corporate, real estate and trusts and estates, and staff each matter with the smallest team that can do it well. Clients follow their matters, review invoices and exchange documents securely through Battleworld Client Access."
+    ],
+    "mission": "To solve our clients' hardest problems with judgment, candor and uncommon preparation.",
+    "founded": 1958,
+    "employee_count": 236,
+    "hq": {
+      "street": "1050 Canal Crossing, 18th Floor",
+      "city": "Richmond",
+      "state": "VA",
+      "zip": "23219",
+      "area_code": "804"
+    },
+    "offices": [
+      {
+        "name": "Norfolk Office",
+        "city": "Norfolk",
+        "state": "VA"
+      },
+      {
+        "name": "Charlottesville Office",
+        "city": "Charlottesville",
+        "state": "VA"
+      },
+      {
+        "name": "Roanoke Office",
+        "city": "Roanoke",
+        "state": "VA"
+      }
+    ],
+    "values": [
+      {
+        "title": "Preparation",
+        "text": "We read the whole record, visit the site and know the numbers before we give advice."
+      },
+      {
+        "title": "Candor",
+        "text": "Clients hear our honest assessment of the risks, the cost and the odds at the start, not at the end."
+      },
+      {
+        "title": "Senior attention",
+        "text": "The lawyer you hire is the lawyer who does the work and returns your call."
+      },
+      {
+        "title": "Service",
+        "text": "Every attorney commits at least 50 hours a year to pro bono work and service to the bar."
+      }
+    ],
+    "stats": [
+      {
+        "value": "96",
+        "label": "attorneys"
+      },
+      {
+        "value": "4",
+        "label": "offices across Virginia"
+      },
+      {
+        "value": "68",
+        "label": "years of practice"
+      },
+      {
+        "value": "5,200",
+        "label": "pro bono hours last year"
+      }
+    ],
+    "history": [
+      {
+        "year": 1958,
+        "text": "Founded in Richmond as Whitlock, Pryor & Dane, a three-lawyer trial practice."
+      },
+      {
+        "year": 1976,
+        "text": "Added corporate and banking practices and moved to the financial district."
+      },
+      {
+        "year": 1991,
+        "text": "Opened the Norfolk office to serve maritime, port and shipbuilding clients."
+      },
+      {
+        "year": 2006,
+        "text": "Merged with a Charlottesville trusts and estates boutique."
+      },
+      {
+        "year": 2014,
+        "text": "Opened in Roanoke and passed 75 attorneys."
+      },
+      {
+        "year": 2019,
+        "text": "Shortened the firm name to Battleworld Law and launched the client portal."
+      },
+      {
+        "year": 2026,
+        "text": "Welcomed our 96th attorney and completed the move to a new Richmond headquarters."
+      }
+    ],
+    "certifications": [
+      "ISO/IEC 27001 certified information security program",
+      "SOC 2 Type II (Battleworld Client Access)",
+      "Member, Commonwealth Legal Network of independent firms"
+    ],
+    "partners": [
+      "Tidewater Title & Settlement",
+      "James River Court Reporting",
+      "Piedmont Forensic Accounting",
+      "Commonwealth Legal Network"
+    ]
+  },
+  "theme": {
+    "primary": "#6E1E2A",
+    "secondary": "#3F0F17",
+    "accent": "#B8935A",
+    "background": "#FAF7F2",
+    "style": "corporate",
+    "hero_pattern": "dots",
+    "font_heading": "'Cormorant Garamond', Georgia, serif",
+    "font_body": "'Source Sans 3', 'Segoe UI', system-ui, sans-serif"
+  },
+  "services": [
+    {
+      "slug": "litigation",
+      "name": "Litigation & Trial Practice",
+      "icon": "scale",
+      "summary": "Commercial, construction and professional liability disputes tried by partners.",
+      "description": "We represent companies and individuals in state and federal courts, arbitration and mediation. Our trial lawyers have taken more than 300 cases to verdict, and we prepare every matter as if it will be tried."
+    },
+    {
+      "slug": "corporate",
+      "name": "Corporate & Transactions",
+      "icon": "briefcase",
+      "summary": "Formations, financings, mergers and acquisitions for closely held companies.",
+      "description": "From the first operating agreement to the sale of the company, our corporate group serves as outside general counsel to more than 400 Virginia businesses. Last year we closed 61 transactions with a combined value of $1.3 billion."
+    },
+    {
+      "slug": "real-estate",
+      "name": "Real Estate & Land Use",
+      "icon": "building",
+      "summary": "Acquisitions, leasing, zoning and closings across the Commonwealth.",
+      "description": "We handle purchases and sales, commercial leasing, construction lending, zoning and entitlement work for developers, lenders, landlords and tenants. Our in-house settlement team closes residential and commercial transactions every day."
+    },
+    {
+      "slug": "trusts-estates",
+      "name": "Trusts & Estates",
+      "icon": "document",
+      "summary": "Estate plans, trust administration and probate handled with discretion.",
+      "description": "Wills, revocable and irrevocable trusts, business succession and charitable planning, along with the administration of estates and trusts. Our fiduciary accountants prepare court accountings in-house."
+    },
+    {
+      "slug": "labor-employment",
+      "name": "Labor & Employment",
+      "icon": "users",
+      "summary": "Advice and defense for employers, from handbooks to jury trials.",
+      "description": "We counsel employers on hiring, discipline, leave, wage and hour compliance and workplace investigations, and defend them before agencies and in court when disputes arise."
+    },
+    {
+      "slug": "banking-finance",
+      "name": "Banking & Finance",
+      "icon": "dollar",
+      "summary": "Loan documentation, workouts and regulatory counsel for lenders.",
+      "description": "Community and regional banks rely on our finance lawyers for commercial loan documentation, syndications, workouts, creditor rights and regulatory matters. Most loan documents are turned within three business days."
+    }
+  ],
+  "news": [
+    {
+      "title": "Battleworld Law wins defense verdict in $14 million construction dispute",
+      "days_ago": 19,
+      "summary": "After a nine-day trial in Richmond, a jury rejected all delay and defect claims against the firm's general contractor client.",
+      "body": [
+        "A Richmond jury has returned a complete defense verdict for a general contractor represented by Battleworld Law in a dispute over a mixed-use project. The owner had sought $14 million in delay and defect damages.",
+        "The jury deliberated for less than four hours. It also awarded the contractor $1.9 million on its counterclaim for unpaid contract balance.",
+        "\"Our client finished the building and was entitled to be paid,\" said the chair of the firm's litigation practice, who tried the case with two associates."
+      ]
+    },
+    {
+      "title": "Firm adds five attorneys in Norfolk and Roanoke",
+      "days_ago": 52,
+      "summary": "The new lawyers join the real estate, employment and litigation practices.",
+      "body": [
+        "Battleworld Law has welcomed five attorneys this quarter, including a partner who joins the Norfolk office to lead maritime and port-related litigation.",
+        "Four associates have joined the real estate and employment groups in Roanoke and Norfolk. The firm now has 96 attorneys in four offices."
+      ]
+    },
+    {
+      "title": "Client alert: wire fraud is targeting real estate closings",
+      "days_ago": 88,
+      "summary": "Criminals are sending buyers and sellers fake wiring instructions that appear to come from their attorney or agent.",
+      "body": [
+        "Buyers, sellers and lenders across Virginia continue to receive fraudulent emails with altered wiring instructions shortly before closing. The messages often come from a look-alike address and copy the signature block of a real paralegal or agent.",
+        "Battleworld Law does not change wiring instructions by email. Before you send any funds, call our settlement team at the number on our website, not the number in the email, and confirm the account details by voice.",
+        "If you believe you have wired funds to the wrong account, call your bank and our office immediately. The first hours matter."
+      ]
+    },
+    {
+      "title": "Battleworld Law advises on sale of Shenandoah Valley packaging manufacturer",
+      "days_ago": 150,
+      "summary": "The firm represented the founding family in the sale of the 220-employee company to a strategic buyer.",
+      "body": [
+        "Battleworld Law represented the shareholders of a family-owned packaging manufacturer in its sale to a strategic acquirer. Terms were not disclosed.",
+        "The firm's corporate, tax, real estate and employment lawyers worked on the transaction, which closed eleven weeks after the letter of intent was signed."
+      ]
+    },
+    {
+      "title": "Attorneys contribute 5,200 pro bono hours",
+      "days_ago": 240,
+      "summary": "Firm lawyers represented tenants, veterans and nonprofit organizations at no charge last year.",
+      "body": [
+        "Attorneys and paralegals at Battleworld Law gave 5,200 hours of free legal services last year, an average of 54 hours per attorney.",
+        "The work included eviction defense clinics in Richmond and Norfolk, benefits appeals for veterans and corporate counsel for 22 nonprofit organizations."
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "They tried our case themselves. The partner who pitched us was the one standing in front of the jury.",
+      "name": "Gerald F.",
+      "role": "General counsel, regional construction company"
+    },
+    {
+      "quote": "We closed the sale of our family's company in eleven weeks. Every call was returned the same day.",
+      "name": "Catherine O.",
+      "role": "Former owner, manufacturing business"
+    },
+    {
+      "quote": "After my husband passed, they handled the estate with patience and kept me out of court entirely.",
+      "name": "Eleanor V.",
+      "role": "Estate client, Charlottesville"
+    }
+  ],
+  "jobs": [
+    {
+      "title": "Litigation Associate (3 to 5 years)",
+      "department": "Litigation",
+      "location": "Richmond, VA",
+      "type": "Full-time",
+      "summary": "Take depositions, argue motions and second-chair trials in commercial and construction cases. Virginia bar admission required."
+    },
+    {
+      "title": "Real Estate Paralegal",
+      "department": "Real Estate",
+      "location": "Norfolk, VA",
+      "type": "Full-time",
+      "summary": "Manage commercial closings from title commitment through recording and disbursement. Five years of settlement experience preferred."
+    },
+    {
+      "title": "Trusts & Estates Associate",
+      "department": "Trusts & Estates",
+      "location": "Charlottesville, VA",
+      "type": "Full-time",
+      "summary": "Draft estate plans and advise fiduciaries on the administration of estates and trusts. An LL.M. in taxation is a plus."
+    },
+    {
+      "title": "Legal Administrative Assistant",
+      "department": "Corporate & Business",
+      "location": "Richmond, VA",
+      "type": "Full-time",
+      "summary": "Support two partners and three associates: document preparation, filings with the State Corporation Commission, time entry and client intake."
+    },
+    {
+      "title": "Network and Security Engineer",
+      "department": "Information Technology",
+      "location": "Richmond, VA",
+      "type": "Full-time",
+      "summary": "Own firewalls, remote access and endpoint security across four offices, and answer client security questionnaires and audits."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I become a client?",
+      "a": "Call any office or use the contact form. We will ask who else is involved in the matter so we can check for conflicts of interest, then send an engagement letter that describes the work and the fees."
+    },
+    {
+      "q": "How are your fees structured?",
+      "a": "Most matters are billed hourly. We offer flat fees for estate plans, entity formations and residential closings, and contingent fees in selected cases. Your engagement letter will say which applies."
+    },
+    {
+      "q": "How do I pay an invoice or replenish a retainer?",
+      "a": "Sign in to Battleworld Client Access to pay by bank transfer or card. If you prefer to wire funds, call our accounting department to confirm the instructions by phone before you send anything."
+    },
+    {
+      "q": "How do I send documents to my attorney securely?",
+      "a": "Upload them to your matter in Battleworld Client Access. Files are encrypted and visible only to your legal team. For very large productions, ask us for a secure transfer link."
+    },
+    {
+      "q": "Will you ever email me new wiring instructions?",
+      "a": "No. We do not change wiring instructions by email. Treat any such message as fraud and call us at the number on this website."
+    }
+  ],
+  "departments": [
+    {
+      "name": "Executive",
+      "share": "Executive",
+      "weight": 3,
+      "titles": [
+        "Executive Assistant",
+        "Chief of Staff",
+        "Director of Business Development"
+      ]
+    },
+    {
+      "name": "Litigation",
+      "share": "Litigation",
+      "weight": 24,
+      "titles": [
+        "Partner",
+        "Associate Attorney",
+        "Senior Counsel",
+        "Litigation Paralegal",
+        "Legal Administrative Assistant",
+        "eDiscovery Analyst",
+        "Docket Clerk"
+      ]
+    },
+    {
+      "name": "Corporate & Business",
+      "share": "Corporate",
+      "weight": 16,
+      "titles": [
+        "Partner",
+        "Associate Attorney",
+        "Of Counsel",
+        "Corporate Paralegal",
+        "Legal Administrative Assistant"
+      ]
+    },
+    {
+      "name": "Real Estate",
+      "share": "RealEstate",
+      "weight": 13,
+      "titles": [
+        "Partner",
+        "Associate Attorney",
+        "Real Estate Paralegal",
+        "Closing Coordinator",
+        "Title Examiner"
+      ]
+    },
+    {
+      "name": "Trusts & Estates",
+      "share": "TrustsEstates",
+      "weight": 10,
+      "titles": [
+        "Partner",
+        "Associate Attorney",
+        "Probate Paralegal",
+        "Fiduciary Accountant",
+        "Legal Administrative Assistant"
+      ]
+    },
+    {
+      "name": "Labor & Employment",
+      "share": "Employment",
+      "weight": 7,
+      "titles": [
+        "Partner",
+        "Associate Attorney",
+        "Employment Paralegal"
+      ]
+    },
+    {
+      "name": "Records & Docketing",
+      "share": "Records",
+      "weight": 6,
+      "titles": [
+        "Records Clerk",
+        "Docketing Specialist",
+        "Conflicts Analyst",
+        "Records Manager"
+      ]
+    },
+    {
+      "name": "Finance",
+      "share": "Finance",
+      "weight": 7,
+      "titles": [
+        "Billing Specialist",
+        "Trust Accountant",
+        "Accounts Payable Specialist",
+        "Collections Coordinator",
+        "Controller"
+      ]
+    },
+    {
+      "name": "Human Resources",
+      "share": "HR",
+      "weight": 3,
+      "titles": [
+        "HR Generalist",
+        "Legal Recruiting Manager",
+        "Benefits Administrator"
+      ]
+    },
+    {
+      "name": "Information Technology",
+      "share": "IT",
+      "weight": 6,
+      "titles": [
+        "Systems Administrator",
+        "Help Desk Technician",
+        "Litigation Support Analyst",
+        "Network Engineer",
+        "IT Manager"
+      ]
+    },
+    {
+      "name": "Marketing",
+      "share": "Marketing",
+      "weight": 3,
+      "titles": [
+        "Marketing Coordinator",
+        "Business Development Manager",
+        "Communications Specialist"
+      ]
+    },
+    {
+      "name": "Office Services",
+      "share": "OfficeServices",
+      "weight": 2,
+      "titles": [
+        "Office Services Clerk",
+        "Receptionist",
+        "Facilities Coordinator"
+      ]
+    }
+  ],
+  "executives": [
+    {
+      "title": "Managing Partner",
+      "department": "Executive"
+    },
+    {
+      "title": "Chief Financial Officer",
+      "department": "Finance"
+    },
+    {
+      "title": "Chief Operating Officer",
+      "department": "Executive"
+    },
+    {
+      "title": "Chair, Litigation Practice",
+      "department": "Litigation"
+    },
+    {
+      "title": "Chair, Corporate Practice",
+      "department": "Corporate & Business"
+    },
+    {
+      "title": "Chief Information Officer",
+      "department": "Information Technology"
+    },
+    {
+      "title": "Director of Human Resources",
+      "department": "Human Resources"
+    },
+    {
+      "title": "General Counsel",
+      "department": "Executive"
+    }
+  ],
+  "portal": {
+    "name": "Battleworld Client Access",
+    "tagline": "Your matters, documents and invoices in one secure place.",
+    "login_blurb": "Sign in to follow the status of your matters, exchange documents with your legal team, review invoices and replenish a retainer.",
+    "admin_title": "Firm Administration",
+    "customer": {
+      "singular": "client",
+      "plural": "clients",
+      "type": "mixed",
+      "id_label": "Client number",
+      "id_gen": "id:BWL:6",
+      "fields": [
+        {
+          "key": "responsible_attorney",
+          "label": "Responsible attorney",
+          "gen": "employee:Litigation"
+        },
+        {
+          "key": "client_type",
+          "label": "Client type",
+          "gen": "choice:Individual|Individual|Corporation|Limited liability company|Estate or trust|Nonprofit organization|Government entity"
+        },
+        {
+          "key": "tax_id",
+          "label": "SSN / EIN",
+          "gen": "id:TIN:9",
+          "sensitive": true
+        },
+        {
+          "key": "trust_balance",
+          "label": "Trust account balance",
+          "gen": "money:0:185000",
+          "sensitive": true
+        },
+        {
+          "key": "billing_arrangement",
+          "label": "Billing arrangement",
+          "gen": "choice:Hourly|Hourly|Hourly|Flat fee|Contingent fee|Monthly retainer"
+        },
+        {
+          "key": "conflicts_cleared",
+          "label": "Conflict check cleared",
+          "gen": "date:-2600:-10"
+        }
+      ]
+    },
+    "record": {
+      "singular": "matter",
+      "plural": "matters",
+      "fields": [
+        {
+          "key": "matter_number",
+          "label": "Matter number",
+          "gen": "id:MAT:7"
+        },
+        {
+          "key": "practice_area",
+          "label": "Practice area",
+          "gen": "choice:Commercial litigation|Construction dispute|Employment defense|Mergers and acquisitions|Entity formation|Commercial lease|Residential closing|Zoning and land use|Estate plan|Probate administration|Trust administration"
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "gen": "choice:Breach of contract claim against a supplier|Purchase of commercial property on Broad Street|Revocable trust and pour-over will|Defense of wage and hour claim|Asset purchase agreement, target in Henrico County|Boundary dispute with adjoining landowner|Administration of estate, Chesterfield Circuit Court|Negotiation of office lease renewal|Shareholder buyout|Mechanic's lien enforcement"
+        },
+        {
+          "key": "lead_attorney",
+          "label": "Lead attorney",
+          "gen": "employee:Litigation"
+        },
+        {
+          "key": "opened",
+          "label": "Opened",
+          "gen": "date:-900:-5"
+        },
+        {
+          "key": "next_key_date",
+          "label": "Next key date",
+          "gen": "date:1:120"
+        }
+      ],
+      "statuses": [
+        "Open",
+        "Pending",
+        "On hold",
+        "Closed"
+      ]
+    },
+    "secondary_record": {
+      "singular": "filing",
+      "plural": "filings",
+      "fields": [
+        {
+          "key": "filed_on",
+          "label": "Filed",
+          "gen": "date:-400:-1"
+        },
+        {
+          "key": "document",
+          "label": "Document",
+          "gen": "choice:Complaint|Answer and affirmative defenses|Motion for summary judgment|Notice of deposition|Demurrer|Subpoena duces tecum|Motion to compel discovery|Deed of trust|Articles of organization|Petition for probate|Settlement agreement"
+        },
+        {
+          "key": "court",
+          "label": "Court or agency",
+          "gen": "choice:Richmond Circuit Court|Henrico County Circuit Court|U.S. District Court, Eastern District of Virginia|Norfolk Circuit Court|Albemarle County Circuit Court|Roanoke City Circuit Court|State Corporation Commission"
+        },
+        {
+          "key": "case_number",
+          "label": "Case number",
+          "gen": "id:CL:8"
+        },
+        {
+          "key": "filed_by",
+          "label": "Filed by",
+          "gen": "employee:Litigation"
+        }
+      ],
+      "statuses": [
+        "Filed",
+        "Served",
+        "Pending hearing",
+        "Granted",
+        "Denied"
+      ]
+    },
+    "invoice": {
+      "singular": "invoice",
+      "plural": "invoices",
+      "items": [
+        {
+          "desc": "Professional services, partner time",
+          "min": 1800,
+          "max": 24000
+        },
+        {
+          "desc": "Professional services, associate time",
+          "min": 900,
+          "max": 16000
+        },
+        {
+          "desc": "Paralegal services",
+          "min": 300,
+          "max": 4800
+        },
+        {
+          "desc": "Court filing fees",
+          "min": 60,
+          "max": 450
+        },
+        {
+          "desc": "Deposition transcript and court reporter",
+          "min": 450,
+          "max": 2800
+        },
+        {
+          "desc": "Title examination and recording fees",
+          "min": 250,
+          "max": 1400
+        },
+        {
+          "desc": "Estate plan, flat fee",
+          "min": 2500,
+          "max": 6500
+        },
+        {
+          "desc": "eDiscovery data hosting",
+          "min": 150,
+          "max": 2200
+        }
+      ]
+    },
+    "document_types": [
+      "Engagement letter",
+      "Signed pleading",
+      "Contract or agreement",
+      "Discovery production",
+      "Deed or title document",
+      "Will or trust instrument",
+      "Power of attorney"
+    ],
+    "message_subjects": [
+      "Status of my matter",
+      "Question about my invoice",
+      "Sending documents for review",
+      "Schedule a call with my attorney",
+      "Retainer replenishment",
+      "Verify wiring instructions",
+      "Update my contact information"
+    ]
+  },
+  "internal": {
+    "intranet_name": "The Docket",
+    "lob_app": "CaseHarbor",
+    "crown_jewels": [
+      "Document management system (privileged files for 4,100 active matters)",
+      "IOLTA trust accounts and outgoing wire instructions",
+      "Deal rooms for unannounced mergers and acquisitions",
+      "eDiscovery repository holding client and opposing-party productions",
+      "Partner compensation and client origination reports"
+    ],
+    "k8s": {
+      "cluster": "bwl-apps",
+      "namespaces": [
+        "clientaccess",
+        "ediscovery",
+        "docs"
+      ],
+      "workloads": [
+        "matter-api",
+        "review-indexer",
+        "document-service"
+      ]
+    },
+    "documents": [
+      {
+        "share": "Litigation",
+        "folder": "Procedures",
+        "title": "Litigation Hold and Preservation Procedure",
+        "kind": "policy",
+        "points": [
+          "Send a written hold notice to the client within two business days of anticipating litigation.",
+          "Record the hold in CaseHarbor with the custodians, data sources and date issued.",
+          "Client data collected for review is loaded to the eDiscovery platform only. Do not keep working copies on the Litigation share or on laptops.",
+          "Holds are reviewed every six months and released in writing when the matter closes."
+        ]
+      },
+      {
+        "share": "Litigation",
+        "folder": "Calendar",
+        "title": "Trial Calendar and Deadlines",
+        "kind": "spreadsheet",
+        "columns": [
+          "Matter",
+          "Court",
+          "Lead attorney",
+          "Next deadline",
+          "Event",
+          "Trial date"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Litigation",
+        "folder": "Assessments",
+        "title": "Case Assessment Memo - Construction Defect Defense",
+        "kind": "memo",
+        "points": [
+          "Privileged and confidential. Attorney work product prepared in anticipation of litigation.",
+          "Exposure is estimated between $2.1 million and $3.4 million if the delay claim survives summary judgment.",
+          "The client's project manager deleted text messages from the relevant period. We need to address spoliation before his deposition.",
+          "We recommend settlement authority of up to $1.25 million for the mediation next month."
+        ]
+      },
+      {
+        "share": "Corporate",
+        "folder": "Deals",
+        "title": "Project Dogwood - Timeline and Working Group List",
+        "kind": "memo",
+        "points": [
+          "Our client is acquiring a publicly traded target. Everyone on the working group list is on the firm's restricted trading list.",
+          "Signing is targeted for the 18th, with announcement the following Monday before the market opens.",
+          "Data room access is limited to the working group. Do not forward diligence documents outside the firm or to personal email.",
+          "Use the code name in all time entries, file names and calendar invitations."
+        ]
+      },
+      {
+        "share": "Corporate",
+        "folder": "Forms",
+        "title": "Entity Formation Checklist",
+        "kind": "policy",
+        "points": [
+          "Confirm name availability with the State Corporation Commission before drafting.",
+          "Collect beneficial ownership information and a government ID for each owner of 25 percent or more.",
+          "The firm may serve as registered agent only with a signed registered agent agreement.",
+          "Open the matter and clear conflicts before any filing fee is advanced."
+        ]
+      },
+      {
+        "share": "Corporate",
+        "folder": "Exports",
+        "title": "Registered Agent Client List",
+        "kind": "customer_export"
+      },
+      {
+        "share": "RealEstate",
+        "folder": "Closings",
+        "title": "Closing Wire Verification Procedure",
+        "kind": "policy",
+        "points": [
+          "Verify all wiring instructions by phone, using a number obtained independently and never one taken from the email carrying the instructions.",
+          "Any change to payoff or seller proceeds instructions within five days of closing requires partner approval.",
+          "Outgoing wires are released by the trust accountant and a second approver in Finance.",
+          "Last year one closing nearly funded to a fraudulent account after a paralegal's mailbox was compromised. This procedure has no exceptions."
+        ]
+      },
+      {
+        "share": "RealEstate",
+        "folder": "Closings",
+        "title": "Closing Pipeline",
+        "kind": "spreadsheet",
+        "columns": [
+          "File number",
+          "Property",
+          "Buyer",
+          "Lender",
+          "Closing date",
+          "Paralegal",
+          "Funds to close"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "RealEstate",
+        "folder": "Agreements",
+        "title": "Title Agency Agreement - Tidewater Title & Settlement",
+        "kind": "contract"
+      },
+      {
+        "share": "TrustsEstates",
+        "folder": "Clients",
+        "title": "Estate Planning Client List",
+        "kind": "customer_export"
+      },
+      {
+        "share": "TrustsEstates",
+        "folder": "Fiduciary",
+        "title": "Estates and Trusts Under Administration",
+        "kind": "spreadsheet",
+        "columns": [
+          "Estate or trust",
+          "Fiduciary",
+          "Court",
+          "Assets under administration",
+          "Next accounting due"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Employment",
+        "folder": "Investigations",
+        "title": "Workplace Investigation Protocol",
+        "kind": "policy",
+        "points": [
+          "Confirm in the engagement letter whether the investigation is intended to be privileged.",
+          "Interview notes are saved to the matter workspace the same day and never emailed to the client's human resources staff.",
+          "Witnesses are told that the firm represents the company and not them individually.",
+          "The final report is delivered to the client's general counsel or board only."
+        ]
+      },
+      {
+        "share": "Records",
+        "folder": "Intake",
+        "title": "New Business Intake and Conflicts Policy",
+        "kind": "policy",
+        "points": [
+          "No work begins and no time is recorded until the conflicts analyst clears the matter.",
+          "Search all parties, affiliates, officers and opposing counsel in CaseHarbor.",
+          "Potential conflicts go to the firm's General Counsel, who decides whether a waiver or ethical screen is appropriate.",
+          "Ethical screens are enforced in the document management system. An audit found six screens from 2022 that were never applied."
+        ]
+      },
+      {
+        "share": "Records",
+        "folder": "Retention",
+        "title": "Closed File Destruction Schedule",
+        "kind": "spreadsheet",
+        "columns": [
+          "Client",
+          "Matter",
+          "Closed date",
+          "Retention period",
+          "Destruction date",
+          "Client notified"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Finance",
+        "folder": "Trust",
+        "title": "IOLTA Three-Way Reconciliation",
+        "kind": "spreadsheet",
+        "columns": [
+          "Client",
+          "Matter",
+          "Client ledger balance",
+          "Bank balance",
+          "Variance"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Finance",
+        "folder": "Billing",
+        "title": "AR Aging by Responsible Attorney",
+        "kind": "spreadsheet",
+        "columns": [
+          "Attorney",
+          "Current",
+          "31 to 60 days",
+          "61 to 90 days",
+          "Over 90 days",
+          "Total"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "IT",
+        "folder": "Security",
+        "title": "Client Security Audit Response - Regional Bank",
+        "kind": "memo",
+        "points": [
+          "The bank's outside counsel questionnaire has 214 controls. We answered No or Partial on 31.",
+          "The document management system does not require multi-factor authentication from inside the office network.",
+          "The litigation support server that hosts review databases is two years behind on database patches.",
+          "Several partners have rules that forward firm email to personal accounts. The client requires these to be removed.",
+          "The shared mailbox password for the closings team has not changed since 2021."
+        ]
+      },
+      {
+        "share": "IT",
+        "folder": "Policies",
+        "title": "Remote Access and Mobile Device Policy",
+        "kind": "policy",
+        "points": [
+          "Remote access to firm systems requires the firm VPN and multi-factor authentication.",
+          "Firm email on personal phones requires device enrollment and a six-digit passcode.",
+          "Client documents may not be saved to personal cloud storage or sent to personal email accounts.",
+          "Lost or stolen devices must be reported to the help desk within one hour so they can be wiped."
+        ]
+      },
+      {
+        "share": "Executive",
+        "folder": "Partners",
+        "title": "Compensation Committee Memo",
+        "kind": "memo",
+        "points": [
+          "Revenue per lawyer rose 6 percent. Realization fell to 88 percent, driven by write-downs in two litigation matters.",
+          "The committee proposes moving three partners up a tier and one down. Individual figures are in the attached schedule.",
+          "Two lateral partner candidates in Norfolk would bring an estimated $3.1 million in portable business.",
+          "This memo is for equity partners only."
+        ]
+      }
+    ],
+    "email_threads": [
+      {
+        "subject": "Changed wire instructions on the Broad Street closing",
+        "from_department": "Real Estate",
+        "to_department": "Finance",
+        "body": "The seller's agent just emailed new wiring instructions for tomorrow's Broad Street closing, to a bank in another state. The email address has an extra letter in the domain. Please hold the $1.28 million disbursement. I am calling the seller at the number in our file to verify."
+      },
+      {
+        "subject": "Document management system offline Friday evening",
+        "from_department": "Information Technology",
+        "to_department": "Litigation",
+        "body": "The document management system will be offline Friday from 7pm to about 11pm for a version upgrade. If you have a filing due Friday night, check out what you need before 6:30pm and tell the help desk so we can plan around you. Email and CaseHarbor are not affected."
+      },
+      {
+        "subject": "Conflict hit on new matter",
+        "from_department": "Records & Docketing",
+        "to_department": "Corporate & Business",
+        "body": "The conflicts search on the proposed acquisition matter returned a hit. The target's largest lender is a current client of the banking group in Norfolk. Nothing can be billed until the firm's General Counsel reviews it. Please send me the engagement partner's summary of the adversity."
+      },
+      {
+        "subject": "Trust account variance",
+        "from_department": "Finance",
+        "to_department": "Trusts & Estates",
+        "body": "The three-way reconciliation shows a $4,250 variance on an estate matter. It looks like a filing fee was paid from trust before the executor's deposit cleared. Can someone confirm the dates today? We need this corrected and documented before month end."
+      },
+      {
+        "subject": "Bank client security questionnaire",
+        "from_department": "Information Technology",
+        "to_department": "Executive",
+        "body": "The bank's outside counsel audit is due on the 30th. We will have to answer No on multi-factor authentication inside the office and on the litigation support server patching. They also want email forwarding to personal accounts turned off, which affects eleven partners. I need a decision on that before I respond."
+      },
+      {
+        "subject": "Summer associate offers",
+        "from_department": "Human Resources",
+        "to_department": "Litigation",
+        "body": "We have nine summer associates finishing next week. The hiring committee needs evaluations from supervising attorneys by Wednesday. Litigation has three outstanding. Offers go out on the 15th."
+      },
+      {
+        "subject": "eDiscovery hosting costs",
+        "from_department": "Litigation",
+        "to_department": "Information Technology",
+        "body": "We are hosting 2.3 terabytes for the construction defect case and the client is questioning the monthly charge. Can you tell me how much is duplicate or already produced and could be archived? Also, opposing counsel's production arrived on a USB drive. Who should load it?"
+      }
+    ]
+  }
+}

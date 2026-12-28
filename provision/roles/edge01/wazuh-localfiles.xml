@@ -1,0 +1,12 @@
+  <localfile>
+    <log_format>json</log_format>
+    <location>/var/log/nginx/access.json.log</location>
+  </localfile>
+  <localfile>
+    <log_format>json</log_format>
+    <location>/var/log/modsec/audit.log</location>
+  </localfile>
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/nginx/error.log</location>
+  </localfile>

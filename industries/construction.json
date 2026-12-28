@@ -1,0 +1,977 @@
+{
+  "slug": "construction",
+  "name": "Construction",
+  "sector_label": "Commercial general contracting & construction management",
+  "regulatory": [
+    "OSHA 29 CFR 1926",
+    "Davis-Bacon and Related Acts",
+    "State prompt payment and lien law",
+    "EPA NPDES stormwater permits"
+  ],
+  "data_classes": [
+    "PII",
+    "Financial",
+    "Bid and contract data",
+    "Building plans"
+  ],
+  "threat_context": "General contractors move large progress payments on tight schedules and coordinate dozens of subcontractors by email, which makes them a prime target for business email compromise, payment-redirection fraud and ransomware timed to bid days. Jobsite trailers, shared project logins and a constant churn of outside users leave a wide and loosely managed attack surface.",
+  "company": {
+    "name": "Battleworld Construction",
+    "legal_name": "Battleworld Construction Group, Inc.",
+    "tagline": "Built right. Built to last.",
+    "description": "Battleworld Construction is a commercial general contractor and construction manager delivering healthcare, education, industrial and civic projects across Colorado's Front Range.",
+    "about_long": [
+      "Battleworld Construction was founded in 1988 by two superintendents who believed a general contractor should still know how to build. We began with tenant improvements in the Denver Tech Center and a crew of nine. Today 185 employees put roughly $310 million of work in place each year, from medical office buildings and schools to distribution centers and fire stations.",
+      "Most of our work is negotiated: construction manager at-risk or design-build, with our preconstruction team at the table while the design is still moving. We self-perform concrete and carpentry with our own crews, which gives us direct control of the schedule in the months when a project is most at risk.",
+      "We measure ourselves on three things. Everyone goes home safe, the owner is never surprised by cost or schedule, and the subcontractors who build with us want to do it again. Our experience modification rate is 0.58, and 82 percent of our volume comes from clients we have built for before."
+    ],
+    "mission": "To build the places our communities depend on, safely, on schedule and with no surprises at closeout.",
+    "founded": 1988,
+    "employee_count": 185,
+    "hq": {
+      "street": "3900 Brighton Boulevard, Suite 200",
+      "city": "Denver",
+      "state": "CO",
+      "zip": "80216",
+      "area_code": "303"
+    },
+    "offices": [
+      {
+        "name": "Northern Colorado Office",
+        "city": "Fort Collins",
+        "state": "CO"
+      },
+      {
+        "name": "Southern Colorado Office",
+        "city": "Colorado Springs",
+        "state": "CO"
+      },
+      {
+        "name": "Equipment Yard & Prefabrication Shop",
+        "city": "Commerce City",
+        "state": "CO"
+      }
+    ],
+    "values": [
+      {
+        "title": "Everyone goes home",
+        "text": "No schedule or budget is worth an injury. Any person on site can stop work."
+      },
+      {
+        "title": "Plan the work",
+        "text": "We solve problems in preconstruction and on the three-week lookahead, not in the field at 6am."
+      },
+      {
+        "title": "No surprises",
+        "text": "Owners hear about cost and schedule risks from us early, with options and a recommendation."
+      },
+      {
+        "title": "Fair to the trades",
+        "text": "We pay subcontractors on time and treat their people like our own."
+      }
+    ],
+    "stats": [
+      {
+        "value": "$310M",
+        "label": "annual construction volume"
+      },
+      {
+        "value": "0.58",
+        "label": "experience modification rate"
+      },
+      {
+        "value": "82%",
+        "label": "of work from repeat clients"
+      },
+      {
+        "value": "640+",
+        "label": "projects completed since 1988"
+      }
+    ],
+    "history": [
+      {
+        "year": 1988,
+        "text": "Founded as Platte Valley Builders by two superintendents and a crew of nine."
+      },
+      {
+        "year": 1996,
+        "text": "Completed our first ground-up school, a 62,000-square-foot elementary in Aurora."
+      },
+      {
+        "year": 2004,
+        "text": "Opened the Northern Colorado office in Fort Collins."
+      },
+      {
+        "year": 2011,
+        "text": "Renamed Battleworld Construction and formed a dedicated preconstruction and virtual design group."
+      },
+      {
+        "year": 2017,
+        "text": "Opened the Colorado Springs office and brought structural concrete in-house."
+      },
+      {
+        "year": 2022,
+        "text": "Opened the Commerce City yard and prefabrication shop and launched the BuildBoard portal."
+      },
+      {
+        "year": 2026,
+        "text": "Topped out our largest project to date and passed 640 completed projects."
+      }
+    ],
+    "certifications": [
+      "ISO 45001:2018 occupational health and safety",
+      "Class A General Contractor license, City and County of Denver",
+      "OSHA 30-hour trained field supervision",
+      "LEED accredited professionals on staff"
+    ],
+    "partners": [
+      "Cordillera Architects",
+      "Front Range Structural Engineers",
+      "High Plains Mechanical",
+      "Summit Ridge Electric",
+      "Mile High Surety & Bonding"
+    ]
+  },
+  "theme": {
+    "primary": "#A16207",
+    "secondary": "#1C1917",
+    "accent": "#FACC15",
+    "background": "#FAF9F6",
+    "style": "industrial",
+    "hero_pattern": "diagonal",
+    "font_heading": "'Oswald', 'Arial Narrow', Arial, sans-serif",
+    "font_body": "'Source Sans 3', 'Segoe UI', system-ui, sans-serif"
+  },
+  "services": [
+    {
+      "slug": "preconstruction",
+      "name": "Preconstruction",
+      "icon": "chart",
+      "summary": "Estimating, scheduling and constructability reviews while the design is still on paper.",
+      "description": "Our estimators price each design milestone, track every change against the budget and bring trade partners in early for design-assist on mechanical, electrical and structural scopes. Owners see a reconciled estimate within ten working days of each drawing issue."
+    },
+    {
+      "slug": "construction-management",
+      "name": "Construction Management",
+      "icon": "hardhat",
+      "summary": "Construction manager at-risk delivery with a guaranteed maximum price.",
+      "description": "We join the team during design, bid every trade package openly and guarantee the maximum price. Savings are returned to the owner, and the contingency log is shared every month."
+    },
+    {
+      "slug": "general-contracting",
+      "name": "General Contracting",
+      "icon": "building",
+      "summary": "Competitive-bid and negotiated work for public and private owners.",
+      "description": "For hard-bid public work and negotiated private projects we provide a superintendent, project manager and project engineer who stay with the job from mobilization to closeout. Typical projects range from $5 million to $100 million."
+    },
+    {
+      "slug": "design-build",
+      "name": "Design-Build",
+      "icon": "briefcase",
+      "summary": "One contract and one accountable team from concept to keys.",
+      "description": "We lead the architect and engineers under a single contract, which shortens schedules and closes the gaps between design and construction. Recent design-build work includes two fire stations and a 180,000-square-foot cold storage expansion."
+    },
+    {
+      "slug": "self-perform",
+      "name": "Self-Perform Concrete & Carpentry",
+      "icon": "users",
+      "summary": "Our own crews for foundations, structure, framing and finish carpentry.",
+      "description": "Battleworld craft crews place more than 40,000 cubic yards of concrete a year and install doors, hardware, casework and specialties. Self-performing critical-path work is how we hold schedules that depend on the weather."
+    },
+    {
+      "slug": "special-projects",
+      "name": "Special Projects",
+      "icon": "wrench",
+      "summary": "Renovations and tenant improvements in occupied buildings.",
+      "description": "A dedicated group handles projects under $5 million: clinic renovations, classroom additions, lab fit-outs and tenant improvements. Work is phased around your operations, often on nights and weekends."
+    }
+  ],
+  "news": [
+    {
+      "title": "Battleworld Construction tops out 212,000-square-foot medical office building in Aurora",
+      "days_ago": 14,
+      "summary": "The five-story project for a regional health system is on track to open next fall.",
+      "body": [
+        "Crews placed the final structural steel beam this week on the Aurora Medical Office Building, a five-story, 212,000-square-foot outpatient facility with a 640-stall parking structure.",
+        "\"We are at 187,000 work hours on this site without a lost-time injury,\" said the company's chief executive. \"That matters more to us than the beam.\"",
+        "The $96 million project is being delivered under a construction manager at-risk contract. Building enclosure is scheduled to finish before winter."
+      ]
+    },
+    {
+      "title": "BuildBoard portal opens pay application submittals to subcontractors",
+      "days_ago": 52,
+      "summary": "Trade partners can now submit monthly pay applications and lien waivers online and see payment status.",
+      "body": [
+        "Subcontractors and suppliers on all active projects can now submit pay applications, schedules of values and lien waivers through the BuildBoard portal instead of by email.",
+        "Each application shows where it stands: submitted, under review, approved or paid. Insurance certificates that are about to expire are flagged 30 days ahead so payments are not held up."
+      ]
+    },
+    {
+      "title": "Company marks 1.5 million work hours without a lost-time injury",
+      "days_ago": 101,
+      "summary": "The milestone covers more than three years of work across 58 projects.",
+      "body": [
+        "Battleworld Construction employees and trade partners have worked 1.5 million hours without a lost-time injury, a run that began in 2023.",
+        "\"Safety records are built one pre-task plan at a time,\" said the company's director of safety. \"The credit belongs to the foremen who stop work when something does not look right.\""
+      ]
+    },
+    {
+      "title": "Fort Collins office breaks ground on new K-8 school in Timnath",
+      "days_ago": 163,
+      "summary": "The 118,000-square-foot school will serve 900 students and open for the 2028 school year.",
+      "body": [
+        "Battleworld Construction has started site work on a two-story K-8 school in Timnath. The $58 million project includes a geothermal heating and cooling system and a community gymnasium.",
+        "The project is managed from our Northern Colorado office in Fort Collins, and more than 70 percent of the trade contracts were awarded to firms based in Larimer and Weld counties."
+      ]
+    },
+    {
+      "title": "Battleworld Construction names new Vice President of Preconstruction",
+      "days_ago": 240,
+      "summary": "A 19-year company veteran will lead estimating, scheduling and virtual design.",
+      "body": [
+        "Battleworld Construction has promoted its longtime chief estimator to Vice President of Preconstruction. The role oversees estimating, scheduling and the virtual design and construction group.",
+        "The preconstruction team priced more than $1.1 billion of work last year across 84 pursuits."
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "They told us in schematic design that the mechanical system would break the budget, and they brought two alternatives with prices. We opened on time and $1.3 million under the guaranteed maximum.",
+      "name": "Carla M.",
+      "role": "Vice President of Facilities, regional health system"
+    },
+    {
+      "quote": "School construction has one deadline that cannot move. Battleworld has delivered four buildings for us, and every one was ready for teachers in August.",
+      "name": "Tomas R.",
+      "role": "Chief Operations Officer, Northern Colorado school district"
+    },
+    {
+      "quote": "Pay applications go in on the 20th and the money shows up when they say it will. In this business that tells you most of what you need to know.",
+      "name": "Dennis P.",
+      "role": "Owner, electrical subcontractor"
+    }
+  ],
+  "jobs": [
+    {
+      "title": "Project Engineer",
+      "department": "Project Management",
+      "location": "Denver, CO",
+      "type": "Full-time",
+      "summary": "Manage RFIs, submittals and the change order log on a healthcare project. Two or more years of commercial construction experience preferred."
+    },
+    {
+      "title": "Superintendent",
+      "department": "Field Operations",
+      "location": "Colorado Springs, CO",
+      "type": "Full-time",
+      "summary": "Lead daily field operations, safety and the three-week lookahead on ground-up civic and education projects."
+    },
+    {
+      "title": "Senior Estimator",
+      "department": "Estimating & Preconstruction",
+      "location": "Denver, CO",
+      "type": "Full-time",
+      "summary": "Lead conceptual and guaranteed maximum price estimates for negotiated projects from $20 million to $100 million."
+    },
+    {
+      "title": "IT Support Specialist, Jobsite Technology",
+      "department": "Information Technology",
+      "location": "Denver, CO",
+      "type": "Full-time",
+      "summary": "Set up and support trailer networks, field laptops and tablets across 20 active jobsites, and back up the help desk."
+    },
+    {
+      "title": "Concrete Foreman",
+      "department": "Field Operations",
+      "location": "Commerce City, CO",
+      "type": "Full-time",
+      "summary": "Run a structural concrete crew of eight to twelve on foundations, slabs and elevated decks."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What types of projects do you build?",
+      "a": "Healthcare, K-12 and higher education, industrial and distribution, and civic buildings such as fire stations and recreation centers. Most projects are between $5 million and $100 million. Our special projects group handles smaller renovations."
+    },
+    {
+      "q": "Which delivery methods do you offer?",
+      "a": "Construction manager at-risk, design-build and traditional competitive bid. About 70 percent of our volume is negotiated work where we join the team during design."
+    },
+    {
+      "q": "How do subcontractors prequalify to bid?",
+      "a": "Create an account in the BuildBoard portal and complete the prequalification form with your W-9, certificate of insurance, experience modification letter and bonding capacity. Prequalification is renewed every year."
+    },
+    {
+      "q": "When are subcontractors paid?",
+      "a": "Pay applications are due in BuildBoard on the 20th with a conditional lien waiver. Approved applications are paid by ACH within seven days of our receipt of payment from the owner."
+    },
+    {
+      "q": "Do you work outside the Front Range?",
+      "a": "Our offices in Denver, Fort Collins and Colorado Springs cover the Front Range from Wyoming to Pueblo. We travel elsewhere in Colorado for existing clients."
+    }
+  ],
+  "departments": [
+    {
+      "name": "Executive",
+      "share": "Executive",
+      "weight": 4,
+      "titles": [
+        "Executive Assistant",
+        "Director of Business Development",
+        "Corporate Counsel"
+      ]
+    },
+    {
+      "name": "Project Management",
+      "share": "Projects",
+      "weight": 22,
+      "titles": [
+        "Project Manager",
+        "Senior Project Manager",
+        "Assistant Project Manager",
+        "Project Engineer",
+        "Project Coordinator",
+        "Project Executive"
+      ]
+    },
+    {
+      "name": "Field Operations",
+      "share": "FieldOps",
+      "weight": 28,
+      "titles": [
+        "Superintendent",
+        "Assistant Superintendent",
+        "General Superintendent",
+        "Foreman",
+        "Carpenter",
+        "Concrete Finisher",
+        "Laborer"
+      ]
+    },
+    {
+      "name": "Estimating & Preconstruction",
+      "share": "Estimating",
+      "weight": 10,
+      "titles": [
+        "Estimator",
+        "Senior Estimator",
+        "Preconstruction Manager",
+        "Bid Coordinator",
+        "Takeoff Technician"
+      ]
+    },
+    {
+      "name": "Virtual Design & Construction",
+      "share": "VDC",
+      "weight": 5,
+      "titles": [
+        "BIM Coordinator",
+        "Scheduler",
+        "Reality Capture Specialist",
+        "VDC Manager"
+      ]
+    },
+    {
+      "name": "Safety",
+      "share": "Safety",
+      "weight": 5,
+      "titles": [
+        "Site Safety Coordinator",
+        "Safety Manager",
+        "Environmental Compliance Specialist"
+      ]
+    },
+    {
+      "name": "Finance",
+      "share": "Finance",
+      "weight": 9,
+      "titles": [
+        "Project Accountant",
+        "Accounts Payable Specialist",
+        "Payroll Specialist",
+        "Contracts and Insurance Administrator",
+        "Controller"
+      ]
+    },
+    {
+      "name": "Human Resources",
+      "share": "HR",
+      "weight": 4,
+      "titles": [
+        "HR Generalist",
+        "Recruiter",
+        "Benefits Administrator",
+        "HR Manager"
+      ]
+    },
+    {
+      "name": "Information Technology",
+      "share": "IT",
+      "weight": 4,
+      "titles": [
+        "Systems Administrator",
+        "Help Desk Technician",
+        "Jobsite Technology Specialist",
+        "IT Manager"
+      ]
+    },
+    {
+      "name": "Equipment & Yard",
+      "share": "Equipment",
+      "weight": 6,
+      "titles": [
+        "Equipment Manager",
+        "Yard Foreman",
+        "Mechanic",
+        "Prefabrication Shop Lead",
+        "Logistics Coordinator"
+      ]
+    },
+    {
+      "name": "Marketing",
+      "share": "Marketing",
+      "weight": 3,
+      "titles": [
+        "Marketing Coordinator",
+        "Proposal Manager",
+        "Graphic Designer"
+      ]
+    }
+  ],
+  "executives": [
+    {
+      "title": "Chief Executive Officer",
+      "department": "Executive"
+    },
+    {
+      "title": "Chief Financial Officer",
+      "department": "Finance"
+    },
+    {
+      "title": "Chief Operating Officer",
+      "department": "Executive"
+    },
+    {
+      "title": "VP, Preconstruction",
+      "department": "Estimating & Preconstruction"
+    },
+    {
+      "title": "VP, Field Operations",
+      "department": "Field Operations"
+    },
+    {
+      "title": "Director of Safety",
+      "department": "Safety"
+    },
+    {
+      "title": "Director of Information Technology",
+      "department": "Information Technology"
+    },
+    {
+      "title": "Director of Human Resources",
+      "department": "Human Resources"
+    }
+  ],
+  "portal": {
+    "name": "BuildBoard",
+    "tagline": "Your projects, pay apps and paperwork in one place.",
+    "login_blurb": "Sign in to view project status, submit pay applications and lien waivers, track change orders and download contract documents.",
+    "admin_title": "Project Controls Administration",
+    "customer": {
+      "singular": "project partner",
+      "plural": "project partners",
+      "type": "business",
+      "id_label": "Partner ID",
+      "id_gen": "id:BP:6",
+      "fields": [
+        {
+          "key": "partner_type",
+          "label": "Partner type",
+          "gen": "choice:Subcontractor|Subcontractor|Subcontractor|Owner|Supplier|Design team"
+        },
+        {
+          "key": "trade",
+          "label": "Trade or scope",
+          "gen": "choice:Electrical|Mechanical and plumbing|Structural steel|Drywall and framing|Roofing|Earthwork and utilities|Glazing|Fire protection|Flooring|Owner representative"
+        },
+        {
+          "key": "tax_id",
+          "label": "Federal tax ID (W-9)",
+          "gen": "id:EIN:9",
+          "sensitive": true
+        },
+        {
+          "key": "ach_account",
+          "label": "ACH bank account",
+          "gen": "id:ACH:10",
+          "sensitive": true
+        },
+        {
+          "key": "bonding_capacity",
+          "label": "Single-project bonding capacity",
+          "gen": "money:250000:15000000",
+          "sensitive": true
+        },
+        {
+          "key": "insurance_expires",
+          "label": "Insurance certificate expires",
+          "gen": "date:-20:330"
+        }
+      ]
+    },
+    "record": {
+      "singular": "project",
+      "plural": "projects",
+      "fields": [
+        {
+          "key": "project_name",
+          "label": "Project",
+          "gen": "choice:Aurora Medical Office Building|Timnath K-8 School|Brighton Boulevard Mixed-Use, Phase 2|Colorado Springs Fire Station No. 24|Arapahoe County Records Center Renovation|Longmont Cold Storage Expansion|Northfield Distribution Center|Golden Science Hall Addition|Pueblo Water Treatment Upgrade|Castle Rock Community Recreation Center"
+        },
+        {
+          "key": "contract_value",
+          "label": "Contract value",
+          "gen": "money:45000:8500000"
+        },
+        {
+          "key": "start_date",
+          "label": "Start date",
+          "gen": "date:-400:60"
+        },
+        {
+          "key": "percent_complete",
+          "label": "Percent complete",
+          "gen": "int:0:100"
+        },
+        {
+          "key": "project_manager",
+          "label": "Project manager",
+          "gen": "employee:Project Management"
+        },
+        {
+          "key": "superintendent",
+          "label": "Superintendent",
+          "gen": "employee:Field Operations"
+        }
+      ],
+      "statuses": [
+        "Preconstruction",
+        "Active",
+        "Punch list",
+        "Closed out",
+        "On hold"
+      ]
+    },
+    "secondary_record": {
+      "singular": "pay application",
+      "plural": "pay applications",
+      "fields": [
+        {
+          "key": "period_ending",
+          "label": "Period ending",
+          "gen": "date:-300:-1"
+        },
+        {
+          "key": "application_no",
+          "label": "Application no.",
+          "gen": "int:1:18"
+        },
+        {
+          "key": "amount_this_period",
+          "label": "Amount this period",
+          "gen": "money:8500:940000"
+        },
+        {
+          "key": "retainage_held",
+          "label": "Retainage held",
+          "gen": "money:425:94000"
+        },
+        {
+          "key": "lien_waiver",
+          "label": "Lien waiver",
+          "gen": "choice:Conditional waiver received|Conditional waiver received|Unconditional waiver received|Waiver missing"
+        },
+        {
+          "key": "reviewed_by",
+          "label": "Reviewed by",
+          "gen": "employee:Finance"
+        }
+      ],
+      "statuses": [
+        "Submitted",
+        "Under review",
+        "Approved",
+        "Paid",
+        "Rejected"
+      ]
+    },
+    "invoice": {
+      "singular": "progress billing",
+      "plural": "progress billings",
+      "items": [
+        {
+          "desc": "Progress billing, general conditions",
+          "min": 18000,
+          "max": 145000
+        },
+        {
+          "desc": "Progress billing, self-perform concrete",
+          "min": 42000,
+          "max": 680000
+        },
+        {
+          "desc": "Change order work, time and material",
+          "min": 3500,
+          "max": 96000
+        },
+        {
+          "desc": "Preconstruction services fee",
+          "min": 12000,
+          "max": 85000
+        },
+        {
+          "desc": "Retainage release",
+          "min": 25000,
+          "max": 410000
+        },
+        {
+          "desc": "Builder's risk insurance allocation",
+          "min": 2200,
+          "max": 19000
+        },
+        {
+          "desc": "Permit and plan review fees",
+          "min": 450,
+          "max": 7800
+        }
+      ]
+    },
+    "document_types": [
+      "Certificate of insurance",
+      "W-9",
+      "Lien waiver",
+      "Signed subcontract",
+      "Schedule of values",
+      "Change order request",
+      "Safety program"
+    ],
+    "message_subjects": [
+      "Status of my pay application",
+      "Updated certificate of insurance",
+      "Change order pricing",
+      "Request for information",
+      "Update ACH payment details",
+      "Schedule or site access question"
+    ]
+  },
+  "internal": {
+    "intranet_name": "BWC Jobsite Hub",
+    "lob_app": "TrueLevel Construction ERP",
+    "crown_jewels": [
+      "Subcontractor W-9s, bank details and the monthly ACH payment file",
+      "Bid-day estimates, subcontractor quotes and markup worksheets",
+      "Owner contracts, GMP amendments and building plans for secure facilities",
+      "Certified payroll records with SSNs",
+      "TrueLevel job cost, billing and retainage database"
+    ],
+    "k8s": {
+      "cluster": "bwc-projects",
+      "namespaces": [
+        "buildboard",
+        "planroom",
+        "payapps"
+      ],
+      "workloads": [
+        "buildboard-api",
+        "plan-room",
+        "payapp-processor"
+      ]
+    },
+    "documents": [
+      {
+        "share": "Projects",
+        "folder": "Aurora MOB",
+        "title": "Aurora MOB Monthly Owner Report",
+        "kind": "memo",
+        "points": [
+          "Schedule: structure is topped out and building enclosure is 60% complete. We are 6 working days behind baseline because of curtain wall deliveries.",
+          "Cost: $2.14 million of the $3.6 million construction contingency remains uncommitted.",
+          "Open items: 14 RFIs are more than 10 days old and 3 pending change orders total $412,800.",
+          "Safety: zero recordable injuries this period and 187,000 hours worked to date."
+        ]
+      },
+      {
+        "share": "Projects",
+        "folder": "Subcontracts",
+        "title": "Subcontract Agreement - High Plains Mechanical",
+        "kind": "contract"
+      },
+      {
+        "share": "Projects",
+        "folder": "Logs",
+        "title": "Change Order Log",
+        "kind": "spreadsheet",
+        "columns": [
+          "CO number",
+          "Project",
+          "Description",
+          "Amount",
+          "Status",
+          "Days open"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Projects",
+        "folder": "Exports",
+        "title": "Subcontractor and Owner Directory",
+        "kind": "customer_export"
+      },
+      {
+        "share": "FieldOps",
+        "folder": "Procedures",
+        "title": "Jobsite Trailer Setup Checklist",
+        "kind": "policy",
+        "points": [
+          "Each trailer gets a cellular router, one switch, a plotter and two shared field laptops from the Commerce City yard.",
+          "The trailer Wi-Fi password is printed on the label on the router. Share it with subcontractor foremen so they can reach the plan room.",
+          "Shared field laptops sign in with the site account, one per project. Superintendents keep the password on the trailer whiteboard so any foreman can pull drawings.",
+          "Security cameras and the gate controller plug into the same switch as the laptops. Do not unplug them."
+        ]
+      },
+      {
+        "share": "FieldOps",
+        "folder": "Schedules",
+        "title": "Three-Week Lookahead Schedule",
+        "kind": "spreadsheet",
+        "columns": [
+          "Activity",
+          "Trade",
+          "Start",
+          "Finish",
+          "Crew size",
+          "Constraints"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Estimating",
+        "folder": "Bid Day",
+        "title": "Bid Day Markup Worksheet",
+        "kind": "spreadsheet",
+        "columns": [
+          "Project",
+          "Direct cost",
+          "General conditions",
+          "Contingency %",
+          "Fee %",
+          "Bid total",
+          "Result"
+        ],
+        "row_labels": [
+          "Colorado Springs Fire Station No. 24",
+          "Arapahoe County Records Center Renovation",
+          "Pueblo Water Treatment Upgrade",
+          "Castle Rock Community Recreation Center",
+          "Golden Science Hall Addition"
+        ]
+      },
+      {
+        "share": "Estimating",
+        "folder": "Reports",
+        "title": "Bid Results and Competitor Tracking",
+        "kind": "memo",
+        "points": [
+          "We won 9 of 31 hard bids this year, a 29% hit rate. Negotiated work was 71% of volume.",
+          "Our average spread to the low bidder on losses was 2.3%.",
+          "Fee on negotiated construction manager at-risk work averaged 3.4%. Hard-bid fee averaged 2.1%.",
+          "Subcontractor quotes are saved to the Estimating share by bid date. Do not forward them outside the company."
+        ]
+      },
+      {
+        "share": "Safety",
+        "folder": "Programs",
+        "title": "Site Specific Safety Plan Template",
+        "kind": "policy",
+        "points": [
+          "Every project submits a site-specific safety plan to the Director of Safety before mobilization.",
+          "Pre-task plans are completed by each crew every morning and kept in the trailer for 30 days.",
+          "Fall protection is required at six feet with no exceptions, including for steel erection and roofing subcontractors.",
+          "All incidents and near misses are reported to the Safety Manager within one hour and entered in the incident log the same day."
+        ]
+      },
+      {
+        "share": "Safety",
+        "folder": "Incidents",
+        "title": "OSHA 300 Log",
+        "kind": "spreadsheet",
+        "columns": [
+          "Case no.",
+          "Date",
+          "Project",
+          "Job title",
+          "Injury description",
+          "Days away",
+          "Restricted days"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "VDC",
+        "folder": "Standards",
+        "title": "BIM Execution Plan",
+        "kind": "policy",
+        "points": [
+          "Models are exchanged every Thursday by 5pm through the project folder in the plan room.",
+          "Clash detection meetings are held weekly until above-ceiling rough-in is 90% complete.",
+          "Design team and trade partner modelers receive a guest account for the life of the project. Accounts are disabled at closeout by request to IT.",
+          "Known issue: closeout requests are not always sent, so guest accounts from finished projects are still active."
+        ]
+      },
+      {
+        "share": "Equipment",
+        "folder": "Fleet",
+        "title": "Equipment and Vehicle Inventory",
+        "kind": "spreadsheet",
+        "columns": [
+          "Unit",
+          "Description",
+          "Year",
+          "Assigned project",
+          "Hour meter",
+          "Next service"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Finance",
+        "folder": "Payables",
+        "title": "Subcontractor Payment Change Procedure",
+        "kind": "policy",
+        "points": [
+          "Any request to change a subcontractor's bank details must be verified by calling the phone number already on file, never the number in the request.",
+          "Two approvals are required in TrueLevel before a changed account is used: the project accountant and the controller.",
+          "This procedure was added after the March incident, in which a spoofed email from a drywall subcontractor redirected a $186,400 progress payment. The bank recovered $61,000.",
+          "Change requests received through BuildBoard still need the phone call. The portal does not verify who is typing."
+        ]
+      },
+      {
+        "share": "Finance",
+        "folder": "Exports",
+        "title": "Vendor ACH Master File",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Finance",
+        "folder": "Reporting",
+        "title": "Work in Progress Schedule",
+        "kind": "spreadsheet",
+        "columns": [
+          "Project",
+          "Contract value",
+          "Cost to date",
+          "Billed to date",
+          "% complete",
+          "Over or under billed"
+        ],
+        "row_labels": [
+          "Aurora Medical Office Building",
+          "Timnath K-8 School",
+          "Brighton Boulevard Mixed-Use, Phase 2",
+          "Longmont Cold Storage Expansion",
+          "Northfield Distribution Center"
+        ]
+      },
+      {
+        "share": "Executive",
+        "folder": "Strategy",
+        "title": "Five-Year Strategic Plan Summary",
+        "kind": "memo",
+        "points": [
+          "Revenue target is $450 million by 2030, with healthcare and industrial work growing fastest.",
+          "Open a Western Slope office in Grand Junction in 2028 if two anchor projects are secured.",
+          "Ownership transition: the founders will sell their remaining 38% to nine partners over four years.",
+          "Confidential. Do not distribute beyond the partner group."
+        ]
+      },
+      {
+        "share": "HR",
+        "folder": "Certified Payroll",
+        "title": "Certified Payroll Report - Fire Station No. 24",
+        "kind": "spreadsheet",
+        "columns": [
+          "Employee",
+          "Classification",
+          "Hours",
+          "Base rate",
+          "Fringe",
+          "Gross pay"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "IT",
+        "folder": "Insurance",
+        "title": "Cyber Insurance Renewal Questionnaire Notes",
+        "kind": "memo",
+        "points": [
+          "The carrier now requires multi-factor authentication on email, VPN and all remote desktop access. Email is done. The VPN is not, and the accounting server is still reachable by remote desktop from the internet for the outside CPA firm.",
+          "Jobsite trailers use consumer-grade cellular routers with the factory admin password. There are 14 in the field.",
+          "The plotter PCs in three trailers still run an operating system that is out of support.",
+          "Backups run nightly to a storage appliance in the Denver server room. The appliance is joined to the domain and there is no offline copy.",
+          "We answered 'in progress' to six questions. The broker says that may raise the premium by 20 to 30 percent."
+        ]
+      }
+    ],
+    "email_threads": [
+      {
+        "subject": "Pay application cutoff is the 20th",
+        "from_department": "Finance",
+        "to_department": "Project Management",
+        "body": "Reminder that subcontractor pay applications for this period are due in BuildBoard by the 20th. Anything missing a conditional lien waiver or with an expired insurance certificate will roll to next month. Project managers, please approve what is in your queue by Friday so we can bill owners on the 25th."
+      },
+      {
+        "subject": "Bid day Thursday - Fire Station No. 24",
+        "from_department": "Estimating & Preconstruction",
+        "to_department": "Executive",
+        "body": "Bids are due Thursday at 2pm. We have coverage on every scope except glazing, where we have one number. The current total is $14.86 million with a 2.25% fee. I expect five bidders. I would like 20 minutes Wednesday afternoon to settle fee and contingency."
+      },
+      {
+        "subject": "Trailer setup for Timnath K-8",
+        "from_department": "Field Operations",
+        "to_department": "Information Technology",
+        "body": "The trailer lands Monday. I need the cellular router, plotter and two field laptops, plus the site login so the foremen can get into the plan room. The camera vendor is installing three cameras on the pole Wednesday and says they just need an open port on the switch."
+      },
+      {
+        "subject": "Bank change request from Summit Ridge Electric",
+        "from_department": "Project Management",
+        "to_department": "Finance",
+        "body": "I got an email this morning from their accounts receivable contact asking us to update their ACH details before this month's payment. The signature block looks right, but the sending domain has an extra letter in it. Forwarding it to you. Can someone call their office at the number we already have before anything is changed?"
+      },
+      {
+        "subject": "Curtain wall delivery slipping again",
+        "from_department": "Project Management",
+        "to_department": "Field Operations",
+        "body": "The glazing subcontractor now says the level 4 and 5 units ship on the 18th, nine days later than the last promise. That pushes dry-in past the first hard freeze. Can we look at temporary enclosure on the north elevation so drywall can start on schedule? I need a cost for the owner meeting Tuesday."
+      },
+      {
+        "subject": "Near miss at Aurora - unsecured material on level 3",
+        "from_department": "Safety",
+        "to_department": "Field Operations",
+        "body": "Yesterday at about 2:15pm a bundle of metal studs slid off an unsecured cart near the level 3 slab edge. Nothing went over and nobody was below, but the toe boards were down in that bay. Please cover slab edge housekeeping at tomorrow's all-hands meeting and send me the sign-in sheet."
+      },
+      {
+        "subject": "Spring carpenter hiring",
+        "from_department": "Field Operations",
+        "to_department": "Human Resources",
+        "body": "Concrete starts on three jobs in March and I am short 14 carpenters and 6 laborers. Can we run the job fair at the Commerce City yard again? Last year it brought in 30 applicants in one Saturday."
+      },
+      {
+        "subject": "Plan room guest accounts from closed projects",
+        "from_department": "Information Technology",
+        "to_department": "Virtual Design & Construction",
+        "body": "I count 46 guest accounts for architects and trade modelers that are still active on projects we closed out more than a year ago. Several have never changed their password. Unless you tell me otherwise I will disable them Friday. Going forward, can project closeout include a note to IT?"
+      }
+    ]
+  }
+}

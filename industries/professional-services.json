@@ -1,0 +1,992 @@
+{
+  "slug": "professional-services",
+  "name": "Professional Services",
+  "sector_label": "Management consulting, staffing & business services",
+  "regulatory": [
+    "SOC 2",
+    "FCRA",
+    "Form I-9 and E-Verify",
+    "Colorado Privacy Act",
+    "ISO 9001"
+  ],
+  "data_classes": [
+    "PII",
+    "Client confidential",
+    "Payroll and banking",
+    "Credentials"
+  ],
+  "threat_context": "Consulting and staffing firms are a side door into their clients: consultants hold VPN accounts, system credentials and confidential plans for dozens of organizations at once. The staffing side adds thousands of contractor records with Social Security numbers, I-9 documents and direct deposit details, all processed on weekly payroll cycles that reward speed over verification.",
+  "company": {
+    "name": "Battleworld Consulting",
+    "legal_name": "Battleworld Consulting Group, LLC",
+    "tagline": "Strategy that survives Monday morning.",
+    "description": "Battleworld Consulting is a management and operations consulting firm with an embedded staffing practice, helping mid-market companies and public agencies across the Mountain West plan, staff and deliver change.",
+    "about_long": [
+      "Battleworld Consulting was founded in Denver in 2003 by four operations leaders who were tired of strategy decks that never left the boardroom. We now employ 310 consultants, recruiters and staff in Denver, Colorado Springs, Fort Collins and Salt Lake City, and on any given day another 850 Battleworld contract professionals are working on site with our clients.",
+      "Our work sits where plans meet operations: redesigning a distribution network, standing up a project management office, integrating an acquisition, replacing an ERP system or fixing a process that has quietly stopped working. We serve manufacturers, energy and utility companies, health systems, and state and local agencies.",
+      "What makes us different is that we can staff what we recommend. Battleworld Talent places project managers, analysts, engineers and finance professionals in interim and contract-to-hire roles, so the plan and the people arrive together. Clients track every project, deliverable and timesheet in the Battleworld Engage portal."
+    ],
+    "mission": "To help organizations turn good plans into finished work.",
+    "founded": 2003,
+    "employee_count": 310,
+    "hq": {
+      "street": "1875 Platte Yard Way, Suite 1400",
+      "city": "Denver",
+      "state": "CO",
+      "zip": "80202",
+      "area_code": "303"
+    },
+    "offices": [
+      {
+        "name": "Colorado Springs Office",
+        "city": "Colorado Springs",
+        "state": "CO"
+      },
+      {
+        "name": "Fort Collins Office",
+        "city": "Fort Collins",
+        "state": "CO"
+      },
+      {
+        "name": "Salt Lake City Office",
+        "city": "Salt Lake City",
+        "state": "UT"
+      }
+    ],
+    "values": [
+      {
+        "title": "Finish the work",
+        "text": "A recommendation is not a result. We stay until the change is running without us."
+      },
+      {
+        "title": "Plain language",
+        "text": "If a plant supervisor cannot follow our slide, the slide is wrong."
+      },
+      {
+        "title": "Right people",
+        "text": "We put practitioners on projects: people who have run the plant, the budget or the system."
+      },
+      {
+        "title": "Earn the next project",
+        "text": "Most of our work comes from clients who have hired us before. We intend to keep it that way."
+      }
+    ],
+    "stats": [
+      {
+        "value": "1,400+",
+        "label": "projects delivered since 2003"
+      },
+      {
+        "value": "850",
+        "label": "contract professionals on assignment"
+      },
+      {
+        "value": "87%",
+        "label": "of revenue from repeat clients"
+      },
+      {
+        "value": "4",
+        "label": "offices across the Mountain West"
+      }
+    ],
+    "history": [
+      {
+        "year": 2003,
+        "text": "Founded in Denver by four former operations executives."
+      },
+      {
+        "year": 2007,
+        "text": "Launched Battleworld Talent, our project staffing practice."
+      },
+      {
+        "year": 2012,
+        "text": "Opened offices in Colorado Springs and Fort Collins."
+      },
+      {
+        "year": 2016,
+        "text": "Formed a public sector practice and won our first statewide services agreement."
+      },
+      {
+        "year": 2020,
+        "text": "Opened in Salt Lake City and launched the Battleworld Engage client portal."
+      },
+      {
+        "year": 2023,
+        "text": "Passed 1,000 completed projects and 300 employees."
+      },
+      {
+        "year": 2026,
+        "text": "Introduced a data and automation practice."
+      }
+    ],
+    "certifications": [
+      "ISO 9001:2015 certified quality management system",
+      "SOC 2 Type II (Battleworld Engage portal)",
+      "Approved vendor, State of Colorado professional services agreement"
+    ],
+    "partners": [
+      "Front Range Manufacturing Alliance",
+      "Wasatch Workforce Partners",
+      "High Plains Supply Chain Forum",
+      "Rocky Mountain Public Sector Council"
+    ]
+  },
+  "theme": {
+    "primary": "#263238",
+    "secondary": "#11181C",
+    "accent": "#E4572E",
+    "background": "#F7F7F5",
+    "style": "clean",
+    "hero_pattern": "diagonal",
+    "font_heading": "'Montserrat', 'Segoe UI', system-ui, sans-serif",
+    "font_body": "'Inter', 'Segoe UI', system-ui, sans-serif"
+  },
+  "services": [
+    {
+      "slug": "operations-improvement",
+      "name": "Operations Improvement",
+      "icon": "cog",
+      "summary": "Faster, leaner plants, warehouses and back offices.",
+      "description": "We map how work really flows, find the constraint and fix it with the people who do the job. Typical results are a 15 to 30 percent gain in throughput or cycle time within two quarters."
+    },
+    {
+      "slug": "program-management",
+      "name": "Program & Project Management",
+      "icon": "map",
+      "summary": "Leadership for the initiatives you cannot afford to miss.",
+      "description": "Project management offices, capital program controls and post-merger integration teams led by certified project managers. Weekly reporting your steering committee can read in five minutes."
+    },
+    {
+      "slug": "technology-enablement",
+      "name": "ERP & Technology Enablement",
+      "icon": "cloud",
+      "summary": "Vendor-neutral selection and delivery of business systems.",
+      "description": "Requirements, selection, implementation oversight and data migration for ERP, warehouse, maintenance and human resources systems. We do not resell software, so our advice is not for sale either."
+    },
+    {
+      "slug": "organization-change",
+      "name": "Organization & Change",
+      "icon": "users",
+      "summary": "Structures, roles and adoption plans that make change stick.",
+      "description": "Operating model design, workforce planning, training and change management for organizations going through growth, consolidation or new leadership."
+    },
+    {
+      "slug": "project-staffing",
+      "name": "Project Staffing",
+      "icon": "briefcase",
+      "summary": "Vetted project professionals on site in days, not months.",
+      "description": "Battleworld Talent supplies project managers, business analysts, engineers, accountants and system specialists for contract and contract-to-hire roles. Every candidate is interviewed by a consultant who has done the job."
+    },
+    {
+      "slug": "data-automation",
+      "name": "Data & Automation",
+      "icon": "bolt",
+      "summary": "Reporting, forecasting and workflow automation that operators trust.",
+      "description": "Our newest practice builds data warehouses, operational dashboards, demand forecasts and automated workflows, and trains your team to own them after we leave."
+    }
+  ],
+  "news": [
+    {
+      "title": "Battleworld Consulting launches data and automation practice",
+      "days_ago": 15,
+      "summary": "A 22-person team will help mid-market clients turn operational data into forecasts, dashboards and automated workflows.",
+      "body": [
+        "Battleworld Consulting today announced a data and automation practice based in Denver and Salt Lake City. The team of 22 data engineers, analysts and automation developers has been working inside the firm's technology group for the past year.",
+        "\"Every operations project we do ends with a client asking how to keep measuring the result,\" said the firm's managing director of consulting. \"This practice is our answer.\"",
+        "Early projects include a demand forecast for a building products manufacturer and an automated permitting workflow for a county government."
+      ]
+    },
+    {
+      "title": "Firm awarded five-year project management agreement by Colorado state agency",
+      "days_ago": 44,
+      "summary": "Battleworld will provide project managers and business analysts for technology and facilities projects.",
+      "body": [
+        "Battleworld Consulting has been selected as one of three vendors to provide project management and business analysis services to a Colorado state agency under a five-year agreement.",
+        "The award builds on the firm's public sector practice, which has delivered more than 140 projects for state, county and municipal clients since 2016."
+      ]
+    },
+    {
+      "title": "Case study: Front Range manufacturer cuts order-to-ship time by 31 percent",
+      "days_ago": 83,
+      "summary": "A redesigned scheduling process and a new second-shift layout took nine days out of the average order.",
+      "body": [
+        "A building products manufacturer north of Denver asked Battleworld Consulting to find out why lead times had grown from three weeks to five. The answer was not capacity. It was the way orders were released to the floor.",
+        "Working with supervisors on both shifts, the team introduced a daily release meeting, a visual schedule board and a new layout for the finishing cell. Order-to-ship time fell from 29 days to 20 within four months.",
+        "Two Battleworld Talent production planners stayed on site for six months to keep the new process in place."
+      ]
+    },
+    {
+      "title": "Battleworld Talent passes 850 professionals on assignment",
+      "days_ago": 127,
+      "summary": "Demand for project managers and ERP specialists pushed the staffing practice to a new high.",
+      "body": [
+        "Battleworld Talent now has more than 850 contract professionals working with clients in Colorado, Utah, Wyoming and Idaho. Project managers, ERP analysts and plant engineers account for most of the growth.",
+        "Sixty-one percent of contract-to-hire placements converted to permanent roles with the client last year."
+      ]
+    },
+    {
+      "title": "Notice to candidates: recruiting scams using the Battleworld name",
+      "days_ago": 176,
+      "summary": "Fraudsters are sending fake job offers and asking candidates to buy equipment or share bank details.",
+      "body": [
+        "We have received reports of people posing as Battleworld Talent recruiters on messaging apps and job boards. They offer remote positions without an interview, then ask the candidate to buy equipment or to send bank account details.",
+        "Battleworld recruiters always interview candidates by video or in person. We never ask candidates to pay for anything, and we collect direct deposit and identity documents only through our secure onboarding portal after an offer letter is signed."
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "They did not hand us a binder and leave. The team that wrote the plan ran the weekly stand-ups until the new warehouse was shipping.",
+      "name": "Maria G.",
+      "role": "VP Operations, building products manufacturer"
+    },
+    {
+      "quote": "We needed six project managers in three weeks for a system go-live. Battleworld had four on site in ten days and all six by the deadline.",
+      "name": "Tom E.",
+      "role": "CIO, regional health system"
+    },
+    {
+      "quote": "The portal shows me every deliverable, every hour billed and who approved it. Our auditors love it.",
+      "name": "Denise K.",
+      "role": "Deputy director, state agency"
+    }
+  ],
+  "jobs": [
+    {
+      "title": "Senior Consultant, Operations",
+      "department": "Operations Consulting",
+      "location": "Denver, CO",
+      "type": "Full-time",
+      "summary": "Lead workstreams on plant and distribution projects. Five years in manufacturing or supply chain operations and up to 50 percent regional travel."
+    },
+    {
+      "title": "Engagement Manager, Public Sector",
+      "department": "Public Sector",
+      "location": "Colorado Springs, CO",
+      "type": "Full-time",
+      "summary": "Manage two to three concurrent projects for state and local agencies and own the client relationship from proposal to closeout."
+    },
+    {
+      "title": "Technical Recruiter",
+      "department": "Talent Solutions",
+      "location": "Salt Lake City, UT",
+      "type": "Full-time",
+      "summary": "Source and place ERP analysts, project managers and engineers for clients along the Wasatch Front."
+    },
+    {
+      "title": "Contractor Payroll Specialist",
+      "department": "Contractor Services",
+      "location": "Denver, CO",
+      "type": "Full-time",
+      "summary": "Process weekly payroll for 850 contractors in four states, resolve timesheet exceptions and handle direct deposit changes."
+    },
+    {
+      "title": "Cloud Systems Engineer",
+      "department": "Information Technology",
+      "location": "Denver, CO",
+      "type": "Full-time",
+      "summary": "Run identity, endpoint management and collaboration systems for 310 employees and help prepare for our annual SOC 2 audit."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What size organizations do you work with?",
+      "a": "Most of our clients have between 200 and 5,000 employees or are public agencies of similar size. Projects range from four-week assessments to multi-year programs."
+    },
+    {
+      "q": "How do you price your work?",
+      "a": "Consulting projects are priced as a fixed fee per milestone or on time and materials against a not-to-exceed budget. Staffing is billed weekly at an hourly rate agreed in the order form."
+    },
+    {
+      "q": "How quickly can you place a contractor?",
+      "a": "For common roles such as project managers and business analysts we usually present candidates within three business days and have someone on site within two weeks."
+    },
+    {
+      "q": "How do I approve timesheets and deliverables?",
+      "a": "Sign in to Battleworld Engage. Timesheets are submitted each Friday and wait for your approval until Tuesday at noon. Deliverables are posted to the project with a review deadline."
+    },
+    {
+      "q": "How do you protect our confidential information?",
+      "a": "Every engagement is covered by a mutual confidentiality agreement. Client data stays in the client's environment wherever possible, and our portal and internal controls are audited each year under SOC 2."
+    }
+  ],
+  "departments": [
+    {
+      "name": "Executive",
+      "share": "Executive",
+      "weight": 4,
+      "titles": [
+        "Executive Assistant",
+        "Chief of Staff",
+        "Director of Strategy"
+      ]
+    },
+    {
+      "name": "Operations Consulting",
+      "share": "Consulting",
+      "weight": 22,
+      "titles": [
+        "Analyst",
+        "Consultant",
+        "Senior Consultant",
+        "Engagement Manager",
+        "Principal",
+        "Lean Practitioner"
+      ]
+    },
+    {
+      "name": "Technology Consulting",
+      "share": "Technology",
+      "weight": 14,
+      "titles": [
+        "ERP Consultant",
+        "Business Analyst",
+        "Solution Architect",
+        "Data Engineer",
+        "Senior Consultant",
+        "Engagement Manager"
+      ]
+    },
+    {
+      "name": "Public Sector",
+      "share": "PublicSector",
+      "weight": 9,
+      "titles": [
+        "Consultant",
+        "Senior Consultant",
+        "Engagement Manager",
+        "Proposal Manager",
+        "Contracts Specialist"
+      ]
+    },
+    {
+      "name": "Talent Solutions",
+      "share": "Talent",
+      "weight": 18,
+      "titles": [
+        "Recruiter",
+        "Technical Recruiter",
+        "Talent Sourcer",
+        "Account Executive",
+        "Client Delivery Lead",
+        "Recruiting Manager"
+      ]
+    },
+    {
+      "name": "Contractor Services",
+      "share": "ContractorServices",
+      "weight": 8,
+      "titles": [
+        "Onboarding Specialist",
+        "Contractor Payroll Specialist",
+        "Timesheet and Billing Specialist",
+        "Contractor Care Representative",
+        "Compliance Coordinator"
+      ]
+    },
+    {
+      "name": "Project Management Office",
+      "share": "PMO",
+      "weight": 6,
+      "titles": [
+        "Resource Manager",
+        "Project Coordinator",
+        "Quality Lead",
+        "Knowledge Manager"
+      ]
+    },
+    {
+      "name": "Sales & Client Development",
+      "share": "Sales",
+      "weight": 6,
+      "titles": [
+        "Client Partner",
+        "Business Development Director",
+        "Proposal Writer",
+        "Sales Operations Analyst"
+      ]
+    },
+    {
+      "name": "Finance",
+      "share": "Finance",
+      "weight": 5,
+      "titles": [
+        "Staff Accountant",
+        "Revenue Analyst",
+        "Accounts Payable Specialist",
+        "Payroll Manager",
+        "Controller"
+      ]
+    },
+    {
+      "name": "Human Resources",
+      "share": "HR",
+      "weight": 3,
+      "titles": [
+        "HR Generalist",
+        "HR Business Partner",
+        "Benefits Administrator"
+      ]
+    },
+    {
+      "name": "Information Technology",
+      "share": "IT",
+      "weight": 5,
+      "titles": [
+        "Systems Administrator",
+        "Help Desk Technician",
+        "Cloud Engineer",
+        "Security Analyst",
+        "IT Manager"
+      ]
+    }
+  ],
+  "executives": [
+    {
+      "title": "Chief Executive Officer",
+      "department": "Executive"
+    },
+    {
+      "title": "Chief Financial Officer",
+      "department": "Finance"
+    },
+    {
+      "title": "Managing Director, Consulting",
+      "department": "Operations Consulting"
+    },
+    {
+      "title": "President, Battleworld Talent",
+      "department": "Talent Solutions"
+    },
+    {
+      "title": "Chief Operating Officer",
+      "department": "Executive"
+    },
+    {
+      "title": "VP, Information Technology",
+      "department": "Information Technology"
+    },
+    {
+      "title": "Chief People Officer",
+      "department": "Human Resources"
+    },
+    {
+      "title": "Managing Director, Public Sector",
+      "department": "Public Sector"
+    }
+  ],
+  "portal": {
+    "name": "Battleworld Engage",
+    "tagline": "Every project, deliverable and hour in one place.",
+    "login_blurb": "Sign in to follow project status, review and approve deliverables and timesheets, download invoices and message your engagement team.",
+    "admin_title": "Engagement Administration",
+    "customer": {
+      "singular": "client",
+      "plural": "clients",
+      "type": "business",
+      "id_label": "Client account",
+      "id_gen": "id:CL:6",
+      "fields": [
+        {
+          "key": "primary_contact",
+          "label": "Primary contact",
+          "gen": "person"
+        },
+        {
+          "key": "contact_email",
+          "label": "Contact email",
+          "gen": "email"
+        },
+        {
+          "key": "industry",
+          "label": "Industry",
+          "gen": "choice:Manufacturing|Energy and utilities|Healthcare|State government|Local government|Distribution and logistics|Higher education|Financial services"
+        },
+        {
+          "key": "client_partner",
+          "label": "Client partner",
+          "gen": "employee:Sales & Client Development"
+        },
+        {
+          "key": "tax_id",
+          "label": "Federal tax ID (EIN)",
+          "gen": "id:EIN:9",
+          "sensitive": true
+        },
+        {
+          "key": "ach_account_last4",
+          "label": "ACH billing account ending",
+          "gen": "int:1000:9999",
+          "sensitive": true
+        }
+      ]
+    },
+    "record": {
+      "singular": "project",
+      "plural": "projects",
+      "fields": [
+        {
+          "key": "project_code",
+          "label": "Project code",
+          "gen": "id:PRJ:6"
+        },
+        {
+          "key": "name",
+          "label": "Project",
+          "gen": "choice:Distribution network redesign|ERP selection and implementation|Post-merger integration office|Plant throughput improvement|Shared services assessment|Capital project controls|Procure-to-pay process redesign|Grant management system replacement|Workforce planning model|Data warehouse and reporting buildout"
+        },
+        {
+          "key": "engagement_manager",
+          "label": "Engagement manager",
+          "gen": "employee:Operations Consulting"
+        },
+        {
+          "key": "start_date",
+          "label": "Start date",
+          "gen": "date:-420:30"
+        },
+        {
+          "key": "budget",
+          "label": "Approved budget",
+          "gen": "money:45000:1850000"
+        },
+        {
+          "key": "phase",
+          "label": "Current phase",
+          "gen": "choice:Discovery|Current-state assessment|Design|Implementation|Stabilization|Closeout"
+        }
+      ],
+      "statuses": [
+        "Active",
+        "On hold",
+        "At risk",
+        "Completed"
+      ]
+    },
+    "secondary_record": {
+      "singular": "deliverable",
+      "plural": "deliverables",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Deliverable",
+          "gen": "choice:Current-state process maps|Business case and ROI model|Vendor evaluation scorecard|Future-state operating model|Implementation roadmap|Weekly status report|Steering committee presentation|Training plan and materials|Data migration plan|Go-live readiness assessment"
+        },
+        {
+          "key": "due_date",
+          "label": "Due date",
+          "gen": "date:-120:90"
+        },
+        {
+          "key": "owner",
+          "label": "Owner",
+          "gen": "employee:Operations Consulting"
+        },
+        {
+          "key": "version",
+          "label": "Version",
+          "gen": "choice:v0.9 draft|v1.0|v1.1|v2.0|Final"
+        },
+        {
+          "key": "client_reviewer",
+          "label": "Client reviewer",
+          "gen": "person"
+        }
+      ],
+      "statuses": [
+        "Draft",
+        "In client review",
+        "Revision requested",
+        "Approved"
+      ]
+    },
+    "invoice": {
+      "singular": "invoice",
+      "plural": "invoices",
+      "items": [
+        {
+          "desc": "Consulting fees, time and materials",
+          "min": 12000,
+          "max": 148000
+        },
+        {
+          "desc": "Fixed-fee milestone payment",
+          "min": 25000,
+          "max": 220000
+        },
+        {
+          "desc": "Contract staffing, weekly hours",
+          "min": 3200,
+          "max": 46000
+        },
+        {
+          "desc": "Contract-to-hire conversion fee",
+          "min": 9000,
+          "max": 32000
+        },
+        {
+          "desc": "Workshop facilitation",
+          "min": 4500,
+          "max": 18000
+        },
+        {
+          "desc": "Travel and expenses",
+          "min": 400,
+          "max": 9500
+        },
+        {
+          "desc": "Software licensing pass-through",
+          "min": 1200,
+          "max": 24000
+        }
+      ]
+    },
+    "document_types": [
+      "Statement of work",
+      "Change order",
+      "Deliverable",
+      "Signed timesheet",
+      "Master services agreement",
+      "Status report",
+      "Purchase order"
+    ],
+    "message_subjects": [
+      "Question about an invoice",
+      "Change order request",
+      "Timesheet approval question",
+      "Request additional staff",
+      "Feedback on a deliverable",
+      "Extend a contractor assignment",
+      "Schedule a steering committee meeting"
+    ]
+  },
+  "internal": {
+    "intranet_name": "Summit",
+    "lob_app": "Tessera PSA",
+    "crown_jewels": [
+      "Contractor database (4,300 current and former contractors with SSN, I-9 documents and direct deposit details)",
+      "Client VPN accounts and system credentials held by engagement teams",
+      "Client deliverables and confidential strategy documents",
+      "Weekly contractor payroll and ACH files",
+      "Proposal pricing models and rate cards"
+    ],
+    "k8s": {
+      "cluster": "bwc-engage",
+      "namespaces": [
+        "engage",
+        "talent",
+        "analytics"
+      ],
+      "workloads": [
+        "engage-api",
+        "timesheet-service",
+        "resume-parser"
+      ]
+    },
+    "documents": [
+      {
+        "share": "Consulting",
+        "folder": "Methodology",
+        "title": "Engagement Delivery Playbook",
+        "kind": "policy",
+        "points": [
+          "Every project has a signed statement of work, a kickoff deck and a risk log before billable work starts.",
+          "Status reports go to the client sponsor every Friday by noon, with red, yellow or green on scope, schedule and budget.",
+          "Changes over 5 percent of the budget require a signed change order. Do not start the extra work on a verbal approval.",
+          "Deliverables are peer reviewed by a consultant outside the project team before they are posted to Battleworld Engage."
+        ]
+      },
+      {
+        "share": "Consulting",
+        "folder": "Clients",
+        "title": "Client Environment Access Register",
+        "kind": "spreadsheet",
+        "columns": [
+          "Client",
+          "System",
+          "Access type",
+          "Account holder",
+          "Credential stored in",
+          "Last reviewed"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Consulting",
+        "folder": "Deliverables",
+        "title": "Distribution Network Redesign - Steering Committee Readout",
+        "kind": "memo",
+        "points": [
+          "Closing the Pueblo warehouse and expanding Aurora saves an estimated $3.8 million a year after one-time costs of $5.1 million.",
+          "Forty-four positions are affected. The client has not announced this and wants no written reference to the site outside the steering committee.",
+          "Carrier contracts must be renegotiated before the lease notice date in March.",
+          "The committee approved moving to detailed design. Final go or no-go is at the next meeting."
+        ]
+      },
+      {
+        "share": "Technology",
+        "folder": "Projects",
+        "title": "ERP Implementation Risk Log",
+        "kind": "spreadsheet",
+        "columns": [
+          "Risk",
+          "Client",
+          "Probability",
+          "Impact",
+          "Owner",
+          "Mitigation",
+          "Status"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Technology",
+        "folder": "Standards",
+        "title": "Client Data Handling Standard",
+        "kind": "policy",
+        "points": [
+          "Client data stays in the client's environment wherever possible.",
+          "Extracts needed for analysis are stored only in the project workspace, never on laptops or in personal cloud storage.",
+          "Known issue: three project teams still keep ERP extracts on the Technology share because the workspace storage limit is too small.",
+          "Data is deleted within 30 days of project closeout and the engagement manager signs the certificate of destruction."
+        ]
+      },
+      {
+        "share": "PublicSector",
+        "folder": "Proposals",
+        "title": "State Services Agreement - Labor Rate Card",
+        "kind": "spreadsheet",
+        "columns": [
+          "Labor category",
+          "Year 1 rate",
+          "Year 2 rate",
+          "Year 3 rate",
+          "Minimum experience"
+        ],
+        "row_labels": [
+          "Project manager",
+          "Senior project manager",
+          "Business analyst",
+          "Senior business analyst",
+          "Organizational change manager",
+          "Subject matter expert"
+        ]
+      },
+      {
+        "share": "PublicSector",
+        "folder": "Contracts",
+        "title": "Master Services Agreement - State Department of Revenue",
+        "kind": "contract"
+      },
+      {
+        "share": "Talent",
+        "folder": "Exports",
+        "title": "Staffing Client Contact List",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Talent",
+        "folder": "Pricing",
+        "title": "Bill Rate and Markup Sheet",
+        "kind": "spreadsheet",
+        "columns": [
+          "Client",
+          "Role",
+          "Pay rate",
+          "Bill rate",
+          "Markup",
+          "Recruiter"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "ContractorServices",
+        "folder": "Onboarding",
+        "title": "Contractor Onboarding and I-9 Procedure",
+        "kind": "policy",
+        "points": [
+          "I-9 documents are collected through the onboarding portal and verified within three business days of the start date.",
+          "A direct deposit change requires a callback to the contractor's phone number on file before the next payroll run.",
+          "Background check results are stored in TalentRail, never in email.",
+          "Audit note: 46 I-9 scans from the old process are still sitting in the shared onboarding mailbox."
+        ]
+      },
+      {
+        "share": "ContractorServices",
+        "folder": "Payroll",
+        "title": "Weekly Contractor Payroll Register",
+        "kind": "spreadsheet",
+        "columns": [
+          "Contractor",
+          "Client",
+          "Hours",
+          "Pay rate",
+          "Gross pay",
+          "Direct deposit ending"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "PMO",
+        "folder": "Staffing",
+        "title": "Consultant Utilization Report",
+        "kind": "spreadsheet",
+        "columns": [
+          "Practice",
+          "Headcount",
+          "Billable hours",
+          "Utilization",
+          "Target",
+          "Bench next month"
+        ],
+        "row_labels": [
+          "Operations Consulting",
+          "Technology Consulting",
+          "Public Sector",
+          "Data and Automation"
+        ]
+      },
+      {
+        "share": "PMO",
+        "folder": "Quality",
+        "title": "Project Health Review",
+        "kind": "memo",
+        "points": [
+          "Of 63 active projects, 51 are green, 9 are yellow and 3 are red.",
+          "The health system ERP project is red: go-live has slipped twice and the client has withheld the last milestone payment of $185,000.",
+          "Two projects are running without a signed change order for added scope worth about $70,000.",
+          "Peer review was skipped on five deliverables last month because of deadline pressure."
+        ]
+      },
+      {
+        "share": "Sales",
+        "folder": "Exports",
+        "title": "Client Master List",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Sales",
+        "folder": "Pricing",
+        "title": "Standard Rate Card",
+        "kind": "spreadsheet",
+        "columns": [
+          "Level",
+          "Standard hourly rate",
+          "Preferred client rate",
+          "Public sector rate",
+          "Daily rate"
+        ],
+        "row_labels": [
+          "Analyst",
+          "Consultant",
+          "Senior Consultant",
+          "Engagement Manager",
+          "Principal"
+        ]
+      },
+      {
+        "share": "Finance",
+        "folder": "Billing",
+        "title": "Unbilled Time and WIP Report",
+        "kind": "spreadsheet",
+        "columns": [
+          "Client",
+          "Project",
+          "Unbilled hours",
+          "Unbilled amount",
+          "Oldest entry",
+          "Engagement manager"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "IT",
+        "folder": "Security",
+        "title": "SOC 2 Readiness Gap Assessment",
+        "kind": "memo",
+        "points": [
+          "The auditors begin fieldwork in nine weeks.",
+          "Offboarding: 23 accounts belonging to departed consultants and contractors were still active in the directory.",
+          "Client VPN profiles are installed on consultant laptops with saved credentials.",
+          "The file server that hosts the department shares has not been patched since the spring maintenance window.",
+          "There is no central log collection yet. The proposal for a monitoring service is waiting on Finance."
+        ]
+      },
+      {
+        "share": "Executive",
+        "folder": "Board",
+        "title": "Acquisition Target Review - Boise Staffing Firm",
+        "kind": "memo",
+        "points": [
+          "The target has $18 million in revenue, 240 contractors on assignment and a strong position with Idaho utilities.",
+          "The asking price is 5.5 times EBITDA. Our model supports 4.5 to 5 times.",
+          "Their contractor payroll runs on a system we would have to migrate within six months.",
+          "Do not discuss this outside the executive team. The seller has not informed employees."
+        ]
+      },
+      {
+        "share": "HR",
+        "folder": "Compensation",
+        "title": "Consultant Bonus Pool Allocation",
+        "kind": "spreadsheet",
+        "columns": [
+          "Practice",
+          "Eligible staff",
+          "Pool amount",
+          "Average payout",
+          "Top payout"
+        ],
+        "row_labels": [
+          "Operations Consulting",
+          "Technology Consulting",
+          "Public Sector",
+          "Talent Solutions"
+        ]
+      }
+    ],
+    "email_threads": [
+      {
+        "subject": "Direct deposit change requests - three this week",
+        "from_department": "Contractor Services",
+        "to_department": "Information Technology",
+        "body": "We have had three emailed requests this week to change a contractor's direct deposit account, all to the same online bank. Two of the contractors say they never sent anything. The messages look like they came from their real addresses. Can you look at the headers? We have frozen changes until Friday's payroll is out."
+      },
+      {
+        "subject": "Client VPN account for new analyst",
+        "from_department": "Operations Consulting",
+        "to_department": "Information Technology",
+        "body": "Our new analyst starts at the manufacturer's site on Monday and their IT team says a VPN account takes two weeks. The rest of the team suggested she use the project lead's login until hers arrives. I assume that is not acceptable, but I need an alternative by Monday."
+      },
+      {
+        "subject": "Utilization below target",
+        "from_department": "Project Management Office",
+        "to_department": "Executive",
+        "body": "Firm-wide utilization was 68 percent last month against a target of 74. Technology Consulting has eleven people on the bench after the health system project paused. I recommend we lend four of them to Talent Solutions for open client roles. Detail is in the PMO share."
+      },
+      {
+        "subject": "State rate card - year 2 escalation",
+        "from_department": "Public Sector",
+        "to_department": "Finance",
+        "body": "The state agreement allows a 3 percent escalation in year 2 if we request it 60 days before the anniversary. That date is the 28th. Can you confirm the new rates so I can send the letter? The current rate card is on the PublicSector share."
+      },
+      {
+        "subject": "Six project managers needed by the 20th",
+        "from_department": "Sales & Client Development",
+        "to_department": "Talent Solutions",
+        "body": "The health system has approved six contract project managers for the go-live, with a start date of the 20th. Bill rate is agreed at $118 an hour. They want candidates with clinical system experience. How many can we present by Thursday?"
+      },
+      {
+        "subject": "Timesheets lock Tuesday at noon",
+        "from_department": "Finance",
+        "to_department": "Operations Consulting",
+        "body": "Month end is Tuesday. Tessera will lock timesheets at noon, and anything not approved by then rolls into next month's invoices. As of this morning 41 consultants have missing days. Engagement managers, please chase your teams today."
+      },
+      {
+        "subject": "Offboarding list",
+        "from_department": "Human Resources",
+        "to_department": "Information Technology",
+        "body": "Attached are 14 consultants and 37 contractors whose assignments ended last month. The SOC 2 assessment found accounts still active weeks after people left, so please confirm by Friday that each one is disabled, including any client VPN profiles we know about."
+      }
+    ]
+  }
+}

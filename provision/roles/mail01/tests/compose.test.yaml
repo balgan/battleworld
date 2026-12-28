@@ -1,0 +1,19 @@
+# Local test overlay: loopback-only ports in the range reserved for this role, and named volumes for the data
+# (bind mounts on a macOS workstation do not keep the ownership the mail server expects).
+services:
+  mailserver:
+    ports:
+      - "127.0.0.1:18085:25"
+      - "127.0.0.1:18086:587"
+      - "127.0.0.1:18143:143"
+  webmail:
+    ports:
+      - "127.0.0.1:18084:80"
+
+volumes:
+  bwtest-mail-data:
+    name: bwtest-mail-data
+  bwtest-mail-state:
+    name: bwtest-mail-state
+  bwtest-mail-webmail:
+    name: bwtest-mail-webmail

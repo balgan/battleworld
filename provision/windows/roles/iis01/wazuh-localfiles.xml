@@ -1,0 +1,8 @@
+
+<ossec_config>
+  <localfile><location>C:\inetpub\logs\LogFiles\W3SVC1\u_ex%y%m%d.log</location><log_format>iis</log_format></localfile>
+  <localfile><location>C:\inetpub\intranet\App_Data\logs\intranet-*.log</location><log_format>syslog</log_format></localfile>
+  <syscheck>
+    <directories check_all="yes" realtime="yes" report_changes="no">C:\inetpub\intranet</directories>
+  </syscheck>
+</ossec_config>

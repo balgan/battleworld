@@ -1,0 +1,8 @@
+{
+  "channels": [
+    "Microsoft-Windows-SMBServer/Operational",
+    "Microsoft-Windows-SMBServer/Audit",
+    "Microsoft-Windows-SMBServer/Connectivity"
+  ],
+  "files": []
+}

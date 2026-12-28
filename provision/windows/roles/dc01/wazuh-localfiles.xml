@@ -1,0 +1,7 @@
+
+<ossec_config>
+  <localfile><location>Directory Service</location><log_format>eventchannel</log_format></localfile>
+  <localfile><location>DNS Server</location><log_format>eventchannel</log_format></localfile>
+  <localfile><location>Microsoft-Windows-DNSServer/Audit</location><log_format>eventchannel</log_format></localfile>
+  <localfile><location>Microsoft-Windows-Kerberos-Key-Distribution-Center/Operational</location><log_format>eventchannel</log_format></localfile>
+</ossec_config>

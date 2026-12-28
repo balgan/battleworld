@@ -1,0 +1,63 @@
+# mail01: Postfix and Dovecot (/var/log/mail/mail.log, RFC 3339 timestamps), Roundcube (userlogins.log, access.log).
+# Single events are covered by the Wazuh ruleset; these cases are the Battleworld additions.
+#! location=/var/log/mail/mail.log agent=mail01
+
+@@ smtp auth guessing | rule=100740 repeat=5
+2026-12-27T19:00:00.999840+00:00 mail postfix/submission/smtpd[1770]: warning: unknown[10.10.30.11]: SASL PLAIN authentication failed: (reason unavailable), sasl_username=t.burton@corp.example
+
+@@ dovecot refused a password | rule=100742
+2026-12-27T19:00:00.115530+00:00 mail dovecot: auth: passwd-file(t.burton@corp.example,10.10.30.11,<3mWk2%N%>): Password mismatch
+
+@@ dovecot unknown mailbox | rule=100742
+2026-12-27T19:00:00.115530+00:00 mail dovecot: auth: passwd-file(nobody@corp.example,10.10.30.11,<3mWk2%N%>): unknown user
+
+@@ dovecot disconnect after a refused sign-in | rule=100742
+2026-12-27T19:00:02.115530+00:00 mail dovecot: imap-login: Disconnected: Connection closed (auth failed, 1 attempts in 2 secs): user=<t.burton@corp.example>, method=PLAIN, rip=10.10.30.11, lip=172.30.25.10, session=<3mWk2%N%>
+
+@@ imap guessing | rule=100741 repeat=4
+2026-12-27T19:00:00.115530+00:00 mail dovecot: auth: passwd-file(user%N%@corp.example,10.10.30.11,<3mWk2%N%>): Password mismatch
+2026-12-27T19:00:02.115530+00:00 mail dovecot: imap-login: Disconnected: Connection closed (auth failed, 1 attempts in 2 secs): user=<user%N%@corp.example>, method=PLAIN, rip=10.10.30.11, lip=172.30.25.10, session=<3mWk2%N%>
+
+@@ mailbox sign-in is not an alert above the stock rule | rule=9701
+2026-12-27T19:00:05.031129+00:00 mail dovecot: imap-login: Login: user=<t.burton@corp.example>, method=PLAIN, rip=10.10.30.51, lip=172.30.25.10, mpid=2345, session=<b1>
+
+@@ mailbox sign-in after a run of failures | rule=100744
+2026-12-27T19:00:00.115530+00:00 mail dovecot: auth: passwd-file(t.burton@corp.example,10.10.30.11,<a1>): Password mismatch
+2026-12-27T19:00:00.215530+00:00 mail dovecot: auth: passwd-file(t.burton@corp.example,10.10.30.11,<a2>): Password mismatch
+2026-12-27T19:00:00.315530+00:00 mail dovecot: auth: passwd-file(t.burton@corp.example,10.10.30.11,<a3>): Password mismatch
+2026-12-27T19:00:00.415530+00:00 mail dovecot: auth: passwd-file(t.burton@corp.example,10.10.30.11,<a4>): Password mismatch
+2026-12-27T19:00:00.515530+00:00 mail dovecot: auth: passwd-file(t.burton@corp.example,10.10.30.11,<a5>): Password mismatch
+2026-12-27T19:00:00.615530+00:00 mail dovecot: auth: passwd-file(t.burton@corp.example,10.10.30.11,<a6>): Password mismatch
+2026-12-27T19:00:00.715530+00:00 mail dovecot: auth: passwd-file(t.burton@corp.example,10.10.30.11,<a7>): Password mismatch
+2026-12-27T19:00:00.815530+00:00 mail dovecot: auth: passwd-file(t.burton@corp.example,10.10.30.11,<a8>): Password mismatch
+2026-12-27T19:00:05.031129+00:00 mail dovecot: imap-login: Login: user=<t.burton@corp.example>, method=PLAIN, rip=10.10.30.11, lip=172.30.25.10, mpid=2345, session=<b1>
+
+#! location=/var/log/roundcube/userlogins.log agent=mail01
+
+@@ webmail failed sign-in keeps the stock rule | rule=9401
+[27-Dec-2026 19:00:00 +0000]: <41nbi32v> Failed login for t.burton from 10.10.30.11 in session 41nbi32v2ii1q6h4 (error: 0)
+
+@@ webmail guessing, direct | rule=100743 repeat=5
+[27-Dec-2026 19:00:00 +0000]: <41nbi32v> Failed login for user%N% from 10.10.30.11 in session 41nbi32v2ii1q6h%N% (error: 0)
+
+@@ webmail guessing through the edge proxy | rule=100743 repeat=5
+[27-Dec-2026 19:00:00 +0000]: <41nbi32v> Failed login for user%N% from 10.10.10.10 (X-Forwarded-For: 203.0.113.77) in session 41nbi32v2ii1q6h%N% (error: 0)
+
+@@ webmail failures from different internet addresses are not one burst | rule=9401 repeat=5
+[27-Dec-2026 19:00:00 +0000]: <41nbi32v> Failed login for t.burton from 10.10.10.10 (X-Forwarded-For: 203.0.113.%N%) in session 41nbi32v2ii1q6h%N% (error: 0)
+
+@@ webmail sign-in after a run of failures | rule=100745
+[27-Dec-2026 19:00:00 +0000]: <41nbi32a> Failed login for t.burton from 10.10.10.10 (X-Forwarded-For: 203.0.113.77) in session 41nbi32v2ii1q6h1 (error: 0)
+[27-Dec-2026 19:00:01 +0000]: <41nbi32b> Failed login for t.burton from 10.10.10.10 (X-Forwarded-For: 203.0.113.77) in session 41nbi32v2ii1q6h2 (error: 0)
+[27-Dec-2026 19:00:02 +0000]: <41nbi32c> Failed login for t.burton from 10.10.10.10 (X-Forwarded-For: 203.0.113.77) in session 41nbi32v2ii1q6h3 (error: 0)
+[27-Dec-2026 19:00:03 +0000]: <41nbi32d> Failed login for t.burton from 10.10.10.10 (X-Forwarded-For: 203.0.113.77) in session 41nbi32v2ii1q6h4 (error: 0)
+[27-Dec-2026 19:00:04 +0000]: <41nbi32e> Failed login for t.burton from 10.10.10.10 (X-Forwarded-For: 203.0.113.77) in session 41nbi32v2ii1q6h5 (error: 0)
+[27-Dec-2026 19:00:09 +0000]: <514u73bj> Successful login for t.burton@corp.example (ID: 6) from 10.10.10.10 (X-Forwarded-For: 203.0.113.77) in session 514u73bj55i15hkf
+
+#! location=/var/log/roundcube/access.log agent=mail01
+
+@@ roundcube object injection (CVE-2025-49113) | rule=100746
+203.0.113.77 - - [27/Dec/2026:19:00:45 +0000] "POST /?_task=settings&_remote=1&_from=edit-!%C6%22%3B%69%3A%30%3B%4F%3A%31%36&_id=abc&_uploadid=upload1&_action=upload HTTP/1.1" 200 182 "-" "Mozilla/5.0 (X11; Linux x86_64)" "req-abc124" 10.10.10.10
+
+@@ ordinary identity photo upload is not the exploit | rule=31530
+203.0.113.77 - - [27/Dec/2026:19:00:45 +0000] "POST /?_task=settings&_remote=1&_from=edit-identity&_id=4&_uploadid=upload1&_action=upload HTTP/1.1" 200 182 "-" "Mozilla/5.0 (X11; Linux x86_64)" "req-abc125" 10.10.10.10

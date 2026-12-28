@@ -1,0 +1,963 @@
+{
+  "slug": "accounting",
+  "name": "Accounting",
+  "sector_label": "CPA firms, tax preparers & bookkeeping services",
+  "regulatory": [
+    "IRS Publication 4557",
+    "FTC Safeguards Rule",
+    "GLBA",
+    "IRC Section 7216",
+    "AICPA Code of Professional Conduct"
+  ],
+  "data_classes": [
+    "PII",
+    "FTI",
+    "NPI"
+  ],
+  "threat_context": "CPA firms hold a complete identity kit for every client: Social Security numbers, bank account and routing numbers, prior-year returns and payroll records, which is everything needed for refund fraud and business email compromise. The work is seasonal and deadline-driven, staff open client attachments all day, and many firms run tax and document software on aging servers that cannot go down between January and April.",
+  "company": {
+    "name": "Battleworld CPA",
+    "legal_name": "Battleworld CPA Group, PLLC",
+    "tagline": "Numbers you can build on.",
+    "description": "Battleworld CPA is a regional accounting firm providing tax, audit, bookkeeping and advisory services to closely held businesses, nonprofits and families across the Inland Northwest.",
+    "about_long": [
+      "Battleworld CPA was founded in 1982 by two partners who left a national firm to work more closely with the farms, contractors and family businesses of eastern Washington. Four decades later we are a team of 128, including 14 partners and 61 licensed CPAs, serving more than 6,200 clients from offices in Spokane, Coeur d'Alene, Kennewick and Wenatchee.",
+      "Most of our clients are owner-operated: orchards and wheat growers, construction and manufacturing companies, medical and dental practices, credit unions, tribal enterprises and nonprofits. We prepare about 9,400 tax returns a year, audit more than 130 organizations and keep the books for some 400 small businesses.",
+      "We believe good accounting is a year-round conversation, not an April event. Every client has a named partner and a team that knows their numbers, and our secure ClientVault portal makes it simple to send documents, sign returns and see where an engagement stands."
+    ],
+    "mission": "To give business owners and families clear numbers and candid advice so they can make confident decisions.",
+    "founded": 1982,
+    "employee_count": 128,
+    "hq": {
+      "street": "601 Monroe Landing, Suite 700",
+      "city": "Spokane",
+      "state": "WA",
+      "zip": "99201",
+      "area_code": "509"
+    },
+    "offices": [
+      {
+        "name": "Coeur d'Alene Office",
+        "city": "Coeur d'Alene",
+        "state": "ID"
+      },
+      {
+        "name": "Tri-Cities Office",
+        "city": "Kennewick",
+        "state": "WA"
+      },
+      {
+        "name": "Wenatchee Office",
+        "city": "Wenatchee",
+        "state": "WA"
+      }
+    ],
+    "values": [
+      {
+        "title": "Candor",
+        "text": "We tell clients what the numbers say, including when it is not what they hoped to hear."
+      },
+      {
+        "title": "Technical depth",
+        "text": "Every return and report is reviewed by a second professional before it leaves the firm."
+      },
+      {
+        "title": "Year-round partnership",
+        "text": "We call in July and October, not just when a deadline is close."
+      },
+      {
+        "title": "Confidentiality",
+        "text": "Client information is shared only with the people doing the work, and only through secure channels."
+      }
+    ],
+    "stats": [
+      {
+        "value": "6,200+",
+        "label": "clients served"
+      },
+      {
+        "value": "9,400",
+        "label": "tax returns prepared each year"
+      },
+      {
+        "value": "61",
+        "label": "licensed CPAs"
+      },
+      {
+        "value": "44",
+        "label": "years in the Inland Northwest"
+      }
+    ],
+    "history": [
+      {
+        "year": 1982,
+        "text": "Founded in Spokane as Hargrove & Lindqvist, Certified Public Accountants."
+      },
+      {
+        "year": 1994,
+        "text": "Opened the Tri-Cities office in Kennewick to serve growers in the Columbia Basin."
+      },
+      {
+        "year": 2003,
+        "text": "Added an audit practice focused on nonprofits, credit unions and tribal enterprises."
+      },
+      {
+        "year": 2011,
+        "text": "Merged with a Coeur d'Alene firm, our first office in Idaho."
+      },
+      {
+        "year": 2017,
+        "text": "Adopted the Battleworld CPA name and moved all client files to a paperless system."
+      },
+      {
+        "year": 2022,
+        "text": "Launched outsourced accounting services and the ClientVault portal."
+      },
+      {
+        "year": 2026,
+        "text": "Opened the Wenatchee office and admitted our 14th partner."
+      }
+    ],
+    "certifications": [
+      "Licensed CPA firm in Washington, Idaho and Oregon",
+      "AICPA Peer Review Program: pass rating",
+      "IRS Authorized e-file Provider",
+      "SOC 2 Type II (ClientVault portal)"
+    ],
+    "partners": [
+      "Columbia Basin Growers Association",
+      "Northwest Nonprofit Alliance",
+      "Palouse Community Credit Union",
+      "Cascadia Payroll Services"
+    ]
+  },
+  "theme": {
+    "primary": "#1E5C3A",
+    "secondary": "#123D26",
+    "accent": "#D4A017",
+    "background": "#F7FAF7",
+    "style": "clean",
+    "hero_pattern": "grid",
+    "font_heading": "'Merriweather', Georgia, serif",
+    "font_body": "'Lato', 'Segoe UI', system-ui, sans-serif"
+  },
+  "services": [
+    {
+      "slug": "tax",
+      "name": "Tax Planning & Preparation",
+      "icon": "document",
+      "summary": "Returns and year-round planning for individuals, businesses and trusts.",
+      "description": "Federal and multi-state returns for individuals, partnerships, S corporations, C corporations, trusts and nonprofits. We meet with business clients before year end, so there are no surprises in April."
+    },
+    {
+      "slug": "audit-assurance",
+      "name": "Audit & Assurance",
+      "icon": "shield",
+      "summary": "Audits, reviews and compilations lenders and boards can rely on.",
+      "description": "Financial statement audits, reviews and compilations, single audits of federal awards and employee benefit plan audits. Fieldwork is led by a manager or partner who returns to your engagement every year."
+    },
+    {
+      "slug": "bookkeeping-payroll",
+      "name": "Bookkeeping & Payroll",
+      "icon": "book",
+      "summary": "Monthly books, bill pay and payroll handled by a dedicated team.",
+      "description": "Outsourced accounting for businesses that need accurate books but not a full-time controller. We reconcile accounts, pay bills, run payroll, file sales and payroll taxes, and close the month by the tenth."
+    },
+    {
+      "slug": "business-advisory",
+      "name": "Business Advisory",
+      "icon": "chart",
+      "summary": "Valuations, forecasts and guidance for the decisions that matter.",
+      "description": "Business valuations, cash flow forecasting, buy and sell-side due diligence, entity structuring and succession planning for owners who are thinking about the next five years."
+    },
+    {
+      "slug": "estate-trust",
+      "name": "Estate & Trust",
+      "icon": "scale",
+      "summary": "Fiduciary accounting and tax for estates, trusts and families.",
+      "description": "Estate and gift tax returns, fiduciary income tax returns, trust accounting and planning with your attorney to move a farm, business or family property to the next generation."
+    },
+    {
+      "slug": "agribusiness",
+      "name": "Agribusiness",
+      "icon": "wheat",
+      "summary": "Accounting built for growers, packers and ranchers.",
+      "description": "Our agriculture team works with orchards, wheat and potato growers, vineyards and cattle operations on crop-year accounting, farm program payments, equipment depreciation and lender reporting."
+    }
+  ],
+  "news": [
+    {
+      "title": "Battleworld CPA opens Wenatchee office",
+      "days_ago": 26,
+      "summary": "The firm's fourth location brings tax and agribusiness services closer to tree fruit growers in north central Washington.",
+      "body": [
+        "Battleworld CPA has opened an office at 240 Orchard Row in Wenatchee, its fourth location. Nine professionals work from the new office, including two partners who lead the firm's agribusiness practice.",
+        "\"We already prepare returns for more than 300 growers and packers in Chelan and Douglas counties,\" said the firm's managing partner. \"They should not have to drive to Spokane to sit down with their accountant.\"",
+        "The office is open weekdays from 8am to 5pm, with extended hours from February through April."
+      ]
+    },
+    {
+      "title": "Three new partners admitted",
+      "days_ago": 61,
+      "summary": "The promotions in tax, audit and client accounting bring the partner group to 14.",
+      "body": [
+        "Battleworld CPA has admitted three new partners, effective at the start of the fiscal year. The new partners lead the firm's construction tax group, its credit union audit practice and client accounting services.",
+        "All three began their careers at the firm as associates. Two started as interns."
+      ]
+    },
+    {
+      "title": "Tax alert: equipment purchases and year-end depreciation planning",
+      "days_ago": 92,
+      "summary": "Owners considering large equipment purchases should talk to their tax advisor before signing.",
+      "body": [
+        "Depreciation rules for equipment and farm machinery have changed again, and the timing of a purchase can move a deduction from one tax year to the next. The date an asset is placed in service matters more than the date it is ordered or paid for.",
+        "Clients planning purchases over $50,000 should contact their engagement partner. A short projection now costs far less than a surprise at filing time."
+      ]
+    },
+    {
+      "title": "Security notice: emails posing as Battleworld CPA document requests",
+      "days_ago": 140,
+      "summary": "Some clients received messages with a link to a fake sign-in page. The messages did not come from the firm.",
+      "body": [
+        "Several clients have reported emails that appear to come from Battleworld CPA and ask them to sign in to view a tax document. The link leads to a counterfeit page that collects email passwords.",
+        "We only request and deliver documents through ClientVault, and we will never ask for your password. If you entered your password on a suspicious page, change it right away and call our office.",
+        "Please do not email tax documents to us. Upload them to ClientVault, where they are encrypted."
+      ]
+    },
+    {
+      "title": "Firm passes peer review",
+      "days_ago": 230,
+      "summary": "Independent reviewers examined the firm's audit and accounting practice and issued a rating of pass.",
+      "body": [
+        "Battleworld CPA has completed its triennial peer review with a rating of pass, the highest available. The review covered the firm's system of quality control for audits, reviews and compilations.",
+        "Peer review is required of all firms that perform audits. A team of CPAs from outside the firm inspected a sample of engagements and the firm's quality control policies."
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "They caught a depreciation error from our prior accountant that put $38,000 back in the orchard. Then they explained it in plain English.",
+      "name": "Miguel A.",
+      "role": "Tree fruit grower, Wenatchee"
+    },
+    {
+      "quote": "Our audit used to drag into summer. Battleworld finished fieldwork in eight days and the board had the report before the annual meeting.",
+      "name": "Susan P.",
+      "role": "Executive director, regional nonprofit"
+    },
+    {
+      "quote": "I upload receipts from my truck and my books are closed by the tenth. I finally know what a job made before the next one starts.",
+      "name": "Brett L.",
+      "role": "General contractor, Coeur d'Alene"
+    }
+  ],
+  "jobs": [
+    {
+      "title": "Tax Senior",
+      "department": "Tax",
+      "location": "Spokane, WA",
+      "type": "Full-time",
+      "summary": "Prepare and review returns for closely held businesses and their owners. CPA license or exam progress and three years of public accounting experience."
+    },
+    {
+      "title": "Audit Associate",
+      "department": "Audit & Assurance",
+      "location": "Kennewick, WA",
+      "type": "Full-time",
+      "summary": "Join audit teams serving nonprofits, credit unions and agricultural cooperatives. Some travel within eastern Washington."
+    },
+    {
+      "title": "Staff Bookkeeper",
+      "department": "Client Accounting Services",
+      "location": "Coeur d'Alene, ID",
+      "type": "Full-time",
+      "summary": "Keep the books for 12 to 15 small business clients: bank reconciliations, payables, payroll and month-end close."
+    },
+    {
+      "title": "Seasonal Tax Preparer",
+      "department": "Tax",
+      "location": "Wenatchee, WA",
+      "type": "Seasonal",
+      "summary": "Prepare individual returns from January through April. Evening and Saturday hours. Prior preparer experience required."
+    },
+    {
+      "title": "Systems Administrator",
+      "department": "Information Technology",
+      "location": "Spokane, WA",
+      "type": "Full-time",
+      "summary": "Run the servers, tax software, backups and remote access for four offices. Busy season availability is essential."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I send you my tax documents?",
+      "a": "Upload them to ClientVault from a computer or phone. You can also drop originals at any office and we will scan and return them. Please do not send documents by email."
+    },
+    {
+      "q": "When will my return be ready?",
+      "a": "Most individual returns are completed within three weeks of receiving your last document. You can see the current status of your engagement in ClientVault at any time."
+    },
+    {
+      "q": "How are your fees determined?",
+      "a": "Fees are based on the forms and time your return or engagement requires. We give every new client an estimate before work begins and tell you first if something changes it."
+    },
+    {
+      "q": "I received a letter from the IRS. What should I do?",
+      "a": "Do not ignore it and do not call the number until we have seen it. Upload the full letter to ClientVault and send us a message. Most notices have a 30-day response window."
+    },
+    {
+      "q": "Is it safe to send my Social Security number through the portal?",
+      "a": "Yes. ClientVault encrypts documents in transit and at rest and requires a one-time code at every sign-in. Email does not offer that protection, which is why we ask you not to use it."
+    }
+  ],
+  "departments": [
+    {
+      "name": "Executive",
+      "share": "Executive",
+      "weight": 4,
+      "titles": [
+        "Executive Assistant",
+        "Firm Administrator",
+        "Director of Practice Growth"
+      ]
+    },
+    {
+      "name": "Tax",
+      "share": "Tax",
+      "weight": 28,
+      "titles": [
+        "Tax Associate",
+        "Tax Senior",
+        "Tax Manager",
+        "Tax Senior Manager",
+        "Tax Preparer",
+        "State and Local Tax Specialist"
+      ]
+    },
+    {
+      "name": "Audit & Assurance",
+      "share": "Audit",
+      "weight": 18,
+      "titles": [
+        "Audit Associate",
+        "Audit Senior",
+        "Audit Manager",
+        "Assurance Senior Manager",
+        "Employee Benefit Plan Auditor"
+      ]
+    },
+    {
+      "name": "Client Accounting Services",
+      "share": "ClientAccounting",
+      "weight": 16,
+      "titles": [
+        "Staff Bookkeeper",
+        "Senior Accountant",
+        "Payroll Specialist",
+        "Client Controller",
+        "Accounting Services Manager"
+      ]
+    },
+    {
+      "name": "Advisory",
+      "share": "Advisory",
+      "weight": 8,
+      "titles": [
+        "Business Valuation Analyst",
+        "Advisory Consultant",
+        "Succession Planning Advisor",
+        "Advisory Manager"
+      ]
+    },
+    {
+      "name": "Estate & Trust",
+      "share": "EstateTrust",
+      "weight": 5,
+      "titles": [
+        "Trust Accountant",
+        "Estate Tax Specialist",
+        "Fiduciary Tax Manager"
+      ]
+    },
+    {
+      "name": "Client Services",
+      "share": "ClientServices",
+      "weight": 7,
+      "titles": [
+        "Client Services Coordinator",
+        "Tax Processing Specialist",
+        "Records Clerk",
+        "Receptionist",
+        "Office Manager"
+      ]
+    },
+    {
+      "name": "Finance",
+      "share": "Finance",
+      "weight": 4,
+      "titles": [
+        "Billing Specialist",
+        "Staff Accountant",
+        "Accounts Receivable Specialist",
+        "Controller"
+      ]
+    },
+    {
+      "name": "Human Resources",
+      "share": "HR",
+      "weight": 3,
+      "titles": [
+        "HR Generalist",
+        "Campus Recruiter",
+        "HR Manager"
+      ]
+    },
+    {
+      "name": "Information Technology",
+      "share": "IT",
+      "weight": 5,
+      "titles": [
+        "Systems Administrator",
+        "Help Desk Technician",
+        "Tax Software Analyst",
+        "IT Manager"
+      ]
+    },
+    {
+      "name": "Marketing",
+      "share": "Marketing",
+      "weight": 2,
+      "titles": [
+        "Marketing Coordinator",
+        "Business Development Manager",
+        "Events Coordinator"
+      ]
+    }
+  ],
+  "executives": [
+    {
+      "title": "Managing Partner",
+      "department": "Executive"
+    },
+    {
+      "title": "Director of Finance",
+      "department": "Finance"
+    },
+    {
+      "title": "Partner-in-Charge, Tax",
+      "department": "Tax"
+    },
+    {
+      "title": "Partner-in-Charge, Audit & Assurance",
+      "department": "Audit & Assurance"
+    },
+    {
+      "title": "Chief Operating Officer",
+      "department": "Executive"
+    },
+    {
+      "title": "Director of Information Technology",
+      "department": "Information Technology"
+    },
+    {
+      "title": "Director of Human Resources",
+      "department": "Human Resources"
+    }
+  ],
+  "portal": {
+    "name": "ClientVault",
+    "tagline": "Your documents and returns, secured.",
+    "login_blurb": "Sign in to upload tax documents, review and e-sign returns, check the status of an engagement and pay an invoice.",
+    "admin_title": "Firm Administration",
+    "customer": {
+      "singular": "client",
+      "plural": "clients",
+      "type": "mixed",
+      "id_label": "Client number",
+      "id_gen": "id:BWC:6",
+      "fields": [
+        {
+          "key": "tax_id",
+          "label": "SSN / EIN",
+          "gen": "id:TIN:9",
+          "sensitive": true
+        },
+        {
+          "key": "entity_type",
+          "label": "Entity type",
+          "gen": "choice:Individual|Individual|Married filing jointly|S corporation|Partnership|C corporation|Trust|Nonprofit"
+        },
+        {
+          "key": "engagement_partner",
+          "label": "Engagement partner",
+          "gen": "employee:Tax"
+        },
+        {
+          "key": "fiscal_year_end",
+          "label": "Fiscal year end",
+          "gen": "choice:December 31|December 31|December 31|June 30|September 30|October 31"
+        },
+        {
+          "key": "refund_account_last4",
+          "label": "Direct deposit account ending",
+          "gen": "int:1000:9999",
+          "sensitive": true
+        },
+        {
+          "key": "industry",
+          "label": "Industry",
+          "gen": "choice:Agriculture|Construction|Healthcare practice|Manufacturing|Nonprofit|Professional services|Real estate|Retail|Individual"
+        }
+      ]
+    },
+    "record": {
+      "singular": "engagement",
+      "plural": "engagements",
+      "fields": [
+        {
+          "key": "service",
+          "label": "Service",
+          "gen": "choice:Individual tax return (Form 1040)|S corporation return (Form 1120-S)|Partnership return (Form 1065)|Financial statement audit|Review engagement|Monthly bookkeeping|Payroll processing|Business valuation|Estate tax return (Form 706)|Sales and excise tax compliance"
+        },
+        {
+          "key": "tax_year",
+          "label": "Tax year",
+          "gen": "choice:2025|2025|2025|2024|2026"
+        },
+        {
+          "key": "assigned_to",
+          "label": "Assigned to",
+          "gen": "employee:Tax"
+        },
+        {
+          "key": "due_date",
+          "label": "Due date",
+          "gen": "date:-120:160"
+        },
+        {
+          "key": "fee_estimate",
+          "label": "Fee estimate",
+          "gen": "money:450:28000"
+        },
+        {
+          "key": "notes",
+          "label": "Status notes",
+          "gen": "choice:Waiting on a Schedule K-1 from a partnership investment.|Extension filed. Final return due October 15.|Organizer sent, 6 of 11 documents received.|In partner review.|E-file authorization sent for signature.|Fieldwork scheduled for the week of the 14th.|Bank reconciliations complete through last month."
+        }
+      ],
+      "statuses": [
+        "Awaiting documents",
+        "In preparation",
+        "In review",
+        "Ready for signature",
+        "Filed"
+      ]
+    },
+    "secondary_record": {
+      "singular": "filing",
+      "plural": "filings",
+      "fields": [
+        {
+          "key": "form",
+          "label": "Form",
+          "gen": "choice:Form 1040|Form 1120-S|Form 1065|Form 941|Form 990|Washington combined excise tax return|Idaho Form 40|Form 4868 extension|Form 1099-NEC batch|Form 706"
+        },
+        {
+          "key": "period",
+          "label": "Period",
+          "gen": "choice:Tax year 2025|Tax year 2025|Tax year 2024|Q4 2025|Q1 2026|Q2 2026|Q3 2026"
+        },
+        {
+          "key": "filed_on",
+          "label": "Filed",
+          "gen": "date:-400:-1"
+        },
+        {
+          "key": "confirmation",
+          "label": "E-file confirmation",
+          "gen": "id:EF:12"
+        },
+        {
+          "key": "result",
+          "label": "Refund or balance due",
+          "gen": "choice:Refund $1,284|Refund $4,917|Refund $236|Balance due $612|Balance due $2,150|Balance due $8,340|No balance due"
+        },
+        {
+          "key": "prepared_by",
+          "label": "Prepared by",
+          "gen": "employee:Tax"
+        }
+      ],
+      "statuses": [
+        "Accepted",
+        "Transmitted",
+        "Rejected",
+        "Paper filed"
+      ]
+    },
+    "invoice": {
+      "singular": "invoice",
+      "plural": "invoices",
+      "items": [
+        {
+          "desc": "Individual income tax return preparation",
+          "min": 425,
+          "max": 1850
+        },
+        {
+          "desc": "Business tax return preparation",
+          "min": 1400,
+          "max": 9800
+        },
+        {
+          "desc": "Monthly bookkeeping services",
+          "min": 350,
+          "max": 2400
+        },
+        {
+          "desc": "Payroll processing",
+          "min": 120,
+          "max": 900
+        },
+        {
+          "desc": "Financial statement audit, progress billing",
+          "min": 4500,
+          "max": 32000
+        },
+        {
+          "desc": "IRS notice response",
+          "min": 250,
+          "max": 1200
+        },
+        {
+          "desc": "Tax planning consultation",
+          "min": 300,
+          "max": 1500
+        },
+        {
+          "desc": "Business valuation report",
+          "min": 4800,
+          "max": 18500
+        }
+      ]
+    },
+    "document_types": [
+      "Form W-2",
+      "Form 1099",
+      "Schedule K-1",
+      "Prior-year tax return",
+      "Bank statement",
+      "Signed e-file authorization (Form 8879)",
+      "Engagement letter"
+    ],
+    "message_subjects": [
+      "Question about my return",
+      "I received an IRS notice",
+      "Estimated tax payment question",
+      "Uploading additional documents",
+      "Question about my invoice",
+      "Request a copy of a prior-year return",
+      "Schedule a planning meeting"
+    ]
+  },
+  "internal": {
+    "intranet_name": "The Ledger",
+    "lob_app": "PracticeForge",
+    "crown_jewels": [
+      "Client tax return archive (9,400 returns a year with SSNs and bank account numbers)",
+      "E-file transmitter credentials and the firm's EFIN",
+      "Payroll client bank files and ACH batches",
+      "Audit workpapers for credit union and tribal enterprise clients",
+      "Partner compensation and capital account schedules"
+    ],
+    "k8s": {
+      "cluster": "bwcpa-apps",
+      "namespaces": [
+        "clientvault",
+        "taxflow",
+        "docs"
+      ],
+      "workloads": [
+        "vault-api",
+        "efile-gateway",
+        "ocr-worker"
+      ]
+    },
+    "documents": [
+      {
+        "share": "Tax",
+        "folder": "Procedures",
+        "title": "Tax Return Review and E-File Procedures",
+        "kind": "policy",
+        "points": [
+          "Every return is reviewed by someone other than the preparer before Form 8879 is released to the client.",
+          "Direct deposit account numbers are confirmed with the client by phone or through ClientVault, never by email.",
+          "A change of refund account from the prior year is flagged for manager review before transmission.",
+          "E-file rejections are worked the same day by Client Services and logged in PracticeForge."
+        ]
+      },
+      {
+        "share": "Tax",
+        "folder": "Extensions",
+        "title": "Extension List - Individual Returns",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Tax",
+        "folder": "Workflow",
+        "title": "Busy Season Capacity Plan",
+        "kind": "spreadsheet",
+        "columns": [
+          "Week of",
+          "Returns in",
+          "Returns out",
+          "Backlog",
+          "Overtime hours"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Tax",
+        "folder": "Research",
+        "title": "State Nexus Review Memo",
+        "kind": "memo",
+        "points": [
+          "Eleven business clients now have employees working remotely in Oregon, Idaho or Montana and may owe returns there.",
+          "Three of them have never filed in those states. Voluntary disclosure is recommended before the states make contact.",
+          "Partners should raise this at year-end planning meetings. A list by client is attached.",
+          "Estimated additional compliance fees are $2,500 to $6,000 per client."
+        ]
+      },
+      {
+        "share": "Audit",
+        "folder": "Planning",
+        "title": "Audit Engagement Schedule",
+        "kind": "spreadsheet",
+        "columns": [
+          "Client",
+          "Year end",
+          "Fieldwork start",
+          "In-charge",
+          "Partner",
+          "Report due"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Audit",
+        "folder": "Quality",
+        "title": "Peer Review Findings and Remediation",
+        "kind": "memo",
+        "points": [
+          "The firm received a rating of pass, with two matters for further consideration.",
+          "Reviewers noted incomplete documentation of fraud inquiries on two employee benefit plan audits.",
+          "One engagement had no evidence that the independence confirmation was signed before fieldwork began.",
+          "Remediation: updated checklists and a mandatory four-hour training for all audit staff before June 30."
+        ]
+      },
+      {
+        "share": "Audit",
+        "folder": "Quality",
+        "title": "Independence and Conflict Check Policy",
+        "kind": "policy",
+        "points": [
+          "All professional staff confirm independence each year and whenever a new attest client is accepted.",
+          "No staff member may hold a loan from, or an investment in, an audit client. Ordinary credit union accounts under the insured limit are permitted.",
+          "Bookkeeping for an audit client requires partner approval and documented safeguards.",
+          "The restricted client list is maintained in PracticeForge and updated by the audit partner-in-charge."
+        ]
+      },
+      {
+        "share": "ClientAccounting",
+        "folder": "Payroll",
+        "title": "Payroll Client ACH Calendar",
+        "kind": "spreadsheet",
+        "columns": [
+          "Client",
+          "Pay frequency",
+          "Employees",
+          "ACH file cutoff",
+          "Funding bank",
+          "Client approver"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "ClientAccounting",
+        "folder": "Exports",
+        "title": "Bookkeeping Client Master List",
+        "kind": "customer_export"
+      },
+      {
+        "share": "ClientAccounting",
+        "folder": "Procedures",
+        "title": "Client Bank Access Procedures",
+        "kind": "policy",
+        "points": [
+          "Use a read-only bank login wherever the client's bank offers one.",
+          "Where a client has shared a full-access login, it stays in the team password spreadsheet until the password manager rollout is finished.",
+          "No staff member may both prepare and release a client payment batch.",
+          "A request to change vendor bank details is confirmed by phone with a known contact at the vendor before the next payment run."
+        ]
+      },
+      {
+        "share": "Advisory",
+        "folder": "Valuations",
+        "title": "Valuation Engagement Pipeline",
+        "kind": "spreadsheet",
+        "columns": [
+          "Client",
+          "Purpose",
+          "Valuation date",
+          "Analyst",
+          "Fee",
+          "Report due"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Advisory",
+        "folder": "Transactions",
+        "title": "Sell-Side Readiness Memo - Excavation Contractor",
+        "kind": "memo",
+        "points": [
+          "The owner expects offers between $14 million and $17 million. Our quality of earnings analysis supports the lower end.",
+          "Adjusted EBITDA is overstated by roughly $420,000 because of personal expenses run through the business.",
+          "Equipment appraisals are four years old and should be refreshed before the data room opens.",
+          "The owner has not told employees. Keep this engagement off the shared staffing calendar."
+        ]
+      },
+      {
+        "share": "EstateTrust",
+        "folder": "Fiduciary",
+        "title": "Fiduciary Return Tracker",
+        "kind": "spreadsheet",
+        "columns": [
+          "Trust or estate",
+          "Trustee",
+          "Year end",
+          "Form",
+          "Preparer",
+          "Status"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "ClientServices",
+        "folder": "Records",
+        "title": "Record Retention Schedule",
+        "kind": "policy",
+        "points": [
+          "Tax returns and supporting workpapers are kept for seven years.",
+          "Permanent files are kept for the life of the client relationship plus seven years.",
+          "Paper originals are returned to the client or shredded within 30 days of scanning.",
+          "Files for departed clients on the old file server have not been purged since 2017 and are on this year's cleanup list."
+        ]
+      },
+      {
+        "share": "ClientServices",
+        "folder": "Mailings",
+        "title": "Tax Organizer Mailing List",
+        "kind": "customer_export"
+      },
+      {
+        "share": "IT",
+        "folder": "Security",
+        "title": "Written Information Security Plan",
+        "kind": "policy",
+        "points": [
+          "This plan is required by the FTC Safeguards Rule and IRS Publication 4557 and is reviewed every November.",
+          "Client documents are accepted through ClientVault or in person. Emailed attachments are moved to the vault and deleted from the mailbox.",
+          "Multi-factor authentication is required for tax software, the portal and remote access.",
+          "Known gap: the TaxLattice server and two scanning stations still sign in with a shared account named taxscan.",
+          "Laptops must be encrypted. Four seasonal laptops failed the last check and are being reimaged."
+        ]
+      },
+      {
+        "share": "IT",
+        "folder": "Security",
+        "title": "Annual Security Risk Assessment",
+        "kind": "memo",
+        "points": [
+          "The tax software server runs an operating system that leaves vendor support in October. Migration is scheduled after the extension deadline.",
+          "The remote desktop gateway used by seasonal preparers does not enforce multi-factor authentication for accounts created before 2023.",
+          "The EFIN and e-services credentials are known to four people and are written in the tax processing binder.",
+          "Backups run nightly but a full restore is tested only once a year, in May."
+        ]
+      },
+      {
+        "share": "Executive",
+        "folder": "Partners",
+        "title": "Partner Compensation and Capital Accounts",
+        "kind": "spreadsheet",
+        "columns": [
+          "Partner",
+          "Units",
+          "Base draw",
+          "Projected distribution",
+          "Capital balance"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Finance",
+        "folder": "Billing",
+        "title": "Work in Process and AR Aging",
+        "kind": "spreadsheet",
+        "columns": [
+          "Partner",
+          "Unbilled WIP",
+          "AR current",
+          "AR 31-90 days",
+          "AR over 90 days",
+          "Realization"
+        ],
+        "row_labels": []
+      }
+    ],
+    "email_threads": [
+      {
+        "subject": "TaxLattice update Thursday night",
+        "from_department": "Information Technology",
+        "to_department": "Tax",
+        "body": "The vendor released the state forms update we have been waiting on. I will install it Thursday at 9pm and TaxLattice will be down for about 90 minutes. Please close all returns before you leave. Anything left open will be locked and I will have to clear it by hand."
+      },
+      {
+        "subject": "Refund account change request looks wrong",
+        "from_department": "Tax",
+        "to_department": "Information Technology",
+        "body": "A client emailed asking us to change the refund account on a return she already signed. The reply-to address is one letter off from her real one. I have not changed anything. Can you check whether anyone else received the same message and block the sender?"
+      },
+      {
+        "subject": "Client keeps emailing W-2s and voided checks",
+        "from_department": "Client Services",
+        "to_department": "Tax",
+        "body": "One of your Kennewick clients has sent tax documents by email four times this month, including a voided check and both W-2s. I moved them into ClientVault and deleted the messages. Could you call him and walk him through the portal? He does not respond to our reminders."
+      },
+      {
+        "subject": "Peer review remediation training",
+        "from_department": "Audit & Assurance",
+        "to_department": "Human Resources",
+        "body": "All audit staff need the four-hour fraud inquiry and independence training before June 30. That is 23 people across three offices. Can you book two sessions and track completion in the learning system? I need the roster for the peer review follow-up letter."
+      },
+      {
+        "subject": "WIP over 90 days",
+        "from_department": "Finance",
+        "to_department": "Executive",
+        "body": "Unbilled WIP over 90 days is $412,000, up from $287,000 at this time last year. Two thirds of it sits with three partners. I recommend we bill or write off everything older than 120 days before the partner meeting. Detail is on the Finance share."
+      },
+      {
+        "subject": "Payroll funding short for a grower client",
+        "from_department": "Client Accounting Services",
+        "to_department": "Finance",
+        "body": "The ACH file for one of our orchard clients is $46,000 larger than usual because of harvest crew bonuses, and their funding account will not cover it until Friday. The file cutoff is tomorrow at 2pm. Do we hold the file, or does the firm have any appetite to release it and wait for the funds?"
+      },
+      {
+        "subject": "Seasonal preparer laptops",
+        "from_department": "Human Resources",
+        "to_department": "Information Technology",
+        "body": "Nine seasonal preparers start on January 12, five in Spokane and four in Wenatchee. They will need laptops, TaxLattice logins and remote access. Last year several of them shared a login for the first week. Can we have everything ready on day one this time?"
+      }
+    ]
+  }
+}

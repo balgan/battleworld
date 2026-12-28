@@ -1,0 +1,56 @@
+## Battleworld auditd rules: record what an intruder does on a Linux host.
+-D
+-b 16384
+-f 1
+--backlog_wait_time 60000
+
+## Every program execution, with full command line. Successful ones only: a program that searches PATH fails
+## once per directory before it finds its target, and each failure would be recorded under the caller's name.
+-a always,exit -F arch=b64 -S execve -S execveat -F success=1 -k exec
+-a always,exit -F arch=b32 -S execve -S execveat -F success=1 -k exec
+
+## Identity and privilege changes.
+-w /etc/passwd -p wa -k identity
+-w /etc/shadow -p wa -k identity
+-w /etc/group -p wa -k identity
+-w /etc/gshadow -p wa -k identity
+-w /etc/sudoers -p wa -k privilege
+-w /etc/sudoers.d/ -p wa -k privilege
+-a always,exit -F arch=b64 -S setuid -S setgid -S setreuid -S setregid -S setresuid -S setresgid -F auid>=1000 -F auid!=4294967295 -k privilege
+-a always,exit -F arch=b64 -S ptrace -k tracing
+
+## Persistence locations.
+-w /etc/crontab -p wa -k persistence
+-w /etc/cron.d/ -p wa -k persistence
+-w /etc/cron.daily/ -p wa -k persistence
+-w /etc/cron.hourly/ -p wa -k persistence
+-w /var/spool/cron/ -p wa -k persistence
+-w /etc/systemd/system/ -p wa -k persistence
+-w /etc/rc.local -p wa -k persistence
+-w /etc/ld.so.preload -p wa -k persistence
+-w /root/.ssh/ -p wa -k ssh_keys
+-w /home/ -p wa -k home_write
+-w /etc/ssh/sshd_config -p wa -k sshd
+
+## Credential and secret access.
+-w /etc/shadow -p r -k cred_read
+-w /root/.bash_history -p r -k cred_read
+-w /etc/battleworld/ -p r -k cred_read
+
+## Network connections made by programs (outbound connect and listening sockets). a2 is the address length:
+## 16 is IPv4 and 28 is IPv6, which leaves out netlink and unix sockets (iptables alone binds hundreds a minute).
+-a always,exit -F arch=b64 -S connect -F a2=16 -F success=1 -k net_connect
+-a always,exit -F arch=b64 -S bind -F a2=16 -F success=1 -k net_bind
+-a always,exit -F arch=b64 -S bind -F a2=28 -F success=1 -k net_bind
+
+## Kernel modules and mounts.
+-a always,exit -F arch=b64 -S init_module -S finit_module -S delete_module -k modules
+-a always,exit -F arch=b64 -S mount -S umount2 -k mounts
+
+## Web roots: anything written where a web server can execute it.
+-w /var/www/ -p wa -k webroot_write
+
+## Audit trail tampering.
+-w /var/log/audit/ -p wa -k audit_tamper
+-w /etc/audit/ -p wa -k audit_tamper
+-w /var/ossec/etc/ -p wa -k agent_tamper

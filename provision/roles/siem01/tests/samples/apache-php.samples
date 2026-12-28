@@ -1,0 +1,41 @@
+# web01 Apache access log (LogFormat bw_combined) and PHP error log.
+#! location=/var/log/apache2/portal_access.log agent=web01
+
+@@ uploaded script requested | rule=100270 
+10.10.10.10 - - [27/Dec/2026:19:00:00 +0000] "GET /uploads/1007/invoice.php HTTP/1.1" 200 312 "-" "Mozilla/5.0 (X11; Linux x86_64)" 5f3c2a1b9d8e7f60 15234 portal.battleworld.example
+
+@@ POST to an uploaded script | rule=100271 
+10.10.10.10 - - [27/Dec/2026:19:00:00 +0000] "POST /uploads/1007/invoice.php HTTP/1.1" 200 312 "-" "Mozilla/5.0 (X11; Linux x86_64)" 5f3c2a1b9d8e7f60 15234 portal.battleworld.example
+
+@@ command sent to an uploaded script | rule=100272 
+10.10.10.10 - - [27/Dec/2026:19:00:00 +0000] "GET /uploads/1007/invoice.php?cmd=id HTTP/1.1" 200 312 "-" "Mozilla/5.0 (X11; Linux x86_64)" 5f3c2a1b9d8e7f60 15234 portal.battleworld.example
+
+@@ command execution parameter | rule=100273 
+10.10.10.10 - - [27/Dec/2026:19:00:00 +0000] "GET /index.php?page=home&exec=whoami HTTP/1.1" 200 312 "-" "Mozilla/5.0 (X11; Linux x86_64)" 5f3c2a1b9d8e7f60 15234 portal.battleworld.example
+
+@@ path traversal parameter | rule=100274 
+10.10.10.10 - - [27/Dec/2026:19:00:00 +0000] "GET /download.php?file=../../../../etc/passwd HTTP/1.1" 200 312 "-" "Mozilla/5.0 (X11; Linux x86_64)" 5f3c2a1b9d8e7f60 15234 portal.battleworld.example
+
+@@ server-status served | rule=100275 
+10.10.10.10 - - [27/Dec/2026:19:00:00 +0000] "GET /server-status?auto HTTP/1.1" 200 312 "-" "Mozilla/5.0 (X11; Linux x86_64)" 5f3c2a1b9d8e7f60 15234 www.battleworld.example
+
+@@ metadata service in the url | rule=100276 
+10.10.10.10 - - [27/Dec/2026:19:00:00 +0000] "GET /proxy.php?u=http://169.254.169.254/computeMetadata/v1/ HTTP/1.1" 200 312 "-" "Mozilla/5.0 (X11; Linux x86_64)" 5f3c2a1b9d8e7f60 15234 portal.battleworld.example
+
+#! location=/var/log/apache2/php_errors.log agent=web01
+
+@@ php error | rule=100280 
+[27-Dec-2026 19:00:00 UTC] PHP Notice:  Undefined index: sort in /var/www/portal/src/controllers/records.php on line 28
+
+@@ sql error from the database | rule=100281 
+[27-Dec-2026 19:00:00 UTC] PHP Warning:  pg_query(): Query failed: ERROR:  syntax error at or near "'" LINE 1: ...ROM records WHERE customer_id = 7 ORDER BY id' in /var/www/portal/src/lib/Db.php on line 61
+
+@@ code running from the upload directory | rule=100282 
+[27-Dec-2026 19:00:00 UTC] PHP Warning:  Undefined array key "cmd" in /var/www/portal/public/uploads/1007/invoice.php on line 1
+
+@@ dangerous function failed | rule=100283 
+[27-Dec-2026 19:00:00 UTC] PHP Warning:  include(../../../../etc/passwd%00.php): failed to open stream: No such file or directory in /var/www/website/public/index.php on line 14
+
+@@ php error burst | rule=100284 repeat=15
+[27-Dec-2026 19:00:00 UTC] PHP Notice:  Undefined index: q%N% in /var/www/portal/src/controllers/dashboard.php on line 80
+

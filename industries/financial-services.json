@@ -1,0 +1,1003 @@
+{
+  "slug": "financial-services",
+  "name": "Financial Services",
+  "sector_label": "Community banks, lenders & wealth management firms",
+  "regulatory": [
+    "GLBA",
+    "BSA/AML",
+    "FFIEC",
+    "PCI DSS",
+    "Regulation E"
+  ],
+  "data_classes": [
+    "NPI",
+    "PII",
+    "PCI"
+  ],
+  "threat_context": "Community banks move money in real time over wire, ACH and card rails, so one compromised employee account can become fraudulent transfers within hours. They also hold complete identity and financial records for every customer, usually on a mix of vendor-hosted core systems and aging branch infrastructure run by a small IT team.",
+  "company": {
+    "name": "Battleworld Financial",
+    "legal_name": "Battleworld Financial Bancorp, Inc.",
+    "tagline": "Banking that knows your name.",
+    "description": "Battleworld Financial is an Iowa community bank and wealth management firm serving families, farms and businesses from 14 branches across central Iowa.",
+    "about_long": [
+      "Battleworld Financial opened its doors in 1923 as Grand Avenue Savings Bank, a single teller line in downtown Des Moines. More than a century later we hold $2.4 billion in assets, operate 14 branches from Ames to Indianola, and serve more than 61,000 households and 7,800 businesses.",
+      "We are still a community bank. Loan decisions are made in Iowa by lenders who have walked the property, toured the plant or sat at the kitchen table. Deposits gathered here are lent here: last year 91 cents of every dollar we lent went to a borrower within 60 miles of a Battleworld branch.",
+      "Alongside everyday banking we offer mortgages, treasury management for growing businesses, agricultural lending and a wealth management group that oversees $1.1 billion for families, retirement plans and local foundations. Online and mobile banking put all of it in one place, and a banker is always a phone call away."
+    ],
+    "mission": "To help the families, farms and businesses of central Iowa build financial lives they are proud of.",
+    "founded": 1923,
+    "employee_count": 385,
+    "hq": {
+      "street": "725 Walnut Plaza, Suite 900",
+      "city": "Des Moines",
+      "state": "IA",
+      "zip": "50309",
+      "area_code": "515"
+    },
+    "offices": [
+      {
+        "name": "Ankeny Branch",
+        "city": "Ankeny",
+        "state": "IA"
+      },
+      {
+        "name": "West Des Moines Financial Center",
+        "city": "West Des Moines",
+        "state": "IA"
+      },
+      {
+        "name": "Ames Branch",
+        "city": "Ames",
+        "state": "IA"
+      },
+      {
+        "name": "Indianola Branch",
+        "city": "Indianola",
+        "state": "IA"
+      },
+      {
+        "name": "Waukee Branch",
+        "city": "Waukee",
+        "state": "IA"
+      }
+    ],
+    "values": [
+      {
+        "title": "Local decisions",
+        "text": "Loans are approved by Iowa bankers who know the borrower, not by a scoring engine in another time zone."
+      },
+      {
+        "title": "Straight talk",
+        "text": "Clear rates, plain-language fees and honest advice, even when the honest advice is to wait."
+      },
+      {
+        "title": "Safety and soundness",
+        "text": "We guard our customers' money and information with the same care we give our own balance sheet."
+      },
+      {
+        "title": "Roots",
+        "text": "We return 5 percent of pre-tax earnings and 9,000 volunteer hours a year to the towns we serve."
+      }
+    ],
+    "stats": [
+      {
+        "value": "$2.4B",
+        "label": "in total assets"
+      },
+      {
+        "value": "14",
+        "label": "branches across central Iowa"
+      },
+      {
+        "value": "61,000+",
+        "label": "households served"
+      },
+      {
+        "value": "103",
+        "label": "years of continuous operation"
+      }
+    ],
+    "history": [
+      {
+        "year": 1923,
+        "text": "Chartered as Grand Avenue Savings Bank in downtown Des Moines."
+      },
+      {
+        "year": 1958,
+        "text": "Opened our first branch outside the city, in Ankeny."
+      },
+      {
+        "year": 1987,
+        "text": "Formed a trust department, the start of today's wealth management group."
+      },
+      {
+        "year": 2004,
+        "text": "Acquired Skunk River Bank & Trust, adding branches in Ames and Boone."
+      },
+      {
+        "year": 2015,
+        "text": "Renamed Battleworld Financial and launched mobile banking with remote deposit."
+      },
+      {
+        "year": 2021,
+        "text": "Passed $2 billion in assets and opened the West Des Moines Financial Center."
+      },
+      {
+        "year": 2026,
+        "text": "Introduced instant payments for business customers and opened our 14th branch, in Waukee."
+      }
+    ],
+    "certifications": [
+      "Iowa state-chartered bank",
+      "Equal Housing Lender",
+      "SOC 2 Type II (online banking)",
+      "PCI DSS compliant card services"
+    ],
+    "partners": [
+      "Heartland Bankers Cooperative",
+      "Prairie Title & Escrow",
+      "Midwest Agricultural Credit Alliance",
+      "Cedar Ridge Card Services"
+    ]
+  },
+  "theme": {
+    "primary": "#12355B",
+    "secondary": "#0A2240",
+    "accent": "#C9A227",
+    "background": "#F6F8FB",
+    "style": "corporate",
+    "hero_pattern": "diagonal",
+    "font_heading": "'Libre Baskerville', Georgia, serif",
+    "font_body": "'Source Sans 3', 'Segoe UI', system-ui, sans-serif"
+  },
+  "services": [
+    {
+      "slug": "personal-banking",
+      "name": "Personal Banking",
+      "icon": "dollar",
+      "summary": "Checking, savings and CDs with no surprises.",
+      "description": "Hometown Checking with no minimum balance, high-yield savings, certificates of deposit and health savings accounts. Every account comes with a debit card, mobile deposit and access to 32,000 surcharge-free ATMs."
+    },
+    {
+      "slug": "business-banking",
+      "name": "Business Banking",
+      "icon": "briefcase",
+      "summary": "Operating accounts and treasury tools for growing companies.",
+      "description": "Business checking, sweep accounts, ACH origination, remote deposit capture, positive pay and merchant card processing. Your relationship manager and treasury specialist work as one team and answer their own phones."
+    },
+    {
+      "slug": "home-loans",
+      "name": "Home Loans",
+      "icon": "home",
+      "summary": "Purchase, refinance and construction loans, serviced locally.",
+      "description": "Conventional, FHA, VA and USDA mortgages along with home equity lines and construction-to-permanent loans. We service most of the loans we make, so your payment and your questions stay in Iowa."
+    },
+    {
+      "slug": "commercial-ag-lending",
+      "name": "Commercial & Ag Lending",
+      "icon": "building",
+      "summary": "Real estate, equipment and operating loans decided in Iowa.",
+      "description": "Owner-occupied and investment real estate loans, equipment financing, SBA 7(a) and 504 loans, and operating lines for row-crop and livestock producers. Most requests receive a decision within five business days."
+    },
+    {
+      "slug": "wealth-management",
+      "name": "Wealth Management",
+      "icon": "chart",
+      "summary": "Investment management, trust services and retirement planning.",
+      "description": "Fiduciary investment management, trust and estate administration, and retirement plan services for employers. Our advisors are salaried, not commissioned, and oversee $1.1 billion on behalf of clients."
+    },
+    {
+      "slug": "digital-banking",
+      "name": "Digital Banking",
+      "icon": "phone",
+      "summary": "Bank from anywhere with Battleworld Online and our mobile app.",
+      "description": "Check balances, deposit checks, pay bills, send instant payments and lock a lost card in seconds. Business users get dual approval, user entitlements and same-day ACH."
+    }
+  ],
+  "news": [
+    {
+      "title": "Battleworld Financial opens Waukee branch, its 14th location",
+      "days_ago": 18,
+      "summary": "The full-service branch adds drive-up banking, a mortgage office and Saturday hours for fast-growing Dallas County.",
+      "body": [
+        "Battleworld Financial today opened its 14th branch at 1180 Hickman Commons in Waukee. The 5,200-square-foot office has three drive-up lanes, a 24-hour deposit-taking ATM, safe deposit boxes and offices for mortgage and business bankers.",
+        "\"Waukee has doubled in size since we first looked at this corner,\" said the bank's president and chief executive. \"A third of our new mortgage customers last year live within five miles of this branch. It was time to be their neighbor.\"",
+        "The branch is open 8:30am to 5pm on weekdays and 9am to 1pm on Saturdays. A community open house is planned for the first Saturday of next month."
+      ]
+    },
+    {
+      "title": "Instant payments now available to business customers",
+      "days_ago": 47,
+      "summary": "Treasury management clients can send and receive payments in seconds, any hour of any day.",
+      "body": [
+        "Business customers of Battleworld Financial can now send and receive instant payments through Battleworld Online. Funds move in seconds, around the clock, including weekends and holidays.",
+        "Instant payments are available to treasury management clients with dual approval enabled. Daily limits start at $100,000 per company and can be raised after a review with a treasury specialist."
+      ]
+    },
+    {
+      "title": "Battleworld Financial reports record loan growth in the third quarter",
+      "days_ago": 79,
+      "summary": "Loans grew $41 million as commercial real estate and agricultural operating lines expanded.",
+      "body": [
+        "Battleworld Financial ended the third quarter with total assets of $2.4 billion and loans of $1.82 billion, an increase of $41 million from the prior quarter. Deposits rose 2.6 percent.",
+        "Credit quality remained strong, with nonperforming loans at 0.38 percent of total loans. The bank remains well capitalized under all regulatory measures."
+      ]
+    },
+    {
+      "title": "Fraud alert: text messages impersonating Battleworld Financial",
+      "days_ago": 121,
+      "summary": "Customers have reported texts asking them to confirm a debit card purchase by signing in through a link.",
+      "body": [
+        "Several customers have received text messages that appear to come from Battleworld Financial and ask them to verify a card transaction by following a link. The link leads to a counterfeit sign-in page.",
+        "Battleworld Financial will never text or email a link that asks for your online banking password, PIN or one-time passcode. If you entered your information on a suspicious page, call Customer Care right away so we can lock your online access and reissue your card.",
+        "You can report suspicious messages at any branch or through the secure message center in Battleworld Online."
+      ]
+    },
+    {
+      "title": "Battleworld Financial Foundation awards $410,000 in community grants",
+      "days_ago": 188,
+      "summary": "Thirty-six central Iowa nonprofits received grants for housing, financial literacy and rural fire departments.",
+      "body": [
+        "The Battleworld Financial Foundation has awarded $410,000 to 36 organizations in Polk, Story, Dallas and Warren counties. The largest grant, $60,000, will help build four affordable homes in Indianola.",
+        "Employees nominated more than half of this year's recipients. The bank also gives every employee 24 paid volunteer hours a year."
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "When the storm took the roof off our shop, our banker had a bridge line approved before the insurance adjuster showed up.",
+      "name": "Curtis W.",
+      "role": "Owner, machine shop, Ankeny"
+    },
+    {
+      "quote": "We closed on our first house in 23 days. Our loan officer answered her cell phone on a Sunday.",
+      "name": "Priya S.",
+      "role": "Homebuyer, West Des Moines"
+    },
+    {
+      "quote": "I moved my mother's trust here after her old bank was sold twice in three years. I still call the same person every time.",
+      "name": "Lorraine K.",
+      "role": "Wealth management client since 2011"
+    }
+  ],
+  "jobs": [
+    {
+      "title": "Universal Banker",
+      "department": "Retail Banking",
+      "location": "Waukee, IA",
+      "type": "Full-time",
+      "summary": "Open accounts, run a teller drawer and help customers with digital banking at our newest branch. Saturday rotation."
+    },
+    {
+      "title": "Commercial Credit Analyst",
+      "department": "Commercial Lending",
+      "location": "Des Moines, IA",
+      "type": "Full-time",
+      "summary": "Spread financial statements, write credit memos and support a team of four relationship managers."
+    },
+    {
+      "title": "Mortgage Loan Processor",
+      "department": "Mortgage Lending",
+      "location": "West Des Moines, IA",
+      "type": "Full-time",
+      "summary": "Carry a pipeline of 35 to 45 purchase and refinance files from application to clear-to-close."
+    },
+    {
+      "title": "Information Security Analyst",
+      "department": "Information Technology",
+      "location": "Des Moines, IA",
+      "type": "Full-time",
+      "summary": "Monitor alerts, run vulnerability scans and help prepare for regulatory IT examinations. On-call rotation."
+    },
+    {
+      "title": "Teller",
+      "department": "Retail Banking",
+      "location": "Ames, IA",
+      "type": "Part-time",
+      "summary": "Process deposits, withdrawals and payments accurately and greet every customer by name."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I enroll in online banking?",
+      "a": "Choose Enroll on the Battleworld Online sign-in page. You will need your account number, the email address we have on file and your phone to receive a one-time passcode."
+    },
+    {
+      "q": "Where do I find my routing and account numbers?",
+      "a": "Both are printed along the bottom of your checks and shown under Account Details in online and mobile banking."
+    },
+    {
+      "q": "My debit card was lost or stolen. What should I do?",
+      "a": "Lock the card immediately in the mobile app under Card Controls, then call Customer Care or stop by any branch. Most branches can print a replacement card while you wait."
+    },
+    {
+      "q": "When are mobile deposits available?",
+      "a": "Deposits made before 6pm Central on a business day are generally available the next business day. The first $225 is available right away."
+    },
+    {
+      "q": "Will Battleworld Financial ever ask for my password?",
+      "a": "No. We will never call, text or email you to ask for your password, PIN or a one-time passcode. If someone does, hang up and call the number on the back of your card."
+    }
+  ],
+  "departments": [
+    {
+      "name": "Executive",
+      "share": "Executive",
+      "weight": 4,
+      "titles": [
+        "Executive Assistant",
+        "Chief of Staff",
+        "Corporate Secretary",
+        "Director of Strategy"
+      ]
+    },
+    {
+      "name": "Retail Banking",
+      "share": "Retail",
+      "weight": 26,
+      "titles": [
+        "Teller",
+        "Universal Banker",
+        "Personal Banker",
+        "Head Teller",
+        "Assistant Branch Manager",
+        "Branch Manager",
+        "Customer Care Representative"
+      ]
+    },
+    {
+      "name": "Commercial Lending",
+      "share": "Lending",
+      "weight": 12,
+      "titles": [
+        "Commercial Relationship Manager",
+        "Credit Analyst",
+        "Agricultural Loan Officer",
+        "Loan Administration Specialist",
+        "Portfolio Manager",
+        "SBA Lending Specialist"
+      ]
+    },
+    {
+      "name": "Mortgage Lending",
+      "share": "Mortgage",
+      "weight": 9,
+      "titles": [
+        "Mortgage Loan Officer",
+        "Loan Processor",
+        "Mortgage Underwriter",
+        "Closing Specialist",
+        "Loan Servicing Specialist"
+      ]
+    },
+    {
+      "name": "Wealth Management",
+      "share": "Wealth",
+      "weight": 8,
+      "titles": [
+        "Wealth Advisor",
+        "Trust Officer",
+        "Investment Portfolio Manager",
+        "Client Service Associate",
+        "Retirement Plan Consultant"
+      ]
+    },
+    {
+      "name": "Deposit Operations",
+      "share": "Operations",
+      "weight": 11,
+      "titles": [
+        "Deposit Operations Specialist",
+        "Wire Transfer Specialist",
+        "ACH Coordinator",
+        "Card Services Specialist",
+        "Fraud Analyst",
+        "Operations Manager"
+      ]
+    },
+    {
+      "name": "Risk & Compliance",
+      "share": "Compliance",
+      "weight": 7,
+      "titles": [
+        "BSA/AML Analyst",
+        "Compliance Officer",
+        "Internal Auditor",
+        "Loan Review Officer",
+        "Enterprise Risk Manager"
+      ]
+    },
+    {
+      "name": "Finance",
+      "share": "Finance",
+      "weight": 6,
+      "titles": [
+        "Staff Accountant",
+        "Controller",
+        "Financial Analyst",
+        "Accounts Payable Specialist",
+        "Treasury Analyst"
+      ]
+    },
+    {
+      "name": "Human Resources",
+      "share": "HR",
+      "weight": 4,
+      "titles": [
+        "HR Generalist",
+        "Recruiter",
+        "Benefits Administrator",
+        "HR Manager"
+      ]
+    },
+    {
+      "name": "Information Technology",
+      "share": "IT",
+      "weight": 8,
+      "titles": [
+        "Systems Administrator",
+        "Help Desk Technician",
+        "Network Engineer",
+        "Core Banking Analyst",
+        "Information Security Analyst",
+        "IT Manager"
+      ]
+    },
+    {
+      "name": "Marketing",
+      "share": "Marketing",
+      "weight": 5,
+      "titles": [
+        "Marketing Coordinator",
+        "Community Relations Manager",
+        "Digital Marketing Specialist"
+      ]
+    }
+  ],
+  "executives": [
+    {
+      "title": "President & CEO",
+      "department": "Executive"
+    },
+    {
+      "title": "Chief Financial Officer",
+      "department": "Finance"
+    },
+    {
+      "title": "Chief Lending Officer",
+      "department": "Commercial Lending"
+    },
+    {
+      "title": "Chief Operating Officer",
+      "department": "Executive"
+    },
+    {
+      "title": "Chief Information Officer",
+      "department": "Information Technology"
+    },
+    {
+      "title": "Chief Risk Officer",
+      "department": "Risk & Compliance"
+    },
+    {
+      "title": "EVP, Retail Banking",
+      "department": "Retail Banking"
+    },
+    {
+      "title": "SVP, Wealth Management",
+      "department": "Wealth Management"
+    }
+  ],
+  "portal": {
+    "name": "Battleworld Online",
+    "tagline": "Your money, wherever you are.",
+    "login_blurb": "Sign in to view balances, move money, pay bills, download statements and send a secure message to your banker.",
+    "admin_title": "Digital Banking Administration",
+    "customer": {
+      "singular": "client",
+      "plural": "clients",
+      "type": "mixed",
+      "id_label": "Client ID",
+      "id_gen": "id:CIF:8",
+      "fields": [
+        {
+          "key": "tax_id",
+          "label": "SSN / Tax ID",
+          "gen": "id:TIN:9",
+          "sensitive": true
+        },
+        {
+          "key": "home_branch",
+          "label": "Home branch",
+          "gen": "choice:Des Moines Main|Ankeny|West Des Moines Financial Center|Ames|Indianola|Waukee"
+        },
+        {
+          "key": "personal_banker",
+          "label": "Personal banker",
+          "gen": "employee:Retail Banking"
+        },
+        {
+          "key": "relationship_tier",
+          "label": "Relationship tier",
+          "gen": "choice:Hometown|Hometown|Hometown Plus|Premier|Private Client|Business"
+        },
+        {
+          "key": "debit_card_last4",
+          "label": "Debit card ending",
+          "gen": "int:1000:9999",
+          "sensitive": true
+        },
+        {
+          "key": "online_since",
+          "label": "Online banking since",
+          "gen": "date:-3200:-30"
+        }
+      ]
+    },
+    "record": {
+      "singular": "account",
+      "plural": "accounts",
+      "fields": [
+        {
+          "key": "account_number",
+          "label": "Account number",
+          "gen": "int:4410000000:4419999999",
+          "sensitive": true
+        },
+        {
+          "key": "product",
+          "label": "Account type",
+          "gen": "choice:Hometown Checking|Premier Interest Checking|Statement Savings|Money Market Plus|12-Month Certificate of Deposit|Home Equity Line of Credit|Business Analysis Checking|Health Savings Account"
+        },
+        {
+          "key": "opened",
+          "label": "Opened",
+          "gen": "date:-4000:-20"
+        },
+        {
+          "key": "balance",
+          "label": "Current balance",
+          "gen": "money:125:184000"
+        },
+        {
+          "key": "branch",
+          "label": "Branch of account",
+          "gen": "choice:Des Moines Main|Ankeny|West Des Moines Financial Center|Ames|Indianola|Waukee"
+        }
+      ],
+      "statuses": [
+        "Open",
+        "Dormant",
+        "Frozen",
+        "Closed"
+      ]
+    },
+    "secondary_record": {
+      "singular": "transaction",
+      "plural": "transactions",
+      "fields": [
+        {
+          "key": "posted",
+          "label": "Posted",
+          "gen": "datetime:-90:0"
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "gen": "choice:ACH credit: payroll|Debit card purchase: Hilltop Grocery #114|Mobile deposit|Online transfer to savings|Bill pay: Copper Creek Power Cooperative|ATM withdrawal: Ankeny Branch|Outgoing wire transfer|Check #2187|Loan payment: auto|Debit card purchase: Prairie Fuel & Wash|Monthly service fee"
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "gen": "money:4:6200"
+        },
+        {
+          "key": "channel",
+          "label": "Channel",
+          "gen": "choice:Online banking|Mobile app|Branch|ATM|ACH|Debit card|Wire"
+        },
+        {
+          "key": "reference",
+          "label": "Reference",
+          "gen": "id:TRN:10"
+        }
+      ],
+      "statuses": [
+        "Posted",
+        "Pending",
+        "Returned",
+        "Disputed"
+      ]
+    },
+    "invoice": {
+      "singular": "payment notice",
+      "plural": "payment notices",
+      "items": [
+        {
+          "desc": "Mortgage payment, principal and interest",
+          "min": 890,
+          "max": 2650
+        },
+        {
+          "desc": "Escrow: property taxes and insurance",
+          "min": 210,
+          "max": 780
+        },
+        {
+          "desc": "Home equity line, interest-only payment",
+          "min": 95,
+          "max": 640
+        },
+        {
+          "desc": "Auto loan payment",
+          "min": 240,
+          "max": 710
+        },
+        {
+          "desc": "Safe deposit box annual rent",
+          "min": 45,
+          "max": 160
+        },
+        {
+          "desc": "Treasury management monthly analysis fee",
+          "min": 65,
+          "max": 480
+        },
+        {
+          "desc": "Outgoing domestic wire fee",
+          "min": 20,
+          "max": 35
+        }
+      ]
+    },
+    "document_types": [
+      "Account statement",
+      "Tax form 1099-INT",
+      "Signature card",
+      "Loan application",
+      "Voided check",
+      "Proof of address",
+      "Power of attorney"
+    ],
+    "message_subjects": [
+      "Dispute a transaction",
+      "Question about a fee",
+      "Order checks",
+      "Travel notice for my debit card",
+      "Wire transfer request",
+      "Update my address",
+      "Stop payment request"
+    ]
+  },
+  "internal": {
+    "intranet_name": "The Vault",
+    "lob_app": "LedgerPoint Core",
+    "crown_jewels": [
+      "Customer information file (61,000 households with SSN, date of birth and account numbers)",
+      "Wire transfer and ACH origination systems",
+      "LedgerPoint core banking database and backups",
+      "Commercial loan files with borrower tax returns and financial statements",
+      "Board packets and regulatory examination reports"
+    ],
+    "k8s": {
+      "cluster": "bwf-digital",
+      "namespaces": [
+        "onlinebanking",
+        "payments",
+        "data"
+      ],
+      "workloads": [
+        "olb-api",
+        "ach-gateway",
+        "statement-service"
+      ]
+    },
+    "documents": [
+      {
+        "share": "Retail",
+        "folder": "Procedures",
+        "title": "Branch Opening and Closing Procedures",
+        "kind": "policy",
+        "points": [
+          "Two employees must be present to open the vault. Neither may hold both halves of the combination.",
+          "The first employee in walks the branch, then sets the all-clear signal before the second employee enters.",
+          "Teller drawer limits are $7,500 on the line and $2,000 at the drive-up window.",
+          "Cash above the drawer limit is sold to the vault and logged in LedgerPoint before close."
+        ]
+      },
+      {
+        "share": "Retail",
+        "folder": "Procedures",
+        "title": "New Account Customer Identification Checklist",
+        "kind": "policy",
+        "points": [
+          "Collect and scan an unexpired government photo ID for every signer.",
+          "Run each signer through identity verification and the OFAC screen before the account is funded.",
+          "A beneficial ownership certification is required for every legal entity account.",
+          "Exceptions need branch manager approval and are reported to the BSA Officer each Friday."
+        ]
+      },
+      {
+        "share": "Retail",
+        "folder": "Exports",
+        "title": "New Accounts Opened - Month to Date",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Operations",
+        "folder": "Wires",
+        "title": "Wire Transfer Callback Procedure",
+        "kind": "policy",
+        "points": [
+          "Every wire request received by email, fax or secure message requires a callback to the phone number on file, never the number on the request.",
+          "Wires over $50,000 require a second approver in Deposit Operations.",
+          "Record the callback in the wire log with the date, time, person reached and your initials.",
+          "A request to change beneficiary bank details after the callback restarts the whole procedure. No exceptions for long-time customers."
+        ]
+      },
+      {
+        "share": "Operations",
+        "folder": "Wires",
+        "title": "Outgoing Wire Log",
+        "kind": "spreadsheet",
+        "columns": [
+          "Date",
+          "Client",
+          "Amount",
+          "Beneficiary bank",
+          "Callback by",
+          "Approved by"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Operations",
+        "folder": "Fraud",
+        "title": "Debit Card Fraud Losses by Month",
+        "kind": "spreadsheet",
+        "columns": [
+          "Month",
+          "Cases",
+          "Gross loss",
+          "Recovered",
+          "Net loss"
+        ],
+        "row_labels": [
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September"
+        ]
+      },
+      {
+        "share": "Operations",
+        "folder": "Exports",
+        "title": "Dormant Accounts for Escheat Review",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Lending",
+        "folder": "Credit",
+        "title": "Commercial Credit Policy",
+        "kind": "policy",
+        "points": [
+          "The in-house lending limit is $12 million per relationship. The legal lending limit is shown on the monthly board report.",
+          "Requests over $2.5 million go to Senior Loan Committee, which meets on Tuesdays.",
+          "Global cash flow analysis and three years of tax returns are required for all guarantors.",
+          "Policy exceptions must be documented in the credit memo and are tracked quarterly by Loan Review."
+        ]
+      },
+      {
+        "share": "Lending",
+        "folder": "Portfolio",
+        "title": "Watch List and Criticized Assets",
+        "kind": "spreadsheet",
+        "columns": [
+          "Borrower",
+          "Officer",
+          "Commitment",
+          "Risk rating",
+          "Collateral",
+          "Next review"
+        ],
+        "row_labels": [
+          "Nishna Valley Ethanol",
+          "Raccoon River Hospitality LLC",
+          "Dallas County Cold Storage",
+          "Polk City Marine & RV",
+          "Northside Dental Properties"
+        ]
+      },
+      {
+        "share": "Lending",
+        "folder": "Committee",
+        "title": "Senior Loan Committee Minutes",
+        "kind": "memo",
+        "points": [
+          "Approved a $6.8 million construction loan for a 72-unit apartment project in Waukee, 5 to 0.",
+          "Tabled the Nishna Valley Ethanol renewal pending an updated borrowing base and margin analysis.",
+          "Two agricultural operating lines were downgraded to Watch because of carryover debt from the last crop year.",
+          "Loan Review reported four credit files with no current financial statements. Officers have 30 days to cure."
+        ]
+      },
+      {
+        "share": "Mortgage",
+        "folder": "Pipeline",
+        "title": "Mortgage Pipeline Report",
+        "kind": "spreadsheet",
+        "columns": [
+          "Loan number",
+          "Borrower",
+          "Loan officer",
+          "Program",
+          "Amount",
+          "Rate lock expires",
+          "Status"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Mortgage",
+        "folder": "Exports",
+        "title": "Escrow Shortage Notices",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Wealth",
+        "folder": "Fees",
+        "title": "Trust and Investment Fee Schedule",
+        "kind": "spreadsheet",
+        "columns": [
+          "Account type",
+          "First $1M",
+          "Next $2M",
+          "Over $3M",
+          "Minimum annual fee"
+        ],
+        "row_labels": [
+          "Investment management agency",
+          "Revocable trust",
+          "Irrevocable trust",
+          "IRA rollover",
+          "Foundation and endowment",
+          "Estate settlement"
+        ]
+      },
+      {
+        "share": "Wealth",
+        "folder": "Committee",
+        "title": "Trust Investment Committee Notes",
+        "kind": "memo",
+        "points": [
+          "Model portfolios were rebalanced to 58 percent equities from 62 percent.",
+          "Three irrevocable trusts hold concentrated positions above the 20 percent policy limit. Officers are to document the grantor's instructions or diversify by quarter end.",
+          "Annual account reviews are 94 percent complete. Eleven accounts are overdue, all in the Ames office.",
+          "A beneficiary complaint about a delayed distribution was resolved. The cause was a missing signature, not a system error."
+        ]
+      },
+      {
+        "share": "Compliance",
+        "folder": "Exams",
+        "title": "Regulatory Exam Findings and Management Responses",
+        "kind": "memo",
+        "points": [
+          "Examiners cited incomplete beneficial ownership records on 14 of 60 sampled business accounts.",
+          "The IT exam noted that the wire workstation in Deposit Operations shares a local administrator password with the branch PCs.",
+          "LedgerPoint service account passwords have not been rotated since the 2019 core conversion.",
+          "Multi-factor authentication is enforced for online banking customers but not for employees using the legacy VPN.",
+          "Management responses are due to the regulators within 45 days. Drafts are in this folder."
+        ]
+      },
+      {
+        "share": "Compliance",
+        "folder": "BSA",
+        "title": "BSA AML Risk Assessment",
+        "kind": "memo",
+        "points": [
+          "Overall inherent risk is rated Moderate, driven by growth in cash-intensive business accounts and remote deposit capture.",
+          "The alert backlog in transaction monitoring reached 310 items in the third quarter. The target is under 75.",
+          "Two money services business accounts are approved exceptions and require annual site visits.",
+          "The independent test recommended a second dedicated analyst. The position is posted."
+        ]
+      },
+      {
+        "share": "IT",
+        "folder": "Security",
+        "title": "Patch and Vulnerability Status Report",
+        "kind": "memo",
+        "points": [
+          "Four branch teller servers still run an operating system that left vendor support last year. Replacement is budgeted for the second quarter.",
+          "The check imaging server cannot be patched without vendor sign-off and is 11 months behind.",
+          "The quarterly external scan found remote desktop open to the internet on the Indianola branch firewall. It was closed the same day.",
+          "Local administrator passwords are identical across teller workstations. Rollout of unique passwords is 40 percent complete."
+        ]
+      },
+      {
+        "share": "Executive",
+        "folder": "Board",
+        "title": "Board Packet - Strategic Initiatives",
+        "kind": "memo",
+        "points": [
+          "Management recommends a non-binding letter of intent to acquire a $310 million bank in Marshall County. This item is confidential.",
+          "The LedgerPoint core contract expires in 19 months. A renew-or-convert decision is needed by June.",
+          "Net interest margin compressed 11 basis points in the quarter. The deposit pricing committee will report monthly.",
+          "The examination exit meeting is scheduled for the 22nd. Preliminary findings are in the Compliance share."
+        ]
+      },
+      {
+        "share": "Finance",
+        "folder": "ALCO",
+        "title": "ALCO Rate Sheet and Liquidity Summary",
+        "kind": "spreadsheet",
+        "columns": [
+          "Product",
+          "Current rate",
+          "Proposed rate",
+          "Balance ($M)",
+          "Deposit beta"
+        ],
+        "row_labels": [
+          "Hometown Checking",
+          "Premier Interest Checking",
+          "Money Market Plus",
+          "12-Month CD",
+          "24-Month CD",
+          "Public funds"
+        ]
+      }
+    ],
+    "email_threads": [
+      {
+        "subject": "Wire callback not completed - Nishna Valley",
+        "from_department": "Deposit Operations",
+        "to_department": "Commercial Lending",
+        "body": "We received an emailed request this morning to send $184,500 for Nishna Valley Ethanol to a new beneficiary bank out of state. The callback number on the request does not match the one on file, and nobody answers at the number we have. Please do not tell the client it has been released. Can you reach their controller directly?"
+      },
+      {
+        "subject": "LedgerPoint month-end maintenance window",
+        "from_department": "Information Technology",
+        "to_department": "Retail Banking",
+        "body": "LedgerPoint will be in inquiry-only mode Saturday from 9pm until about 1am Sunday for month-end processing and the vendor patch. ATMs will run in offline mode with reduced limits. On Monday, head tellers should confirm drawer totals before opening and call the help desk at extension 4357 if anything looks off."
+      },
+      {
+        "subject": "Exam request list - IT items",
+        "from_department": "Risk & Compliance",
+        "to_department": "Information Technology",
+        "body": "The examiners sent their first-day letter. They want the latest penetration test, the patch report, the list of users with administrator rights in LedgerPoint, and evidence of the last service account password change. I know the last one is a sore spot. Can we have draft responses on the Compliance share by Friday?"
+      },
+      {
+        "subject": "Q3 loan growth and provision",
+        "from_department": "Finance",
+        "to_department": "Executive",
+        "body": "Loans grew $41 million in the quarter, mostly commercial real estate and ag operating lines. I am recommending a provision of $1.9 million, which takes the allowance to 1.24 percent of loans. Margin was 3.31 percent, down 11 basis points. The full ALCO package is on the Finance share."
+      },
+      {
+        "subject": "Rate lock extensions",
+        "from_department": "Mortgage Lending",
+        "to_department": "Finance",
+        "body": "We have 17 locks expiring before month end because of appraisal delays in Dallas County. Extension cost is about $22,000 if we absorb it. Can we get approval to cover it instead of re-pricing the borrowers? The list is in the pipeline report."
+      },
+      {
+        "subject": "Customer entered login on a phishing text",
+        "from_department": "Retail Banking",
+        "to_department": "Deposit Operations",
+        "body": "A customer at the Ankeny branch entered her online banking login on a link from a text message last night. Two instant payments of $950 each went out before she called. We have locked her online access and reissued her card. Can Fraud open the claim and tell us what to say about recovery?"
+      },
+      {
+        "subject": "Waukee branch staffing",
+        "from_department": "Retail Banking",
+        "to_department": "Human Resources",
+        "body": "Waukee is open but we are still short two universal bankers and a head teller. I have two internal candidates from Ames who would transfer. Can we get offers out this week and schedule LedgerPoint training for the 9th?"
+      },
+      {
+        "subject": "Shared login on the wire workstation",
+        "from_department": "Information Technology",
+        "to_department": "Deposit Operations",
+        "body": "During the patch review we found the wire room PC still signs in to the funds transfer terminal with the shared WIREOPS login. The examiners will ask about this. Each wire specialist needs their own ID and token. I can set them up Thursday if you send me the list of names."
+      }
+    ]
+  }
+}

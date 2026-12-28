@@ -1,0 +1,149 @@
+<%@ Master Language="C#" %>
+<script runat="server">
+    protected IntranetUser Me;
+    protected string CurrentPath = "";
+
+    protected void Page_Init(object sender, EventArgs e)
+    {
+        Me = IntranetUser.CurrentOrGuest;
+        CurrentPath = Request.AppRelativeCurrentExecutionFilePath.ToLowerInvariant();
+        litTheme.Text = SiteData.ThemeCss();
+    }
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        string pageTitle = Page.Title;
+        if (string.IsNullOrEmpty(pageTitle))
+        {
+            Page.Title = SiteData.IntranetName;
+        }
+        else
+        {
+            Page.Title = pageTitle + " - " + SiteData.IntranetName;
+        }
+    }
+
+    protected string NavLink(string path, string label)
+    {
+        string css = "";
+        if (CurrentPath == path.ToLowerInvariant())
+        {
+            css = " class=\"active\"";
+        }
+        return "<a href=\"" + ResolveUrl(path) + "\"" + css + ">" + Server.HtmlEncode(label) + "</a>";
+    }
+
+    protected string ExternalLink(string url, string label)
+    {
+        if (string.IsNullOrEmpty(url))
+        {
+            return "";
+        }
+        return "<a href=\"" + Server.HtmlEncode(url) + "\" target=\"_blank\">" + Server.HtmlEncode(label) + "</a>";
+    }
+</script>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta charset="utf-8" />
+    <title></title>
+    <link href="~/Content/site.css" rel="stylesheet" type="text/css" />
+    <asp:Literal ID="litTheme" runat="server" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+<form id="form1" runat="server">
+
+    <div class="topbar">
+        <div class="wrap">
+            <span class="topbar-left"><%: SiteData.CompanyName %> &middot; internal use only</span>
+            <span class="topbar-right">
+                Signed in as
+                <a href="<%= ResolveUrl("~/Person.aspx") %>?id=<%= Me.EmployeeId %>"><%: Me.DisplayName %></a>
+                <% if (Me.Department.Length > 0) { %>(<%: Me.Department %>)<% } %>
+                &nbsp;|&nbsp;
+                <a href="<%= ResolveUrl("~/Logout.aspx") %>">Sign out</a>
+            </span>
+            <div class="clear"></div>
+        </div>
+    </div>
+
+    <div class="masthead">
+        <div class="wrap">
+            <a class="brand" href="<%= ResolveUrl("~/Default.aspx") %>">
+                <span class="brand-logo"><%= SiteData.LogoSvg(48) %></span>
+                <span class="brand-text">
+                    <span class="brand-name"><%: SiteData.IntranetName %></span>
+                    <span class="brand-sub"><%: SiteData.CompanyName %> staff intranet</span>
+                </span>
+            </a>
+            <div class="masthead-search">
+                <input type="text" id="quickSearch" class="quick-search" placeholder="Find a colleague..." onkeydown="return bwQuickSearch(event, this);" />
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+
+    <div class="navbar">
+        <div class="wrap">
+            <%= NavLink("~/Default.aspx", "Home") %>
+            <%= NavLink("~/Directory.aspx", "Staff Directory") %>
+            <%= NavLink("~/Documents.aspx", "Shared Documents") %>
+            <%= NavLink("~/Helpdesk.aspx", "IT Help Desk") %>
+            <% if (Me.IsIT || Me.IsHR) { %>
+            <span class="nav-sep"></span>
+            <% } %>
+            <% if (Me.IsIT) { %>
+            <%= NavLink("~/HelpdeskAdmin.aspx", "Ticket Queue") %>
+            <%= NavLink("~/Tools/Network.aspx", "Network Check") %>
+            <% } %>
+            <% if (Me.IsIT || Me.IsHR) { %>
+            <%= NavLink("~/Tools/Report.aspx", "Reports") %>
+            <%= NavLink("~/Admin/Announcements.aspx", "Announcements") %>
+            <% } %>
+            <span class="nav-right">
+                <%= ExternalLink(SiteData.Url("mail"), "Webmail") %>
+                <%= ExternalLink(SiteData.Url("portal"), "Portal") %>
+            </span>
+            <div class="clear"></div>
+        </div>
+    </div>
+
+    <div class="wrap content">
+        <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        <div class="clear"></div>
+    </div>
+
+    <div class="footer">
+        <div class="wrap">
+            <div class="footer-left">
+                &copy; <%= DateTime.Today.Year %> <%: SiteData.LegalName %>. For internal use only. Do not share outside the company.<br />
+                Problems with this site? Email <a href="mailto:<%: SiteData.HelpdeskEmail %>"><%: SiteData.HelpdeskEmail %></a> or raise a
+                <a href="<%= ResolveUrl("~/Helpdesk.aspx") %>">help desk ticket</a>.
+            </div>
+            <div class="footer-right">
+                <a href="<%= ResolveUrl("~/Status.aspx") %>">System status</a><br />
+                Server <%: Environment.MachineName %>
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        function bwQuickSearch(e, box) {
+            e = e || window.event;
+            var key = e.keyCode || e.which;
+            if (key == 13) {
+                if (box.value) {
+                    window.location.href = '<%= ResolveUrl("~/Directory.aspx") %>?q=' + encodeURIComponent(box.value);
+                }
+                return false;
+            }
+            return true;
+        }
+    </script>
+
+</form>
+</body>
+</html>

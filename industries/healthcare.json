@@ -1,0 +1,856 @@
+{
+  "slug": "healthcare",
+  "name": "Healthcare",
+  "sector_label": "Healthcare providers & medical practices",
+  "regulatory": [
+    "HIPAA",
+    "HITECH",
+    "PCI DSS"
+  ],
+  "data_classes": [
+    "PHI",
+    "PII",
+    "PCI"
+  ],
+  "threat_context": "Multi-site medical groups hold dense, long-lived patient records and cannot tolerate downtime, which makes them a preferred target for ransomware and data-theft extortion. Flat networks, shared clinical workstations and legacy practice-management software are common.",
+  "company": {
+    "name": "Battleworld Health",
+    "legal_name": "Battleworld Health Partners, Inc.",
+    "tagline": "Compassionate care, connected.",
+    "description": "Battleworld Health is a physician-led network of primary care, urgent care and specialty clinics serving families across central Ohio.",
+    "about_long": [
+      "Battleworld Health began in 2008 as a two-physician family practice on the east side of Columbus. Today we operate eleven clinics, two urgent care centers and an outpatient imaging center, and care for more than 48,000 patients a year.",
+      "We are independent and physician-led. That means clinical decisions are made by the people who know our patients, not by a distant corporate office. Our care teams share a single medical record, so your history follows you from your family doctor to a specialist to urgent care.",
+      "We invest in the things that make care easier to reach: same-day appointments, evening and weekend hours, virtual visits, and a patient portal that lets you message your care team, see results and pay a bill without a phone call."
+    ],
+    "mission": "To make excellent, personal healthcare easy to reach for every family we serve.",
+    "founded": 2008,
+    "employee_count": 265,
+    "hq": {
+      "street": "4100 Riverbend Parkway, Suite 300",
+      "city": "Columbus",
+      "state": "OH",
+      "zip": "43215",
+      "area_code": "614"
+    },
+    "offices": [
+      {
+        "name": "Westerville Family Clinic",
+        "city": "Westerville",
+        "state": "OH"
+      },
+      {
+        "name": "Dublin Specialty Center",
+        "city": "Dublin",
+        "state": "OH"
+      },
+      {
+        "name": "Grove City Urgent Care",
+        "city": "Grove City",
+        "state": "OH"
+      }
+    ],
+    "values": [
+      {
+        "title": "Patients first",
+        "text": "Every decision starts with what is best for the person in the exam room."
+      },
+      {
+        "title": "One team",
+        "text": "Physicians, nurses and staff share one record and one plan of care."
+      },
+      {
+        "title": "Access",
+        "text": "Same-day visits, evening hours and virtual care so help is there when you need it."
+      },
+      {
+        "title": "Stewardship",
+        "text": "We protect our patients' time, money and privacy as if they were our own."
+      }
+    ],
+    "stats": [
+      {
+        "value": "48,000+",
+        "label": "patients cared for each year"
+      },
+      {
+        "value": "14",
+        "label": "clinic locations"
+      },
+      {
+        "value": "92",
+        "label": "physicians and advanced practitioners"
+      },
+      {
+        "value": "4.8/5",
+        "label": "average patient rating"
+      }
+    ],
+    "history": [
+      {
+        "year": 2008,
+        "text": "Founded as Riverbend Family Medicine with two physicians and a staff of six."
+      },
+      {
+        "year": 2012,
+        "text": "Opened our first urgent care center and adopted a shared electronic health record."
+      },
+      {
+        "year": 2016,
+        "text": "Rebranded as Battleworld Health after merging with three independent practices."
+      },
+      {
+        "year": 2020,
+        "text": "Launched virtual visits and the MyBattleworld patient portal."
+      },
+      {
+        "year": 2023,
+        "text": "Opened the Dublin Specialty Center with cardiology, endocrinology and imaging."
+      },
+      {
+        "year": 2026,
+        "text": "Welcomed our 250th team member and our 14th location."
+      }
+    ],
+    "certifications": [
+      "HIPAA compliant",
+      "NCQA Patient-Centered Medical Home",
+      "SOC 2 Type II (patient portal)"
+    ],
+    "partners": [
+      "Scioto Valley Health Alliance",
+      "Buckeye Regional Labs",
+      "Midland Mutual Health Plan",
+      "Three Rivers Imaging"
+    ]
+  },
+  "theme": {
+    "primary": "#0F766E",
+    "secondary": "#134E4A",
+    "accent": "#F59E0B",
+    "background": "#F7FAFA",
+    "style": "clean",
+    "hero_pattern": "waves",
+    "font_heading": "'Source Serif 4', Georgia, serif",
+    "font_body": "'Inter', 'Segoe UI', system-ui, sans-serif"
+  },
+  "services": [
+    {
+      "slug": "primary-care",
+      "name": "Primary Care",
+      "icon": "stethoscope",
+      "summary": "Family medicine and internal medicine for every stage of life.",
+      "description": "Annual wellness visits, chronic condition management, immunizations and preventive screenings with a physician who knows your history. Most patients can be seen within 48 hours."
+    },
+    {
+      "slug": "urgent-care",
+      "name": "Urgent Care",
+      "icon": "clock",
+      "summary": "Walk-in care seven days a week, no appointment needed.",
+      "description": "Board-certified clinicians treat sprains, infections, minor injuries and illnesses with on-site X-ray and lab. Open 8am to 8pm every day of the year."
+    },
+    {
+      "slug": "specialty-care",
+      "name": "Specialty Care",
+      "icon": "heart",
+      "summary": "Cardiology, endocrinology, orthopedics and more under one roof.",
+      "description": "Our specialists work from the same record as your primary care physician, so referrals are fast and nothing gets lost between visits."
+    },
+    {
+      "slug": "imaging-lab",
+      "name": "Imaging & Lab",
+      "icon": "chart",
+      "summary": "On-site diagnostics with results delivered to your portal.",
+      "description": "Digital X-ray, ultrasound, CT and a full-service laboratory. Most results post to your patient portal within one business day."
+    },
+    {
+      "slug": "virtual-visits",
+      "name": "Virtual Visits",
+      "icon": "phone",
+      "summary": "See your care team from home by secure video.",
+      "description": "Book a same-day video visit for common illnesses, medication questions and follow-ups. Available to established patients in Ohio."
+    },
+    {
+      "slug": "behavioral-health",
+      "name": "Behavioral Health",
+      "icon": "users",
+      "summary": "Counseling and psychiatry integrated with your primary care.",
+      "description": "Licensed therapists and psychiatric nurse practitioners work alongside your physician to support your whole health."
+    }
+  ],
+  "news": [
+    {
+      "title": "Battleworld Health opens 14th location in Grove City",
+      "days_ago": 21,
+      "summary": "The new urgent care center adds extended hours and on-site imaging for southwest Franklin County.",
+      "body": [
+        "Battleworld Health today opened its newest urgent care center at 2280 Stringtown Road in Grove City. The 9,400-square-foot clinic includes eight exam rooms, digital X-ray and a full-service lab.",
+        "\"Families in Grove City told us they wanted care closer to home and later in the evening,\" said the company's chief executive. \"This clinic is our answer.\"",
+        "The center is open 8am to 8pm, seven days a week, and accepts most major insurance plans."
+      ]
+    },
+    {
+      "title": "Patient portal adds online bill pay and family access",
+      "days_ago": 58,
+      "summary": "MyBattleworld now lets parents and caregivers manage appointments and statements for the whole family.",
+      "body": [
+        "The latest release of the MyBattleworld patient portal introduces proxy access for parents and caregivers, along with online statement payment and paperless billing.",
+        "Patients can upload insurance cards and referral letters directly from a phone, and receive lab results as soon as they are released by their care team."
+      ]
+    },
+    {
+      "title": "Dr. Okafor named Chief Medical Officer",
+      "days_ago": 96,
+      "summary": "A fifteen-year veteran of the practice will lead clinical quality and physician recruitment.",
+      "body": [
+        "Battleworld Health has appointed a new Chief Medical Officer to lead clinical quality, patient safety and physician recruitment across all fourteen locations.",
+        "The appointment follows a year in which the group earned recognition as a Patient-Centered Medical Home at every primary care site."
+      ]
+    },
+    {
+      "title": "Flu and COVID-19 vaccine clinics return this fall",
+      "days_ago": 134,
+      "summary": "Walk-in vaccination clinics will run every Saturday through November at five locations.",
+      "body": [
+        "No appointment is required. Patients should bring their insurance card and a photo ID. Vaccines are available for everyone aged six months and older."
+      ]
+    },
+    {
+      "title": "Battleworld Health earns SOC 2 Type II attestation for patient portal",
+      "days_ago": 203,
+      "summary": "An independent audit confirmed controls protecting patient data in the MyBattleworld portal.",
+      "body": [
+        "The attestation covers security, availability and confidentiality controls over a twelve-month period and was performed by an independent CPA firm.",
+        "\"Our patients trust us with their most personal information,\" said the company's director of information technology. \"This audit is one way we show that trust is earned.\""
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "I messaged my doctor at 9pm and had an answer before breakfast. I have never had that anywhere else.",
+      "name": "Marianne T.",
+      "role": "Patient since 2014"
+    },
+    {
+      "quote": "Urgent care had my son's X-ray read and a splint on in forty minutes. The follow-up was already booked when we left.",
+      "name": "Devon R.",
+      "role": "Parent, Westerville"
+    },
+    {
+      "quote": "My cardiologist and my family doctor actually talk to each other. It sounds simple, but it changed everything.",
+      "name": "Harold B.",
+      "role": "Patient since 2019"
+    }
+  ],
+  "jobs": [
+    {
+      "title": "Registered Nurse, Urgent Care",
+      "department": "Clinical Operations",
+      "location": "Grove City, OH",
+      "type": "Full-time",
+      "summary": "Triage and treat walk-in patients alongside our urgent care physicians. Evening and weekend rotation."
+    },
+    {
+      "title": "Medical Assistant",
+      "department": "Clinical Operations",
+      "location": "Westerville, OH",
+      "type": "Full-time",
+      "summary": "Room patients, record vitals and support two family medicine physicians."
+    },
+    {
+      "title": "Revenue Cycle Analyst",
+      "department": "Revenue Cycle",
+      "location": "Columbus, OH",
+      "type": "Full-time",
+      "summary": "Work denials and underpayments, and build reporting for the billing leadership team."
+    },
+    {
+      "title": "Systems Administrator",
+      "department": "Information Technology",
+      "location": "Columbus, OH",
+      "type": "Full-time",
+      "summary": "Keep our Windows, virtualization and clinic network environment running. On-call rotation."
+    },
+    {
+      "title": "Patient Access Representative",
+      "department": "Patient Access",
+      "location": "Dublin, OH",
+      "type": "Part-time",
+      "summary": "Greet patients, verify insurance and schedule follow-up visits."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Are you accepting new patients?",
+      "a": "Yes. Most of our primary care physicians are accepting new patients. You can request a first visit online or call any clinic."
+    },
+    {
+      "q": "Which insurance plans do you accept?",
+      "a": "We accept most commercial plans, Medicare and Ohio Medicaid managed care plans. Call the number on your card to confirm we are in network."
+    },
+    {
+      "q": "How do I get my test results?",
+      "a": "Results are posted to the MyBattleworld portal as soon as your care team releases them, usually within one business day."
+    },
+    {
+      "q": "Can I pay my bill online?",
+      "a": "Yes. Sign in to the patient portal and choose Statements to view and pay any open balance."
+    },
+    {
+      "q": "How do I request my medical records?",
+      "a": "Submit a records request through the portal or bring a signed release form to any clinic. Most requests are completed in five business days."
+    }
+  ],
+  "departments": [
+    {
+      "name": "Executive",
+      "share": "Executive",
+      "weight": 4,
+      "titles": [
+        "Executive Assistant",
+        "Chief of Staff",
+        "Director of Strategy"
+      ]
+    },
+    {
+      "name": "Clinical Operations",
+      "share": "Clinical",
+      "weight": 30,
+      "titles": [
+        "Clinic Manager",
+        "Registered Nurse",
+        "Nurse Practitioner",
+        "Medical Assistant",
+        "Physician",
+        "Director of Nursing",
+        "Care Coordinator"
+      ]
+    },
+    {
+      "name": "Patient Access",
+      "share": "PatientAccess",
+      "weight": 14,
+      "titles": [
+        "Patient Access Representative",
+        "Scheduling Coordinator",
+        "Referral Specialist",
+        "Patient Access Supervisor"
+      ]
+    },
+    {
+      "name": "Revenue Cycle",
+      "share": "Billing",
+      "weight": 14,
+      "titles": [
+        "Medical Biller",
+        "Coding Specialist",
+        "Revenue Cycle Analyst",
+        "Revenue Cycle Manager",
+        "Insurance Follow-up Specialist"
+      ]
+    },
+    {
+      "name": "Finance",
+      "share": "Finance",
+      "weight": 8,
+      "titles": [
+        "Staff Accountant",
+        "Accounts Payable Specialist",
+        "Controller",
+        "Payroll Specialist",
+        "Financial Analyst"
+      ]
+    },
+    {
+      "name": "Human Resources",
+      "share": "HR",
+      "weight": 6,
+      "titles": [
+        "HR Generalist",
+        "Recruiter",
+        "Benefits Administrator",
+        "HR Manager"
+      ]
+    },
+    {
+      "name": "Information Technology",
+      "share": "IT",
+      "weight": 8,
+      "titles": [
+        "Systems Administrator",
+        "Help Desk Technician",
+        "Network Engineer",
+        "Clinical Applications Analyst",
+        "IT Manager"
+      ]
+    },
+    {
+      "name": "Compliance & Privacy",
+      "share": "Compliance",
+      "weight": 5,
+      "titles": [
+        "Privacy Officer",
+        "Compliance Analyst",
+        "Health Information Manager",
+        "Risk Manager"
+      ]
+    },
+    {
+      "name": "Marketing",
+      "share": "Marketing",
+      "weight": 5,
+      "titles": [
+        "Marketing Coordinator",
+        "Community Outreach Manager",
+        "Digital Marketing Specialist"
+      ]
+    },
+    {
+      "name": "Facilities",
+      "share": "Facilities",
+      "weight": 4,
+      "titles": [
+        "Facilities Manager",
+        "Maintenance Technician",
+        "Supply Coordinator"
+      ]
+    }
+  ],
+  "executives": [
+    {
+      "title": "Chief Executive Officer",
+      "department": "Executive"
+    },
+    {
+      "title": "Chief Financial Officer",
+      "department": "Finance"
+    },
+    {
+      "title": "Chief Medical Officer",
+      "department": "Clinical Operations"
+    },
+    {
+      "title": "Chief Operating Officer",
+      "department": "Executive"
+    },
+    {
+      "title": "Director of Information Technology",
+      "department": "Information Technology"
+    },
+    {
+      "title": "VP, Human Resources",
+      "department": "Human Resources"
+    },
+    {
+      "title": "Chief Compliance Officer",
+      "department": "Compliance & Privacy"
+    }
+  ],
+  "portal": {
+    "name": "MyBattleworld",
+    "tagline": "Your health, in one place.",
+    "login_blurb": "Sign in to message your care team, view results, manage appointments and pay your bill.",
+    "admin_title": "Practice Administration",
+    "customer": {
+      "singular": "patient",
+      "plural": "patients",
+      "type": "individual",
+      "id_label": "MRN",
+      "id_gen": "id:MRN:8",
+      "fields": [
+        {
+          "key": "insurance_provider",
+          "label": "Insurance provider",
+          "gen": "choice:Midland Mutual Health Plan|Buckeye Community Care|Great Lakes Blue|Heartland Medicare Advantage|Self-pay"
+        },
+        {
+          "key": "insurance_member_id",
+          "label": "Member ID",
+          "gen": "id:MBR:10",
+          "sensitive": true
+        },
+        {
+          "key": "primary_physician",
+          "label": "Primary care physician",
+          "gen": "employee:Clinical Operations"
+        },
+        {
+          "key": "allergies",
+          "label": "Allergies",
+          "gen": "choice:None known|Penicillin|Sulfa drugs|Latex|Peanuts|Shellfish"
+        },
+        {
+          "key": "blood_type",
+          "label": "Blood type",
+          "gen": "choice:O+|O-|A+|A-|B+|AB+"
+        }
+      ]
+    },
+    "record": {
+      "singular": "appointment",
+      "plural": "appointments",
+      "fields": [
+        {
+          "key": "date",
+          "label": "Date",
+          "gen": "datetime:-200:45"
+        },
+        {
+          "key": "provider",
+          "label": "Provider",
+          "gen": "employee:Clinical Operations"
+        },
+        {
+          "key": "location",
+          "label": "Location",
+          "gen": "choice:Columbus Main Clinic|Westerville Family Clinic|Dublin Specialty Center|Grove City Urgent Care|Virtual visit"
+        },
+        {
+          "key": "reason",
+          "label": "Reason for visit",
+          "gen": "choice:Annual wellness exam|Follow-up: hypertension|Diabetes management|Sore throat and fever|Knee pain|Medication review|Sports physical|Lab work|Anxiety follow-up|Skin rash"
+        },
+        {
+          "key": "notes",
+          "label": "Visit notes",
+          "gen": "choice:Patient doing well. Continue current medications.|Ordered CBC and metabolic panel. Follow up in 3 months.|Prescribed amoxicillin 500mg x10 days.|Referred to cardiology for stress test.|A1C improved to 6.8. Continue metformin.|BP 148/92. Increased lisinopril to 20mg."
+        }
+      ],
+      "statuses": [
+        "Scheduled",
+        "Completed",
+        "Cancelled",
+        "No-show"
+      ]
+    },
+    "secondary_record": {
+      "singular": "lab result",
+      "plural": "lab results",
+      "fields": [
+        {
+          "key": "date",
+          "label": "Collected",
+          "gen": "date:-300:-1"
+        },
+        {
+          "key": "test",
+          "label": "Test",
+          "gen": "choice:Complete blood count|Comprehensive metabolic panel|Lipid panel|Hemoglobin A1C|TSH|Urinalysis|Vitamin D, 25-hydroxy|PSA"
+        },
+        {
+          "key": "result",
+          "label": "Result",
+          "gen": "choice:Within normal limits|Slightly elevated, recheck in 3 months|Abnormal, provider will contact you|Within normal limits|Within normal limits"
+        },
+        {
+          "key": "ordered_by",
+          "label": "Ordered by",
+          "gen": "employee:Clinical Operations"
+        }
+      ],
+      "statuses": [
+        "Final",
+        "Preliminary",
+        "Pending"
+      ]
+    },
+    "invoice": {
+      "singular": "statement",
+      "plural": "statements",
+      "items": [
+        {
+          "desc": "Office visit, established patient (99213)",
+          "min": 95,
+          "max": 210
+        },
+        {
+          "desc": "Annual wellness exam (99396)",
+          "min": 180,
+          "max": 320
+        },
+        {
+          "desc": "Urgent care visit",
+          "min": 140,
+          "max": 390
+        },
+        {
+          "desc": "Laboratory services",
+          "min": 25,
+          "max": 260
+        },
+        {
+          "desc": "X-ray, 2 views",
+          "min": 85,
+          "max": 240
+        },
+        {
+          "desc": "Telehealth visit",
+          "min": 60,
+          "max": 125
+        }
+      ]
+    },
+    "document_types": [
+      "Insurance card",
+      "Photo ID",
+      "Referral letter",
+      "Medical records release",
+      "Lab report",
+      "Advance directive"
+    ],
+    "message_subjects": [
+      "Question about my bill",
+      "Prescription refill request",
+      "Need to reschedule",
+      "Question about my lab results",
+      "Update my insurance",
+      "Request for medical records"
+    ]
+  },
+  "internal": {
+    "intranet_name": "BWH Connect",
+    "lob_app": "ChartBridge EHR",
+    "crown_jewels": [
+      "Patient master index (48,000 records with SSN and insurance IDs)",
+      "EHR database backups",
+      "Payroll and physician compensation files",
+      "Payer contracts and reimbursement rates"
+    ],
+    "k8s": {
+      "cluster": "bwh-core",
+      "namespaces": [
+        "ehr",
+        "billing",
+        "data"
+      ],
+      "workloads": [
+        "ehr-api",
+        "claims-engine",
+        "document-service"
+      ]
+    },
+    "documents": [
+      {
+        "share": "Clinical",
+        "folder": "Policies",
+        "title": "Medication Administration Policy",
+        "kind": "policy",
+        "points": [
+          "All medications must be verified against the active order in ChartBridge before administration.",
+          "Two patient identifiers are required at every administration.",
+          "Controlled substances require a second-nurse witness for waste."
+        ]
+      },
+      {
+        "share": "Clinical",
+        "folder": "Policies",
+        "title": "Clinical Downtime Procedures",
+        "kind": "policy",
+        "points": [
+          "If ChartBridge is unavailable for more than 15 minutes, switch to paper downtime forms kept at each nurse station.",
+          "The IT on-call number is posted on every workstation.",
+          "Downtime forms must be back-entered within 24 hours of recovery."
+        ]
+      },
+      {
+        "share": "Clinical",
+        "folder": "Quality",
+        "title": "Q3 Clinical Quality Scorecard",
+        "kind": "spreadsheet",
+        "columns": [
+          "Measure",
+          "Target",
+          "Columbus",
+          "Westerville",
+          "Dublin",
+          "Grove City"
+        ],
+        "row_labels": [
+          "Diabetes A1C control",
+          "Hypertension control",
+          "Colorectal screening",
+          "Breast cancer screening",
+          "Childhood immunizations",
+          "Depression screening"
+        ]
+      },
+      {
+        "share": "Clinical",
+        "folder": "Schedules",
+        "title": "Provider Call Schedule",
+        "kind": "spreadsheet",
+        "columns": [
+          "Week of",
+          "Primary on-call",
+          "Backup",
+          "Urgent care lead"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "PatientAccess",
+        "folder": "Training",
+        "title": "Front Desk Insurance Verification Guide",
+        "kind": "policy",
+        "points": [
+          "Verify eligibility in the payer portal for every visit.",
+          "Scan the front and back of the insurance card into the patient's chart.",
+          "Collect copays at check-in."
+        ]
+      },
+      {
+        "share": "PatientAccess",
+        "folder": "Exports",
+        "title": "New Patient Registrations",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Billing",
+        "folder": "Payers",
+        "title": "Payer Fee Schedule Comparison",
+        "kind": "spreadsheet",
+        "columns": [
+          "CPT",
+          "Description",
+          "Medicare",
+          "Midland Mutual",
+          "Great Lakes Blue",
+          "Buckeye Community"
+        ],
+        "row_labels": [
+          "99213",
+          "99214",
+          "99396",
+          "36415",
+          "80053",
+          "71046"
+        ]
+      },
+      {
+        "share": "Billing",
+        "folder": "Exports",
+        "title": "Patient Balance Aging Report",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Billing",
+        "folder": "Denials",
+        "title": "Denial Trend Analysis",
+        "kind": "memo",
+        "points": [
+          "Eligibility denials rose 14% quarter over quarter, driven by one payer's plan changes.",
+          "Recommend adding real-time eligibility checks at scheduling.",
+          "Three billers will be reassigned to the denial work queue through year end."
+        ]
+      },
+      {
+        "share": "Compliance",
+        "folder": "HIPAA",
+        "title": "HIPAA Security Risk Assessment",
+        "kind": "memo",
+        "points": [
+          "Several clinic workstations still share a generic local login.",
+          "Backups of the EHR database are stored on the file server without encryption.",
+          "Multi-factor authentication is not yet enforced for remote access.",
+          "Remediation owners and target dates are listed in the attached tracker."
+        ]
+      },
+      {
+        "share": "Compliance",
+        "folder": "HIPAA",
+        "title": "Breach Notification Procedure",
+        "kind": "policy",
+        "points": [
+          "Suspected breaches must be reported to the Privacy Officer within one hour of discovery.",
+          "The Privacy Officer completes a four-factor risk assessment.",
+          "Notifications to affected individuals are sent no later than 60 days after discovery."
+        ]
+      },
+      {
+        "share": "Compliance",
+        "folder": "Contracts",
+        "title": "Business Associate Agreement - Buckeye Regional Labs",
+        "kind": "contract"
+      },
+      {
+        "share": "Executive",
+        "folder": "Strategy",
+        "title": "Practice Acquisition Target List",
+        "kind": "memo",
+        "points": [
+          "Three independent practices in Delaware County have expressed interest in joining.",
+          "Combined they would add 11 physicians and roughly 19,000 patients.",
+          "Diligence is expected to complete next quarter. This list is confidential."
+        ]
+      },
+      {
+        "share": "Marketing",
+        "folder": "Campaigns",
+        "title": "Fall Vaccine Clinic Campaign Plan",
+        "kind": "memo",
+        "points": [
+          "Direct mail to 22,000 households in five zip codes.",
+          "Paid social budget of $18,000 across six weeks.",
+          "Goal: 6,500 vaccinations, up 20% from last year."
+        ]
+      },
+      {
+        "share": "Facilities",
+        "folder": "Leases",
+        "title": "Clinic Lease Summary",
+        "kind": "spreadsheet",
+        "columns": [
+          "Location",
+          "Landlord",
+          "Sq ft",
+          "Monthly rent",
+          "Lease end"
+        ],
+        "row_labels": [
+          "Columbus Main",
+          "Westerville",
+          "Dublin",
+          "Grove City"
+        ]
+      }
+    ],
+    "email_threads": [
+      {
+        "subject": "ChartBridge downtime Saturday night",
+        "from_department": "Information Technology",
+        "to_department": "Clinical Operations",
+        "body": "Team, ChartBridge will be offline Saturday from 11pm to roughly 2am for the quarterly database patch. Urgent care sites please switch to downtime forms. Call the IT on-call line if anything looks wrong when it comes back."
+      },
+      {
+        "subject": "Patient complaint - billing statement sent to wrong address",
+        "from_department": "Revenue Cycle",
+        "to_department": "Compliance & Privacy",
+        "body": "We had a statement returned and then a call from the patient saying a neighbor opened it. Address on file was out of date. Do we need to log this as an incident? Details attached."
+      },
+      {
+        "subject": "Payer contract renewal - Midland Mutual",
+        "from_department": "Finance",
+        "to_department": "Executive",
+        "body": "Midland came back at +2.1% on E/M codes, flat on labs. That is below what we modeled. I think we push back and ask for 3.5% with a quality bonus. Fee schedule comparison is on the Billing share."
+      },
+      {
+        "subject": "New clinic go-live checklist",
+        "from_department": "Information Technology",
+        "to_department": "Facilities",
+        "body": "Circuit is live, switches and APs are racked. Still need badge readers on the med room and the back door. Workstations are imaged and on the domain. Printers Thursday."
+      },
+      {
+        "subject": "Flu clinic staffing",
+        "from_department": "Clinical Operations",
+        "to_department": "Human Resources",
+        "body": "We are short four MAs for the Saturday vaccine clinics. Can we get per-diem approvals through this week? I have names if that helps."
+      },
+      {
+        "subject": "Portal password resets",
+        "from_department": "Patient Access",
+        "to_department": "Information Technology",
+        "body": "Front desk is getting ten or more calls a day from patients locked out of MyBattleworld. Is there anything faster than opening a ticket for each one? Can we get access to reset them ourselves?"
+      }
+    ]
+  }
+}

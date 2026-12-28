@@ -1,0 +1,1001 @@
+{
+  "slug": "hospitality",
+  "name": "Hospitality",
+  "sector_label": "Hotels, restaurants & event venues",
+  "regulatory": [
+    "PCI DSS",
+    "ADA",
+    "State breach notification laws",
+    "GDPR (international guests)"
+  ],
+  "data_classes": [
+    "PCI",
+    "PII",
+    "Passport and travel details"
+  ],
+  "threat_context": "Hotels hold payment cards, passport scans and travel plans for thousands of guests in property management and point-of-sale systems that run around the clock on shared front-desk workstations. Seasonal staff, high turnover and vendors with standing remote access make the sector a steady target for card theft, booking fraud and ransomware.",
+  "company": {
+    "name": "Battleworld Hotels & Resorts",
+    "legal_name": "Battleworld Hospitality Group, LLC",
+    "tagline": "Historic places, unhurried stays.",
+    "description": "Battleworld Hotels & Resorts is a collection of seven boutique hotels, nine restaurants and three event venues in restored historic buildings along the coast of South Carolina, Georgia and North Carolina.",
+    "about_long": [
+      "Battleworld Hotels & Resorts began in 1998 with the restoration of a derelict 1840s cotton warehouse on the Charleston waterfront into the 42-room Harbourline Inn. We have been rescuing old buildings and filling them with guests ever since.",
+      "Today the collection is seven hotels with 612 rooms, nine restaurants and bars, and three event venues that host more than 400 weddings and corporate gatherings a year. Each property has its own general manager and its own chef, because a hotel in Savannah should not feel like a hotel in Wilmington.",
+      "What they share is behind the scenes: one reservations team, one loyalty program and one standard of service. Members of The Porch Society earn nights at any property, and our guest app handles check-in, room keys, dinner reservations and the folio, so the front desk can spend its time on hospitality."
+    ],
+    "mission": "To turn remarkable old buildings into places people want to return to, and to send every guest home rested and well fed.",
+    "founded": 1998,
+    "employee_count": 540,
+    "hq": {
+      "street": "32 Prioleau Street, Third Floor",
+      "city": "Charleston",
+      "state": "SC",
+      "zip": "29401",
+      "area_code": "843"
+    },
+    "offices": [
+      {
+        "name": "The Harbourline Inn",
+        "city": "Charleston",
+        "state": "SC"
+      },
+      {
+        "name": "The Gaslight Savannah",
+        "city": "Savannah",
+        "state": "GA"
+      },
+      {
+        "name": "Saltmarsh House",
+        "city": "Beaufort",
+        "state": "SC"
+      },
+      {
+        "name": "The Riverlight Hotel",
+        "city": "Wilmington",
+        "state": "NC"
+      },
+      {
+        "name": "Tidewater Hall",
+        "city": "Mount Pleasant",
+        "state": "SC"
+      }
+    ],
+    "values": [
+      {
+        "title": "Welcome like a neighbor",
+        "text": "We learn names, remember the dog's name too, and never read from a script."
+      },
+      {
+        "title": "Honor the building",
+        "text": "Every property keeps its original bones, from heart pine floors to bank vault doors."
+      },
+      {
+        "title": "Feed people well",
+        "text": "Our kitchens buy from Lowcountry farmers, shrimpers and oystermen first."
+      },
+      {
+        "title": "Fix it before checkout",
+        "text": "Anyone on staff can make a guest's problem right on the spot, without asking a manager."
+      }
+    ],
+    "stats": [
+      {
+        "value": "7",
+        "label": "boutique hotels in three states"
+      },
+      {
+        "value": "612",
+        "label": "guest rooms and suites"
+      },
+      {
+        "value": "9",
+        "label": "restaurants and bars"
+      },
+      {
+        "value": "400+",
+        "label": "weddings and events each year"
+      }
+    ],
+    "history": [
+      {
+        "year": 1998,
+        "text": "Opened the 42-room Harbourline Inn in a restored 1840s warehouse on the Charleston waterfront."
+      },
+      {
+        "year": 2003,
+        "text": "Opened Marsh Hen, our first restaurant, and began hosting weddings in the inn's courtyard."
+      },
+      {
+        "year": 2009,
+        "text": "Expanded to Georgia with The Gaslight Savannah, a 96-room hotel in a former bank building."
+      },
+      {
+        "year": 2015,
+        "text": "Added Saltmarsh House in Beaufort and Tidewater Hall, our first dedicated event venue."
+      },
+      {
+        "year": 2019,
+        "text": "Launched The Porch Society loyalty program and a central reservations office in Charleston."
+      },
+      {
+        "year": 2023,
+        "text": "Opened The Riverlight Hotel in Wilmington, our first property in North Carolina."
+      },
+      {
+        "year": 2026,
+        "text": "Welcomed our two millionth guest and introduced mobile check-in and digital room keys at all seven hotels."
+      }
+    ],
+    "certifications": [
+      "PCI DSS compliant payment processing",
+      "Certified food safety manager in every kitchen",
+      "Accessible rooms and venues at every property"
+    ],
+    "partners": [
+      "Lowcountry Oyster Cooperative",
+      "Palmetto Coast Linen Service",
+      "Ashley River Florals",
+      "Sea Island Coastal Shuttle",
+      "Carolina Coast Tourism Council"
+    ]
+  },
+  "theme": {
+    "primary": "#7B1E3A",
+    "secondary": "#4A1023",
+    "accent": "#C8A04D",
+    "background": "#FBF8F3",
+    "style": "warm",
+    "hero_pattern": "diagonal",
+    "font_heading": "'Playfair Display', Georgia, serif",
+    "font_body": "'Lato', 'Segoe UI', system-ui, sans-serif"
+  },
+  "services": [
+    {
+      "slug": "hotels",
+      "name": "Boutique Hotels",
+      "icon": "building",
+      "summary": "Seven historic hotels from Savannah to Wilmington.",
+      "description": "From a 38-room inn on the Beaufort waterfront to a 124-room island resort, each hotel is a restored landmark with its own character, its own chef and the same standard of service. Book direct for our best rate and free cancellation up to 72 hours before arrival."
+    },
+    {
+      "slug": "dining",
+      "name": "Restaurants & Bars",
+      "icon": "wheat",
+      "summary": "Nine places to eat and drink, led by chefs who cook what the coast gives them.",
+      "description": "Marsh Hen in Charleston, The Ledger Bar in Savannah, Tabby Oyster House in Beaufort and six more serve local seafood, heirloom grains and seasonal produce. Hotel guests can charge any meal to their room at every outlet in the collection."
+    },
+    {
+      "slug": "weddings",
+      "name": "Weddings",
+      "icon": "heart",
+      "summary": "Courtyards, ballrooms and a garden pavilion under the live oaks.",
+      "description": "Our wedding team plans more than 250 celebrations a year, from a 20-guest elopement in the Harbourline courtyard to a 300-seat reception at Tidewater Hall. Packages include a dedicated planner, catering by our own kitchens and room blocks at nearby hotels."
+    },
+    {
+      "slug": "meetings-events",
+      "name": "Meetings & Events",
+      "icon": "briefcase",
+      "summary": "Board retreats, sales meetings and conferences for 10 to 400.",
+      "description": "Three dedicated venues and meeting rooms at every hotel, with on-site audiovisual staff, flexible catering and one contract for rooms, space and meals. Corporate accounts receive negotiated rates across all seven hotels."
+    },
+    {
+      "slug": "porch-society",
+      "name": "The Porch Society",
+      "icon": "star",
+      "summary": "Our loyalty program: stay ten nights, earn one free.",
+      "description": "Members earn a reward night for every ten nights stayed, plus late checkout, a welcome drink and members-only rates. Reward nights never expire and can be used at any hotel in the collection."
+    },
+    {
+      "slug": "experiences",
+      "name": "Local Experiences",
+      "icon": "map",
+      "summary": "Harbor sails, oyster roasts and walking tours arranged by our concierge.",
+      "description": "Every hotel has a concierge who actually lives there. Book a sunset sail, a private history walk, a fishing charter or a kitchen garden tour before you arrive, and the charge goes straight to your room."
+    }
+  ],
+  "news": [
+    {
+      "title": "Mobile check-in and digital room keys now at all seven hotels",
+      "days_ago": 16,
+      "summary": "Guests can skip the front desk, confirm their details and unlock the door from the Battleworld guest app.",
+      "body": [
+        "Battleworld Hotels & Resorts has completed the rollout of mobile check-in and digital room keys across all seven hotels. Guests receive a check-in link the morning of arrival, confirm their details and can go straight to their room when it is ready.",
+        "\"The front desk is not going anywhere,\" said the company's chief operating officer. \"We just want our team pouring a welcome drink, not typing a license number.\"",
+        "Digital keys work with the existing door locks and can be shared with other guests staying in the same room."
+      ]
+    },
+    {
+      "title": "The Riverlight Hotel named one of the Carolinas' best new stays",
+      "days_ago": 52,
+      "summary": "Readers of Coastal Carolina Traveler voted the Wilmington hotel into the magazine's annual top ten.",
+      "body": [
+        "The Riverlight Hotel, which opened in a restored 1912 shipping office on the Cape Fear riverfront, has been named to Coastal Carolina Traveler's annual list of the region's best new hotels.",
+        "The 110-room hotel is home to Longleaf, a wood-fired restaurant, and a rooftop bar with views of the river and the downtown waterfront."
+      ]
+    },
+    {
+      "title": "Marsh Hen welcomes a new executive chef and a wood-fired menu",
+      "days_ago": 89,
+      "summary": "Our flagship Charleston restaurant reopens after a three-week kitchen renovation with a new hearth and a new chef.",
+      "body": [
+        "Marsh Hen, the restaurant at The Harbourline Inn, has reopened with a seven-foot wood-burning hearth at the center of its kitchen and a new executive chef who grew up shrimping out of Shem Creek.",
+        "The new menu changes daily with the catch and features whole fish, ember-roasted oysters and vegetables from two farms on Johns Island. Reservations open 30 days in advance."
+      ]
+    },
+    {
+      "title": "Tidewater Hall adds a 300-seat garden pavilion",
+      "days_ago": 150,
+      "summary": "The glass-walled pavilion under the live oaks is now booking weddings and corporate events for next season.",
+      "body": [
+        "Tidewater Hall in Mount Pleasant has opened a 5,200-square-foot garden pavilion with retractable glass walls, a catering kitchen and seating for 300.",
+        "\"Couples want to be outside and they want a plan for rain,\" said the venue's director of events. \"Now they get both in the same room.\" More than 60 events are already contracted for the pavilion's first full season."
+      ]
+    },
+    {
+      "title": "Porch Society members can now earn reward nights on dining and events",
+      "days_ago": 230,
+      "summary": "Every $500 spent in our restaurants or on private events now counts as one night toward a free stay.",
+      "body": [
+        "Members of The Porch Society now earn credit toward reward nights when they dine at any of our nine restaurants and bars or host a private event at one of our venues.",
+        "Every $500 in dining or event spending counts as one qualifying night. Members should give their Porch Society number when they book a table or sign an event contract."
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "We checked in from the car, walked straight to the room and found a handwritten note and a dog bed. We had mentioned the dog once, a year ago.",
+      "name": "Allison P.",
+      "role": "Porch Society member, Atlanta"
+    },
+    {
+      "quote": "Our planner at Tidewater Hall handled a tropical storm, a late band and my mother with the same calm smile. It was the best day of our lives.",
+      "name": "Grace and Daniel W.",
+      "role": "Married at Tidewater Hall"
+    },
+    {
+      "quote": "I book forty room nights a year for our sales team. One contract, one invoice, and the front desk knows every one of them by name.",
+      "name": "Marcus L.",
+      "role": "Corporate travel manager, Charlotte"
+    }
+  ],
+  "jobs": [
+    {
+      "title": "Front Desk Agent",
+      "department": "Front Office",
+      "location": "Savannah, GA",
+      "type": "Full-time",
+      "summary": "Welcome guests at The Gaslight Savannah, manage arrivals and departures in our property management system and solve problems on the spot."
+    },
+    {
+      "title": "Line Cook, Marsh Hen",
+      "department": "Food & Beverage",
+      "location": "Charleston, SC",
+      "type": "Full-time",
+      "summary": "Work the hearth and saute stations in our flagship kitchen. Two years of scratch kitchen experience preferred."
+    },
+    {
+      "title": "Event Sales Manager",
+      "department": "Sales & Events",
+      "location": "Mount Pleasant, SC",
+      "type": "Full-time",
+      "summary": "Sell and contract weddings and corporate events at Tidewater Hall, with an annual booking goal of $2.2 million."
+    },
+    {
+      "title": "Night Auditor",
+      "department": "Front Office",
+      "location": "Wilmington, NC",
+      "type": "Full-time",
+      "summary": "Run the overnight desk and the end-of-day audit at The Riverlight Hotel. The shift is 11pm to 7am."
+    },
+    {
+      "title": "Property Systems Administrator",
+      "department": "Information Technology",
+      "location": "Charleston, SC",
+      "type": "Full-time",
+      "summary": "Support the property management, point-of-sale and door lock systems across seven hotels. Some travel and on-call weekends."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What time are check-in and check-out?",
+      "a": "Check-in begins at 4pm and check-out is at 11am. Porch Society members can request a 1pm late check-out at no charge, subject to availability."
+    },
+    {
+      "q": "What is your cancellation policy?",
+      "a": "Reservations booked directly with us can be cancelled without charge up to 72 hours before arrival. Advance purchase rates and stays during festival weekends are non-refundable."
+    },
+    {
+      "q": "Are dogs welcome?",
+      "a": "Yes. Dogs under 60 pounds are welcome at all seven hotels for a $75 fee per stay. Let us know when you book and we will have a bed and bowl waiting."
+    },
+    {
+      "q": "Is parking available?",
+      "a": "Valet parking is offered at our city hotels for $32 to $48 per night. Saltmarsh House in Beaufort and Live Oak Lodge in Bluffton have free self-parking."
+    },
+    {
+      "q": "How do I get a copy of my folio?",
+      "a": "Sign in to the guest portal and choose Stays to view or download the folio for any stay in the last two years, or reply to your checkout email."
+    }
+  ],
+  "departments": [
+    {
+      "name": "Executive",
+      "share": "Executive",
+      "weight": 3,
+      "titles": [
+        "Executive Assistant",
+        "Chief of Staff",
+        "Director of Development and Acquisitions"
+      ]
+    },
+    {
+      "name": "Front Office",
+      "share": "FrontOffice",
+      "weight": 16,
+      "titles": [
+        "Front Desk Agent",
+        "Night Auditor",
+        "Concierge",
+        "Guest Services Manager",
+        "Bell Captain",
+        "Front Office Manager"
+      ]
+    },
+    {
+      "name": "Housekeeping",
+      "share": "Housekeeping",
+      "weight": 20,
+      "titles": [
+        "Room Attendant",
+        "Housekeeping Supervisor",
+        "Laundry Attendant",
+        "Executive Housekeeper",
+        "Public Area Attendant"
+      ]
+    },
+    {
+      "name": "Food & Beverage",
+      "share": "FoodBeverage",
+      "weight": 24,
+      "titles": [
+        "Line Cook",
+        "Server",
+        "Bartender",
+        "Sous Chef",
+        "Restaurant Manager",
+        "Banquet Captain",
+        "Executive Chef"
+      ]
+    },
+    {
+      "name": "Sales & Events",
+      "share": "SalesEvents",
+      "weight": 8,
+      "titles": [
+        "Event Sales Manager",
+        "Wedding Planner",
+        "Catering Coordinator",
+        "Group Sales Manager",
+        "Event Operations Manager"
+      ]
+    },
+    {
+      "name": "Reservations & Revenue",
+      "share": "Reservations",
+      "weight": 6,
+      "titles": [
+        "Reservations Agent",
+        "Revenue Analyst",
+        "Reservations Manager",
+        "Distribution Coordinator"
+      ]
+    },
+    {
+      "name": "Engineering & Facilities",
+      "share": "Engineering",
+      "weight": 7,
+      "titles": [
+        "Maintenance Engineer",
+        "Chief Engineer",
+        "Groundskeeper",
+        "Preventive Maintenance Technician"
+      ]
+    },
+    {
+      "name": "Finance",
+      "share": "Finance",
+      "weight": 5,
+      "titles": [
+        "Staff Accountant",
+        "Accounts Payable Specialist",
+        "Controller",
+        "Income Auditor",
+        "Payroll Specialist"
+      ]
+    },
+    {
+      "name": "Human Resources",
+      "share": "HR",
+      "weight": 4,
+      "titles": [
+        "HR Generalist",
+        "Recruiter",
+        "Training Manager",
+        "Benefits Administrator"
+      ]
+    },
+    {
+      "name": "Information Technology",
+      "share": "IT",
+      "weight": 3,
+      "titles": [
+        "Property Systems Administrator",
+        "Help Desk Technician",
+        "Network Engineer",
+        "IT Manager"
+      ]
+    },
+    {
+      "name": "Marketing",
+      "share": "Marketing",
+      "weight": 4,
+      "titles": [
+        "Loyalty Marketing Manager",
+        "Social Media Coordinator",
+        "Public Relations Manager",
+        "Digital Marketing Specialist"
+      ]
+    }
+  ],
+  "executives": [
+    {
+      "title": "Chief Executive Officer",
+      "department": "Executive"
+    },
+    {
+      "title": "Chief Financial Officer",
+      "department": "Finance"
+    },
+    {
+      "title": "Chief Operating Officer",
+      "department": "Executive"
+    },
+    {
+      "title": "VP, Food & Beverage",
+      "department": "Food & Beverage"
+    },
+    {
+      "title": "VP, Sales & Revenue",
+      "department": "Reservations & Revenue"
+    },
+    {
+      "title": "Director of Information Technology",
+      "department": "Information Technology"
+    },
+    {
+      "title": "Director of Human Resources",
+      "department": "Human Resources"
+    }
+  ],
+  "portal": {
+    "name": "My Porch",
+    "tagline": "Your stays, your way.",
+    "login_blurb": "Sign in to view and change reservations, check in before you arrive, review your folio and manage your Porch Society nights.",
+    "admin_title": "Property Administration",
+    "customer": {
+      "singular": "guest",
+      "plural": "guests",
+      "type": "individual",
+      "id_label": "Porch Society number",
+      "id_gen": "id:PS:9",
+      "fields": [
+        {
+          "key": "loyalty_tier",
+          "label": "Porch Society tier",
+          "gen": "choice:Member|Member|Rocking Chair|Front Porch|Wraparound"
+        },
+        {
+          "key": "reward_nights",
+          "label": "Reward nights available",
+          "gen": "int:0:12"
+        },
+        {
+          "key": "id_document_number",
+          "label": "Passport or ID number",
+          "gen": "id:P:8",
+          "sensitive": true
+        },
+        {
+          "key": "card_last4",
+          "label": "Card on file (last four)",
+          "gen": "int:1000:9999",
+          "sensitive": true
+        },
+        {
+          "key": "room_preference",
+          "label": "Room preference",
+          "gen": "choice:King, high floor|King, courtyard view|Two queens|Accessible king|Suite, harbor view|No preference"
+        },
+        {
+          "key": "guest_notes",
+          "label": "Guest notes",
+          "gen": "choice:None|Feather-free bedding|Late arrival, hold room|Anniversary stay|Traveling with a dog|Shellfish allergy|Prefers a quiet room away from the elevator"
+        }
+      ]
+    },
+    "record": {
+      "singular": "reservation",
+      "plural": "reservations",
+      "fields": [
+        {
+          "key": "arrival",
+          "label": "Arrival",
+          "gen": "date:-240:120"
+        },
+        {
+          "key": "nights",
+          "label": "Nights",
+          "gen": "int:1:7"
+        },
+        {
+          "key": "hotel",
+          "label": "Hotel",
+          "gen": "choice:The Harbourline Inn, Charleston|The Rice Mill Hotel, Charleston|The Gaslight Savannah|Saltmarsh House, Beaufort|The Kingfisher, Hilton Head Island|Live Oak Lodge, Bluffton|The Riverlight Hotel, Wilmington"
+        },
+        {
+          "key": "room_type",
+          "label": "Room type",
+          "gen": "choice:Classic King|Courtyard King|Double Queen|Harbor View Suite|Carriage House Suite"
+        },
+        {
+          "key": "nightly_rate",
+          "label": "Nightly rate",
+          "gen": "money:189:640"
+        },
+        {
+          "key": "confirmation",
+          "label": "Confirmation number",
+          "gen": "id:BHR:8"
+        }
+      ],
+      "statuses": [
+        "Confirmed",
+        "Checked in",
+        "Checked out",
+        "Cancelled",
+        "No-show"
+      ]
+    },
+    "secondary_record": {
+      "singular": "folio charge",
+      "plural": "folio charges",
+      "fields": [
+        {
+          "key": "posted",
+          "label": "Posted",
+          "gen": "datetime:-240:-1"
+        },
+        {
+          "key": "outlet",
+          "label": "Outlet",
+          "gen": "choice:Marsh Hen|The Ledger Bar|Tabby Oyster House|Longleaf|In-room dining|Valet parking|Spa at The Kingfisher|Minibar"
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "gen": "choice:Dinner for two|Breakfast|Cocktails|Overnight valet|Massage, 60 minutes|Late-night room service|Bottle of wine|Oyster roast for four"
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "gen": "money:9:310"
+        },
+        {
+          "key": "posted_by",
+          "label": "Posted by",
+          "gen": "employee:Food & Beverage"
+        }
+      ],
+      "statuses": [
+        "Posted",
+        "Disputed",
+        "Adjusted",
+        "Paid"
+      ]
+    },
+    "invoice": {
+      "singular": "folio",
+      "plural": "folios",
+      "items": [
+        {
+          "desc": "Room and tax, per night",
+          "min": 189,
+          "max": 640
+        },
+        {
+          "desc": "Amenity fee",
+          "min": 25,
+          "max": 45
+        },
+        {
+          "desc": "Valet parking, overnight",
+          "min": 32,
+          "max": 48
+        },
+        {
+          "desc": "Restaurant and bar charges",
+          "min": 28,
+          "max": 260
+        },
+        {
+          "desc": "Spa services",
+          "min": 95,
+          "max": 320
+        },
+        {
+          "desc": "Pet fee",
+          "min": 75,
+          "max": 150
+        },
+        {
+          "desc": "Event deposit",
+          "min": 500,
+          "max": 5000
+        }
+      ]
+    },
+    "document_types": [
+      "Photo ID",
+      "Passport",
+      "Credit card authorization form",
+      "Event contract",
+      "Group rooming list",
+      "Tax exemption certificate"
+    ],
+    "message_subjects": [
+      "Change or cancel my reservation",
+      "Question about a charge on my folio",
+      "Request early check-in",
+      "Missing Porch Society nights",
+      "Lost and found",
+      "Wedding or event inquiry",
+      "Request a copy of my receipt"
+    ]
+  },
+  "internal": {
+    "intranet_name": "Back of House",
+    "lob_app": "StayLedger PMS",
+    "crown_jewels": [
+      "StayLedger guest database (1.9 million guest profiles with passport and ID scans)",
+      "Payment card tokens and payment gateway credentials",
+      "Door lock servers and master key encoding workstations",
+      "Group sales contracts and negotiated corporate rates",
+      "Payroll and tip distribution files"
+    ],
+    "k8s": {
+      "cluster": "bhr-guest",
+      "namespaces": [
+        "booking",
+        "guest-app",
+        "payments"
+      ],
+      "workloads": [
+        "booking-engine",
+        "mobile-key-api",
+        "folio-service"
+      ]
+    },
+    "documents": [
+      {
+        "share": "FrontOffice",
+        "folder": "Procedures",
+        "title": "Front Desk Check-In and ID Verification Procedure",
+        "kind": "policy",
+        "points": [
+          "Scan a government photo ID for every arriving guest and attach it to the StayLedger profile. International guests require a passport scan.",
+          "Swipe or dip the card for incidentals at check-in. Never write a card number on a registration card or a sticky note.",
+          "Do not say a room number out loud. Write it on the key sleeve and hand it to the guest.",
+          "Never issue a duplicate key without checking photo ID against the reservation, even if the guest is a regular."
+        ]
+      },
+      {
+        "share": "FrontOffice",
+        "folder": "Procedures",
+        "title": "Night Audit Checklist",
+        "kind": "policy",
+        "points": [
+          "Run the end-of-day routine in StayLedger after the last restaurant closes its checks, usually by 1:30am.",
+          "Night auditors at every hotel sign in with the shared NIGHTAUDIT account, because individual accounts lose the end-of-day permission after each vendor update. IT has a ticket open with StayLedger.",
+          "Print the downtime reports (in-house list, arrivals, folio balances) at 2am and leave them in the back office in case the system is down in the morning.",
+          "Balance the cash drawer and drop the deposit in the safe with a witness on camera."
+        ]
+      },
+      {
+        "share": "FrontOffice",
+        "folder": "Exports",
+        "title": "In-House Guest List",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Reservations",
+        "folder": "Exports",
+        "title": "Arrivals Next 14 Days",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Reservations",
+        "folder": "Revenue",
+        "title": "Rate Strategy by Property",
+        "kind": "spreadsheet",
+        "columns": [
+          "Hotel",
+          "Rooms",
+          "Midweek best available rate",
+          "Weekend best available rate",
+          "Corporate rate",
+          "Occupancy target"
+        ],
+        "row_labels": [
+          "The Harbourline Inn",
+          "The Rice Mill Hotel",
+          "The Gaslight Savannah",
+          "Saltmarsh House",
+          "The Kingfisher",
+          "Live Oak Lodge",
+          "The Riverlight Hotel"
+        ]
+      },
+      {
+        "share": "Reservations",
+        "folder": "Revenue",
+        "title": "Channel Mix and Commission Review",
+        "kind": "memo",
+        "points": [
+          "Direct bookings were 46 percent of room nights last quarter, up from 41 percent. Online travel agencies took 31 percent at an average commission of 18 percent.",
+          "The Kingfisher is the most dependent on third-party channels, at 44 percent of room nights.",
+          "The member rate on our own site is the best lever we have. Recommend widening the member discount from 8 to 12 percent midweek."
+        ]
+      },
+      {
+        "share": "SalesEvents",
+        "folder": "Contracts",
+        "title": "Wedding Venue Agreement - Tidewater Hall",
+        "kind": "contract"
+      },
+      {
+        "share": "SalesEvents",
+        "folder": "Pipeline",
+        "title": "Group and Event Pipeline",
+        "kind": "spreadsheet",
+        "columns": [
+          "Event",
+          "Venue",
+          "Date",
+          "Guests",
+          "Contract value",
+          "Deposit received",
+          "Sales manager"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "SalesEvents",
+        "folder": "Deposits",
+        "title": "Credit Card Authorization Form Handling",
+        "kind": "policy",
+        "points": [
+          "Third-party card authorization forms are accepted only through the secure upload link in the event contract email.",
+          "Do not accept forms by email or fax, and do not save them to the SalesEvents share. An audit in the spring found 212 completed forms with full card numbers in the Deposits folder.",
+          "Enter the card in the payment terminal, then shred any paper copy the same day."
+        ]
+      },
+      {
+        "share": "FoodBeverage",
+        "folder": "Banquets",
+        "title": "Banquet Menu Costing",
+        "kind": "spreadsheet",
+        "columns": [
+          "Menu",
+          "Price per guest",
+          "Food cost",
+          "Labor cost",
+          "Margin %"
+        ],
+        "row_labels": [
+          "Lowcountry boil station",
+          "Plated shrimp and grits",
+          "Oyster roast, per bushel",
+          "Carving station",
+          "Garden reception",
+          "Late-night biscuit bar"
+        ]
+      },
+      {
+        "share": "FoodBeverage",
+        "folder": "Compliance",
+        "title": "Alcohol Service and Allergen Policy",
+        "kind": "policy",
+        "points": [
+          "Every server and bartender must hold a current responsible alcohol service card before working a shift.",
+          "Check ID for any guest who appears under 30. No ID, no service, and no exceptions for hotel guests.",
+          "Allergies are entered on the ticket and confirmed out loud with the chef. The chef or sous chef delivers the plate."
+        ]
+      },
+      {
+        "share": "Housekeeping",
+        "folder": "Standards",
+        "title": "Room Inspection and Master Key Control",
+        "kind": "policy",
+        "points": [
+          "Every departure room is inspected by a supervisor against the 42-point checklist before it is released to the front desk.",
+          "Master key cards are signed out at the start of each shift and returned to the executive housekeeper at the end. Cards are never taken home.",
+          "A lost master key must be reported at once so Engineering can re-key the floor. Three master cards at The Kingfisher have been unaccounted for since the spring audit and those floors have not yet been re-keyed.",
+          "Items left in rooms are bagged, tagged with the room number and date, and logged in lost and found the same day."
+        ]
+      },
+      {
+        "share": "Housekeeping",
+        "folder": "Schedules",
+        "title": "Housekeeping Labor Forecast",
+        "kind": "spreadsheet",
+        "columns": [
+          "Hotel",
+          "Forecast occupied rooms",
+          "Room attendants scheduled",
+          "Minutes per room",
+          "Overtime hours"
+        ],
+        "row_labels": [
+          "The Harbourline Inn",
+          "The Rice Mill Hotel",
+          "The Gaslight Savannah",
+          "Saltmarsh House",
+          "The Kingfisher",
+          "Live Oak Lodge",
+          "The Riverlight Hotel"
+        ]
+      },
+      {
+        "share": "Engineering",
+        "folder": "Systems",
+        "title": "Door Lock System Status",
+        "kind": "memo",
+        "points": [
+          "Mobile key gateways were added in front of the existing lock servers at Savannah and Beaufort rather than replacing them. Both lock servers still run on front-office workstations whose operating system has been out of support since 2020.",
+          "Bolton Access Systems supports the lock servers through a remote access tool that is always running and uses the same password at every property.",
+          "The key encoder workstation at each front desk is also used for email and web browsing. It should be a dedicated machine.",
+          "Replacing both servers and separating the lock network is quoted at $84,000 and is in next year's capital request."
+        ]
+      },
+      {
+        "share": "Engineering",
+        "folder": "Maintenance",
+        "title": "Preventive Maintenance Schedule",
+        "kind": "spreadsheet",
+        "columns": [
+          "System",
+          "Hotel",
+          "Frequency",
+          "Last completed",
+          "Next due",
+          "Contractor"
+        ],
+        "row_labels": [
+          "Elevators",
+          "Chillers and cooling towers",
+          "Kitchen hoods and fire suppression",
+          "Walk-in coolers",
+          "Fire alarm panel",
+          "Emergency generator"
+        ]
+      },
+      {
+        "share": "Finance",
+        "folder": "PCI",
+        "title": "PCI Assessment Remediation Tracker",
+        "kind": "memo",
+        "points": [
+          "TableTurn point-of-sale terminals at four restaurants are on the same network as guest Wi-Fi at Saltmarsh House and Live Oak Lodge. Segmentation is due before the next quarterly scan.",
+          "StayLedger shows full card numbers to any user with the Front Desk Supervisor role. Forty-one accounts have that role, and nine belong to people who have left the company.",
+          "Harborview Merchant Services has asked for evidence that event card authorization forms are no longer stored on file shares.",
+          "Open items: 11. Past due: 6."
+        ]
+      },
+      {
+        "share": "Executive",
+        "folder": "Development",
+        "title": "Acquisition Pipeline - Coastal Properties",
+        "kind": "memo",
+        "points": [
+          "Two properties are in active diligence: a 74-room inn in St. Augustine and a 52-room hotel on the Georgetown waterfront.",
+          "The St. Augustine seller is asking $31 million. Our model supports $27.5 million at current rates.",
+          "The lender term sheet from Tidelands Capital is attached. Do not circulate outside the executive team."
+        ]
+      },
+      {
+        "share": "Marketing",
+        "folder": "Loyalty",
+        "title": "Porch Society Member Export",
+        "kind": "customer_export"
+      },
+      {
+        "share": "IT",
+        "folder": "Vendors",
+        "title": "Vendor Remote Access List",
+        "kind": "spreadsheet",
+        "columns": [
+          "Vendor",
+          "System",
+          "Hotels",
+          "Access method",
+          "Shared account",
+          "Last reviewed"
+        ],
+        "row_labels": [
+          "StayLedger support",
+          "TableTurn support",
+          "Bolton Access Systems",
+          "Harborview Merchant Services",
+          "Guest Wi-Fi provider",
+          "Phone system installer"
+        ]
+      },
+      {
+        "share": "HR",
+        "folder": "Seasonal",
+        "title": "Seasonal Staffing Plan",
+        "kind": "memo",
+        "points": [
+          "We need 85 seasonal hires across housekeeping, banquets and front desk by March 15.",
+          "Forty-two are returning international exchange students who will be housed in the Mount Pleasant apartments.",
+          "Seasonal front desk staff get their own StayLedger login on day one. Do not let them work under a supervisor's sign-in."
+        ]
+      }
+    ],
+    "email_threads": [
+      {
+        "subject": "Key encoder down at The Gaslight",
+        "from_department": "Front Office",
+        "to_department": "Information Technology",
+        "body": "The encoder at the front desk stopped making keys around 3pm and we have 61 arrivals tonight. We are walking guests up with the master card for now. The lock vendor says they can connect remotely but nobody here knows the password for their support tool. Can someone call me?"
+      },
+      {
+        "subject": "Please stop emailing card authorization forms",
+        "from_department": "Finance",
+        "to_department": "Sales & Events",
+        "body": "The assessor pulled 212 completed authorization forms with full card numbers off the SalesEvents share, and some of them arrived by plain email. From today, forms come in only through the secure upload link. I need the Deposits folder cleaned out by Friday and a note back when it is done."
+      },
+      {
+        "subject": "Oversold Saturday at The Kingfisher",
+        "from_department": "Reservations & Revenue",
+        "to_department": "Front Office",
+        "body": "We are six rooms over on Saturday after the wedding block picked up late. Please call the three one-night arrivals who booked through third-party sites and offer Live Oak Lodge with breakfast and a reward night. Do not walk any Porch Society members."
+      },
+      {
+        "subject": "Walk-in cooler at Marsh Hen",
+        "from_department": "Food & Beverage",
+        "to_department": "Engineering & Facilities",
+        "body": "The walk-in was at 46 degrees when we opened this morning and we threw out about $2,300 of seafood. It is holding at 38 now but the compressor is short cycling. We have 140 covers on the books Friday. Can someone look at it today?"
+      },
+      {
+        "subject": "Calls pretending to be StayLedger support",
+        "from_department": "Information Technology",
+        "to_department": "Front Office",
+        "body": "Two front desks got calls last night from someone claiming to be StayLedger support and asking the agent to open a website and read back a code. One agent did. StayLedger will never call the desk. If it happens, hang up and call the IT on-call number. The NIGHTAUDIT password has been changed and is with each night manager."
+      },
+      {
+        "subject": "Weekend room attendants",
+        "from_department": "Housekeeping",
+        "to_department": "Human Resources",
+        "body": "We are down nine room attendants across the two Charleston hotels and running supervisors on carts every weekend. Can we approve the $2 weekend differential and bring the staffing agency back through the end of the season?"
+      },
+      {
+        "subject": "Fall midweek offer",
+        "from_department": "Marketing",
+        "to_department": "Reservations & Revenue",
+        "body": "Proposing a third night free, Sunday through Wednesday, for Porch Society members from September 8 to November 20. The email goes to 186,000 members. Can you confirm the rate code and blackout dates by Tuesday so we can build the landing page?"
+      }
+    ]
+  }
+}

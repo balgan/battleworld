@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Intranet web application configuration.
+  COPY TAKEN BEFORE THE 2021-06 LDAP CHANGE. Keep until the new bind account is confirmed working.
+-->
+<configuration>
+
+  <appSettings>
+    <add key="DomainName" value="corp.battleworld.lan" />
+    <add key="DomainNetbios" value="BATTLEWORLD" />
+    <add key="LdapPath" value="LDAP://DC=corp,DC=battleworld,DC=lan" />
+    <add key="LdapBindUser" value="__SVC_WEB_USER__" />
+    <add key="LdapBindPassword" value="__SVC_WEB_PASSWORD__" />
+    <add key="FileServer" value="\\fs01" />
+    <add key="HelpdeskEmail" value="helpdesk@battleworld.example" />
+    <add key="SmtpHost" value="mail01" />
+    <add key="SmtpFrom" value="intranet-noreply@battleworld.example" />
+  </appSettings>
+
+  <connectionStrings>
+    <add name="IntranetDb"
+         connectionString="Data Source=iis01,1433;Initial Catalog=Intranet;Persist Security Info=True;User ID=svc_sql;Password=__SVC_SQL_PASSWORD__"
+         providerName="System.Data.SqlClient" />
+    <!-- old reporting copy, server retired
+    <add name="IntranetReports"
+         connectionString="Data Source=sql02;Initial Catalog=IntranetReports;User ID=report_reader;Password=Reports2018"
+         providerName="System.Data.SqlClient" />
+    -->
+  </connectionStrings>
+
+  <system.web>
+    <compilation debug="true" targetFramework="4.5" />
+    <httpRuntime requestValidationMode="2.0" maxRequestLength="20480" />
+    <pages validateRequest="false" />
+    <customErrors mode="Off" />
+
+    <authentication mode="Forms">
+      <forms name=".BWINTRANET" loginUrl="~/Login.aspx" defaultUrl="~/Default.aspx" timeout="43200" slidingExpiration="true" />
+    </authentication>
+    <authorization>
+      <deny users="?" />
+    </authorization>
+
+    <machineKey validationKey="DFA6D7F16A9ECE57198C90546C9E724562E756CFD800FA1AF4497CB5C9BD1AD0937892BDEC6375C09A13C599D8BF5D218AA1649D8D83572EB0C5C8E0B06BFFA2"
+                decryptionKey="25CB06B19E5C33B9D815A2DA5B31FC675C4C5459CD12FB6F19E5115E4EAE3FAA"
+                validation="SHA1" decryption="AES" />
+  </system.web>
+
+</configuration>

@@ -1,0 +1,8 @@
+  <localfile>
+    <log_format>json</log_format>
+    <location>/var/log/k3s/audit.log</location>
+  </localfile>
+  <localfile>
+    <log_format>json</log_format>
+    <location>/var/log/falco.log</location>
+  </localfile>

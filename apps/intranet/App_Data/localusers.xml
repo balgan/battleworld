@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Local sign-in accounts. Checked when the name is not a domain account or the domain controller cannot be reached.
+  passwordSha1 = SHA1 of the password, lower-case hex.
+-->
+<localUsers>
+  <user name="intranetadmin" displayName="Intranet Administrator" email="" roles="IT,HR" enabled="true"
+        passwordSha1="d318f44739dced66793b1a603028133a76ae680e" created="2019-03-11" />
+  <user name="webmaster" displayName="Web Agency (build account)" email="" roles="" enabled="false"
+        passwordSha1="a49e7bb554a839e1adfa5e31e3f2890e9ac43d4f" created="2019-02-04" />
+</localUsers>

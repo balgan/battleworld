@@ -1,0 +1,72 @@
+# iis01 (intranet) and ca01 (AD CS web enrollment): IIS access log, W3C columns
+# date time s-sitename s-computername s-ip cs-method cs-uri-stem cs-uri-query s-port cs-username c-ip cs-version
+# cs(User-Agent) cs(Referer) cs-host sc-status sc-substatus sc-win32-status sc-bytes cs-bytes time-taken
+#! location=C:\inetpub\logs\LogFiles\W3SVC1\u_ex261227.log agent=iis01
+
+@@ iis ordinary page | rule=100781
+2026-12-27 19:00:01 W3SVC1 IIS01 10.10.20.13 GET /Default.aspx - 80 jsmith 10.10.30.51 HTTP/1.1 Mozilla/5.0+(Windows+NT+10.0;+Win64;+x64) http://intranet.corp.battleworld.lan/ intranet.corp.battleworld.lan 200 0 0 4521 388 15
+
+@@ iis ordinary page with a query | rule=100781
+2026-12-27 19:00:01 W3SVC1 IIS01 10.10.20.13 GET /Person.aspx id=14 80 jsmith 10.10.30.51 HTTP/1.1 Mozilla/5.0+(Windows+NT+10.0;+Win64;+x64) - intranet.corp.battleworld.lan 200 0 0 4521 388 15
+
+@@ iis not found | rule=100782
+2026-12-27 19:00:04 W3SVC1 IIS01 10.10.20.13 GET /nothing.aspx - 80 - 10.10.30.51 HTTP/1.1 Mozilla/5.0+(Windows+NT+10.0) - iis01 404 0 2 1245 88 2
+
+@@ iis authentication challenge | rule=100783
+2026-12-27 19:00:03 W3SVC1 CA01 10.10.20.11 GET /certsrv/ - 80 - 10.10.30.99 HTTP/1.1 Mozilla/5.0+(Windows+NT+10.0) - ca01 401 2 5 1293 88 2
+
+@@ iis server error | rule=100784
+2026-12-27 19:00:04 W3SVC1 IIS01 10.10.20.13 GET /Ticket.aspx id=x 80 jsmith 10.10.30.51 HTTP/1.1 Mozilla/5.0+(Windows+NT+10.0) - iis01 500 0 0 5245 88 31
+
+@@ iis content discovery burst | rule=100785 repeat=20
+2026-12-27 19:00:04 W3SVC1 IIS01 10.10.20.13 GET /admin%N%/ - 80 - 10.10.30.51 HTTP/1.1 Mozilla/5.0+(Windows+NT+10.0) - iis01 404 0 2 1245 88 2
+
+@@ iis script fetched from the upload folder | rule=100786
+2026-12-27 19:00:02 W3SVC1 IIS01 10.10.20.13 GET /Uploads/help.aspx - 80 jsmith 10.10.30.51 HTTP/1.1 Mozilla/5.0+(Windows+NT+10.0) - intranet.corp.battleworld.lan 200 0 0 421 188 95
+
+@@ iis web shell command in the query | rule=100787
+2026-12-27 19:00:02 W3SVC1 IIS01 10.10.20.13 GET /Uploads/cmd.aspx c=whoami 80 jsmith 10.10.30.51 HTTP/1.1 curl/8.5.0 - intranet.corp.battleworld.lan 200 0 0 421 188 95
+
+@@ iis web shell post | rule=100787
+2026-12-27 19:00:02 W3SVC1 IIS01 10.10.20.13 POST /Uploads/shell.ashx - 80 jsmith 10.10.30.51 HTTP/1.1 python-requests/2.31.0 - intranet.corp.battleworld.lan 200 0 0 421 188 95
+
+@@ iis document from the upload folder is fine | rule=100781
+2026-12-27 19:00:02 W3SVC1 IIS01 10.10.20.13 GET /Uploads/Travel-Policy.pdf - 80 jsmith 10.10.30.51 HTTP/1.1 Mozilla/5.0+(Windows+NT+10.0) - intranet.corp.battleworld.lan 200 0 0 88421 188 95
+
+@@ iis download traversal | rule=100788
+2026-12-27 19:00:02 W3SVC1 IIS01 10.10.20.13 GET /Download.ashx file=..\web.config 80 jsmith 10.10.30.51 HTTP/1.1 Mozilla/5.0+(Windows+NT+10.0) - intranet.corp.battleworld.lan 200 0 0 3421 188 9
+
+@@ iis download traversal, encoded | rule=100788
+2026-12-27 19:00:02 W3SVC1 IIS01 10.10.20.13 GET /Download.ashx file=%2e%2e%5cApp_Data%5clocalusers.xml 80 jsmith 10.10.30.51 HTTP/1.1 Mozilla/5.0+(Windows+NT+10.0) - intranet.corp.battleworld.lan 200 0 0 3421 188 9
+
+@@ iis ordinary download | rule=100781
+2026-12-27 19:00:02 W3SVC1 IIS01 10.10.20.13 GET /Download.ashx file=Expenses-Form.xlsx 80 jsmith 10.10.30.51 HTTP/1.1 Mozilla/5.0+(Windows+NT+10.0) - intranet.corp.battleworld.lan 200 0 0 23421 188 9
+
+@@ iis trace page | rule=100789
+2026-12-27 19:00:02 W3SVC1 IIS01 10.10.20.13 GET /trace.axd - 80 - 10.10.30.51 HTTP/1.1 Mozilla/5.0+(Windows+NT+10.0) - iis01 200 0 0 13421 188 9
+
+@@ iis configuration backup | rule=100789
+2026-12-27 19:00:02 W3SVC1 IIS01 10.10.20.13 GET /web.config.bak - 80 - 10.10.30.51 HTTP/1.1 Mozilla/5.0+(Windows+NT+10.0) - iis01 404 7 0 1342 188 9
+
+@@ iis injection pattern | rule=100790
+2026-12-27 19:00:02 W3SVC1 IIS01 10.10.20.13 GET /Ticket.aspx id=1%27+or+%271%27=%271 80 jsmith 10.10.30.51 HTTP/1.1 Mozilla/5.0+(Windows+NT+10.0) - iis01 200 0 0 1342 188 9
+
+@@ iis ldap injection in the directory search | rule=100791
+2026-12-27 19:00:02 W3SVC1 IIS01 10.10.20.13 GET /Directory.aspx q=*)(description=* 80 jsmith 10.10.30.51 HTTP/1.1 Mozilla/5.0+(Windows+NT+10.0) - iis01 200 0 0 51342 188 9
+
+@@ iis ordinary directory search | rule=100781
+2026-12-27 19:00:02 W3SVC1 IIS01 10.10.20.13 GET /Directory.aspx q=smith 80 jsmith 10.10.30.51 HTTP/1.1 Mozilla/5.0+(Windows+NT+10.0) - iis01 200 0 0 5342 188 9
+
+@@ iis scanner | rule=100792
+2026-12-27 19:00:02 W3SVC1 IIS01 10.10.20.13 GET /Login.aspx - 80 - 10.10.30.51 HTTP/1.1 Mozilla/5.0+(compatible;+Nmap+Scripting+Engine;+https://nmap.org/book/nse.html) - 10.10.20.13 200 0 0 5342 188 9
+
+@@ iis network tool | rule=100793
+2026-12-27 19:00:02 W3SVC1 IIS01 10.10.20.13 POST /Tools/Network.aspx - 80 jsmith 10.10.30.51 HTTP/1.1 Mozilla/5.0+(Windows+NT+10.0) http://iis01/Tools/Network.aspx iis01 200 0 0 6342 1188 2109
+
+#! location=C:\inetpub\logs\LogFiles\W3SVC1\u_ex261227.log agent=ca01
+
+@@ adcs web enrollment request | rule=100794
+2026-12-27 19:00:03 W3SVC1 CA01 10.10.20.11 POST /certsrv/certfnsh.asp - 80 CORP\jsmith 10.10.30.51 HTTP/1.1 Mozilla/5.0+(Windows+NT+10.0) http://ca01/certsrv/certrqxt.asp ca01 200 0 0 3521 1888 215
+
+@@ adcs web enrollment as a computer account (relay) | rule=100795
+2026-12-27 19:00:03 W3SVC1 CA01 10.10.20.11 POST /certsrv/certfnsh.asp - 80 CORP\DC01$ 10.10.30.99 HTTP/1.1 Mozilla/5.0+(X11;+Linux+x86_64) - 10.10.20.11 200 0 0 3521 1888 215

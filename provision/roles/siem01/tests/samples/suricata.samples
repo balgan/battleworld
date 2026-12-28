@@ -1,0 +1,29 @@
+# sensor01 Suricata, /var/log/suricata/eve.json
+#! location=/var/log/suricata/eve.json agent=sensor01
+
+@@ high severity signature | rule=100600 
+{"timestamp":"2026-12-27T19:00:00.123456+0000","flow_id":1234567890123,"in_iface":"ens5","event_type":"alert","src_ip":"10.10.30.11","src_port":51234,"dest_ip":"10.10.20.10","dest_port":49667,"proto":"TCP","community_id":"1:LQU9qZlK+B5F3KDmev6m5PMibrg=","alert":{"action":"allowed","gid":1,"signature_id":2030870,"rev":1,"signature":"ET EXPLOIT Possible Zerologon NetrServerReqChallenge with 0 Client Challenge (CVE-2020-1472)","category":"Attempted Administrator Privilege Gain","severity":1}}
+
+@@ medium severity signature | rule=100601 
+{"timestamp":"2026-12-27T19:00:00.123456+0000","flow_id":1234567890123,"in_iface":"ens5","event_type":"alert","src_ip":"10.10.30.11","src_port":51234,"dest_ip":"10.10.20.10","dest_port":445,"proto":"TCP","community_id":"1:LQU9qZlK+B5F3KDmev6m5PMibrg=","alert":{"action":"allowed","gid":1,"signature_id":2025701,"rev":1,"signature":"ET POLICY SMB2 NT Create AndX Request For an Executable File","category":"Potentially Bad Traffic","severity":2}}
+
+@@ low severity signature | rule=100602 
+{"timestamp":"2026-12-27T19:00:00.123456+0000","flow_id":1234567890123,"in_iface":"ens5","event_type":"alert","src_ip":"10.10.30.11","src_port":51234,"dest_ip":"203.0.113.80","dest_port":80,"proto":"TCP","community_id":"1:LQU9qZlK+B5F3KDmev6m5PMibrg=","alert":{"action":"allowed","gid":1,"signature_id":2025275,"rev":1,"signature":"ET INFO Windows OS Submitting USB Metadata to Microsoft","category":"Misc activity","severity":3}}
+
+@@ range signature: AD enumeration burst | rule=100604 
+{"timestamp":"2026-12-27T19:00:00.123456+0000","flow_id":1234567890123,"in_iface":"ens5","event_type":"alert","src_ip":"10.10.30.11","src_port":51234,"dest_ip":"10.10.20.10","dest_port":389,"proto":"TCP","community_id":"1:LQU9qZlK+B5F3KDmev6m5PMibrg=","alert":{"action":"allowed","gid":1,"signature_id":9100002,"rev":1,"signature":"BATTLEWORLD Possible AD enumeration burst toward domain controller","category":"Detection of a Network Scan","severity":3}}
+
+@@ range signature: internal port scan | rule=100604 
+{"timestamp":"2026-12-27T19:00:00.123456+0000","flow_id":1234567890123,"in_iface":"ens5","event_type":"alert","src_ip":"10.10.30.11","src_port":51234,"dest_ip":"10.10.20.20","dest_port":5432,"proto":"TCP","community_id":"1:LQU9qZlK+B5F3KDmev6m5PMibrg=","alert":{"action":"allowed","gid":1,"signature_id":9100003,"rev":1,"signature":"BATTLEWORLD Internal port scan","category":"Detection of a Network Scan","severity":3}}
+
+@@ range signature: web shell parameter | rule=100605 
+{"timestamp":"2026-12-27T19:00:00.123456+0000","flow_id":1234567890123,"in_iface":"ens5","event_type":"alert","src_ip":"10.10.10.10","src_port":51234,"dest_ip":"10.10.10.20","dest_port":80,"proto":"TCP","community_id":"1:LQU9qZlK+B5F3KDmev6m5PMibrg=","alert":{"action":"allowed","gid":1,"signature_id":9100004,"rev":1,"signature":"BATTLEWORLD Web shell style command parameter","category":"Web Application Attack","severity":1},"app_proto":"http","http":{"hostname":"portal.battleworld.example","url":"/uploads/1007/invoice.php?cmd=id","http_user_agent":"curl/8.5.0","http_method":"GET","protocol":"HTTP/1.1","status":200,"length":54}}
+
+@@ range signature: COPY PROGRAM | rule=100606 
+{"timestamp":"2026-12-27T19:00:00.123456+0000","flow_id":1234567890123,"in_iface":"ens5","event_type":"alert","src_ip":"10.10.10.20","src_port":51234,"dest_ip":"10.10.20.20","dest_port":5432,"proto":"TCP","community_id":"1:LQU9qZlK+B5F3KDmev6m5PMibrg=","alert":{"action":"allowed","gid":1,"signature_id":9100005,"rev":1,"signature":"BATTLEWORLD PostgreSQL COPY PROGRAM","category":"Attempted Administrator Privilege Gain","severity":1}}
+
+@@ many signatures from one source | rule=100607 repeat=20
+{"timestamp":"2026-12-27T19:00:00.123456+0000","flow_id":1234567890000,"in_iface":"ens5","event_type":"alert","src_ip":"10.10.30.11","src_port":51234,"dest_ip":"10.10.20.%N%","dest_port":22,"proto":"TCP","community_id":"1:LQU9qZlK+B5F3KDmev6m5PMibrg=","alert":{"action":"allowed","gid":1,"signature_id":2003068,"rev":1,"signature":"ET SCAN Potential SSH Scan OUTBOUND","category":"Attempted Information Leak","severity":2}}
+
+@@ engine stream event on mirrored traffic is background | rule=none
+{"timestamp":"2026-12-27T19:00:00.123456+0000","flow_id":1234567890555,"in_iface":"ens5","event_type":"alert","src_ip":"10.10.30.13","src_port":51234,"dest_ip":"10.10.20.10","dest_port":445,"proto":"TCP","alert":{"action":"allowed","gid":1,"signature_id":2210010,"rev":2,"signature":"SURICATA STREAM 3way handshake wrong seq wrong ack","category":"Generic Protocol Command Decode","severity":3}}

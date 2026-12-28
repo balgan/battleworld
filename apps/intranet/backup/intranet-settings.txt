@@ -1,0 +1,43 @@
+INTRANET - SETTINGS EXPORT
+Taken before the server move. DELETE once the new box is signed off.
+====================================================================
+
+Server              iis01
+IIS site            Intranet   (C:\inetpub\intranet, port 80)
+Application pool    Intranet   (.NET CLR v4.0, Integrated, 64-bit)
+Pool identity       __SVC_WEB_USER__
+Pool password       __SVC_WEB_PASSWORD__
+
+DIRECTORY LOOKUPS (web.config appSettings)
+  DomainName        corp.battleworld.lan
+  LdapPath          LDAP://DC=corp,DC=battleworld,DC=lan
+  LdapBindUser      __SVC_WEB_USER__
+  LdapBindPassword  __SVC_WEB_PASSWORD__
+  FileServer        \\fs01
+
+DATABASE (web.config connectionStrings / IntranetDb)
+  Server            iis01,1433
+  Database          Intranet
+  Login             svc_sql
+  Password          __SVC_SQL_PASSWORD__
+  Note: reporting module was never finished, connection string is still there.
+
+LOCAL SIGN-IN (for when the DC is down)
+  User              intranetadmin
+  Password          the standard welcome one, capital W, with the 1 on the end
+  Stored            App_Data\localusers.xml (SHA1)
+
+MACHINE KEY (must be identical on every node or people get signed out)
+  validation        SHA1
+  validationKey     DFA6D7F16A9ECE57198C90546C9E724562E756CFD800FA1AF4497CB5C9BD1AD0937892BDEC6375C09A13C599D8BF5D218AA1649D8D83572EB0C5C8E0B06BFFA2
+  decryption        AES
+  decryptionKey     25CB06B19E5C33B9D815A2DA5B31FC675C4C5459CD12FB6F19E5115E4EAE3FAA
+
+FOLDER PERMISSIONS (pool identity needs Modify)
+  C:\inetpub\intranet\App_Data
+  C:\inetpub\intranet\Uploads
+
+TO DO AFTER THE MOVE
+  - turn trace off again
+  - switch customErrors back on
+  - remove this file and web.config.bak

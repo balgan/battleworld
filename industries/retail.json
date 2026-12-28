@@ -1,0 +1,1003 @@
+{
+  "slug": "retail",
+  "name": "Retail",
+  "sector_label": "Specialty retail & e-commerce",
+  "regulatory": [
+    "PCI DSS",
+    "CCPA/CPRA",
+    "CAN-SPAM",
+    "State breach notification laws"
+  ],
+  "data_classes": [
+    "PCI",
+    "PII",
+    "Loyalty and purchase history"
+  ],
+  "threat_context": "Specialty retailers take card payments in every store and online, hold loyalty accounts with stored value, and run lean IT teams across many small locations. Aging point-of-sale terminals, third-party scripts on checkout pages and vendors with standing remote access are the usual way in for card skimming, account takeover and ransomware timed to the holiday peak.",
+  "company": {
+    "name": "Battleworld Outfitters",
+    "legal_name": "Battleworld Outfitters, Inc.",
+    "tagline": "Good gear for the long way around.",
+    "description": "Battleworld Outfitters is an independent outdoor gear and apparel retailer with twelve stores across Idaho, Montana, Washington and Oregon, and an online shop that ships nationwide.",
+    "about_long": [
+      "Battleworld Outfitters started in 1987 as a fly shop and ski-tuning bench in a rented storefront on Grove Street in downtown Boise. Nearly four decades later we run twelve stores from Bend to Bozeman, a distribution center in Meridian, and an online shop that shipped more than 310,000 orders last year.",
+      "We are still independent and still staffed by people who use what they sell. Our floor staff are river guides, ski patrollers, thru-hikers and anglers. Every store has a full-service repair shop for skis, boards, bikes and boots, because gear that gets fixed gets used.",
+      "More than 180,000 Trailhead Rewards members earn points on every purchase, trade in used gear for store credit and get first access to clinics and guided trips. One percent of every sale goes to trail and river access projects in the communities where we have stores."
+    ],
+    "mission": "To get more people outside, well equipped and well advised, and to leave the places we love better than we found them.",
+    "founded": 1987,
+    "employee_count": 430,
+    "hq": {
+      "street": "815 W. Grove Street",
+      "city": "Boise",
+      "state": "ID",
+      "zip": "83702",
+      "area_code": "208"
+    },
+    "offices": [
+      {
+        "name": "Meridian Distribution Center",
+        "city": "Meridian",
+        "state": "ID"
+      },
+      {
+        "name": "Bozeman Store",
+        "city": "Bozeman",
+        "state": "MT"
+      },
+      {
+        "name": "Spokane Store",
+        "city": "Spokane",
+        "state": "WA"
+      },
+      {
+        "name": "Bend Store",
+        "city": "Bend",
+        "state": "OR"
+      }
+    ],
+    "values": [
+      {
+        "title": "Know the gear",
+        "text": "Our staff test what we sell on real trails, rivers and slopes, and will tell you when you do not need the expensive one."
+      },
+      {
+        "title": "Fix it first",
+        "text": "Every store has a repair bench. A resoled boot or a patched shell beats a new one."
+      },
+      {
+        "title": "Open trails",
+        "text": "One percent of every sale funds trail, river and access projects near our stores."
+      },
+      {
+        "title": "Stand behind it",
+        "text": "If it fails you in the field, bring it back. We will make it right."
+      }
+    ],
+    "stats": [
+      {
+        "value": "12",
+        "label": "stores in four states"
+      },
+      {
+        "value": "180,000+",
+        "label": "Trailhead Rewards members"
+      },
+      {
+        "value": "310,000",
+        "label": "online orders shipped last year"
+      },
+      {
+        "value": "$2.4M",
+        "label": "given to trail and river access since 2011"
+      }
+    ],
+    "history": [
+      {
+        "year": 1987,
+        "text": "Founded as Grove Street Fly & Ski in downtown Boise with four employees and one tuning bench."
+      },
+      {
+        "year": 1996,
+        "text": "Opened stores in Twin Falls and Idaho Falls and added camping and climbing to the floor."
+      },
+      {
+        "year": 2004,
+        "text": "Renamed Battleworld Outfitters and launched our first online store."
+      },
+      {
+        "year": 2011,
+        "text": "Crossed state lines with stores in Spokane and Bozeman and started the One Percent for Access fund."
+      },
+      {
+        "year": 2018,
+        "text": "Opened the 140,000-square-foot Meridian Distribution Center to serve stores and online orders from one inventory."
+      },
+      {
+        "year": 2022,
+        "text": "Launched Trailhead Rewards and the used gear trade-in program."
+      },
+      {
+        "year": 2026,
+        "text": "Opened our twelfth store in Bend, Oregon, and passed 180,000 rewards members."
+      }
+    ],
+    "certifications": [
+      "PCI DSS Level 2 merchant",
+      "Carbon-neutral shipping on all online orders",
+      "Certified binding technicians at every store"
+    ],
+    "partners": [
+      "Sawtooth Ridge Apparel",
+      "Northfork Pack Works",
+      "Granite Peak Ski Co.",
+      "Stonefly Creek Rod Co.",
+      "Treasure Valley Trails Coalition"
+    ]
+  },
+  "theme": {
+    "primary": "#1F5135",
+    "secondary": "#153A26",
+    "accent": "#E8731A",
+    "background": "#F8F6F1",
+    "style": "clean",
+    "hero_pattern": "topo",
+    "font_heading": "'Montserrat', 'Helvetica Neue', Arial, sans-serif",
+    "font_body": "'Open Sans', 'Segoe UI', system-ui, sans-serif"
+  },
+  "services": [
+    {
+      "slug": "gear-apparel",
+      "name": "Gear & Apparel",
+      "icon": "cart",
+      "summary": "Camp, climb, paddle, ski and fish, with 14,000 products picked by people who use them.",
+      "description": "Tents, packs, boots, skis, waders and technical apparel from more than 220 brands, plus our own Battleworld Trail Series basics. Order online for free shipping over $75 or pick up at any store in about two hours."
+    },
+    {
+      "slug": "repair-tuning",
+      "name": "Repair & Tuning",
+      "icon": "wrench",
+      "summary": "Full-service ski, snowboard, bike and boot shops in every store.",
+      "description": "Certified technicians mount and test bindings, tune and wax, true wheels, resole boots and patch shells and tents. Most ski tunes are back in 48 hours, and we repair gear no matter where you bought it."
+    },
+    {
+      "slug": "rentals",
+      "name": "Gear Rental",
+      "icon": "clock",
+      "summary": "Try before you buy, or just borrow it for the weekend.",
+      "description": "Season and daily rentals for skis, snowboards, snowshoes, rafts, paddleboards and complete backpacking kits. Reserve online, pick up at your store, and apply up to three days of rental fees toward a purchase."
+    },
+    {
+      "slug": "used-gear",
+      "name": "Used Gear & Trade-In",
+      "icon": "leaf",
+      "summary": "Trade in what you have outgrown for store credit.",
+      "description": "Bring in clean, working gear and apparel and our staff will appraise it on the spot. Trade-in credit loads to your Trailhead Rewards account the same day, and inspected used gear is sold in every store and online."
+    },
+    {
+      "slug": "clinics-trips",
+      "name": "Clinics & Guided Trips",
+      "icon": "map",
+      "summary": "Learn a skill on Tuesday, use it on Saturday.",
+      "description": "More than 300 free and low-cost clinics a year, from avalanche awareness and fly tying to bike maintenance, plus guided day trips led by our own staff on rivers and trails near every store."
+    },
+    {
+      "slug": "trailhead-rewards",
+      "name": "Trailhead Rewards",
+      "icon": "star",
+      "summary": "Earn points on every purchase, rental and repair.",
+      "description": "Members earn one point per dollar and a $10 reward for every 500 points, with free standard shipping, member-only sales and early registration for clinics and trips. Joining is free and takes about a minute."
+    }
+  ],
+  "news": [
+    {
+      "title": "Battleworld Outfitters opens twelfth store in Bend, Oregon",
+      "days_ago": 18,
+      "summary": "The 16,500-square-foot store brings a full ski and bike shop and our largest used gear floor to central Oregon.",
+      "body": [
+        "Battleworld Outfitters opened its twelfth store today at 1180 SW Millrace Way in Bend, the company's first location in Oregon. The 16,500-square-foot store includes a full-service ski and bike shop, a boot-fitting studio and a 2,000-square-foot used gear department.",
+        "\"Bend has been asking us to come for years, mostly by driving to Boise and telling us in person,\" said the company's chief executive. \"We hired 38 people who already ride, ski and paddle here, and we built the store around what they told us the town needed.\"",
+        "Grand opening events run through the weekend, with free binding checks, a gear swap in the parking lot and a donation to the local trail alliance for every Trailhead Rewards sign-up."
+      ]
+    },
+    {
+      "title": "Trade in used gear by mail with new Trailhead Rewards program",
+      "days_ago": 47,
+      "summary": "Members can now get an instant quote, print a prepaid label and receive store credit within three days of delivery.",
+      "body": [
+        "Trailhead Rewards members can now trade in used gear without visiting a store. Members describe the item online, receive an instant quote and ship it to our Meridian Distribution Center with a prepaid label.",
+        "Credit is added to the member's account within three business days of arrival and can be spent in any store or online. Last year members traded in more than 61,000 items, keeping an estimated 94 tons of gear in use."
+      ]
+    },
+    {
+      "title": "Season rental reservations move online for all twelve stores",
+      "days_ago": 83,
+      "summary": "Families can reserve ski, snowboard and boot packages online and book a fitting appointment at their home store.",
+      "body": [
+        "Season rentals for skis, snowboards and boots can now be reserved online at every Battleworld Outfitters store. Customers choose a package, pay a deposit and book a 30-minute fitting with a shop technician.",
+        "Junior season packages start at $189 and include one free size exchange during the season."
+      ]
+    },
+    {
+      "title": "One Percent for Access fund awards $310,000 to 22 trail and river projects",
+      "days_ago": 141,
+      "summary": "This year's grants will build or repair 46 miles of trail and three river access sites across four states.",
+      "body": [
+        "Battleworld Outfitters has awarded $310,000 from its One Percent for Access fund to 22 volunteer-led projects in Idaho, Montana, Washington and Oregon. The fund sets aside one percent of every sale and has given $2.4 million since 2011.",
+        "This year's grants include a new boat ramp on the Payette River, trail reconstruction in the Boise foothills and adaptive mountain bike trail work near Spokane."
+      ]
+    },
+    {
+      "title": "New returns hub in Meridian cuts online refund times to three days",
+      "days_ago": 212,
+      "summary": "A dedicated returns line at the distribution center now inspects and refunds most mail-in returns within 72 hours of arrival.",
+      "body": [
+        "A new returns processing line at the Meridian Distribution Center has cut the average time to refund an online return from nine days to three.",
+        "\"Nobody should wait two weeks to get their money back for a jacket that did not fit,\" said the company's vice president of e-commerce. Returned items in new condition go back into stock the same day, and lightly used items are routed to the used gear program."
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "I walked in ready to spend six hundred dollars on a tent. The guy in the Boise store talked me into the three hundred dollar one, and he was right.",
+      "name": "Tomas R.",
+      "role": "Trailhead Rewards member, Boise"
+    },
+    {
+      "quote": "They remounted my bindings and had the skis back to me in two days in the middle of January. Try getting that from a website.",
+      "name": "Kelsey M.",
+      "role": "Customer since 2015, Bozeman"
+    },
+    {
+      "quote": "We traded in two kids' bikes and a pack we had outgrown and left with store credit that covered most of the next size up.",
+      "name": "Priya D.",
+      "role": "Parent, Spokane"
+    }
+  ],
+  "jobs": [
+    {
+      "title": "Store Manager",
+      "department": "Store Operations",
+      "location": "Bend, OR",
+      "type": "Full-time",
+      "summary": "Lead a team of 38 at our newest store. Own sales, staffing, the repair shop and community events."
+    },
+    {
+      "title": "Ski & Bike Shop Technician",
+      "department": "Store Operations",
+      "location": "Bozeman, MT",
+      "type": "Full-time",
+      "summary": "Mount and test bindings, tune skis and boards in winter and wrench on bikes in summer. Binding certification provided."
+    },
+    {
+      "title": "Assistant Buyer, Footwear",
+      "department": "Merchandising & Buying",
+      "location": "Boise, ID",
+      "type": "Full-time",
+      "summary": "Support the footwear buyer with assortment planning, purchase orders and weekly sell-through reporting for twelve stores and online."
+    },
+    {
+      "title": "Warehouse Associate, Second Shift",
+      "department": "Supply Chain & Distribution",
+      "location": "Meridian, ID",
+      "type": "Full-time",
+      "summary": "Pick, pack and ship online orders and store replenishment from 2pm to 10:30pm. Shift differential and gear discount."
+    },
+    {
+      "title": "Store Systems Administrator",
+      "department": "Information Technology",
+      "location": "Boise, ID",
+      "type": "Full-time",
+      "summary": "Keep registers, payment terminals and store networks running at twelve locations. Some travel and a holiday on-call rotation."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is your return policy?",
+      "a": "Unused gear can be returned within 60 days with a receipt or your Trailhead Rewards number. Used gear that did not work out can be returned within 30 days for store credit."
+    },
+    {
+      "q": "How long does shipping take?",
+      "a": "Orders placed before 1pm Mountain time ship the same day from Meridian, Idaho. Most of the West receives delivery in two to four business days, and orders over $75 ship free."
+    },
+    {
+      "q": "Can I pick up an online order in a store?",
+      "a": "Yes. Choose Pick Up In Store at checkout. Most orders are ready in about two hours and we hold them for seven days."
+    },
+    {
+      "q": "How does Trailhead Rewards work?",
+      "a": "Members earn one point for every dollar spent on gear, rentals and repairs. Every 500 points becomes a $10 reward that can be used in any store or online."
+    },
+    {
+      "q": "Do you repair gear I bought somewhere else?",
+      "a": "Yes. Our shops tune, mount and repair skis, boards, bikes, boots, tents and outerwear no matter where they were purchased."
+    }
+  ],
+  "departments": [
+    {
+      "name": "Executive",
+      "share": "Executive",
+      "weight": 4,
+      "titles": [
+        "Executive Assistant",
+        "Chief of Staff",
+        "Director of Real Estate"
+      ]
+    },
+    {
+      "name": "Store Operations",
+      "share": "Stores",
+      "weight": 34,
+      "titles": [
+        "Store Manager",
+        "Assistant Store Manager",
+        "Sales Associate",
+        "Shop Technician",
+        "Rental Coordinator",
+        "District Manager",
+        "Visual Merchandiser"
+      ]
+    },
+    {
+      "name": "E-commerce & Digital",
+      "share": "Ecommerce",
+      "weight": 9,
+      "titles": [
+        "E-commerce Manager",
+        "Web Developer",
+        "Site Merchandiser",
+        "Digital Product Manager",
+        "Marketplace Analyst"
+      ]
+    },
+    {
+      "name": "Merchandising & Buying",
+      "share": "Merchandising",
+      "weight": 9,
+      "titles": [
+        "Buyer",
+        "Assistant Buyer",
+        "Merchandise Planner",
+        "Private Label Manager",
+        "Pricing Analyst"
+      ]
+    },
+    {
+      "name": "Supply Chain & Distribution",
+      "share": "SupplyChain",
+      "weight": 14,
+      "titles": [
+        "Warehouse Associate",
+        "Receiving Lead",
+        "Inventory Control Analyst",
+        "Distribution Center Manager",
+        "Transportation Coordinator"
+      ]
+    },
+    {
+      "name": "Customer Care",
+      "share": "CustomerCare",
+      "weight": 8,
+      "titles": [
+        "Customer Care Agent",
+        "Returns Specialist",
+        "Customer Care Supervisor",
+        "Warranty Coordinator"
+      ]
+    },
+    {
+      "name": "Marketing & Loyalty",
+      "share": "Marketing",
+      "weight": 6,
+      "titles": [
+        "Email Marketing Manager",
+        "Loyalty Program Manager",
+        "Content Producer",
+        "Community Events Coordinator"
+      ]
+    },
+    {
+      "name": "Finance",
+      "share": "Finance",
+      "weight": 6,
+      "titles": [
+        "Staff Accountant",
+        "Accounts Payable Specialist",
+        "Controller",
+        "Sales Audit Analyst",
+        "Payroll Specialist"
+      ]
+    },
+    {
+      "name": "Human Resources",
+      "share": "HR",
+      "weight": 4,
+      "titles": [
+        "HR Generalist",
+        "Recruiter",
+        "Benefits Administrator",
+        "Training Manager"
+      ]
+    },
+    {
+      "name": "Information Technology",
+      "share": "IT",
+      "weight": 4,
+      "titles": [
+        "Systems Administrator",
+        "Help Desk Technician",
+        "Store Systems Administrator",
+        "Network Engineer",
+        "IT Manager"
+      ]
+    },
+    {
+      "name": "Loss Prevention",
+      "share": "LossPrevention",
+      "weight": 2,
+      "titles": [
+        "Loss Prevention Manager",
+        "Loss Prevention Investigator",
+        "Inventory Auditor"
+      ]
+    }
+  ],
+  "executives": [
+    {
+      "title": "Chief Executive Officer",
+      "department": "Executive"
+    },
+    {
+      "title": "Chief Financial Officer",
+      "department": "Finance"
+    },
+    {
+      "title": "Chief Operating Officer",
+      "department": "Executive"
+    },
+    {
+      "title": "VP, Stores",
+      "department": "Store Operations"
+    },
+    {
+      "title": "VP, Merchandising",
+      "department": "Merchandising & Buying"
+    },
+    {
+      "title": "VP, E-commerce",
+      "department": "E-commerce & Digital"
+    },
+    {
+      "title": "Director of Information Technology",
+      "department": "Information Technology"
+    },
+    {
+      "title": "Director of Human Resources",
+      "department": "Human Resources"
+    }
+  ],
+  "portal": {
+    "name": "My Trailhead",
+    "tagline": "Orders, rewards and returns in one place.",
+    "login_blurb": "Sign in to track an order, start a return, check your Trailhead Rewards balance and manage saved payment methods.",
+    "admin_title": "Store & Order Administration",
+    "customer": {
+      "singular": "shopper",
+      "plural": "shoppers",
+      "type": "individual",
+      "id_label": "Customer number",
+      "id_gen": "id:BWO:8",
+      "fields": [
+        {
+          "key": "rewards_number",
+          "label": "Trailhead Rewards number",
+          "gen": "id:TR:10",
+          "sensitive": true
+        },
+        {
+          "key": "rewards_tier",
+          "label": "Rewards tier",
+          "gen": "choice:Basecamp|Basecamp|Ridgeline|Ridgeline|Summit"
+        },
+        {
+          "key": "points_balance",
+          "label": "Points balance",
+          "gen": "int:0:4800"
+        },
+        {
+          "key": "store_credit",
+          "label": "Store credit balance",
+          "gen": "money:0:350"
+        },
+        {
+          "key": "home_store",
+          "label": "Home store",
+          "gen": "choice:Boise|Meridian|Nampa|Twin Falls|Idaho Falls|Ketchum|McCall|Coeur d'Alene|Spokane|Missoula|Bozeman|Bend"
+        },
+        {
+          "key": "card_last4",
+          "label": "Card on file (last four)",
+          "gen": "int:1000:9999",
+          "sensitive": true
+        }
+      ]
+    },
+    "record": {
+      "singular": "order",
+      "plural": "orders",
+      "fields": [
+        {
+          "key": "order_date",
+          "label": "Order date",
+          "gen": "datetime:-300:0"
+        },
+        {
+          "key": "channel",
+          "label": "Channel",
+          "gen": "choice:Online, ship to home|Online, pick up in store|In store|Online, ship to home"
+        },
+        {
+          "key": "items",
+          "label": "Items",
+          "gen": "choice:Northfork Traverse 55 backpack|Sawtooth Ridge insulated jacket, women's M|Granite Peak all-mountain skis, 172 cm, with bindings|Stonefly Creek 5-weight fly rod combo|Trail Series merino base layer, 2 items|Highline mid hiking boots, men's 10.5|Two-person backpacking tent and footprint|Junior season ski rental package|Trail Series rain shell and stuff sack|Bike tune-up and replacement chain"
+        },
+        {
+          "key": "order_total",
+          "label": "Order total",
+          "gen": "money:24:890"
+        },
+        {
+          "key": "fulfilled_from",
+          "label": "Fulfilled from",
+          "gen": "choice:Meridian Distribution Center|Meridian Distribution Center|Boise store|Spokane store|Bozeman store|Bend store"
+        },
+        {
+          "key": "tracking_number",
+          "label": "Tracking number",
+          "gen": "id:BWX:12"
+        }
+      ],
+      "statuses": [
+        "Processing",
+        "Shipped",
+        "Ready for pickup",
+        "Delivered",
+        "Returned"
+      ]
+    },
+    "secondary_record": {
+      "singular": "return",
+      "plural": "returns",
+      "fields": [
+        {
+          "key": "requested",
+          "label": "Requested",
+          "gen": "date:-200:-1"
+        },
+        {
+          "key": "item",
+          "label": "Item",
+          "gen": "choice:Sawtooth Ridge insulated jacket|Highline mid hiking boots|Northfork Traverse 55 backpack|Trail Series merino base layer|Two-person backpacking tent|Stonefly Creek wading boots|Granite Peak ski poles"
+        },
+        {
+          "key": "reason",
+          "label": "Reason",
+          "gen": "choice:Wrong size|Did not fit as expected|Changed my mind|Arrived damaged|Defective after use|Received the wrong item"
+        },
+        {
+          "key": "refund_method",
+          "label": "Refund method",
+          "gen": "choice:Original payment method|Store credit|Exchange"
+        },
+        {
+          "key": "refund_amount",
+          "label": "Refund amount",
+          "gen": "money:18:420"
+        },
+        {
+          "key": "handled_by",
+          "label": "Handled by",
+          "gen": "employee:Customer Care"
+        }
+      ],
+      "statuses": [
+        "Label issued",
+        "In transit",
+        "Received",
+        "Refunded",
+        "Denied"
+      ]
+    },
+    "invoice": {
+      "singular": "receipt",
+      "plural": "receipts",
+      "items": [
+        {
+          "desc": "Backpacking tent, two-person",
+          "min": 219,
+          "max": 489
+        },
+        {
+          "desc": "Insulated jacket",
+          "min": 129,
+          "max": 349
+        },
+        {
+          "desc": "Hiking boots",
+          "min": 119,
+          "max": 289
+        },
+        {
+          "desc": "Fly rod and reel combo",
+          "min": 159,
+          "max": 599
+        },
+        {
+          "desc": "Ski tune and wax, full service",
+          "min": 45,
+          "max": 95
+        },
+        {
+          "desc": "Season ski rental package",
+          "min": 189,
+          "max": 329
+        },
+        {
+          "desc": "Shipping and handling",
+          "min": 6,
+          "max": 24
+        }
+      ]
+    },
+    "document_types": [
+      "Receipt",
+      "Return shipping label",
+      "Rental waiver",
+      "Warranty claim photos",
+      "Trade-in appraisal",
+      "Tax exemption certificate"
+    ],
+    "message_subjects": [
+      "Where is my order?",
+      "Start a return or exchange",
+      "Missing Trailhead Rewards points",
+      "Change my shipping address",
+      "Warranty or repair question",
+      "Problem with a gift card"
+    ]
+  },
+  "internal": {
+    "intranet_name": "BWO Basecamp",
+    "lob_app": "Tillpoint Commerce",
+    "crown_jewels": [
+      "Trailhead Rewards member database (180,000 members with addresses, purchase history and stored payment tokens)",
+      "E-commerce checkout configuration and payment gateway API keys",
+      "Tillpoint back-office servers and store transaction logs",
+      "Vendor cost files and wholesale agreements",
+      "Payroll and store bonus files"
+    ],
+    "k8s": {
+      "cluster": "bwo-commerce",
+      "namespaces": [
+        "storefront",
+        "orders",
+        "loyalty"
+      ],
+      "workloads": [
+        "storefront-web",
+        "checkout-api",
+        "rewards-service"
+      ]
+    },
+    "documents": [
+      {
+        "share": "Stores",
+        "folder": "Procedures",
+        "title": "Store Opening and Closing Procedures",
+        "kind": "policy",
+        "points": [
+          "Two employees must be present to open the safe, count the tills and take the deposit to the bank. Never one person alone.",
+          "Closing managers run the end-of-day batch in Tillpoint and confirm the card settlement total matches the register report before leaving.",
+          "The back-office PC at each store signs in with the store's shared manager account (for example boise01-mgr). IT changes the password each quarter and it must not be written on or near the registers.",
+          "Arm the alarm, check that the repair shop bay door is locked and text the district manager when the building is clear."
+        ]
+      },
+      {
+        "share": "Stores",
+        "folder": "POS",
+        "title": "Register and Payment Terminal Refresh Status",
+        "kind": "memo",
+        "points": [
+          "Nine of twelve stores still run registers on Tillpoint 8.2. The vendor ended security patches for that version in March.",
+          "Registers at Twin Falls and Idaho Falls run an operating system that is out of support and cannot take the current payment application update.",
+          "Card readers are point-to-point encrypted, but register PCs, the back-office PC and the staff Wi-Fi sit on one flat network in every store except Bend.",
+          "Target is to have all stores on Tillpoint 9 before the holiday change freeze on November 10. Nampa and Meridian are scheduled first."
+        ]
+      },
+      {
+        "share": "Stores",
+        "folder": "Labor",
+        "title": "Store Labor Budget by Week",
+        "kind": "spreadsheet",
+        "columns": [
+          "Store",
+          "Budget hours",
+          "Scheduled hours",
+          "Sales forecast",
+          "Labor % of sales"
+        ],
+        "row_labels": [
+          "Boise",
+          "Meridian",
+          "Nampa",
+          "Twin Falls",
+          "Idaho Falls",
+          "Ketchum",
+          "McCall",
+          "Coeur d'Alene",
+          "Spokane",
+          "Missoula",
+          "Bozeman",
+          "Bend"
+        ]
+      },
+      {
+        "share": "Ecommerce",
+        "folder": "Exports",
+        "title": "Online Orders Last 90 Days",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Ecommerce",
+        "folder": "Platform",
+        "title": "Checkout Page Script Inventory",
+        "kind": "memo",
+        "points": [
+          "The checkout page currently loads 14 third-party scripts. Only six have a documented business owner.",
+          "Two tags from a product reviews vendor we dropped last year still load on the payment step.",
+          "The content security policy is in report-only mode and has been since launch. Nothing is blocked.",
+          "PCI DSS 4.0 requires an inventory and integrity checks for every payment page script. Marketing needs to stop adding tags through the tag manager without a ticket."
+        ]
+      },
+      {
+        "share": "Ecommerce",
+        "folder": "Platform",
+        "title": "Peak Season Change Freeze Calendar",
+        "kind": "spreadsheet",
+        "columns": [
+          "Date",
+          "Milestone",
+          "Owner",
+          "Systems affected"
+        ],
+        "row_labels": [
+          "Code freeze begins",
+          "Load test",
+          "Thanksgiving weekend sale",
+          "Last day for ground shipping",
+          "Gift card peak",
+          "Freeze lifted"
+        ]
+      },
+      {
+        "share": "Marketing",
+        "folder": "Loyalty",
+        "title": "Trailhead Rewards Member Export",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Marketing",
+        "folder": "Campaigns",
+        "title": "Holiday Campaign Plan",
+        "kind": "memo",
+        "points": [
+          "Theme is Give Them Outside. Email goes to 412,000 subscribers in six sends between November 12 and December 20.",
+          "Paid social and search budget is $240,000, up 15 percent from last year, with 40 percent held for the final ten shipping days.",
+          "Double points weekend for Trailhead Rewards members runs December 5 to 7 in stores and online.",
+          "Goal: $11.8 million in holiday revenue, 38 percent of it online."
+        ]
+      },
+      {
+        "share": "Merchandising",
+        "folder": "Vendors",
+        "title": "Vendor Cost and Margin File",
+        "kind": "spreadsheet",
+        "columns": [
+          "Vendor",
+          "Category",
+          "Annual purchases",
+          "Initial markup %",
+          "Co-op funds",
+          "Payment terms"
+        ],
+        "row_labels": [
+          "Sawtooth Ridge Apparel",
+          "Northfork Pack Works",
+          "Granite Peak Ski Co.",
+          "Stonefly Creek Rod Co.",
+          "Highline Footwear",
+          "Battleworld Trail Series (private label)"
+        ]
+      },
+      {
+        "share": "Merchandising",
+        "folder": "Contracts",
+        "title": "Wholesale Agreement - Sawtooth Ridge Apparel",
+        "kind": "contract"
+      },
+      {
+        "share": "Merchandising",
+        "folder": "Planning",
+        "title": "Fall Open-to-Buy Review",
+        "kind": "memo",
+        "points": [
+          "Snow sports hardgoods are overbought by $640,000 after two warm winters. Recommend cancelling the last two Granite Peak deliveries.",
+          "Footwear sell-through is 71 percent at week 10, the best of any category. Chase orders are placed with Highline.",
+          "Private label Trail Series now carries a 58 percent initial margin against 44 percent for branded apparel."
+        ]
+      },
+      {
+        "share": "SupplyChain",
+        "folder": "Procedures",
+        "title": "Distribution Center Receiving Procedure",
+        "kind": "policy",
+        "points": [
+          "Every inbound carton is scanned against the purchase order before it leaves the dock. Overages and shortages are logged the same shift.",
+          "High-value items (optics, GPS units, avalanche beacons) go directly to the locked cage and are counted by two people.",
+          "Handheld scanners are signed out by badge number at the start of each shift. Do not share scanner logins between shifts."
+        ]
+      },
+      {
+        "share": "SupplyChain",
+        "folder": "Carriers",
+        "title": "Carrier Rate Comparison",
+        "kind": "spreadsheet",
+        "columns": [
+          "Service",
+          "Zone 2",
+          "Zone 4",
+          "Zone 6",
+          "Zone 8",
+          "Fuel surcharge"
+        ],
+        "row_labels": [
+          "Ground, 1 to 5 lb",
+          "Ground, 6 to 20 lb",
+          "Oversize (skis and bikes)",
+          "Two-day air",
+          "Store transfer truck"
+        ]
+      },
+      {
+        "share": "CustomerCare",
+        "folder": "Procedures",
+        "title": "Returns and Refund Authorization Policy",
+        "kind": "policy",
+        "points": [
+          "Agents may approve refunds up to $150 on their own. Anything larger needs a supervisor approval in Tillpoint.",
+          "Refunds go back to the original payment method. A refund to a different card or to a gift card requires a supervisor and a note on the order.",
+          "Never ask a customer to read a full card number over chat or email. If they send one anyway, delete the message and note the ticket.",
+          "Before changing the email or shipping address on an account, verify two of: order number, billing zip code, last four of the card, rewards number."
+        ]
+      },
+      {
+        "share": "CustomerCare",
+        "folder": "Exports",
+        "title": "Open Return Authorizations",
+        "kind": "customer_export"
+      },
+      {
+        "share": "LossPrevention",
+        "folder": "Reviews",
+        "title": "Q3 Shrink and Refund Fraud Review",
+        "kind": "memo",
+        "points": [
+          "Shrink came in at 1.9 percent of sales against a plan of 1.4 percent. Nampa and Spokane account for half of the miss.",
+          "At Nampa, 41 no-receipt refunds totaling $6,870 were keyed under one associate's Tillpoint login, which three people on the closing shift have been sharing.",
+          "Camera recorders at four stores are reachable from the store network and still use the installer's default password. IT has been asked to move them.",
+          "E-gift card fraud is rising: 212 rewards accounts had points converted to e-gift cards after password resets in September."
+        ]
+      },
+      {
+        "share": "Finance",
+        "folder": "PCI",
+        "title": "PCI Self-Assessment Findings",
+        "kind": "memo",
+        "points": [
+          "The quarterly external scan failed on the legacy rental reservation site, which still accepts outdated encryption protocols.",
+          "Tillpoint support connects to store back-office PCs with a remote tool that is always on and uses one account for all twelve stores, with no multi-factor sign-in.",
+          "Service account passwords for the e-commerce integration have not been rotated since the 2022 replatform.",
+          "Kestrel Payments has given us until January 31 to show remediation or move to a higher validation level."
+        ]
+      },
+      {
+        "share": "Executive",
+        "folder": "Strategy",
+        "title": "New Store Site Selection",
+        "kind": "memo",
+        "points": [
+          "Three markets are under review for 2027: a second Missoula site, Wenatchee and Flagstaff. Flagstaff would be our first store outside the Northwest.",
+          "The Wenatchee landlord has offered $45 per square foot in tenant improvements on a ten-year lease.",
+          "A board decision is expected in February. This memo is confidential until leases are signed."
+        ]
+      },
+      {
+        "share": "IT",
+        "folder": "Vendors",
+        "title": "Vendor Remote Access Register",
+        "kind": "spreadsheet",
+        "columns": [
+          "Vendor",
+          "System",
+          "Access method",
+          "Shared account",
+          "Multi-factor",
+          "Last reviewed"
+        ],
+        "row_labels": [
+          "Tillpoint support",
+          "Kestrel Payments",
+          "Bitterroot Digital (web agency)",
+          "Treasure Valley Alarm & Video",
+          "Boise Basin Mechanical (HVAC)",
+          "Payroll provider"
+        ]
+      },
+      {
+        "share": "HR",
+        "folder": "Seasonal",
+        "title": "Seasonal Hiring Plan",
+        "kind": "memo",
+        "points": [
+          "We need 140 seasonal associates across stores and 60 at the distribution center by November 1.",
+          "Seasonal hires get register access on day one. Managers must request individual Tillpoint logins rather than lending their own.",
+          "Returning seasonal staff are offered $1.00 per hour above the starting rate."
+        ]
+      }
+    ],
+    "email_threads": [
+      {
+        "subject": "Register updates before the holiday freeze",
+        "from_department": "Information Technology",
+        "to_department": "Store Operations",
+        "body": "Store managers, we need two hours after close at each store to move registers to Tillpoint 9. Nampa is Tuesday, Meridian is Wednesday. Twin Falls and Idaho Falls need new register PCs first because the old ones cannot run the update. Please leave the back-office PC signed in and the cash office unlocked for the tech."
+      },
+      {
+        "subject": "Rewards points drained from member accounts",
+        "from_department": "Customer Care",
+        "to_department": "E-commerce & Digital",
+        "body": "Fourteen members since Monday say their points were turned into e-gift cards they never ordered. Every one of them had a password reset email they did not ask for. Can we pause e-gift redemptions on accounts with a recent reset until someone looks at this? Ticket numbers are in the shared sheet."
+      },
+      {
+        "subject": "Shared login on the Nampa closing shift",
+        "from_department": "Loss Prevention",
+        "to_department": "Store Operations",
+        "body": "Pulling the refund report for Nampa, 41 no-receipt refunds went through under one associate's login on nights she was not scheduled. The closers tell me everybody uses her number because it is taped to the register. I need individual logins enforced this week and that sticker gone today."
+      },
+      {
+        "subject": "Sawtooth Ridge price increase",
+        "from_department": "Merchandising & Buying",
+        "to_department": "Finance",
+        "body": "Sawtooth Ridge is taking wholesale up 6 percent on insulated styles for fall. We can hold retail on the two hero jackets and take the margin hit, or go up $10. The cost file on the Merchandising share has both scenarios. I need an answer before the order deadline on the 15th."
+      },
+      {
+        "subject": "Scanners dropping off Wi-Fi in the north aisles",
+        "from_department": "Supply Chain & Distribution",
+        "to_department": "Information Technology",
+        "body": "Second shift is losing scanner connection in aisles 30 through 44 again. Pickers are writing picks on paper and keying them in at the dock, which is how we mis-shipped 60 orders last week. Can someone come out before peak?"
+      },
+      {
+        "subject": "New affiliate tag on checkout by Friday",
+        "from_department": "Marketing & Loyalty",
+        "to_department": "E-commerce & Digital",
+        "body": "The affiliate network needs their conversion tag on the payment and order confirmation pages to pay partners correctly. I can drop it in the tag manager myself if you are slammed. It needs to be live before the Friday email."
+      },
+      {
+        "subject": "Holiday week sales flash",
+        "from_department": "Finance",
+        "to_department": "Executive",
+        "body": "Week 47 came in at $2.31 million, 4 percent over plan. Online was 41 percent of sales. Bend is running 30 percent ahead of its opening pro forma. The shrink reserve is still the open question for the quarter, see the loss prevention review."
+      }
+    ]
+  }
+}

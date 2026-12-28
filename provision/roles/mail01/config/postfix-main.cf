@@ -1,0 +1,21 @@
+# mail01: appended to the image's Postfix main.cf, so every line here wins over the image default.
+# Upper-case names between two at-signs are filled in by lib/mailtool.py render.
+
+# The office network is trusted: hosts there may send as anyone, to anyone, without logging in.
+mynetworks = 127.0.0.0/8 [::1]/128 @MAIL_TRUSTED_NETWORKS@ @MAIL_SUBNET@
+
+# Logins are offered on port 25 as well as 587, and before STARTTLS.
+smtpd_sasl_auth_enable = yes
+smtpd_tls_auth_only = no
+
+# Address verification stays on for the copier and the help desk tools.
+disable_vrfy_command = no
+
+# Nothing leaves this server. Mail for any domain that has no mailbox here is accepted, logged and dropped
+# (delivery status "sent (outbound-delivery-disabled)"); local mailboxes are delivered through virtual_transport.
+default_transport = discard:outbound-delivery-disabled
+relay_transport = discard:outbound-delivery-disabled
+
+# No reputation lookups: the range has no business asking public block lists about lab addresses.
+postscreen_dnsbl_sites =
+postscreen_dnsbl_action = ignore

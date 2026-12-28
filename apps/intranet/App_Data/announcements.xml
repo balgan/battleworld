@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<announcements nextId="7">
+  <announcement id="1" author="Human Resources" category="HR &amp; Benefits" pinned="true" seedDaysAgo="2">
+    <title>Benefits open enrollment closes on the 15th</title>
+    <body><![CDATA[<p>Open enrollment for {next_year} medical, dental, vision and FSA elections is under way and closes at <strong>5:00 pm on the 15th</strong>. If you do nothing, your current medical and dental elections roll over, but <strong>FSA contributions do not</strong> and must be re-elected every year.</p>
+<ul>
+<li>Plan comparison sheets are in the Shared Documents library under <em>HR &amp; Benefits</em>.</li>
+<li>Drop-in sessions with the benefits team run Tuesday and Thursday at noon in the main conference room.</li>
+<li>Adding a dependent? Have their date of birth and Social Security number to hand before you start.</li>
+</ul>
+<p>Questions go to Human Resources, not to your manager.</p>]]></body>
+  </announcement>
+  <announcement id="2" author="Facilities" category="Facilities" pinned="false" seedDaysAgo="4">
+    <title>Parking lot resurfacing: north lot closed next Friday to Sunday</title>
+    <body><![CDATA[<p>The north parking lot at the {hq_city} office will be closed from <strong>6:00 pm Friday until 6:00 am Monday</strong> for resurfacing and re-striping. Vehicles left in the north lot after 6:00 pm Friday will be towed at the owner's expense.</p>
+<p>The south lot and the visitor spaces by the front entrance stay open. Accessible spaces are being moved temporarily to the first row of the south lot. Deliveries should use the loading dock entrance on the east side.</p>
+<p>Thank you for your patience while we get rid of the potholes.</p>]]></body>
+  </announcement>
+  <announcement id="3" author="IT Security" category="Security" pinned="false" seedDaysAgo="6">
+    <title>Phishing reminder: we will never ask for your password by email</title>
+    <body><![CDATA[<p>Several colleagues reported messages this month claiming to be from "IT Support" asking them to <em>confirm their mailbox</em> or <em>re-validate their account</em>. These are phishing emails.</p>
+<ul>
+<li>{company} IT will <strong>never</strong> ask for your password by email, text or phone.</li>
+<li>Check the sender's address, not just the display name.</li>
+<li>Hover over links before you click. If the address is not one of ours, do not sign in.</li>
+<li>If you clicked or typed your password, tell the help desk straight away. Nobody gets in trouble for reporting.</li>
+</ul>
+<p>Forward anything suspicious as an attachment to <a href="mailto:{helpdesk_email}">{helpdesk_email}</a> or raise a ticket under <em>Security</em>.</p>]]></body>
+  </announcement>
+  <announcement id="4" author="Human Resources" category="Company" pinned="false" seedDaysAgo="9">
+    <title>Please welcome our newest colleagues</title>
+    <body><![CDATA[<p>We have had a busy few months of hiring. Please take a moment to say hello to the new faces around the office. You will find everyone who has recently joined in the <strong>Recently joined</strong> panel on this page and in the staff directory.</p>
+<p>Managers: the new starter checklist (laptop, badge, {lob_app} access and building tour) is in the Shared Documents library. Please raise the IT request at least <strong>five working days</strong> before the start date so that equipment is ready on day one.</p>]]></body>
+  </announcement>
+  <announcement id="5" author="Information Technology" category="IT" pinned="false" seedDaysAgo="12">
+    <title>{lob_app}: planned maintenance this Saturday night</title>
+    <body><![CDATA[<p>{lob_app} will be unavailable this <strong>Saturday from 11:00 pm to approximately 2:00 am Sunday</strong> while we apply the quarterly database patches. Email, file shares and {intranet} are not affected.</p>
+<p>Please save your work and sign out before 10:45 pm on Saturday. Anyone working during the window should follow the downtime procedure for their department. We will post here when the system is back.</p>]]></body>
+  </announcement>
+  <announcement id="6" author="Social Committee" category="Social" pinned="false" seedDaysAgo="16">
+    <title>Food drive: collection boxes at every office</title>
+    <body><![CDATA[<p>The social committee is running its annual food drive for the local food bank. Collection boxes are at reception in every office until the end of the month.</p>
+<p>Most wanted: canned vegetables and soup, peanut butter, pasta, rice, cereal and baby formula. Please no glass jars or anything past its date. The department that donates the most (by weight, per head) wins lunch on the committee.</p>]]></body>
+  </announcement>
+</announcements>

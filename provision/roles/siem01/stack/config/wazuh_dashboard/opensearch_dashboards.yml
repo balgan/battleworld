@@ -1,0 +1,19 @@
+# Battleworld SIEM: Wazuh dashboard (OpenSearch Dashboards) settings.
+# Based on wazuh-docker v4.14.12 single-node/config/wazuh_dashboard/opensearch_dashboards.yml.
+server.host: 0.0.0.0
+server.port: 5601
+opensearch.hosts: https://wazuh.indexer:9200
+opensearch.ssl.verificationMode: certificate
+opensearch.requestHeadersWhitelist: ["securitytenant","Authorization"]
+opensearch_security.multitenancy.enabled: false
+opensearch_security.readonly_mode.roles: ["kibana_read_only"]
+server.ssl.enabled: true
+server.ssl.key: "/usr/share/wazuh-dashboard/certs/wazuh-dashboard-key.pem"
+server.ssl.certificate: "/usr/share/wazuh-dashboard/certs/wazuh-dashboard.pem"
+opensearch.ssl.certificateAuthorities: ["/usr/share/wazuh-dashboard/certs/root-ca.pem"]
+# Land on the Battleworld range overview after sign-in (upstream default: /app/wz-home).
+uiSettings.overrides.defaultRoute: /app/dashboards#/view/bw-dash-overview
+# Session expiration: an operator watches a range for hours, keep the session for a working day.
+opensearch_security.cookie.ttl: 43200000
+opensearch_security.session.ttl: 43200000
+opensearch_security.session.keepalive: true

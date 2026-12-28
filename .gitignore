@@ -1,0 +1,13 @@
+# Instances hold Terraform state, generated credentials and keys: never commit them.
+instances/*
+!instances/.gitkeep
+build/
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+*.log

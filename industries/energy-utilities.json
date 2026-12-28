@@ -1,0 +1,1001 @@
+{
+  "slug": "energy-utilities",
+  "name": "Energy & Utilities",
+  "sector_label": "Electric & natural gas utilities",
+  "regulatory": [
+    "NERC CIP",
+    "PHMSA pipeline safety (49 CFR Part 192)",
+    "State public utilities commission pipeline safety rules",
+    "FACTA Red Flags Rule",
+    "PCI DSS"
+  ],
+  "data_classes": [
+    "PII",
+    "PCI",
+    "Customer usage data",
+    "Critical infrastructure information"
+  ],
+  "threat_context": "Utilities operate the control systems that keep power and gas flowing, so they draw attention both from ransomware crews who know outages cannot be tolerated and from state-aligned actors seeking a foothold in critical infrastructure. Smaller cooperatives often run SCADA, metering and billing with a handful of IT staff, long-lived field equipment and vendor remote access that is hard to patch or monitor.",
+  "company": {
+    "name": "Battleworld Energy",
+    "legal_name": "Battleworld Energy Cooperative, Inc.",
+    "tagline": "Owned by the people we serve.",
+    "description": "Battleworld Energy is a member-owned electric and natural gas cooperative serving 38,000 homes, farms and businesses across south-central Idaho, with a solar and propane services arm for members beyond the gas mains.",
+    "about_long": [
+      "Battleworld Energy was organized in 1939 by farm families along the Snake River who were tired of waiting for power lines to reach them. They pooled five dollars each, borrowed from the federal rural electrification program and energized the first 86 miles of line the following spring. Today the cooperative maintains 4,300 miles of electric line and 610 miles of natural gas main across six counties.",
+      "We are a not-for-profit cooperative. Every customer is a member and an owner, margins are returned as capital credits, and a nine-member board elected by district sets rates in open meetings. Irrigation pumps, dairies and food processors make up more than half of our load, so reliability during the growing season is what we plan around.",
+      "In 2013 we merged with a neighboring gas association to bring natural gas under the same roof, and in 2019 we formed Battleworld Solar & Propane for members who want rooftop or pivot-corner solar, battery storage, or propane delivery where gas mains do not reach. Members manage all of it in one place through the MyBattleworld portal."
+    ],
+    "mission": "To deliver safe, reliable and affordable energy to our members, and to return the value we create to the communities that own us.",
+    "founded": 1939,
+    "employee_count": 145,
+    "hq": {
+      "street": "1820 Kimberly Road",
+      "city": "Twin Falls",
+      "state": "ID",
+      "zip": "83301",
+      "area_code": "208"
+    },
+    "offices": [
+      {
+        "name": "Jerome Operations Center",
+        "city": "Jerome",
+        "state": "ID"
+      },
+      {
+        "name": "Burley District Office",
+        "city": "Burley",
+        "state": "ID"
+      },
+      {
+        "name": "Hailey Service Office",
+        "city": "Hailey",
+        "state": "ID"
+      },
+      {
+        "name": "Gooding Solar & Propane Depot",
+        "city": "Gooding",
+        "state": "ID"
+      }
+    ],
+    "values": [
+      {
+        "title": "Safety always",
+        "text": "Electricity and natural gas are unforgiving. We take the time to do every job safely."
+      },
+      {
+        "title": "Member owned",
+        "text": "We answer to the people on our lines, not to outside investors."
+      },
+      {
+        "title": "Keep it on",
+        "text": "Crews are on call every hour of the year, and we plan around irrigation season and winter peaks."
+      },
+      {
+        "title": "Good neighbors",
+        "text": "We live here too. We coach the teams, sit on the fire boards and show up after the storm."
+      }
+    ],
+    "stats": [
+      {
+        "value": "38,000",
+        "label": "member-owners served"
+      },
+      {
+        "value": "4,300",
+        "label": "miles of electric line"
+      },
+      {
+        "value": "99.97%",
+        "label": "average service availability"
+      },
+      {
+        "value": "$3.4M",
+        "label": "capital credits returned this year"
+      }
+    ],
+    "history": [
+      {
+        "year": 1939,
+        "text": "Organized as Canyon Rim Rural Electric Association by 212 farm families."
+      },
+      {
+        "year": 1958,
+        "text": "Built our first substation to serve growing irrigation load and passed 10,000 meters."
+      },
+      {
+        "year": 1987,
+        "text": "Installed our first SCADA system and opened the Jerome Operations Center."
+      },
+      {
+        "year": 2013,
+        "text": "Merged with the Shoshone Basin Gas Association and became Battleworld Energy."
+      },
+      {
+        "year": 2019,
+        "text": "Formed Battleworld Solar & Propane to serve members beyond the gas mains."
+      },
+      {
+        "year": 2022,
+        "text": "Finished installing smart meters across the system and launched the MyBattleworld portal."
+      },
+      {
+        "year": 2026,
+        "text": "Energized the 20-megawatt Rock Creek Community Solar project with battery storage."
+      }
+    ],
+    "certifications": [
+      "NERC registered entity (Distribution Provider)",
+      "PHMSA operator qualification and pipeline safety program",
+      "PCI DSS compliant payment processing",
+      "Certified propane technicians on staff"
+    ],
+    "partners": [
+      "Northwest Rivers Power Supply Cooperative",
+      "High Desert Gas Pipeline Company",
+      "Sawtooth Line Construction",
+      "South Idaho Irrigators Association"
+    ]
+  },
+  "theme": {
+    "primary": "#0B5CAD",
+    "secondary": "#0A2540",
+    "accent": "#FFC72C",
+    "background": "#F4F8FC",
+    "style": "clean",
+    "hero_pattern": "circuit",
+    "font_heading": "'Poppins', 'Segoe UI', system-ui, sans-serif",
+    "font_body": "'Open Sans', 'Segoe UI', system-ui, sans-serif"
+  },
+  "services": [
+    {
+      "slug": "electric-service",
+      "name": "Electric Service",
+      "icon": "bolt",
+      "summary": "Reliable power for homes, farms and businesses in six counties.",
+      "description": "We maintain 4,300 miles of line and 23 substations serving residential, commercial and irrigation members. Average service availability is 99.97 percent, and line crews are on call around the clock."
+    },
+    {
+      "slug": "natural-gas",
+      "name": "Natural Gas",
+      "icon": "home",
+      "summary": "Natural gas for heating, cooking and industrial process loads.",
+      "description": "Our gas system delivers to 14,500 meters through 610 miles of main. Technicians light pilots, check appliances and respond to odor calls at no charge, at any hour of the day."
+    },
+    {
+      "slug": "solar-storage",
+      "name": "Solar & Battery Storage",
+      "icon": "leaf",
+      "summary": "Rooftop and ground-mount solar with battery storage, installed by your cooperative.",
+      "description": "Battleworld Solar & Propane designs, installs and maintains solar systems from 5 kilowatts for a home to 500 kilowatts for a dairy. Net metering and on-bill financing are available to members in good standing."
+    },
+    {
+      "slug": "propane-delivery",
+      "name": "Propane Delivery",
+      "icon": "truck",
+      "summary": "Scheduled and will-call propane delivery where gas mains do not reach.",
+      "description": "Six delivery trucks serve 3,900 tanks across the Magic Valley and the Wood River Valley. Tank monitors schedule deliveries automatically, and budget billing spreads winter costs across twelve months."
+    },
+    {
+      "slug": "irrigation-power",
+      "name": "Irrigation & Agricultural Power",
+      "icon": "wheat",
+      "summary": "Irrigation rates, load control credits and pump efficiency testing.",
+      "description": "More than 5,200 irrigation services depend on us from April through October. Members who join the load control program earn bill credits, and our energy advisors test pump efficiency and help with rebates for variable-speed drives."
+    },
+    {
+      "slug": "energy-efficiency",
+      "name": "Energy Efficiency & Rebates",
+      "icon": "dollar",
+      "summary": "Rebates and free audits that lower your bill.",
+      "description": "We offer rebates for heat pumps, insulation, smart thermostats, high-efficiency furnaces and commercial lighting. A home energy audit is free to any member and takes about ninety minutes."
+    }
+  ],
+  "news": [
+    {
+      "title": "Rock Creek Community Solar begins delivering power to members",
+      "days_ago": 12,
+      "summary": "The 20-megawatt array and 8-megawatt battery south of Kimberly will supply about 6 percent of the cooperative's annual energy.",
+      "body": [
+        "Battleworld Energy has energized the Rock Creek Community Solar project, a 20-megawatt array on 140 acres of non-irrigated ground south of Kimberly, paired with an 8-megawatt, four-hour battery.",
+        "\"This project lets us shave the summer irrigation peak, which is the most expensive power we buy,\" said the cooperative's general manager. \"Every member benefits, whether or not they subscribe.\"",
+        "Members can subscribe to a share of the output through the MyBattleworld portal. About 1,900 subscriptions were reserved before the first panel was installed."
+      ]
+    },
+    {
+      "title": "Board approves $3.4 million capital credit retirement",
+      "days_ago": 40,
+      "summary": "Bill credits and checks will go to members who received service in 2004 and 2005.",
+      "body": [
+        "The board of directors has approved the retirement of $3.4 million in capital credits. Current members will see a credit on their next bill, and former members will receive a check at the address on file.",
+        "Capital credits are each member's share of the cooperative's margins. Battleworld Energy has returned more than $52 million to members since 1939."
+      ]
+    },
+    {
+      "title": "Crews restore power to 6,200 members after windstorm",
+      "days_ago": 68,
+      "summary": "Gusts above 70 miles an hour broke 41 poles across Jerome and Gooding counties.",
+      "body": [
+        "Line crews worked 16-hour shifts to restore service to 6,200 members after a windstorm broke 41 poles and brought down nine miles of line. All but 80 services were restored within 30 hours.",
+        "Crews from two neighboring cooperatives assisted under a mutual aid agreement. Members can report and follow outages on the outage map in the MyBattleworld portal."
+      ]
+    },
+    {
+      "title": "MyBattleworld portal adds outage map and text alerts",
+      "days_ago": 125,
+      "summary": "Members can now report an outage in two taps and receive restoration estimates by text.",
+      "body": [
+        "The MyBattleworld portal now includes a live outage map, one-step outage reporting and optional text alerts for outages, high usage and bills coming due.",
+        "Smart meters report a loss of power automatically in most cases, but member reports still help dispatchers find damage faster. Gas odors and emergencies must always be reported by phone."
+      ]
+    },
+    {
+      "title": "Natural gas main extension reaches 340 homes in Kimberly and Hansen",
+      "days_ago": 210,
+      "summary": "The $2.9 million project gives members east of Twin Falls an alternative to propane and electric heat.",
+      "body": [
+        "Gas crews have completed 11 miles of new main along the Kimberly and Hansen corridor. Service lines are being installed for the 340 members who signed up, with conversions scheduled before the heating season.",
+        "Members who convert from propane or electric resistance heat qualify for a furnace rebate of up to $600."
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "When the wind took our line down in the middle of milking, they had a crew in my yard in forty minutes. You do not get that from a utility three states away.",
+      "name": "Dale W.",
+      "role": "Dairy farmer, Jerome County"
+    },
+    {
+      "quote": "I put solar on the shop through the co-op and the payment is right on my power bill. One call, one company, no salesman at my door.",
+      "name": "Rosa G.",
+      "role": "Member since 2011, Twin Falls"
+    },
+    {
+      "quote": "Their key accounts manager helped us shift our cold storage load, and it cut our demand charge by eleven percent.",
+      "name": "Kevin L.",
+      "role": "Plant Engineer, potato processor, Burley"
+    }
+  ],
+  "jobs": [
+    {
+      "title": "Journeyman Lineman",
+      "department": "Electric Operations",
+      "location": "Burley, ID",
+      "type": "Full-time",
+      "summary": "Build and maintain overhead and underground distribution lines. On-call rotation and storm response required."
+    },
+    {
+      "title": "Gas Service Technician",
+      "department": "Gas Operations",
+      "location": "Twin Falls, ID",
+      "type": "Full-time",
+      "summary": "Install and service meters and regulators, respond to odor calls and investigate leaks. Operator qualification training provided."
+    },
+    {
+      "title": "Member Services Representative",
+      "department": "Member Services",
+      "location": "Twin Falls, ID",
+      "type": "Full-time",
+      "summary": "Help members start service, understand bills and set up payment arrangements by phone and at the front counter. Spanish fluency preferred."
+    },
+    {
+      "title": "SCADA and Network Administrator",
+      "department": "Information Technology",
+      "location": "Jerome, ID",
+      "type": "Full-time",
+      "summary": "Maintain the operations network, SCADA servers and substation communications. Experience with NERC CIP is a plus."
+    },
+    {
+      "title": "Propane Delivery Driver",
+      "department": "Solar & Propane Services",
+      "location": "Gooding, ID",
+      "type": "Full-time",
+      "summary": "Deliver propane on scheduled routes in a bobtail truck. CDL with hazmat and tanker endorsements required."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I report an outage or a gas odor?",
+      "a": "Report a power outage in the MyBattleworld portal or call our 24-hour dispatch line. If you smell gas, leave the building first and call from outside. Never report a gas odor online."
+    },
+    {
+      "q": "How do I start, stop or transfer service?",
+      "a": "Submit a service request in the MyBattleworld portal or visit any office with a photo ID. New members pay a one-time $15 membership fee, and a deposit may be required based on a credit check."
+    },
+    {
+      "q": "What are capital credits?",
+      "a": "Because we are a not-for-profit cooperative, revenue above our costs is allocated to members as capital credits, based on how much energy they bought. The board retires them, usually after about twenty years, as a bill credit or a check."
+    },
+    {
+      "q": "Can I install solar and stay connected to the grid?",
+      "a": "Yes. Submit an interconnection application before you build. Systems up to 25 kilowatts for homes and 100 kilowatts for farms and businesses qualify for net metering."
+    },
+    {
+      "q": "What payment options do you offer?",
+      "a": "Pay online, by phone, by automatic bank draft, at any office or at the kiosks in our Twin Falls and Burley lobbies. Budget billing and payment arrangements are available."
+    }
+  ],
+  "departments": [
+    {
+      "name": "Executive",
+      "share": "Executive",
+      "weight": 4,
+      "titles": [
+        "Executive Assistant",
+        "Board Secretary",
+        "Communications Manager"
+      ]
+    },
+    {
+      "name": "Electric Operations",
+      "share": "LineOps",
+      "weight": 24,
+      "titles": [
+        "Journeyman Lineman",
+        "Apprentice Lineman",
+        "Line Foreman",
+        "Substation Technician",
+        "Meter Technician",
+        "Vegetation Management Coordinator",
+        "Operations Superintendent"
+      ]
+    },
+    {
+      "name": "Grid Operations",
+      "share": "GridOps",
+      "weight": 8,
+      "titles": [
+        "System Operator",
+        "SCADA Technician",
+        "Dispatcher",
+        "Outage Coordinator",
+        "Control Center Supervisor"
+      ]
+    },
+    {
+      "name": "Gas Operations",
+      "share": "GasOps",
+      "weight": 12,
+      "titles": [
+        "Gas Service Technician",
+        "Pipeline Welder",
+        "Leak Survey Technician",
+        "Corrosion Technician",
+        "Utility Locator",
+        "Gas Operations Supervisor"
+      ]
+    },
+    {
+      "name": "Engineering",
+      "share": "Engineering",
+      "weight": 9,
+      "titles": [
+        "Distribution Engineer",
+        "Staking Technician",
+        "GIS Analyst",
+        "Protection Engineer",
+        "Engineering Manager"
+      ]
+    },
+    {
+      "name": "Member Services",
+      "share": "MemberServices",
+      "weight": 14,
+      "titles": [
+        "Member Services Representative",
+        "Billing Specialist",
+        "Collections Specialist",
+        "Energy Advisor",
+        "Key Accounts Manager",
+        "Member Services Supervisor"
+      ]
+    },
+    {
+      "name": "Solar & Propane Services",
+      "share": "SolarPropane",
+      "weight": 9,
+      "titles": [
+        "Propane Delivery Driver",
+        "Propane Service Technician",
+        "Solar Installer",
+        "Solar Project Manager",
+        "Route Coordinator"
+      ]
+    },
+    {
+      "name": "Finance",
+      "share": "Finance",
+      "weight": 7,
+      "titles": [
+        "Staff Accountant",
+        "Plant Accountant",
+        "Accounts Payable Specialist",
+        "Payroll Specialist",
+        "Rates Analyst",
+        "Controller"
+      ]
+    },
+    {
+      "name": "Human Resources",
+      "share": "HR",
+      "weight": 3,
+      "titles": [
+        "HR Generalist",
+        "Benefits Administrator",
+        "Training Coordinator",
+        "HR Manager"
+      ]
+    },
+    {
+      "name": "Information Technology",
+      "share": "IT",
+      "weight": 5,
+      "titles": [
+        "Systems Administrator",
+        "Network Administrator",
+        "OT Security Analyst",
+        "Help Desk Technician",
+        "IT Manager"
+      ]
+    },
+    {
+      "name": "Safety & Compliance",
+      "share": "Compliance",
+      "weight": 5,
+      "titles": [
+        "Safety Manager",
+        "NERC Compliance Specialist",
+        "Pipeline Compliance Coordinator",
+        "Environmental Coordinator"
+      ]
+    }
+  ],
+  "executives": [
+    {
+      "title": "General Manager",
+      "department": "Executive"
+    },
+    {
+      "title": "Chief Financial Officer",
+      "department": "Finance"
+    },
+    {
+      "title": "VP, Electric Operations",
+      "department": "Electric Operations"
+    },
+    {
+      "title": "VP, Gas Operations",
+      "department": "Gas Operations"
+    },
+    {
+      "title": "Director of Engineering",
+      "department": "Engineering"
+    },
+    {
+      "title": "Director of Member Services",
+      "department": "Member Services"
+    },
+    {
+      "title": "Director of Information Technology",
+      "department": "Information Technology"
+    },
+    {
+      "title": "Manager, Solar & Propane Services",
+      "department": "Solar & Propane Services"
+    }
+  ],
+  "portal": {
+    "name": "MyBattleworld",
+    "tagline": "Your energy account, any time.",
+    "login_blurb": "Sign in to view your usage, pay your bill, report an outage and manage your electric, gas and propane service.",
+    "admin_title": "Member Services Administration",
+    "customer": {
+      "singular": "member",
+      "plural": "members",
+      "type": "mixed",
+      "id_label": "Member No.",
+      "id_gen": "id:BWE:7",
+      "fields": [
+        {
+          "key": "rate_class",
+          "label": "Rate class",
+          "gen": "choice:Residential|Residential|Residential|Small commercial|Large commercial|Irrigation|Dairy and agricultural"
+        },
+        {
+          "key": "services",
+          "label": "Services",
+          "gen": "choice:Electric|Electric and natural gas|Electric and natural gas|Electric and propane|Electric with net-metered solar|Natural gas only"
+        },
+        {
+          "key": "ssn_last4",
+          "label": "SSN (last 4) on file",
+          "gen": "int:1000:9999",
+          "sensitive": true
+        },
+        {
+          "key": "bank_draft_account",
+          "label": "Bank draft account",
+          "gen": "id:ACH:10",
+          "sensitive": true
+        },
+        {
+          "key": "capital_credit_balance",
+          "label": "Capital credit balance",
+          "gen": "money:40:6800"
+        },
+        {
+          "key": "account_rep",
+          "label": "Member services representative",
+          "gen": "employee:Member Services"
+        }
+      ]
+    },
+    "record": {
+      "singular": "service account",
+      "plural": "service accounts",
+      "fields": [
+        {
+          "key": "service_type",
+          "label": "Service",
+          "gen": "choice:Electric, residential|Electric, residential|Electric, irrigation pump|Electric, small commercial|Natural gas, residential|Natural gas, commercial|Propane tank lease|Net-metered solar"
+        },
+        {
+          "key": "service_location",
+          "label": "Service location",
+          "gen": "choice:Twin Falls|Twin Falls|Kimberly|Jerome|Burley|Rupert|Hailey|Gooding|Buhl|Filer|Hansen"
+        },
+        {
+          "key": "meter_number",
+          "label": "Meter number",
+          "gen": "id:MTR:8"
+        },
+        {
+          "key": "connected",
+          "label": "Connected",
+          "gen": "date:-4000:-30"
+        },
+        {
+          "key": "deposit_held",
+          "label": "Deposit held",
+          "gen": "money:0:450"
+        },
+        {
+          "key": "last_service_visit_by",
+          "label": "Last service visit by",
+          "gen": "employee:Electric Operations"
+        }
+      ],
+      "statuses": [
+        "Active",
+        "Pending connect",
+        "Disconnected for non-payment",
+        "Closed"
+      ]
+    },
+    "secondary_record": {
+      "singular": "usage reading",
+      "plural": "usage readings",
+      "fields": [
+        {
+          "key": "read_date",
+          "label": "Read date",
+          "gen": "date:-365:-1"
+        },
+        {
+          "key": "commodity",
+          "label": "Commodity",
+          "gen": "choice:Electric (kWh)|Electric (kWh)|Electric (kWh)|Natural gas (therms)|Propane (gallons delivered)"
+        },
+        {
+          "key": "usage",
+          "label": "Usage",
+          "gen": "int:38:4200"
+        },
+        {
+          "key": "read_type",
+          "label": "Read type",
+          "gen": "choice:Smart meter, automatic|Smart meter, automatic|Smart meter, automatic|Estimated|Field read"
+        },
+        {
+          "key": "charges",
+          "label": "Charges",
+          "gen": "money:22:640"
+        }
+      ],
+      "statuses": [
+        "Billed",
+        "Pending bill",
+        "Estimated",
+        "Under review"
+      ]
+    },
+    "invoice": {
+      "singular": "bill",
+      "plural": "bills",
+      "items": [
+        {
+          "desc": "Electric service, residential",
+          "min": 48,
+          "max": 310
+        },
+        {
+          "desc": "Electric service, irrigation (demand and energy)",
+          "min": 420,
+          "max": 9800
+        },
+        {
+          "desc": "Natural gas service",
+          "min": 24,
+          "max": 280
+        },
+        {
+          "desc": "Propane delivery",
+          "min": 140,
+          "max": 890
+        },
+        {
+          "desc": "Monthly facility charge",
+          "min": 18,
+          "max": 42
+        },
+        {
+          "desc": "Line extension, contribution in aid of construction",
+          "min": 850,
+          "max": 14500
+        },
+        {
+          "desc": "Solar interconnection application fee",
+          "min": 100,
+          "max": 250
+        }
+      ]
+    },
+    "document_types": [
+      "Service application",
+      "Proof of ownership or lease",
+      "Photo ID",
+      "Bank draft authorization",
+      "Solar interconnection agreement",
+      "Medical necessity certificate"
+    ],
+    "message_subjects": [
+      "Question about my bill",
+      "Start, stop or transfer service",
+      "Payment arrangement request",
+      "Report a streetlight out",
+      "Solar interconnection question",
+      "Schedule a propane delivery"
+    ]
+  },
+  "internal": {
+    "intranet_name": "The Switchyard",
+    "lob_app": "GridLedger CIS",
+    "crown_jewels": [
+      "Member database (38,000 accounts with SSNs, bank draft details and usage history)",
+      "VoltVista SCADA servers controlling 23 substations and 9 gas regulator stations",
+      "Substation relay settings, one-line diagrams and GIS system maps",
+      "Smart meter head-end with remote disconnect for 38,000 meters",
+      "Capital credit ledger and member equity records"
+    ],
+    "k8s": {
+      "cluster": "bwe-grid",
+      "namespaces": [
+        "mybattleworld",
+        "metering",
+        "outage"
+      ],
+      "workloads": [
+        "mybattleworld-api",
+        "meter-data-ingest",
+        "outage-map"
+      ]
+    },
+    "documents": [
+      {
+        "share": "GridOps",
+        "folder": "SCADA",
+        "title": "SCADA Network Architecture Review",
+        "kind": "memo",
+        "points": [
+          "The VoltVista SCADA servers sit on the operations VLAN, but that VLAN is routed to the corporate network with a permit-any rule left over from the 2021 server migration.",
+          "System operators use one shared operator account on the control room consoles so that shift change does not interrupt alarms.",
+          "The SCADA vendor's remote support connection is an always-on jump host with a password shared across the vendor's whole support team.",
+          "Remote terminal units at 14 of 23 substations run firmware from 2016 or earlier. Six can no longer be updated.",
+          "Recommendation: firewall the operations VLAN, issue named operator accounts and broker vendor access through IT before the next NERC CIP low-impact review."
+        ]
+      },
+      {
+        "share": "GridOps",
+        "folder": "Procedures",
+        "title": "Outage Restoration Priorities",
+        "kind": "policy",
+        "points": [
+          "Priority one is public safety: downed energized lines first, then transmission and substations.",
+          "Priority two is critical loads: hospitals, water and wastewater plants, and members on the medical necessity list.",
+          "Main feeders, taps and individual services follow, in order of members restored per hour of crew time.",
+          "System operators must confirm every clearance by radio with the line foreman before closing any device remotely from SCADA."
+        ]
+      },
+      {
+        "share": "GridOps",
+        "folder": "Reports",
+        "title": "Substation Load and Peak Report",
+        "kind": "spreadsheet",
+        "columns": [
+          "Substation",
+          "Transformer rating MVA",
+          "Summer peak MW",
+          "Winter peak MW",
+          "Load factor",
+          "Feeders"
+        ],
+        "row_labels": [
+          "Kimberly",
+          "Eden",
+          "Hazelton",
+          "Jerome North",
+          "Burley East",
+          "Bellevue"
+        ]
+      },
+      {
+        "share": "LineOps",
+        "folder": "Schedules",
+        "title": "On-Call Line Crew Schedule",
+        "kind": "spreadsheet",
+        "columns": [
+          "Week of",
+          "District",
+          "Foreman",
+          "Lineman 1",
+          "Lineman 2",
+          "Dispatcher"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "LineOps",
+        "folder": "Maintenance",
+        "title": "Pole Inspection and Vegetation Plan",
+        "kind": "memo",
+        "points": [
+          "8,400 poles were inspected this year. 312 were rejected, and 96 of those are priority replacements before irrigation season.",
+          "The trimming cycle has slipped from four years to almost six on the Hailey and Bellevue feeders because contract crew rates rose 22%.",
+          "Tree contact caused 31% of outage minutes last year, up from 19%.",
+          "We are requesting an additional $410,000 in the vegetation budget to get back to a four-year cycle."
+        ]
+      },
+      {
+        "share": "GasOps",
+        "folder": "Compliance",
+        "title": "Gas Leak Survey Results",
+        "kind": "spreadsheet",
+        "columns": [
+          "Survey area",
+          "Miles of main",
+          "Leaks found",
+          "Grade 1",
+          "Grade 2",
+          "Grade 3"
+        ],
+        "row_labels": [
+          "Twin Falls east",
+          "Kimberly and Hansen",
+          "Jerome",
+          "Burley and Heyburn",
+          "Rupert"
+        ]
+      },
+      {
+        "share": "GasOps",
+        "folder": "Procedures",
+        "title": "Gas Emergency Response Plan",
+        "kind": "policy",
+        "points": [
+          "Every odor complaint is a priority call. A technician must be on site within 45 minutes.",
+          "Evacuate the structure and call the fire department if any reading exceeds 20% of the lower explosive limit.",
+          "Dispatch notifies the Gas Operations Supervisor and the Safety Manager of every Grade 1 leak.",
+          "Incidents that meet federal reporting thresholds are reported to the National Response Center within one hour of confirmed discovery."
+        ]
+      },
+      {
+        "share": "Engineering",
+        "folder": "Protection",
+        "title": "Substation Relay Settings Index",
+        "kind": "spreadsheet",
+        "columns": [
+          "Substation",
+          "Feeder",
+          "Relay type",
+          "Pickup amps",
+          "Time dial",
+          "Last tested"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Engineering",
+        "folder": "Planning",
+        "title": "Four-Year Construction Work Plan Summary",
+        "kind": "memo",
+        "points": [
+          "The plan totals $46.8 million, of which $31 million is financed through federal rural utility loans.",
+          "Rebuild the Eden and Hazelton substations and convert 62 miles of line from 12.5 to 24.9 kilovolts.",
+          "Replace 1,400 poles and 38 miles of aging underground cable in Twin Falls subdivisions.",
+          "A proposed 45-megawatt data center near Jerome is not in the plan. A separate system impact study is under way and is confidential."
+        ]
+      },
+      {
+        "share": "MemberServices",
+        "folder": "Exports",
+        "title": "Member Account Master List",
+        "kind": "customer_export"
+      },
+      {
+        "share": "MemberServices",
+        "folder": "Exports",
+        "title": "Delinquent Accounts and Disconnect List",
+        "kind": "customer_export"
+      },
+      {
+        "share": "MemberServices",
+        "folder": "Procedures",
+        "title": "Identity Verification and Red Flags Procedure",
+        "kind": "policy",
+        "points": [
+          "Verify two identifiers before discussing an account: the service address plus either the last four digits of the SSN or the account PIN.",
+          "Never read a full Social Security number or bank account number back to a caller.",
+          "Front counter and call center staff can see full SSNs in GridLedger because the masking option breaks the credit check screen. The vendor has promised a fix in the next release.",
+          "Report suspected identity theft to the Member Services Supervisor the same day."
+        ]
+      },
+      {
+        "share": "SolarPropane",
+        "folder": "Routes",
+        "title": "Propane Delivery Route Sheet",
+        "kind": "spreadsheet",
+        "columns": [
+          "Route",
+          "Day",
+          "Stops",
+          "Gallons scheduled",
+          "Driver",
+          "Truck"
+        ],
+        "row_labels": [
+          "Gooding and Wendell",
+          "Hailey and Bellevue",
+          "Buhl and Filer",
+          "Shoshone and Richfield",
+          "Burley south"
+        ]
+      },
+      {
+        "share": "SolarPropane",
+        "folder": "Contracts",
+        "title": "Net Metering Interconnection Agreement - Clover Flat Dairy",
+        "kind": "contract"
+      },
+      {
+        "share": "Compliance",
+        "folder": "NERC",
+        "title": "NERC CIP Low Impact Self-Assessment",
+        "kind": "memo",
+        "points": [
+          "Physical access: two substation control houses still use the padlock key issued to every line crew and contractor.",
+          "Electronic access: the cellular modems at 11 substations have public addresses and accept connections on the vendor management port.",
+          "Transient devices: in four cases relay technicians connect personal laptops that are not scanned first.",
+          "The cyber incident response plan was last exercised in 2023. A tabletop exercise is scheduled for spring.",
+          "These findings are self-identified. No reportable violations were found."
+        ]
+      },
+      {
+        "share": "Finance",
+        "folder": "Rates",
+        "title": "Cost of Service and Rate Study Summary",
+        "kind": "memo",
+        "points": [
+          "Wholesale power cost rises 6.8% in October. Wholesale power is 61% of our total cost of service.",
+          "The study recommends a 4.2% overall revenue increase, with most of it in the monthly facility charge.",
+          "Irrigation rates currently recover 91% of their cost of service. Residential rates recover 103%.",
+          "Staff recommends phasing in the irrigation adjustment over three years. The board vote is scheduled for the August meeting."
+        ]
+      },
+      {
+        "share": "Finance",
+        "folder": "Capital Credits",
+        "title": "Capital Credit Retirement Schedule",
+        "kind": "spreadsheet",
+        "columns": [
+          "Year allocated",
+          "Total allocated",
+          "Retired to date",
+          "Balance",
+          "Planned retirement"
+        ],
+        "row_labels": [
+          "2004",
+          "2005",
+          "2006",
+          "2007",
+          "2008"
+        ]
+      },
+      {
+        "share": "Executive",
+        "folder": "Board",
+        "title": "Board Meeting Packet Summary",
+        "kind": "memo",
+        "points": [
+          "Financials: margins are $1.1 million ahead of budget year to date on higher irrigation sales.",
+          "The general manager will brief the board in executive session on the Jerome data center inquiry and on succession planning for two senior staff retirements.",
+          "Cyber insurance renewed at a 28% higher premium. The carrier's condition is multi-factor authentication on all remote access to SCADA within 12 months.",
+          "Action items: capital credit retirement, the rate study and the vegetation budget amendment."
+        ]
+      },
+      {
+        "share": "IT",
+        "folder": "Assessments",
+        "title": "Metering and Billing Systems Patch Status",
+        "kind": "memo",
+        "points": [
+          "The smart meter head-end server is four cumulative updates behind because the meter vendor certifies patches only twice a year.",
+          "The GridLedger database server reaches end of support in October. The upgrade quote is $48,000.",
+          "The payment kiosk PCs in the Twin Falls and Burley lobbies run a locked-down but unsupported operating system.",
+          "Service accounts for the meter reading imports have passwords that never expire and are members of the domain administrators group.",
+          "Plan: patch the head-end at the January window, budget the GridLedger upgrade for Q2 and move the import accounts to least privilege."
+        ]
+      }
+    ],
+    "email_threads": [
+      {
+        "subject": "Planned outage Tuesday - Eden substation",
+        "from_department": "Grid Operations",
+        "to_department": "Member Services",
+        "body": "We are taking the Eden substation transformer out of service Tuesday from 9am to about 1pm for a bushing replacement. About 1,150 members on feeders 2 and 3 will be out. Automated calls go out Friday. Irrigators were told last week. Expect calls anyway."
+      },
+      {
+        "subject": "SCADA vendor remote session Thursday",
+        "from_department": "Grid Operations",
+        "to_department": "Information Technology",
+        "body": "The VoltVista vendor needs to remote in Thursday morning to fix the historian. They want the support connection left open all day because their engineer is in a different time zone. They are also asking for the operator password again, since nobody on their side wrote it down last time. Is there a better way to do this?"
+      },
+      {
+        "subject": "Disconnect list for next week",
+        "from_department": "Finance",
+        "to_department": "Member Services",
+        "body": "Attached is the disconnect list: 214 accounts and $96,400 past due. Please pull anyone on the medical necessity list or with an active payment arrangement. Remote disconnects through the meters run Wednesday at 10am. Gas accounts are excluded until the winter moratorium ends."
+      },
+      {
+        "subject": "Grade 1 leak on Addison Avenue East",
+        "from_department": "Gas Operations",
+        "to_department": "Safety & Compliance",
+        "body": "A contractor's excavator hit a 2-inch plastic main at 10:42 this morning. They did not call for locates. The line was squeezed off at 11:20, 14 services were interrupted, and there were no injuries and no ignition. Relights are under way. This does not meet the federal reporting threshold, but I am sending you the damage report for the state filing."
+      },
+      {
+        "subject": "Phishing email using the general manager's name",
+        "from_department": "Information Technology",
+        "to_department": "Member Services",
+        "body": "Several of you received an email this morning that appears to come from the general manager and asks you to open a shared document about capital credits. It is not from him. Three people clicked the link and one entered a password. If you clicked, call me now. Do not forward it."
+      },
+      {
+        "subject": "Irrigation season peak forecast",
+        "from_department": "Engineering",
+        "to_department": "Grid Operations",
+        "body": "Our forecast for the July peak is 214 megawatts, about 4% over last year, mostly from new pivots north of Jerome. The Jerome North transformer will be at 96% of its rating on a hot afternoon. I recommend calling load control early on days above 98 degrees and switching feeder 4 to Hazelton."
+      },
+      {
+        "subject": "Propane truck 4 out of service",
+        "from_department": "Solar & Propane Services",
+        "to_department": "Member Services",
+        "body": "Truck 4 failed its meter calibration and is parked until the state inspector can come back Friday. That pushes about 60 deliveries on the Gooding and Wendell route by two days. Tank monitors show nobody below 20%, but will-call customers may phone in. Please tell them Monday at the latest."
+      },
+      {
+        "subject": "Apprentice lineman opening in Burley",
+        "from_department": "Electric Operations",
+        "to_department": "Human Resources",
+        "body": "Two journeymen are retiring from the Burley crew this spring. I would like to post one apprentice position now so there is some overlap. The last posting drew 60 applicants, so plan on a climbing test day."
+      }
+    ]
+  }
+}

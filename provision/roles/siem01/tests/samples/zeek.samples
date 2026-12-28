@@ -1,0 +1,91 @@
+# sensor01 Zeek JSON logs under /opt/zeek/logs/current/ (default field names).
+#! location=/opt/zeek/logs/current/notice.log agent=sensor01
+
+@@ notice | rule=100621 
+{"ts":1798398000.123456,"uid":"CAbc123xyz","id.orig_h":"10.10.30.11","id.orig_p":51234,"id.resp_h":"10.10.20.10","id.resp_p":445,"proto":"tcp","note":"SSL::Invalid_Server_Cert","msg":"SSL certificate validation failed with (self signed certificate)","src":"10.10.30.11","dst":"10.10.20.30","p":3000,"actions":["Notice::ACTION_LOG"],"suppress_for":3600.0}
+
+@@ scan notice | rule=100622 
+{"ts":1798398000.123456,"uid":"CAbc123xyz","id.orig_h":"10.10.30.11","id.orig_p":51234,"id.resp_h":"10.10.20.10","id.resp_p":445,"proto":"tcp","note":"Scan::Port_Scan","msg":"10.10.30.11 scanned at least 15 unique ports of host 10.10.20.10 in 0m3s","sub":"local","src":"10.10.30.11","dst":"10.10.20.10","p":445,"actions":["Notice::ACTION_LOG"],"suppress_for":3600.0}
+
+@@ password guessing notice | rule=100623 
+{"ts":1798398000.123456,"uid":"CAbc123xyz","id.orig_h":"10.10.30.11","id.orig_p":51234,"id.resp_h":"10.10.20.10","id.resp_p":445,"proto":"tcp","note":"SSH::Password_Guessing","msg":"10.10.30.11 appears to be guessing SSH passwords (seen in 30 connections).","sub":"Sampled servers:  10.10.20.20","src":"10.10.30.11","actions":["Notice::ACTION_LOG"],"suppress_for":3600.0}
+
+#! location=/opt/zeek/logs/current/conn.log agent=sensor01
+
+@@ connection, labelled only | rule=100625 level=2
+{"ts":1798398000.123456,"uid":"CAbc123xyz","id.orig_h":"10.10.30.11","id.orig_p":51234,"id.resp_h":"10.10.20.10","id.resp_p":445,"proto":"tcp","service":"smb","duration":1.5,"orig_bytes":1200,"resp_bytes":3400,"conn_state":"SF","local_orig":true,"local_resp":true,"missed_bytes":0,"history":"ShADadFf","orig_pkts":12,"orig_ip_bytes":1800,"resp_pkts":10,"resp_ip_bytes":3900,"community_id":"1:xyz="}
+
+@@ refused attempt, labelled only | rule=100626 level=2
+{"ts":1798398000.123456,"uid":"CAbc123xyz","id.orig_h":"10.10.30.11","id.orig_p":51234,"id.resp_h":"10.10.20.10","id.resp_p":8080,"proto":"tcp","duration":1.5,"orig_bytes":0,"resp_bytes":0,"conn_state":"REJ","local_orig":true,"local_resp":true,"missed_bytes":0,"history":"Sr","orig_pkts":12,"orig_ip_bytes":1800,"resp_pkts":10,"resp_ip_bytes":3900,"community_id":"1:xyz="}
+
+@@ port scan | rule=100627 repeat=25
+{"ts":1798398000.123456,"uid":"CAbc123xyz","id.orig_h":"10.10.30.11","id.orig_p":51234,"id.resp_h":"10.10.20.10","id.resp_p":%N%,"proto":"tcp","duration":1.5,"orig_bytes":0,"resp_bytes":0,"conn_state":"REJ","local_orig":true,"local_resp":true,"missed_bytes":0,"history":"Sr","orig_pkts":12,"orig_ip_bytes":1800,"resp_pkts":10,"resp_ip_bytes":3900,"community_id":"1:xyz="}
+
+@@ DMZ host reaches a management port inside | rule=100628 
+{"ts":1798398000.123456,"uid":"CAbc123xyz","id.orig_h":"10.10.10.20","id.orig_p":51234,"id.resp_h":"10.10.20.20","id.resp_p":22,"proto":"tcp","service":"ssh","duration":1.5,"orig_bytes":1200,"resp_bytes":3400,"conn_state":"SF","local_orig":true,"local_resp":true,"missed_bytes":0,"history":"ShADadFf","orig_pkts":12,"orig_ip_bytes":1800,"resp_pkts":10,"resp_ip_bytes":3900,"community_id":"1:xyz="}
+
+#! location=/opt/zeek/logs/current/kerberos.log agent=sensor01
+
+@@ rc4 service ticket | rule=100630 
+{"ts":1798398000.123456,"uid":"CAbc123xyz","id.orig_h":"10.10.30.11","id.orig_p":51234,"id.resp_h":"10.10.20.10","id.resp_p":88,"request_type":"TGS","client":"tburton/CORP.BATTLEWORLD.LAN","service":"MSSQLSvc/fs01.corp.battleworld.lan:1433","success":true,"till":2136422885.0,"cipher":"rc4-hmac","forwardable":true,"renewable":true}
+
+@@ unknown principal | rule=100631 
+{"ts":1798398000.123456,"uid":"CAbc123xyz","id.orig_h":"10.10.30.11","id.orig_p":51234,"id.resp_h":"10.10.20.10","id.resp_p":88,"request_type":"AS","client":"user%N%/CORP.BATTLEWORLD.LAN","service":"krbtgt/CORP.BATTLEWORLD.LAN","success":false,"till":2136422885.0,"forwardable":true,"renewable":true,"error_msg":"KDC_ERR_C_PRINCIPAL_UNKNOWN"}
+
+@@ kerberos user enumeration | rule=100632 repeat=10
+{"ts":1798398000.123456,"uid":"CAbc123xyz","id.orig_h":"10.10.30.11","id.orig_p":51234,"id.resp_h":"10.10.20.10","id.resp_p":88,"request_type":"AS","client":"user%N%/CORP.BATTLEWORLD.LAN","service":"krbtgt/CORP.BATTLEWORLD.LAN","success":false,"till":2136422885.0,"forwardable":true,"renewable":true,"error_msg":"KDC_ERR_C_PRINCIPAL_UNKNOWN"}
+
+@@ pre-authentication failed | rule=100633 
+{"ts":1798398000.123456,"uid":"CAbc123xyz","id.orig_h":"10.10.30.11","id.orig_p":51234,"id.resp_h":"10.10.20.10","id.resp_p":88,"request_type":"AS","client":"user%N%/CORP.BATTLEWORLD.LAN","service":"krbtgt/CORP.BATTLEWORLD.LAN","success":false,"till":2136422885.0,"forwardable":true,"renewable":true,"error_msg":"KDC_ERR_PREAUTH_FAILED"}
+
+@@ kerberos password spraying | rule=100634 repeat=10
+{"ts":1798398000.123456,"uid":"CAbc123xyz","id.orig_h":"10.10.30.11","id.orig_p":51234,"id.resp_h":"10.10.20.10","id.resp_p":88,"request_type":"AS","client":"user%N%/CORP.BATTLEWORLD.LAN","service":"krbtgt/CORP.BATTLEWORLD.LAN","success":false,"till":2136422885.0,"forwardable":true,"renewable":true,"error_msg":"KDC_ERR_PREAUTH_FAILED"}
+
+#! location=/opt/zeek/logs/current/dce_rpc.log agent=sensor01
+
+@@ dcsync | rule=100635 
+{"ts":1798398000.123456,"uid":"CAbc123xyz","id.orig_h":"10.10.30.11","id.orig_p":51234,"id.resp_h":"10.10.20.10","id.resp_p":49667,"rtt":0.0021,"named_pipe":"49667","endpoint":"drsuapi","operation":"DRSGetNCChanges"}
+
+@@ remote service creation | rule=100636 
+{"ts":1798398000.123456,"uid":"CAbc123xyz","id.orig_h":"10.10.30.11","id.orig_p":51234,"id.resp_h":"10.10.20.12","id.resp_p":445,"rtt":0.0021,"named_pipe":"\\\\pipe\\\\svcctl","endpoint":"svcctl","operation":"CreateServiceW"}
+
+@@ coercion | rule=100637 
+{"ts":1798398000.123456,"uid":"CAbc123xyz","id.orig_h":"10.10.30.11","id.orig_p":51234,"id.resp_h":"10.10.20.10","id.resp_p":445,"rtt":0.0021,"named_pipe":"\\\\pipe\\\\lsarpc","endpoint":"efsrpc","operation":"EfsRpcOpenFileRaw"}
+
+@@ remote enumeration | rule=100638 
+{"ts":1798398000.123456,"uid":"CAbc123xyz","id.orig_h":"10.10.30.11","id.orig_p":51234,"id.resp_h":"10.10.20.10","id.resp_p":445,"rtt":0.0021,"named_pipe":"\\\\pipe\\\\samr","endpoint":"samr","operation":"SamrEnumerateUsersInDomain"}
+
+#! location=/opt/zeek/logs/current/smb_files.log agent=sensor01
+
+@@ credential-bearing file over smb | rule=100640 
+{"ts":1798398000.123456,"uid":"CAbc123xyz","id.orig_h":"10.10.30.11","id.orig_p":51234,"id.resp_h":"10.10.20.10","id.resp_p":445,"action":"SMB::FILE_OPEN","path":"\\\\\\\\dc01.corp.battleworld.lan\\\\SYSVOL","name":"corp.battleworld.lan\\\\Policies\\\\{31B2F340-016D-11D2-945F-00C04FB984F9}\\\\Machine\\\\Preferences\\\\Groups\\\\Groups.xml","size":512,"times.modified":1798000000.0}
+
+@@ program written to an administrative share | rule=100641 
+{"ts":1798398000.123456,"uid":"CAbc123xyz","id.orig_h":"10.10.30.11","id.orig_p":51234,"id.resp_h":"10.10.20.12","id.resp_p":445,"action":"SMB::FILE_WRITE","path":"\\\\\\\\fs01.corp.battleworld.lan\\\\ADMIN$","name":"KxPqWzTr.exe","size":61440,"times.modified":1798000000.0}
+
+#! location=/opt/zeek/logs/current/ntlm.log agent=sensor01
+
+@@ ntlm failure | rule=100643 
+{"ts":1798398000.123456,"uid":"CAbc123xyz","id.orig_h":"10.10.30.11","id.orig_p":51234,"id.resp_h":"10.10.20.10","id.resp_p":445,"username":"user%N%","hostname":"KALI","domainname":"BATTLEWORLD","server_nb_computer_name":"DC01","server_dns_computer_name":"dc01.corp.battleworld.lan","success":false}
+
+@@ ntlm password spraying | rule=100644 repeat=10
+{"ts":1798398000.123456,"uid":"CAbc123xyz","id.orig_h":"10.10.30.11","id.orig_p":51234,"id.resp_h":"10.10.20.10","id.resp_p":445,"username":"user%N%","hostname":"KALI","domainname":"BATTLEWORLD","server_nb_computer_name":"DC01","server_dns_computer_name":"dc01.corp.battleworld.lan","success":false}
+
+#! location=/opt/zeek/logs/current/http.log agent=sensor01
+
+@@ attack request on the wire | rule=100647 
+{"ts":1798398000.123456,"uid":"CAbc123xyz","id.orig_h":"10.10.10.10","id.orig_p":51234,"id.resp_h":"10.10.10.20","id.resp_p":80,"trans_depth":1,"method":"GET","host":"portal.battleworld.example","uri":"/uploads/1007/invoice.php?cmd=id","version":"1.1","user_agent":"curl/8.5.0","request_body_len":0,"response_body_len":1024,"status_code":200,"status_msg":"OK","tags":[]}
+
+
+#! location=/opt/zeek/logs/current/dns.log agent=sensor01
+
+@@ dns query, archived only (no rule: the Network dashboard counts and lists the names) | rule=none
+{"ts":1798398000.223456,"uid":"CDns123xyz","id.orig_h":"10.10.30.11","id.orig_p":53124,"id.resp_h":"10.10.20.10","id.resp_p":53,"proto":"udp","trans_id":4711,"rtt":0.002,"query":"dc01.corp.battleworld.example","qclass":1,"qclass_name":"C_INTERNET","qtype":1,"qtype_name":"A","rcode":0,"rcode_name":"NOERROR","AA":true,"TC":false,"RD":true,"RA":true,"Z":0,"answers":["10.10.20.10"],"TTLs":[3600.0],"rejected":false}
+
+#! location=/opt/zeek/logs/current/dce_rpc.log agent=sensor01
+
+@@ sid translation over a member's secure channel is background | rule=none
+{"ts":1798398000.123456,"uid":"CBg123xyz","id.orig_h":"10.10.30.12","id.orig_p":49712,"id.resp_h":"10.10.20.10","id.resp_p":49668,"rtt":0.0011,"named_pipe":"49668","endpoint":"lsarpc","operation":"LsarLookupSids3"}
+
+@@ sid lookup over the lsarpc pipe (rid cycling) still alerts | rule=100638
+{"ts":1798398000.123456,"uid":"CBg124xyz","id.orig_h":"10.10.30.11","id.orig_p":51234,"id.resp_h":"10.10.20.10","id.resp_p":445,"rtt":0.0021,"named_pipe":"\\\\pipe\\\\lsarpc","endpoint":"lsarpc","operation":"LsarLookupSids"}

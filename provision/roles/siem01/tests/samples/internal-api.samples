@@ -1,0 +1,69 @@
+# app01 internal API, /var/lib/internal-api/logs/api.log (one JSON line per request, body = first 4096 bytes).
+#! location=/var/lib/internal-api/logs/api.log agent=app01
+
+@@ plain request, labelled only | rule=100241 level=2
+{"timestamp":"2026-12-27T19:00:00.123Z","service":"internal-api","host":"app01","request_id":"0c4e6a8b2d1f4a7e9b3c5d7f1a2b3c4d","remote_addr":"10.10.10.20","forwarded_for":null,"method":"GET","path":"/api/customers","query":"","status":200,"duration_ms":4.21,"bytes_in":0,"bytes_out":812,"user_agent":"BattleworldPortal/2.3 (php-curl)","content_type":null,"body":""}
+
+@@ configuration endpoint | rule=100242 
+{"timestamp":"2026-12-27T19:00:00.123Z","service":"internal-api","host":"app01","request_id":"0c4e6a8b2d1f4a7e9b3c5d7f1a2b3c4d","remote_addr":"10.10.30.11","forwarded_for":null,"method":"GET","path":"/api/admin/config","query":"","status":200,"duration_ms":4.21,"bytes_in":0,"bytes_out":812,"user_agent":"curl/8.5.0","content_type":null,"body":""}
+
+@@ debug endpoint | rule=100243 
+{"timestamp":"2026-12-27T19:00:00.123Z","service":"internal-api","host":"app01","request_id":"0c4e6a8b2d1f4a7e9b3c5d7f1a2b3c4d","remote_addr":"10.10.30.11","forwarded_for":null,"method":"GET","path":"/api/debug/env","query":"","status":200,"duration_ms":4.21,"bytes_in":0,"bytes_out":812,"user_agent":"curl/8.5.0","content_type":null,"body":""}
+
+@@ debugger console page | rule=100244 
+{"timestamp":"2026-12-27T19:00:00.123Z","service":"internal-api","host":"app01","request_id":"0c4e6a8b2d1f4a7e9b3c5d7f1a2b3c4d","remote_addr":"10.10.30.11","forwarded_for":null,"method":"GET","path":"/console","query":"","status":200,"duration_ms":4.21,"bytes_in":0,"bytes_out":812,"user_agent":"BattleworldPortal/2.3 (php-curl)","content_type":null,"body":""}
+
+@@ debugger command | rule=100244 
+{"timestamp":"2026-12-27T19:00:00.123Z","service":"internal-api","host":"app01","request_id":"0c4e6a8b2d1f4a7e9b3c5d7f1a2b3c4d","remote_addr":"10.10.30.11","forwarded_for":null,"method":"GET","path":"/api/customers","query":"__debugger__=yes&cmd=__import__(%27os%27).popen(%27id%27).read()&frm=0&s=abc","status":200,"duration_ms":4.21,"bytes_in":0,"bytes_out":812,"user_agent":"BattleworldPortal/2.3 (php-curl)","content_type":null,"body":""}
+
+@@ statement template | rule=100245
+{"timestamp":"2026-12-27T19:00:00.123Z","service":"internal-api","host":"app01","request_id":"0c4e6a8b2d1f4a7e9b3c5d7f1a2b3c4d","remote_addr":"10.10.10.20","forwarded_for":null,"method":"POST","path":"/api/billing/statement","query":"","status":200,"duration_ms":4.21,"bytes_in":0,"bytes_out":812,"user_agent":"BattleworldPortal/2.3 (php-curl)","content_type":"application/json","body":"{\"customer_id\": 1007, \"template\": \"Dear {{ customer.first_name }}, your balance is {{ balance }}.\"}"}
+
+@@ statement rendered without template body | rule=100245 
+{"timestamp":"2026-12-27T19:00:00.123Z","service":"internal-api","host":"app01","request_id":"0c4e6a8b2d1f4a7e9b3c5d7f1a2b3c4d","remote_addr":"10.10.10.20","forwarded_for":null,"method":"POST","path":"/api/billing/statement","query":"","status":200,"duration_ms":4.21,"bytes_in":0,"bytes_out":812,"user_agent":"BattleworldPortal/2.3 (php-curl)","content_type":"application/json","body":"{\"customer_id\": 1007}"}
+
+@@ template injection | rule=100246 
+{"timestamp":"2026-12-27T19:00:00.123Z","service":"internal-api","host":"app01","request_id":"0c4e6a8b2d1f4a7e9b3c5d7f1a2b3c4d","remote_addr":"10.10.30.11","forwarded_for":null,"method":"POST","path":"/api/billing/statement","query":"","status":200,"duration_ms":4.21,"bytes_in":0,"bytes_out":812,"user_agent":"BattleworldPortal/2.3 (php-curl)","content_type":"application/json","body":"{\"customer_id\": 1007, \"template\": \"{{ cycler.__init__.__globals__.os.popen('id').read() }}\"}"}
+
+@@ report runner | rule=100247 
+{"timestamp":"2026-12-27T19:00:00.123Z","service":"internal-api","host":"app01","request_id":"0c4e6a8b2d1f4a7e9b3c5d7f1a2b3c4d","remote_addr":"10.10.10.20","forwarded_for":null,"method":"POST","path":"/api/reports/run","query":"","status":200,"duration_ms":4.21,"bytes_in":0,"bytes_out":812,"user_agent":"BattleworldPortal/2.3 (php-curl)","content_type":"application/json","body":"{\"report\": \"aging\", \"params\": \"gASVGAAAAAAAAAB9lIwEZGF5c5RLHnMu\"}"}
+
+@@ malicious pickle | rule=100248 
+{"timestamp":"2026-12-27T19:00:00.123Z","service":"internal-api","host":"app01","request_id":"0c4e6a8b2d1f4a7e9b3c5d7f1a2b3c4d","remote_addr":"10.10.30.11","forwarded_for":null,"method":"POST","path":"/api/reports/run","query":"","status":200,"duration_ms":4.21,"bytes_in":0,"bytes_out":812,"user_agent":"BattleworldPortal/2.3 (php-curl)","content_type":"application/json","body":"{\"report\": \"aging\", \"params\": \"gASVHQAAAAAAAACMBXBvc2l4lIwGc3lzdGVtlJOUjAJpZJSFlFKULg==\"}"}
+
+@@ customer import | rule=100249 
+{"timestamp":"2026-12-27T19:00:00.123Z","service":"internal-api","host":"app01","request_id":"0c4e6a8b2d1f4a7e9b3c5d7f1a2b3c4d","remote_addr":"10.10.10.20","forwarded_for":null,"method":"POST","path":"/api/import/customers","query":"","status":200,"duration_ms":4.21,"bytes_in":0,"bytes_out":812,"user_agent":"BattleworldPortal/2.3 (php-curl)","content_type":"text/yaml","body":"- first_name: Dana\n  last_name: Whitfield\n  email: dana.whitfield@example.net\n"}
+
+@@ yaml object tag | rule=100250 
+{"timestamp":"2026-12-27T19:00:00.123Z","service":"internal-api","host":"app01","request_id":"0c4e6a8b2d1f4a7e9b3c5d7f1a2b3c4d","remote_addr":"10.10.30.11","forwarded_for":null,"method":"POST","path":"/api/import/customers","query":"","status":200,"duration_ms":4.21,"bytes_in":0,"bytes_out":812,"user_agent":"BattleworldPortal/2.3 (php-curl)","content_type":"text/yaml","body":"!!python/object/apply:os.system [\"id > /tmp/x\"]"}
+
+@@ file endpoint | rule=100251 
+{"timestamp":"2026-12-27T19:00:00.123Z","service":"internal-api","host":"app01","request_id":"0c4e6a8b2d1f4a7e9b3c5d7f1a2b3c4d","remote_addr":"10.10.10.20","forwarded_for":null,"method":"GET","path":"/api/files","query":"path=statements/2026-11.pdf","status":200,"duration_ms":4.21,"bytes_in":0,"bytes_out":812,"user_agent":"BattleworldPortal/2.3 (php-curl)","content_type":null,"body":""}
+
+@@ file endpoint traversal | rule=100252 
+{"timestamp":"2026-12-27T19:00:00.123Z","service":"internal-api","host":"app01","request_id":"0c4e6a8b2d1f4a7e9b3c5d7f1a2b3c4d","remote_addr":"10.10.30.11","forwarded_for":null,"method":"GET","path":"/api/files","query":"path=../../../../etc/passwd","status":200,"duration_ms":4.21,"bytes_in":0,"bytes_out":812,"user_agent":"BattleworldPortal/2.3 (php-curl)","content_type":null,"body":""}
+
+@@ ldap injection | rule=100253 
+{"timestamp":"2026-12-27T19:00:00.123Z","service":"internal-api","host":"app01","request_id":"0c4e6a8b2d1f4a7e9b3c5d7f1a2b3c4d","remote_addr":"10.10.30.11","forwarded_for":null,"method":"GET","path":"/api/staff/lookup","query":"uid=*)(objectClass=*","status":200,"duration_ms":4.21,"bytes_in":0,"bytes_out":812,"user_agent":"BattleworldPortal/2.3 (php-curl)","content_type":null,"body":""}
+
+@@ service token | rule=100254 
+{"timestamp":"2026-12-27T19:00:00.123Z","service":"internal-api","host":"app01","request_id":"0c4e6a8b2d1f4a7e9b3c5d7f1a2b3c4d","remote_addr":"10.10.10.20","forwarded_for":null,"method":"POST","path":"/api/tokens","query":"","status":200,"duration_ms":4.21,"bytes_in":0,"bytes_out":812,"user_agent":"BattleworldPortal/2.3 (php-curl)","content_type":"application/json","body":"{\"service\": \"portal\"}"}
+
+@@ not found | rule=100255 
+{"timestamp":"2026-12-27T19:00:00.123Z","service":"internal-api","host":"app01","request_id":"0c4e6a8b2d1f4a7e9b3c5d7f1a2b3c4d","remote_addr":"10.10.30.11","forwarded_for":null,"method":"GET","path":"/api/v%N%/admin","query":"","status":404,"duration_ms":4.21,"bytes_in":0,"bytes_out":812,"user_agent":"Mozilla/5.0","content_type":null,"body":""}
+
+@@ endpoint enumeration | rule=100256 repeat=15
+{"timestamp":"2026-12-27T19:00:00.123Z","service":"internal-api","host":"app01","request_id":"0c4e6a8b2d1f4a7e9b3c5d7f1a2b3c4d","remote_addr":"10.10.30.11","forwarded_for":null,"method":"GET","path":"/api/v%N%/admin","query":"","status":404,"duration_ms":4.21,"bytes_in":0,"bytes_out":812,"user_agent":"Mozilla/5.0","content_type":null,"body":""}
+
+@@ server error | rule=100257 
+{"timestamp":"2026-12-27T19:00:00.123Z","service":"internal-api","host":"app01","request_id":"0c4e6a8b2d1f4a7e9b3c5d7f1a2b3c4d","remote_addr":"10.10.10.20","forwarded_for":null,"method":"GET","path":"/api/customers/1007","query":"fields=%27","status":500,"duration_ms":4.21,"bytes_in":0,"bytes_out":812,"user_agent":"BattleworldPortal/2.3 (php-curl)","content_type":null,"body":""}
+
+@@ offensive tool | rule=100258 
+{"timestamp":"2026-12-27T19:00:00.123Z","service":"internal-api","host":"app01","request_id":"0c4e6a8b2d1f4a7e9b3c5d7f1a2b3c4d","remote_addr":"10.10.30.11","forwarded_for":null,"method":"GET","path":"/api/customers","query":"","status":200,"duration_ms":4.21,"bytes_in":0,"bytes_out":812,"user_agent":"Nuclei - Open-source project (github.com/projectdiscovery/nuclei)","content_type":null,"body":""}
+
+@@ sql injection | rule=100259 
+{"timestamp":"2026-12-27T19:00:00.123Z","service":"internal-api","host":"app01","request_id":"0c4e6a8b2d1f4a7e9b3c5d7f1a2b3c4d","remote_addr":"10.10.30.11","forwarded_for":null,"method":"GET","path":"/api/customers","query":"q=%27%20OR%201=1--","status":200,"duration_ms":4.21,"bytes_in":0,"bytes_out":812,"user_agent":"BattleworldPortal/2.3 (php-curl)","content_type":null,"body":""}
+
+@@ api description | rule=100260 
+{"timestamp":"2026-12-27T19:00:00.123Z","service":"internal-api","host":"app01","request_id":"0c4e6a8b2d1f4a7e9b3c5d7f1a2b3c4d","remote_addr":"10.10.30.11","forwarded_for":null,"method":"GET","path":"/openapi.json","query":"","status":200,"duration_ms":4.21,"bytes_in":0,"bytes_out":812,"user_agent":"BattleworldPortal/2.3 (php-curl)","content_type":null,"body":""}
+

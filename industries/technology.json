@@ -1,0 +1,1003 @@
+{
+  "slug": "technology",
+  "name": "Technology",
+  "sector_label": "Software companies, managed service providers & IT services",
+  "regulatory": [
+    "SOC 2",
+    "ISO 27001",
+    "CMMC 2.0",
+    "NIST SP 800-171",
+    "PCI DSS"
+  ],
+  "data_classes": [
+    "Customer data",
+    "Credentials and secrets",
+    "Source code",
+    "CUI",
+    "PII"
+  ],
+  "threat_context": "Software vendors and managed service providers are a force multiplier for attackers: one compromised remote management tool, build pipeline or support account reaches hundreds of customer networks at once. They hold administrator credentials, backups and production data for their customers, and their engineers work with broad privileges under constant pressure to close tickets and ship releases.",
+  "company": {
+    "name": "Battleworld Systems",
+    "legal_name": "Battleworld Systems, Inc.",
+    "tagline": "Software and IT that keep you running.",
+    "description": "Battleworld Systems builds Millrace, a cloud operations platform for mid-size manufacturers and distributors, and delivers managed IT, cloud and security services to more than 900 businesses across the Great Lakes region.",
+    "about_long": [
+      "Battleworld Systems started in 2006 as a four-person IT shop keeping the servers running for tool and die makers on the west side of Grand Rapids. Our customers kept asking for software that understood a shop floor, so in 2012 we built it. Today Millrace schedules production, tracks inventory and manages quality for more than 420 plants and warehouses.",
+      "We never stopped doing IT. Our managed services team is the outsourced IT department for some 520 organizations, from 15-person machine shops to multi-site distributors, school districts and clinics. A 24-hour service desk in Grand Rapids and Lansing answers in under a minute, and our network and security engineers watch over more than 31,000 endpoints.",
+      "We are 455 people in Grand Rapids, Kalamazoo, Lansing and Traverse City. We are employee-owned, we answer our own phones, and we measure ourselves by one number: 97 percent of our customers renew every year."
+    ],
+    "mission": "To give mid-size businesses the software and IT of a much larger company, with the service of a neighbor.",
+    "founded": 2006,
+    "employee_count": 455,
+    "hq": {
+      "street": "250 Furniture Row NW, Suite 800",
+      "city": "Grand Rapids",
+      "state": "MI",
+      "zip": "49503",
+      "area_code": "616"
+    },
+    "offices": [
+      {
+        "name": "Kalamazoo Office",
+        "city": "Kalamazoo",
+        "state": "MI"
+      },
+      {
+        "name": "Lansing Service Desk",
+        "city": "Lansing",
+        "state": "MI"
+      },
+      {
+        "name": "Traverse City Office",
+        "city": "Traverse City",
+        "state": "MI"
+      }
+    ],
+    "values": [
+      {
+        "title": "Own the outcome",
+        "text": "A ticket is closed when the customer is working again, not when we have replied."
+      },
+      {
+        "title": "Answer the phone",
+        "text": "Customers reach a technician who can help, in under a minute, at any hour."
+      },
+      {
+        "title": "Secure by default",
+        "text": "We hold the keys to our customers' businesses and we build, staff and spend accordingly."
+      },
+      {
+        "title": "Built for the floor",
+        "text": "Our software is designed in plants and warehouses, beside the people who use it."
+      }
+    ],
+    "stats": [
+      {
+        "value": "900+",
+        "label": "customers"
+      },
+      {
+        "value": "31,000",
+        "label": "endpoints under management"
+      },
+      {
+        "value": "99.97%",
+        "label": "Millrace uptime over the past 12 months"
+      },
+      {
+        "value": "97%",
+        "label": "annual customer renewal rate"
+      }
+    ],
+    "history": [
+      {
+        "year": 2006,
+        "text": "Founded in Grand Rapids as a managed IT provider for West Michigan manufacturers."
+      },
+      {
+        "year": 2012,
+        "text": "Released the first version of Millrace for production scheduling."
+      },
+      {
+        "year": 2015,
+        "text": "Opened the Kalamazoo office and a 24-hour service desk."
+      },
+      {
+        "year": 2018,
+        "text": "Moved Millrace to a multi-tenant cloud platform and passed 200 software customers."
+      },
+      {
+        "year": 2021,
+        "text": "Became 100 percent employee-owned and launched managed security services."
+      },
+      {
+        "year": 2024,
+        "text": "Opened the Lansing service desk and earned our first SOC 2 Type II report."
+      },
+      {
+        "year": 2026,
+        "text": "Released Millrace 9 with a customer API and passed 900 customers."
+      }
+    ],
+    "certifications": [
+      "SOC 2 Type II",
+      "ISO/IEC 27001:2022 certified",
+      "CMMC Registered Provider Organization"
+    ],
+    "partners": [
+      "Great Lakes Manufacturing Council",
+      "Northpoint Data Centers",
+      "Stratolink Networks",
+      "West Michigan Tooling Alliance"
+    ]
+  },
+  "theme": {
+    "primary": "#1D4ED8",
+    "secondary": "#0F172A",
+    "accent": "#06B6D4",
+    "background": "#F5F7FB",
+    "style": "tech",
+    "hero_pattern": "circuit",
+    "font_heading": "'Space Grotesk', 'Segoe UI', system-ui, sans-serif",
+    "font_body": "'Inter', 'Segoe UI', system-ui, sans-serif"
+  },
+  "services": [
+    {
+      "slug": "millrace",
+      "name": "Millrace Operations Cloud",
+      "icon": "factory",
+      "summary": "Scheduling, inventory and quality for plants and warehouses.",
+      "description": "Millrace gives supervisors a live schedule board, tracks material from receiving to shipping and records quality checks at the machine. It connects to the accounting and ERP systems you already own and is live in most plants within ten weeks."
+    },
+    {
+      "slug": "managed-it",
+      "name": "Managed IT Services",
+      "icon": "cog",
+      "summary": "Your whole IT department for a flat monthly fee.",
+      "description": "A 24-hour service desk, proactive monitoring, patching, onsite visits and a named technology advisor who plans your budget and roadmap. Average time to answer is 41 seconds."
+    },
+    {
+      "slug": "managed-security",
+      "name": "Managed Security",
+      "icon": "shield",
+      "summary": "Detection, response and compliance help from a Michigan-based security team.",
+      "description": "Endpoint detection and response, email security, vulnerability scanning and log monitoring watched around the clock by our security operations center. We also guide defense suppliers through CMMC assessments."
+    },
+    {
+      "slug": "cloud-infrastructure",
+      "name": "Cloud & Infrastructure",
+      "icon": "cloud",
+      "summary": "Servers, networks and cloud migrations designed and run for you.",
+      "description": "Network design, wireless for plants and warehouses, server and storage refreshes, cloud migrations and private hosting in two Michigan data centers."
+    },
+    {
+      "slug": "backup-recovery",
+      "name": "Backup & Disaster Recovery",
+      "icon": "lock",
+      "summary": "Tested backups with a recovery time you can plan around.",
+      "description": "Hourly snapshots, offsite and immutable copies, and a full restore test every quarter with a written report. Most customers are running from backup within four hours of a server failure."
+    },
+    {
+      "slug": "integration-services",
+      "name": "Development & Integration",
+      "icon": "bolt",
+      "summary": "Custom integrations between Millrace, machines and business systems.",
+      "description": "Our professional services team connects Millrace to ERP systems, label printers, scales and machine controllers, and builds custom reports and workflows through the Millrace API."
+    }
+  ],
+  "news": [
+    {
+      "title": "Millrace 9 released with customer API and real-time schedule board",
+      "days_ago": 12,
+      "summary": "The largest release in the product's history lets customers build their own integrations and see every work center update as it happens.",
+      "body": [
+        "Battleworld Systems today released Millrace 9. The release adds a documented customer API, a schedule board that updates in real time as operators report production, and a redesigned mobile app for supervisors.",
+        "\"Customers have been asking for an API for years, mostly so they can stop retyping data into spreadsheets,\" said the company's chief technology officer. \"Now anything you can do on screen you can do in code.\"",
+        "Millrace 9 is rolling out to cloud customers over the next four weeks at no additional charge. Customers who use the on-premises connector must upgrade it to version 4.3 first."
+      ]
+    },
+    {
+      "title": "Battleworld Systems passes 900 customers",
+      "days_ago": 40,
+      "summary": "Growth in managed security and Millrace subscriptions pushed the company past a new milestone.",
+      "body": [
+        "Battleworld Systems now serves more than 900 organizations, including 420 Millrace customers and 520 managed IT clients. About 40 use both.",
+        "Managed security was the fastest-growing service, up 46 percent in a year as manufacturers in the defense supply chain prepared for CMMC assessments."
+      ]
+    },
+    {
+      "title": "Security advisory: update the Millrace on-premises connector to version 4.2.7",
+      "days_ago": 74,
+      "summary": "A flaw in older connector versions could allow a user on the plant network to read connector configuration.",
+      "body": [
+        "Battleworld Systems has released version 4.2.7 of the Millrace on-premises connector to fix a vulnerability in versions 4.0 through 4.2.6. A person with access to the local plant network could read the connector's configuration file, including the credentials it uses to reach the customer's ERP database.",
+        "We have no evidence that the flaw has been exploited. Cloud-hosted Millrace is not affected.",
+        "Customers should upgrade and then rotate the ERP database password used by the connector. Managed IT customers will be upgraded by our service desk during their next maintenance window."
+      ]
+    },
+    {
+      "title": "Lansing service desk expands to 60 seats",
+      "days_ago": 118,
+      "summary": "The expansion adds overnight coverage and 22 new technician positions.",
+      "body": [
+        "Battleworld Systems has doubled the size of its Lansing service desk, adding a second floor and 22 positions for service desk technicians and network analysts.",
+        "The Lansing and Grand Rapids desks together handled 214,000 tickets last year, with 71 percent resolved on the first contact."
+      ]
+    },
+    {
+      "title": "Battleworld Systems completes SOC 2 Type II audit",
+      "days_ago": 199,
+      "summary": "The independent audit covered security, availability and confidentiality controls for Millrace and managed services.",
+      "body": [
+        "Battleworld Systems has received its latest SOC 2 Type II report, covering a twelve-month period for both the Millrace platform and the company's managed services operations.",
+        "Customers can request a copy of the report under a confidentiality agreement through the Battleworld Customer Hub."
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "Millrace paid for itself in one quarter. We cut changeover time by a fifth because the schedule finally matches what is on the floor.",
+      "name": "Dale K.",
+      "role": "Plant manager, metal stamping company"
+    },
+    {
+      "quote": "When our server died on a Friday night they had us running from backup by Saturday lunch. We did not miss a shipment.",
+      "name": "Anita S.",
+      "role": "Controller, food distributor, Kalamazoo"
+    },
+    {
+      "quote": "We are a 40-person shop with a defense contract. Battleworld got us through our CMMC assessment without hiring a single IT person.",
+      "name": "Greg M.",
+      "role": "Owner, precision machining company"
+    }
+  ],
+  "jobs": [
+    {
+      "title": "Senior Software Engineer, Platform",
+      "department": "Engineering",
+      "location": "Grand Rapids, MI",
+      "type": "Full-time",
+      "summary": "Build the multi-tenant services behind Millrace: scheduling, tenant isolation and the customer API. Hybrid, three days in the office."
+    },
+    {
+      "title": "Service Desk Technician, Tier 1",
+      "department": "Managed Services",
+      "location": "Lansing, MI",
+      "type": "Full-time",
+      "summary": "Answer calls and tickets from managed IT customers on the second shift. We train and pay for certifications."
+    },
+    {
+      "title": "Security Operations Analyst",
+      "department": "Security Operations",
+      "location": "Grand Rapids, MI",
+      "type": "Full-time",
+      "summary": "Triage alerts across 520 customer environments, investigate incidents and write the report the customer reads the next morning."
+    },
+    {
+      "title": "Customer Success Manager",
+      "department": "Customer Success",
+      "location": "Kalamazoo, MI",
+      "type": "Full-time",
+      "summary": "Own adoption and renewals for 45 Millrace customers. Plant visits every week and a background in manufacturing preferred."
+    },
+    {
+      "title": "Systems Engineer, Internal IT",
+      "department": "Information Technology",
+      "location": "Grand Rapids, MI",
+      "type": "Full-time",
+      "summary": "Run identity, laptops and collaboration tools for 455 employees and harden the systems our own engineers rely on."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I open a support ticket?",
+      "a": "Sign in to the Battleworld Customer Hub and choose New Ticket, or call the service desk at any hour. Critical issues should always be phoned in."
+    },
+    {
+      "q": "What are your response times?",
+      "a": "Critical issues are answered within 15 minutes around the clock. High priority tickets are answered within one hour and normal tickets within four business hours."
+    },
+    {
+      "q": "Where is Millrace hosted, and is my data backed up?",
+      "a": "Millrace runs in two data centers in Michigan. Your data is backed up every hour, copied offsite every night and kept for 35 days."
+    },
+    {
+      "q": "Do you work with companies outside Michigan?",
+      "a": "Yes. Millrace customers are in 31 states. Managed IT with onsite support is available in Michigan, northern Indiana and northwest Ohio, and remote-only plans are available elsewhere."
+    },
+    {
+      "q": "How do I report a security concern?",
+      "a": "Call the service desk and ask for the on-call security engineer, or use the Report a Security Concern form in the Customer Hub. Please do not include passwords in a ticket."
+    }
+  ],
+  "departments": [
+    {
+      "name": "Executive",
+      "share": "Executive",
+      "weight": 3,
+      "titles": [
+        "Executive Assistant",
+        "Chief of Staff",
+        "Director of Corporate Development"
+      ]
+    },
+    {
+      "name": "Engineering",
+      "share": "Engineering",
+      "weight": 20,
+      "titles": [
+        "Software Engineer",
+        "Senior Software Engineer",
+        "Staff Engineer",
+        "Site Reliability Engineer",
+        "DevOps Engineer",
+        "QA Engineer",
+        "Engineering Manager"
+      ]
+    },
+    {
+      "name": "Product",
+      "share": "Product",
+      "weight": 5,
+      "titles": [
+        "Product Manager",
+        "UX Designer",
+        "Technical Writer",
+        "Product Analyst"
+      ]
+    },
+    {
+      "name": "Managed Services",
+      "share": "ManagedServices",
+      "weight": 24,
+      "titles": [
+        "Service Desk Technician",
+        "Systems Engineer",
+        "Network Engineer",
+        "Field Technician",
+        "NOC Analyst",
+        "Dispatcher",
+        "Service Delivery Manager"
+      ]
+    },
+    {
+      "name": "Security Operations",
+      "share": "SecOps",
+      "weight": 7,
+      "titles": [
+        "Security Analyst",
+        "Security Engineer",
+        "Incident Responder",
+        "Compliance Analyst",
+        "SOC Manager"
+      ]
+    },
+    {
+      "name": "Professional Services",
+      "share": "ProServices",
+      "weight": 8,
+      "titles": [
+        "Implementation Consultant",
+        "Solutions Architect",
+        "Integration Developer",
+        "Project Manager"
+      ]
+    },
+    {
+      "name": "Customer Success",
+      "share": "CustomerSuccess",
+      "weight": 8,
+      "titles": [
+        "Customer Success Manager",
+        "Support Specialist",
+        "Onboarding Specialist",
+        "Training Specialist",
+        "Renewals Manager"
+      ]
+    },
+    {
+      "name": "Sales & Marketing",
+      "share": "Sales",
+      "weight": 11,
+      "titles": [
+        "Account Executive",
+        "Sales Development Representative",
+        "Solutions Engineer",
+        "Channel Manager",
+        "Marketing Manager",
+        "Content Marketing Specialist"
+      ]
+    },
+    {
+      "name": "Finance",
+      "share": "Finance",
+      "weight": 5,
+      "titles": [
+        "Staff Accountant",
+        "Billing Specialist",
+        "Revenue Operations Analyst",
+        "Procurement Specialist",
+        "Controller"
+      ]
+    },
+    {
+      "name": "Human Resources",
+      "share": "HR",
+      "weight": 4,
+      "titles": [
+        "HR Generalist",
+        "Technical Recruiter",
+        "Benefits Administrator",
+        "People Operations Manager"
+      ]
+    },
+    {
+      "name": "Information Technology",
+      "share": "IT",
+      "weight": 5,
+      "titles": [
+        "Systems Administrator",
+        "Help Desk Technician",
+        "Identity and Access Engineer",
+        "IT Manager"
+      ]
+    }
+  ],
+  "executives": [
+    {
+      "title": "Chief Executive Officer",
+      "department": "Executive"
+    },
+    {
+      "title": "Chief Financial Officer",
+      "department": "Finance"
+    },
+    {
+      "title": "Chief Technology Officer",
+      "department": "Engineering"
+    },
+    {
+      "title": "Chief Operating Officer",
+      "department": "Executive"
+    },
+    {
+      "title": "VP, Managed Services",
+      "department": "Managed Services"
+    },
+    {
+      "title": "Chief Information Security Officer",
+      "department": "Security Operations"
+    },
+    {
+      "title": "Director of Information Technology",
+      "department": "Information Technology"
+    },
+    {
+      "title": "Chief Revenue Officer",
+      "department": "Sales & Marketing"
+    }
+  ],
+  "portal": {
+    "name": "Battleworld Customer Hub",
+    "tagline": "Tickets, subscriptions and invoices in one place.",
+    "login_blurb": "Sign in to open and track support tickets, manage your subscriptions and users, download invoices and check service status.",
+    "admin_title": "Customer Operations Console",
+    "customer": {
+      "singular": "customer",
+      "plural": "customers",
+      "type": "business",
+      "id_label": "Account ID",
+      "id_gen": "id:ACC:6",
+      "fields": [
+        {
+          "key": "primary_contact",
+          "label": "Primary contact",
+          "gen": "person"
+        },
+        {
+          "key": "contact_email",
+          "label": "Contact email",
+          "gen": "email"
+        },
+        {
+          "key": "success_manager",
+          "label": "Customer success manager",
+          "gen": "employee:Customer Success"
+        },
+        {
+          "key": "service_tier",
+          "label": "Service tier",
+          "gen": "choice:Millrace Standard|Millrace Enterprise|Managed IT Essentials|Managed IT Complete|Managed IT Complete + Security|Millrace Enterprise + Managed IT"
+        },
+        {
+          "key": "api_key",
+          "label": "Millrace API key",
+          "gen": "id:MRK:16",
+          "sensitive": true
+        },
+        {
+          "key": "card_last4",
+          "label": "Card on file ending",
+          "gen": "int:1000:9999",
+          "sensitive": true
+        }
+      ]
+    },
+    "record": {
+      "singular": "subscription",
+      "plural": "subscriptions",
+      "fields": [
+        {
+          "key": "product",
+          "label": "Product",
+          "gen": "choice:Millrace Operations Cloud|Millrace Quality module|Millrace Warehouse module|Managed IT Complete|Managed Security|Managed Backup|Private cloud hosting|Email security"
+        },
+        {
+          "key": "seats",
+          "label": "Seats or endpoints",
+          "gen": "int:10:650"
+        },
+        {
+          "key": "start_date",
+          "label": "Start date",
+          "gen": "date:-1500:-20"
+        },
+        {
+          "key": "renewal_date",
+          "label": "Renewal date",
+          "gen": "date:5:365"
+        },
+        {
+          "key": "monthly_fee",
+          "label": "Monthly fee",
+          "gen": "money:450:28500"
+        },
+        {
+          "key": "term",
+          "label": "Term",
+          "gen": "choice:Month-to-month|12 months|36 months|36 months|60 months"
+        }
+      ],
+      "statuses": [
+        "Active",
+        "Trial",
+        "Pending renewal",
+        "Suspended",
+        "Cancelled"
+      ]
+    },
+    "secondary_record": {
+      "singular": "support ticket",
+      "plural": "support tickets",
+      "fields": [
+        {
+          "key": "opened",
+          "label": "Opened",
+          "gen": "datetime:-120:0"
+        },
+        {
+          "key": "subject",
+          "label": "Subject",
+          "gen": "choice:User cannot sign in after password reset|Millrace schedule board not refreshing|New employee laptop setup|Backup job failed on file server|VPN drops every 20 minutes|Label printer offline on line 3|Request to add 5 Millrace seats|Suspicious email reported by user|Inventory sync error with ERP connector|Firewall firmware upgrade|Shared drive permissions request"
+        },
+        {
+          "key": "priority",
+          "label": "Priority",
+          "gen": "choice:P1 Critical|P2 High|P3 Normal|P3 Normal|P4 Low"
+        },
+        {
+          "key": "assigned_to",
+          "label": "Assigned to",
+          "gen": "employee:Managed Services"
+        },
+        {
+          "key": "product_area",
+          "label": "Area",
+          "gen": "choice:Millrace|Service desk|Network|Security|Backup|Cloud hosting"
+        },
+        {
+          "key": "latest_update",
+          "label": "Latest update",
+          "gen": "choice:Reset MFA enrollment and confirmed sign-in with the user.|Restarted the sync service on the on-premises connector.|Replaced failed drive. Backup completed overnight.|Escalated to engineering. Fix scheduled for the next release.|Awaiting customer approval for a maintenance window.|Blocked sender and removed the message from 14 mailboxes.|Firmware upgraded. Monitoring for 48 hours."
+        }
+      ],
+      "statuses": [
+        "Open",
+        "In progress",
+        "Waiting on customer",
+        "Resolved",
+        "Closed"
+      ]
+    },
+    "invoice": {
+      "singular": "invoice",
+      "plural": "invoices",
+      "items": [
+        {
+          "desc": "Millrace Operations Cloud subscription",
+          "min": 1200,
+          "max": 18500
+        },
+        {
+          "desc": "Managed IT Complete, monthly service",
+          "min": 900,
+          "max": 14000
+        },
+        {
+          "desc": "Managed Security monitoring",
+          "min": 600,
+          "max": 7200
+        },
+        {
+          "desc": "Managed Backup storage",
+          "min": 150,
+          "max": 2400
+        },
+        {
+          "desc": "Professional services, implementation hours",
+          "min": 1800,
+          "max": 32000
+        },
+        {
+          "desc": "Hardware: firewall and switches",
+          "min": 950,
+          "max": 21000
+        },
+        {
+          "desc": "Private cloud hosting usage",
+          "min": 220,
+          "max": 6400
+        },
+        {
+          "desc": "After-hours emergency support",
+          "min": 350,
+          "max": 2800
+        }
+      ]
+    },
+    "document_types": [
+      "Master services agreement",
+      "Order form",
+      "Statement of work",
+      "Security questionnaire",
+      "Network diagram",
+      "Onboarding checklist",
+      "SOC 2 report request"
+    ],
+    "message_subjects": [
+      "Question about an invoice",
+      "Add or remove users",
+      "Request a quote",
+      "Upgrade my plan",
+      "Request the SOC 2 report",
+      "Schedule onsite work",
+      "Report a security concern"
+    ]
+  },
+  "internal": {
+    "intranet_name": "The Workbench",
+    "lob_app": "OpsDeck PSA",
+    "crown_jewels": [
+      "FleetPulse remote management platform with agent access to 31,000 customer endpoints",
+      "Customer credential vault (domain administrator and firewall passwords for 520 managed clients)",
+      "Millrace production databases and customer backups",
+      "Source code repositories and build pipeline signing keys",
+      "Customer contracts, pricing and billing data"
+    ],
+    "k8s": {
+      "cluster": "millrace-prod",
+      "namespaces": [
+        "millrace",
+        "customerhub",
+        "telemetry"
+      ],
+      "workloads": [
+        "scheduler-api",
+        "tenant-gateway",
+        "billing-worker"
+      ]
+    },
+    "documents": [
+      {
+        "share": "Engineering",
+        "folder": "Runbooks",
+        "title": "Production Incident Response Runbook",
+        "kind": "policy",
+        "points": [
+          "Anyone can declare an incident. Page the on-call site reliability engineer and open a channel named for the incident number.",
+          "The incident commander owns communication. Status page updates go out every 30 minutes for a P1.",
+          "No production database changes during an incident without a second engineer watching.",
+          "A written review with action items is due within five business days. Reviews are blameless."
+        ]
+      },
+      {
+        "share": "Engineering",
+        "folder": "Security",
+        "title": "Secrets and Build Pipeline Review",
+        "kind": "memo",
+        "points": [
+          "The build server still holds a long-lived deploy token with write access to every repository.",
+          "The code signing key for the on-premises connector is stored on the build server's disk, not in the hardware security module.",
+          "Twelve production service accounts have not had their credentials rotated in more than a year.",
+          "Staging is refreshed nightly from production without masking customer names, contacts or API keys.",
+          "Fixes are planned for the next two sprints. The signing key move is first."
+        ]
+      },
+      {
+        "share": "Engineering",
+        "folder": "Planning",
+        "title": "Millrace 9.1 Release Plan",
+        "kind": "spreadsheet",
+        "columns": [
+          "Epic",
+          "Owner",
+          "Target sprint",
+          "Status",
+          "Customer commitment",
+          "Risk"
+        ],
+        "row_labels": [
+          "API rate limiting",
+          "Schedule board performance",
+          "Connector 4.3 auto-update",
+          "Quality module audit trail",
+          "Single sign-on for supervisors"
+        ]
+      },
+      {
+        "share": "Product",
+        "folder": "Roadmap",
+        "title": "Product Roadmap and Customer Commitments",
+        "kind": "memo",
+        "points": [
+          "Three enterprise customers were promised single sign-on by the end of the second quarter as a condition of renewal.",
+          "The largest customer, with 38 plants, has asked for a dedicated tenant. Engineering estimates four months of work.",
+          "The warehouse module trails the main competitor on barcode scanning. Closing that gap is the top request in lost deals.",
+          "On-premises connector versions older than 4.2.7 reach end of support in six months."
+        ]
+      },
+      {
+        "share": "ManagedServices",
+        "folder": "Procedures",
+        "title": "Customer Onboarding Runbook",
+        "kind": "policy",
+        "points": [
+          "Run the discovery scan and document every server, switch, firewall and line-of-business application in OpsDeck.",
+          "Install the FleetPulse agent on all endpoints within the first ten business days.",
+          "Reset every inherited administrator password and store the new ones in the credential vault on day one.",
+          "Hold the 30-day review with the customer and their technology advisor before closing the onboarding project."
+        ]
+      },
+      {
+        "share": "ManagedServices",
+        "folder": "Procedures",
+        "title": "Privileged Access to Customer Environments",
+        "kind": "policy",
+        "points": [
+          "All customer administrator credentials live in the credential vault. No spreadsheets, no sticky notes, no ticket notes.",
+          "Technicians sign in to FleetPulse with their own account and multi-factor authentication. The shared nocadmin account is for emergencies only.",
+          "Audit note: nocadmin was used 61 times last month, mostly on the night shift.",
+          "Customer domain administrator passwords are rotated when a technician leaves. The last rotation covered 340 of 520 clients."
+        ]
+      },
+      {
+        "share": "ManagedServices",
+        "folder": "Exports",
+        "title": "Managed Client Roster",
+        "kind": "customer_export"
+      },
+      {
+        "share": "ManagedServices",
+        "folder": "Reports",
+        "title": "Patch Compliance by Client",
+        "kind": "spreadsheet",
+        "columns": [
+          "Client",
+          "Endpoints",
+          "Fully patched",
+          "30 or more days behind",
+          "Unsupported operating system",
+          "Technology advisor"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "SecOps",
+        "folder": "Incidents",
+        "title": "Incident Report - Compromised Service Desk Account",
+        "kind": "memo",
+        "points": [
+          "A tier 1 technician approved a multi-factor prompt he did not initiate at 2:14am. The attacker had his password from a reused personal account.",
+          "The account was signed in to OpsDeck for 37 minutes and viewed tickets for nine customers. The credential vault was not accessed.",
+          "Two of the tickets contained customer passwords pasted into notes, against policy. Both customers have been notified and the passwords reset.",
+          "Actions: number matching for all multi-factor prompts, a scan of OpsDeck notes for stored passwords, and refresher training for the service desk."
+        ]
+      },
+      {
+        "share": "SecOps",
+        "folder": "Compliance",
+        "title": "SOC 2 Control Exceptions Tracker",
+        "kind": "spreadsheet",
+        "columns": [
+          "Control",
+          "Description",
+          "Exception",
+          "Owner",
+          "Due date",
+          "Status"
+        ],
+        "row_labels": [
+          "CC6.1",
+          "CC6.2",
+          "CC6.3",
+          "CC7.2",
+          "CC8.1"
+        ]
+      },
+      {
+        "share": "SecOps",
+        "folder": "Policies",
+        "title": "Vulnerability Disclosure and Advisory Procedure",
+        "kind": "policy",
+        "points": [
+          "Reports from customers and researchers are acknowledged within one business day.",
+          "Severity is scored by Security Operations and Engineering together. Critical issues are fixed or mitigated within seven days.",
+          "Advisories are published on the website and emailed to affected customers at the same time. Sales does not get advance notice.",
+          "Managed IT customers are patched by the service desk and the work is logged in OpsDeck."
+        ]
+      },
+      {
+        "share": "ProServices",
+        "folder": "Projects",
+        "title": "Implementation Project Tracker",
+        "kind": "spreadsheet",
+        "columns": [
+          "Customer",
+          "Plants",
+          "Kickoff",
+          "Planned go-live",
+          "Consultant",
+          "Hours used",
+          "Status"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "ProServices",
+        "folder": "Templates",
+        "title": "Statement of Work - Millrace Implementation",
+        "kind": "contract"
+      },
+      {
+        "share": "CustomerSuccess",
+        "folder": "Exports",
+        "title": "Customer Renewals - Next 90 Days",
+        "kind": "customer_export"
+      },
+      {
+        "share": "CustomerSuccess",
+        "folder": "Health",
+        "title": "At-Risk Accounts Review",
+        "kind": "memo",
+        "points": [
+          "Fourteen accounts are rated red, representing $1.9 million in annual recurring revenue.",
+          "The 38-plant customer has opened 22 P1 and P2 tickets since the Millrace 9 upgrade and has asked for an executive call.",
+          "Four managed IT clients gave notice after the service desk account incident. Two are willing to talk.",
+          "Usage of the quality module is below 20 percent at half the customers who bought it."
+        ]
+      },
+      {
+        "share": "Sales",
+        "folder": "Pricing",
+        "title": "Price Book and Discount Authority",
+        "kind": "spreadsheet",
+        "columns": [
+          "Product",
+          "List price",
+          "Unit",
+          "Account executive limit",
+          "VP limit",
+          "Floor price"
+        ],
+        "row_labels": [
+          "Millrace Standard",
+          "Millrace Enterprise",
+          "Managed IT Essentials",
+          "Managed IT Complete",
+          "Managed Security",
+          "Managed Backup"
+        ]
+      },
+      {
+        "share": "Sales",
+        "folder": "Contracts",
+        "title": "Master Services Agreement - Lakeshore Fastener Supply",
+        "kind": "contract"
+      },
+      {
+        "share": "IT",
+        "folder": "Security",
+        "title": "Internal IT Audit Findings",
+        "kind": "memo",
+        "points": [
+          "The corporate file server runs an operating system two versions behind and is reachable from the service desk network.",
+          "Multi-factor authentication is enforced for email and VPN but not for the legacy jump host used to reach on-premises customers.",
+          "All engineers still have local administrator rights on their laptops.",
+          "The offboarding checklist does not include FleetPulse or the credential vault. Two former technicians still had active vault accounts."
+        ]
+      },
+      {
+        "share": "Executive",
+        "folder": "Board",
+        "title": "Board Update - Growth and Acquisition",
+        "kind": "memo",
+        "points": [
+          "Annual recurring revenue reached $61 million, up 19 percent. Managed security grew 46 percent.",
+          "We have signed a letter of intent to acquire a 35-person managed service provider in Fort Wayne for $7.5 million. This is confidential.",
+          "The service desk account incident cost four clients and about $310,000 in annual revenue.",
+          "Our cyber insurance renewal is up 28 percent. The carrier wants the legacy jump host retired before binding."
+        ]
+      },
+      {
+        "share": "Finance",
+        "folder": "Billing",
+        "title": "Monthly Recurring Revenue by Customer",
+        "kind": "spreadsheet",
+        "columns": [
+          "Customer",
+          "Millrace",
+          "Managed IT",
+          "Managed Security",
+          "Other",
+          "Total monthly"
+        ],
+        "row_labels": []
+      }
+    ],
+    "email_threads": [
+      {
+        "subject": "Connector advisory 4.2.7 - customer notifications",
+        "from_department": "Security Operations",
+        "to_department": "Customer Success",
+        "body": "The advisory for the on-premises connector goes out at 10am tomorrow. There are 138 customers on affected versions. Please have success managers call the top 20 by revenue before the email lands. The key message is to upgrade to 4.2.7 and then rotate the ERP database password the connector uses."
+      },
+      {
+        "subject": "nocadmin usage on night shift",
+        "from_department": "Security Operations",
+        "to_department": "Managed Services",
+        "body": "The FleetPulse audit log shows the shared nocadmin account was used 61 times last month, 54 of them between 11pm and 6am. That account is for emergencies only and none of these have a matching P1 ticket. I need to know who is using it and why before the SOC 2 auditors ask the same question."
+      },
+      {
+        "subject": "Deploy freeze for month-end",
+        "from_department": "Engineering",
+        "to_department": "Professional Services",
+        "body": "We are freezing production deploys from the 28th through the 3rd so customers can close their month without surprises. If you have a go-live that needs a configuration change in that window, tell me by Wednesday and we will schedule it by hand."
+      },
+      {
+        "subject": "Prospect asking for SOC 2 report and penetration test",
+        "from_department": "Sales & Marketing",
+        "to_department": "Security Operations",
+        "body": "The auto parts supplier in Holland wants our SOC 2 report, the latest penetration test summary and answers to a 180-question security questionnaire before they sign. The deal is worth $240,000 a year. Can I send the report under the standard confidentiality agreement, and who can help with the questionnaire this week?"
+      },
+      {
+        "subject": "Vault access for departed technicians",
+        "from_department": "Human Resources",
+        "to_department": "Information Technology",
+        "body": "The audit found two former technicians with active credential vault accounts. I have added FleetPulse, OpsDeck and the vault to the offboarding checklist. Here are the eleven people who left Managed Services this quarter. Please confirm each one is disabled everywhere."
+      },
+      {
+        "subject": "Unbilled after-hours work",
+        "from_department": "Finance",
+        "to_department": "Managed Services",
+        "body": "OpsDeck shows 412 hours of after-hours work last month that were never marked billable, about $58,000 at contract rates. Most of it is on six clients. Can dispatch review these tickets before invoices go out on the 5th?"
+      },
+      {
+        "subject": "P1: schedule board outage at three plants",
+        "from_department": "Customer Success",
+        "to_department": "Engineering",
+        "body": "Three plants belonging to our largest customer have had a frozen schedule board since 6:40am. Operators are working from yesterday's printout. This is their fourth P1 since the Millrace 9 upgrade and their vice president of operations is on the phone with me now. Who is incident commander?"
+      }
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+# web01 customer portal, /var/www/portal/storage/logs/app.log (one JSON line per request).
+#! location=/var/www/portal/storage/logs/app.log agent=web01
+
+@@ plain request, labelled only | rule=100201 level=2
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":null,"role":null,"method":"GET","path":"/","query":"","status":200,"route":"auth_home","duration_ms":12.4,"bytes_in":0,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+
+@@ failed sign-in | rule=100202 
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":null,"role":null,"method":"POST","path":"/login","query":"","status":200,"route":"auth_login","duration_ms":12.4,"bytes_in":41,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+
+@@ password guessing | rule=100203 repeat=8
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":null,"role":null,"method":"POST","path":"/login","query":"","status":200,"route":"auth_login","duration_ms":12.4,"bytes_in":41,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+
+@@ sign-in | rule=100204 
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":"jsmith","role":"customer","method":"POST","path":"/login","query":"","status":302,"route":"auth_login","duration_ms":12.4,"bytes_in":41,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+
+@@ sign-in after a run of failures | rule=100205 
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":null,"role":null,"method":"POST","path":"/login","query":"","status":200,"route":"auth_login","duration_ms":12.4,"bytes_in":41,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":null,"role":null,"method":"POST","path":"/login","query":"","status":200,"route":"auth_login","duration_ms":12.4,"bytes_in":41,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":null,"role":null,"method":"POST","path":"/login","query":"","status":200,"route":"auth_login","duration_ms":12.4,"bytes_in":41,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":null,"role":null,"method":"POST","path":"/login","query":"","status":200,"route":"auth_login","duration_ms":12.4,"bytes_in":41,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":null,"role":null,"method":"POST","path":"/login","query":"","status":200,"route":"auth_login","duration_ms":12.4,"bytes_in":41,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":null,"role":null,"method":"POST","path":"/login","query":"","status":200,"route":"auth_login","duration_ms":12.4,"bytes_in":41,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":null,"role":null,"method":"POST","path":"/login","query":"","status":200,"route":"auth_login","duration_ms":12.4,"bytes_in":41,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":null,"role":null,"method":"POST","path":"/login","query":"","status":200,"route":"auth_login","duration_ms":12.4,"bytes_in":41,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":"jsmith","role":"customer","method":"POST","path":"/login","query":"","status":302,"route":"auth_login","duration_ms":12.4,"bytes_in":41,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+
+@@ privileged sign-in | rule=100206 
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"10.10.30.11","remote_addr":"10.10.10.10","user":"admin","role":"admin","method":"POST","path":"/login","query":"","status":302,"route":"auth_login","duration_ms":12.4,"bytes_in":0,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+
+@@ API sign-in failed | rule=100207 
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":null,"role":null,"method":"POST","path":"/api/v1/auth/login","query":"","status":401,"route":"api","duration_ms":12.4,"bytes_in":52,"host":"portal.battleworld.example","referer":"","user_agent":"python-requests/2.32.3","session":"a1b2c3d4e5f6"}
+
+@@ API password guessing | rule=100208 repeat=8
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":null,"role":null,"method":"POST","path":"/api/v1/auth/login","query":"","status":401,"route":"api","duration_ms":12.4,"bytes_in":52,"host":"portal.battleworld.example","referer":"","user_agent":"python-requests/2.32.3","session":"a1b2c3d4e5f6"}
+
+@@ customer export | rule=100210 
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":"admin","role":"admin","method":"GET","path":"/admin/customers/export","query":"format=csv","status":200,"route":"admin_customers_export","duration_ms":12.4,"bytes_in":0,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+
+@@ system tool run | rule=100211 
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":"admin","role":"admin","method":"POST","path":"/admin/tools/ping","query":"","status":200,"route":"admin_tools_ping","duration_ms":12.4,"bytes_in":24,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+
+@@ system tool aimed at the metadata service (query string) | rule=100212 
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":"admin","role":"admin","method":"GET","path":"/admin/tools/webhook","query":"url=http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token","status":200,"route":"admin_tools_webhook","duration_ms":12.4,"bytes_in":0,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+
+@@ system tool aimed at the metadata service (audit fields) | rule=100212 
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":"admin","role":"admin","method":"POST","path":"/admin/tools/webhook","query":"","status":200,"route":"admin_tools_webhook","duration_ms":12.4,"bytes_in":0,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6","audit_action":"admin_tools_webhook","audit_detail":"method=GET url=http://169.254.169.254/computeMetadata/v1/ status=200"}
+
+@@ database backup | rule=100213 
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":"admin","role":"admin","method":"POST","path":"/admin/tools/backup","query":"","status":200,"route":"admin_tools_backup","duration_ms":12.4,"bytes_in":0,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+
+@@ document upload | rule=100214 
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":"jsmith","role":"customer","method":"POST","path":"/documents/upload","query":"","status":302,"route":"documents_upload","duration_ms":12.4,"bytes_in":20480,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+
+@@ script uploaded as a document (audit fields) | rule=100215 
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":"jsmith","role":"customer","method":"POST","path":"/documents/upload","query":"","status":302,"route":"documents_upload","duration_ms":12.4,"bytes_in":312,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6","audit_action":"upload_document","audit_detail":"document_id=311 name=invoice.php type=application/x-php size=31"}
+
+@@ uploaded script requested through the application | rule=100216 
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":null,"role":null,"method":"GET","path":"/uploads/1007/invoice.php","query":"cmd=id","status":404,"route":"not_found","duration_ms":12.4,"bytes_in":0,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+
+@@ administration page | rule=100217 
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":"mreyes","role":"staff","method":"GET","path":"/admin/customers","query":"","status":200,"route":"admin_customers","duration_ms":12.4,"bytes_in":0,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+
+@@ application user changed | rule=100218 
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":"admin","role":"admin","method":"POST","path":"/admin/users/save","query":"","status":302,"route":"admin_user_save","duration_ms":12.4,"bytes_in":0,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+
+@@ access denied | rule=100219 
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":"jsmith","role":"customer","method":"GET","path":"/admin/audit","query":"","status":403,"route":"admin_audit","duration_ms":12.4,"bytes_in":0,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+
+@@ privilege probing | rule=100220 repeat=6
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":"jsmith","role":"customer","method":"GET","path":"/admin/audit","query":"","status":403,"route":"admin_audit","duration_ms":12.4,"bytes_in":0,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+
+@@ sql injection in the query string | rule=100221 
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":"jsmith","role":"customer","method":"GET","path":"/records","query":"kind=claim&sort=id%27%20UNION%20SELECT%20NULL--","status":200,"route":"records_index","duration_ms":12.4,"bytes_in":0,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+
+@@ path traversal in the query string | rule=100222 
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":"jsmith","role":"customer","method":"GET","path":"/download.php","query":"file=../../../../etc/passwd","status":200,"route":"download_file","duration_ms":12.4,"bytes_in":0,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+
+@@ server error | rule=100223 
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":"jsmith","role":"customer","method":"GET","path":"/records","query":"sort=%N%","status":500,"route":"records_index","duration_ms":12.4,"bytes_in":0,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+
+@@ server error burst | rule=100224 repeat=8
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":"jsmith","role":"customer","method":"GET","path":"/records","query":"sort=%N%","status":500,"route":"records_index","duration_ms":12.4,"bytes_in":0,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+
+@@ account self-service | rule=100225 
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":null,"role":null,"method":"POST","path":"/forgot","query":"","status":200,"route":"auth_forgot","duration_ms":12.4,"bytes_in":18,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+
+@@ record opened | rule=100226 
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":"jsmith","role":"customer","method":"GET","path":"/records/view","query":"id=%N%","status":200,"route":"records_view","duration_ms":12.4,"bytes_in":0,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+
+@@ identifier walking | rule=100227 repeat=15
+{"timestamp":"2026-12-27T19:00:00.123Z","app":"portal","request_id":"5f3c2a1b9d8e7f6a5b4c3d2e1f0a9b8c","ip":"203.0.113.50","remote_addr":"10.10.10.10","user":"jsmith","role":"customer","method":"GET","path":"/records/view","query":"id=%N%","status":200,"route":"records_view","duration_ms":12.4,"bytes_in":0,"host":"portal.battleworld.example","referer":"","user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)","session":"a1b2c3d4e5f6"}
+

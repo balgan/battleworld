@@ -1,0 +1,7 @@
+{
+  "channels": [
+    "Microsoft-Windows-TerminalServices-RDPClient/Operational",
+    "Microsoft-Windows-Shell-Core/Operational"
+  ],
+  "files": []
+}

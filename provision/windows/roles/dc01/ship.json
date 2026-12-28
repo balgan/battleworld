@@ -1,0 +1,13 @@
+{
+  "channels": [
+    "Directory Service",
+    "DNS Server",
+    "DFS Replication",
+    "Microsoft-Windows-Kerberos-Key-Distribution-Center/Operational",
+    "Microsoft-Windows-DNSServer/Audit",
+    "Active Directory Web Services"
+  ],
+  "files": [
+    { "name": "dns", "path": "C:\\DNSLogs\\*.log", "recurse": false }
+  ]
+}

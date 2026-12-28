@@ -1,0 +1,177 @@
+<!--
+  Battleworld decoders.
+
+  Most sources of the range are JSON (edge nginx, ModSecurity, portal, internal API, Suricata, Zeek, Kubernetes
+  audit, Falco) or already have a decoder in the Wazuh ruleset (auditd, Apache, IIS, Postfix, Dovecot, Windows
+  event channel). Only the formats below need one of their own.
+
+  Tested with tests/samples/*.samples (tests/run-tests.sh).
+-->
+
+<!--
+  Shell command log written by the PROMPT_COMMAND hook of provision/linux/common/telemetry.sh:
+    Dec 27 19:00:00 web01 shell: user=root tty=/dev/pts/0 pwd=/root cmd=cat /etc/shadow
+-->
+<decoder name="bw-shell">
+  <program_name>^shell$</program_name>
+</decoder>
+
+<decoder name="bw-shell-fields">
+  <parent>bw-shell</parent>
+  <regex type="pcre2">^user=(\S*) tty=(.*?) pwd=(.*?) cmd=(.*)$</regex>
+  <order>shell.user, shell.tty, shell.pwd, shell.command</order>
+</decoder>
+
+<!--
+  PostgreSQL 12 on app01, log_line_prefix = '%m [%p] user=%u db=%d client=%h app=%a ':
+    2026-12-27 19:00:00.123 UTC [2211] user=portal db=portal client=10.10.10.20 app=[unknown] LOG:  statement: SELECT 1
+  The decoder shipped with Wazuh expects the pre-9.x bracketed prefix and does not match this.
+-->
+<decoder name="bw-postgresql">
+  <prematch type="pcre2">^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d+ \w+ \[\d+\] user=</prematch>
+</decoder>
+
+<decoder name="bw-postgresql-fields">
+  <parent>bw-postgresql</parent>
+  <regex type="pcre2">^\S+ \S+ \w+ \[(\d+)\] user=(\S*) db=(\S*) client=(\S*) app=(.*?) ([A-Z]+):\s+(.*)$</regex>
+  <order>pg.pid, pg.user, pg.database, pg.client, pg.application, pg.severity, pg.message</order>
+</decoder>
+
+<!--
+  Gitea 1.19 on dev01 (gitea.log and router.log):
+    2026/12/27 19:00:00 ...eb/auth/auth.go:197:SignInPost() [I] [658c7d1e-12] Failed authentication attempt for admin from 10.10.30.11:0: user does not exist [uid: 0, name: admin]
+    2026/12/27 19:00:00 ...eb/routing/logger.go:102:func1() [I] [658c7d1e-13] router: completed POST /user/login for 10.10.30.11:0, 200 OK in 61.4ms @ auth/auth.go:156(auth.SignInPost)
+-->
+<decoder name="bw-gitea">
+  <prematch type="pcre2">^\d{4}/\d\d/\d\d \d\d:\d\d:\d\d \S+\.go:\d+:\S+ \[\w\] </prematch>
+</decoder>
+
+<decoder name="bw-gitea-authfail">
+  <parent>bw-gitea</parent>
+  <regex type="pcre2">Failed authentication attempt for (.+?) from \[?([0-9a-fA-F.:]+?)\]?:\d+: (.*)$</regex>
+  <order>dstuser, srcip, gitea.reason</order>
+</decoder>
+
+<decoder name="bw-gitea-router">
+  <parent>bw-gitea</parent>
+  <regex type="pcre2">router: completed (\w+) (\S+) for \[?([0-9a-fA-F.:]+?)\]?:\d+, (\d+) </regex>
+  <order>gitea.method, url, srcip, gitea.status</order>
+</decoder>
+
+<!--
+  Jenkins 2.426 on dev01 (jenkins.log, java.util.logging one-line format):
+    2026-12-27 19:00:00.123+0000 [id=42]	WARNING	h.security.HudsonPrivateSecurityRealm#authenticate: ...
+-->
+<decoder name="bw-jenkins">
+  <prematch type="pcre2">^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d+[+-]\d{4} \[id=\d+\]\s+</prematch>
+</decoder>
+
+<decoder name="bw-jenkins-fields">
+  <parent>bw-jenkins</parent>
+  <regex type="pcre2">^\S+ \S+ \[id=(\d+)\]\s+(\w+)\s+(\S+?): (.*)$</regex>
+  <order>jenkins.thread, jenkins.severity, jenkins.logger, jenkins.message</order>
+</decoder>
+
+<!--
+  Jenkins Audit Trail plugin (audit.log.N), separator is a single space:
+    Dec 27, 2026 7:00:00,123 PM /scriptText by admin from 10.10.30.11
+    Dec 27, 2026 7:00:01,004 PM job/deploy-portal/ #14 Started by user admin
+-->
+<decoder name="bw-jenkins-audit">
+  <prematch type="pcre2">^\w{3} \d{1,2}, \d{4} \d{1,2}:\d\d:\d\d,\d{3} [AP]M </prematch>
+</decoder>
+
+<decoder name="bw-jenkins-audit-request">
+  <parent>bw-jenkins-audit</parent>
+  <regex type="pcre2">[AP]M (/\S*)(?: .*?)? by (\S+)(?: from (\S+))?\s*$</regex>
+  <order>url, dstuser, srcip</order>
+</decoder>
+
+<!--
+  Dovecot on mail01: the password database line of a refused sign-in. The Wazuh decoder knows the line but
+  takes no fields from it; this child adds the mailbox and the client address.
+    2026-12-27T20:51:12.115530+00:00 mail dovecot: auth: passwd-file(a.b@corp.example,10.10.30.51,<3mWk2>): Password mismatch
+-->
+<decoder name="dovecot-bw-passdb">
+  <parent>dovecot</parent>
+  <prematch type="pcre2">^auth(?:-worker\(\d+\))?: [\w-]+\([^,)]*,[0-9a-fA-F.:]+[,)]</prematch>
+  <regex type="pcre2">^auth(?:-worker\(\d+\))?: [\w-]+\(([^,)]*),([0-9a-fA-F.:]+)</regex>
+  <order>dstuser, srcip</order>
+</decoder>
+
+<!--
+  Roundcube on mail01 (userlogins.log, errors.log). These replace ruleset/decoders/0255-roundcube_decoders.xml,
+  which is excluded in ossec.conf: the stock decoders take no fields from a line that carries the
+  X-Forwarded-For note, and that is every sign-in that arrives through the edge proxy. The decoder name stays
+  "roundcube", so the stock rules 9400-9403 keep working. When the note is present the forwarded address is
+  the source address (the address that connected is the proxy).
+    [27-Dec-2026 20:47:10 +0000]: <41nbi32v> Failed login for a.b from 10.10.30.51 in session 41nbi32v2ii1q6h4 (error: 0)
+    [27-Dec-2026 20:47:10 +0000]: <41nbi32v> Failed login for a.b from 10.10.10.10 (X-Forwarded-For: 203.0.113.77) in session 41nb (error: 0)
+    [27-Dec-2026 20:47:24 +0000]: <514u73bj> Successful login for a.b@corp.example (ID: 6) from 10.10.10.10 (X-Forwarded-For: 203.0.113.77) in session 514u
+    [27-Dec-2026 17:03:30 +0000]: <jkgnfe79> IMAP Error: Login failed for a.b against mailserver from 172.30.25.20. AUTHENTICATE PLAIN: Authentication failed. in ... (POST /?_task=login&_action=login)
+-->
+<decoder name="roundcube">
+  <program_name>^roundcube</program_name>
+</decoder>
+
+<decoder name="roundcube">
+  <prematch>^[\d\d-\w\w\w-\d\d\d\d \d\d:\d\d:\d\d \S+]</prematch>
+</decoder>
+
+<decoder name="roundcube-login-forwarded">
+  <parent>roundcube</parent>
+  <prematch type="pcre2"> (?:Successful|Failed) login for \S+ (?:\((?:id|ID:) \d+\) )?from \S+ \(X-Forwarded-For: </prematch>
+  <regex type="pcre2"> login for (\S+) (?:\((?:id|ID:) \d+\) )?from (\S+) \(X-Forwarded-For: ([0-9a-fA-F.:]+)</regex>
+  <order>dstuser, roundcube.proxy, srcip</order>
+</decoder>
+
+<decoder name="roundcube-login">
+  <parent>roundcube</parent>
+  <prematch type="pcre2"> (?:Successful|Failed) login for \S+ (?:\((?:id|ID:) \d+\) )?from </prematch>
+  <regex type="pcre2"> login for (\S+) (?:\((?:id|ID:) \d+\) )?from ([0-9a-fA-F.:]+)</regex>
+  <order>dstuser, srcip</order>
+</decoder>
+
+<decoder name="roundcube-imap-denied">
+  <parent>roundcube</parent>
+  <prematch type="pcre2"> \w+ Error: Login failed for </prematch>
+  <regex type="pcre2"> Login failed for (\S+) (?:against \S+ )?from ([0-9a-fA-F.:]+)</regex>
+  <order>dstuser, srcip</order>
+</decoder>
+
+<decoder name="roundcube-denied-old">
+  <parent>roundcube</parent>
+  <prematch type="pcre2"> \w+ Error: Authentication for </prematch>
+  <regex type="pcre2"> Error: Authentication for (\S+) failed</regex>
+  <order>dstuser</order>
+</decoder>
+
+<!--
+  Intranet application log on iis01 (C:\inetpub\intranet\App_Data\logs\intranet-yyyyMMdd.log), tab separated:
+  time, client address (with the X-Forwarded-For header in brackets when there is one), signed-in user or "-",
+  category, message.
+    2026-12-27 20:15:01<TAB>10.10.30.51<TAB>-<TAB>auth<TAB>Sign-in failed: wrong password for jsmith
+    2026-12-27 20:15:09<TAB>10.10.30.51<TAB>jsmith<TAB>tools<TAB>Network check: ping -n 2 fs01
+  The first line of a day's file starts with a UTF-8 byte order mark, hence the optional non-digits in front.
+-->
+<decoder name="bw-intranet">
+  <prematch type="pcre2">^\D{0,3}\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\t[^\t]*\t[^\t]*\t\w+\t</prematch>
+</decoder>
+
+<decoder name="bw-intranet-fields">
+  <parent>bw-intranet</parent>
+  <regex type="pcre2">^\D{0,3}\S+ \S+\t([0-9a-fA-F.:]+)[^\t]*\t([^\t]*)\t(\w+)\t(.*)$</regex>
+  <order>srcip, intranet.user, intranet.category, intranet.message</order>
+</decoder>
+
+<decoder name="bw-intranet-fields">
+  <parent>bw-intranet</parent>
+  <regex type="pcre2">^\D{0,3}\S+ \S+\t\S+ \(([^)\t]*)\)\t</regex>
+  <order>intranet.forwarded_for</order>
+</decoder>
+
+<decoder name="bw-intranet-fields">
+  <parent>bw-intranet</parent>
+  <regex type="pcre2">\tSign-in (?:OK: |failed: unknown user |failed: wrong password for )(\S+)</regex>
+  <order>dstuser</order>
+</decoder>

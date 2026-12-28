@@ -1,0 +1,8 @@
+{
+  "channels": [],
+  "files": [
+    { "name": "iis", "path": "C:\\inetpub\\logs\\LogFiles\\*.log", "recurse": true },
+    { "name": "httperr", "path": "C:\\Windows\\System32\\LogFiles\\HTTPERR\\*.log", "recurse": false },
+    { "name": "intranet", "path": "C:\\inetpub\\intranet\\App_Data\\logs\\*.log", "recurse": false }
+  ]
+}

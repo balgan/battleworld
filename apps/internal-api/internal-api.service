@@ -1,0 +1,28 @@
+[Unit]
+Description=Battleworld Internal Services API
+Documentation=http://localhost:8000/docs
+After=network-online.target postgresql.service redis-server.service
+Wants=network-online.target postgresql.service redis-server.service
+
+[Service]
+Type=simple
+User=svcapi
+Group=svcapi
+WorkingDirectory=/opt/internal-api
+Environment=BW_API_CONFIG=/etc/battleworld/internal-api.json
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /opt/internal-api/app.py
+# /var/lib/internal-api (data_dir: logs/ and reports/), created and owned by svcapi
+StateDirectory=internal-api
+StateDirectoryMode=0755
+Restart=always
+RestartSec=2
+# the debugger keeps every traceback in memory: cap it and let this service be the one that gets recycled
+MemoryMax=1G
+OOMScoreAdjust=500
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=internal-api
+
+[Install]
+WantedBy=multi-user.target

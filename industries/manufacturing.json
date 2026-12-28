@@ -1,0 +1,996 @@
+{
+  "slug": "manufacturing",
+  "name": "Manufacturing",
+  "sector_label": "Contract manufacturing & precision machining",
+  "regulatory": [
+    "ITAR",
+    "DFARS 252.204-7012",
+    "CMMC Level 2",
+    "AS9100D",
+    "OSHA"
+  ],
+  "data_classes": [
+    "CUI",
+    "ITAR technical data",
+    "Customer IP",
+    "PII"
+  ],
+  "threat_context": "Contract manufacturers hold their customers' drawings, models and export-controlled technical data, and a few days of lost machine time can stop an entire supply chain, which makes them a frequent target for ransomware and intellectual property theft. Shop-floor networks commonly mix unpatchable CNC controllers and legacy Windows machines with business systems on one flat network.",
+  "company": {
+    "name": "Battleworld Manufacturing",
+    "legal_name": "Battleworld Manufacturing, Inc.",
+    "tagline": "Precision parts. Proven delivery.",
+    "description": "Battleworld Manufacturing is an employee-owned contract manufacturer of precision machined and fabricated components for aerospace, defense and industrial equipment customers, with four sites in northern Illinois and southern Wisconsin.",
+    "about_long": [
+      "Battleworld Manufacturing started in 1974 as Rock Valley Tool & Die, a four-person job shop on Harrison Avenue in Rockford. Today we run 94 CNC machines across 285,000 square feet and ship more than 2.6 million parts a year to customers in aerospace, defense, fluid power and heavy equipment.",
+      "We are a build-to-print shop. Customers send us a model and a drawing, and we return a finished, inspected and fully documented part. 5-axis and multi-tasking machining, Swiss turning, laser cutting, forming, certified welding and mechanical assembly all run under one quality system. Heat treat, plating and non-destructive testing are managed through an approved supplier network, so you issue one purchase order and receive one certificate package.",
+      "We have been 100 percent employee-owned since 2015, and most of our customers have been with us for more than ten years. They stay for the things that are hard to fake: on-time delivery above 97 percent, first-article reports that are right the first time, and a customer portal that shows exactly where every order sits on the floor."
+    ],
+    "mission": "To be the supplier our customers never have to chase: the right part, fully documented, on the day we promised.",
+    "founded": 1974,
+    "employee_count": 310,
+    "hq": {
+      "street": "5200 Falcon Road",
+      "city": "Rockford",
+      "state": "IL",
+      "zip": "61109",
+      "area_code": "815"
+    },
+    "offices": [
+      {
+        "name": "Loves Park Fabrication Plant",
+        "city": "Loves Park",
+        "state": "IL"
+      },
+      {
+        "name": "Janesville Swiss Turning Plant",
+        "city": "Janesville",
+        "state": "WI"
+      },
+      {
+        "name": "Belvidere Assembly & Distribution Center",
+        "city": "Belvidere",
+        "state": "IL"
+      }
+    ],
+    "values": [
+      {
+        "title": "Right the first time",
+        "text": "We plan the process, prove it on the first article and hold it for the life of the part number."
+      },
+      {
+        "title": "Say it, then ship it",
+        "text": "A promise date is a commitment. If something slips, the customer hears it from us first."
+      },
+      {
+        "title": "Owners on the floor",
+        "text": "We are employee-owned, so the person running your part has a stake in getting it right."
+      },
+      {
+        "title": "Safe and clean",
+        "text": "A tidy, well-guarded shop makes better parts and sends everyone home in one piece."
+      }
+    ],
+    "stats": [
+      {
+        "value": "2.6M",
+        "label": "parts shipped each year"
+      },
+      {
+        "value": "94",
+        "label": "CNC machines at four sites"
+      },
+      {
+        "value": "97.4%",
+        "label": "on-time delivery, trailing twelve months"
+      },
+      {
+        "value": "285,000",
+        "label": "square feet under roof"
+      }
+    ],
+    "history": [
+      {
+        "year": 1974,
+        "text": "Founded as Rock Valley Tool & Die, a four-person job shop on Harrison Avenue in Rockford."
+      },
+      {
+        "year": 1986,
+        "text": "Bought our first CNC machining center and won a hydraulic manifold contract that still runs today."
+      },
+      {
+        "year": 1998,
+        "text": "Earned ISO 9001 registration and opened the Loves Park fabrication plant."
+      },
+      {
+        "year": 2007,
+        "text": "Achieved AS9100 certification and shipped our first flight-critical aerospace components."
+      },
+      {
+        "year": 2015,
+        "text": "Became 100 percent employee-owned and adopted the Battleworld Manufacturing name."
+      },
+      {
+        "year": 2021,
+        "text": "Acquired a Swiss turning shop in Janesville, Wisconsin, and launched the PartTrack customer portal."
+      },
+      {
+        "year": 2026,
+        "text": "Commissioned a twelve-pallet lights-out 5-axis cell in Rockford and began our CMMC Level 2 assessment."
+      }
+    ],
+    "certifications": [
+      "AS9100D",
+      "ISO 9001:2015",
+      "ITAR registered",
+      "NADCAP accredited welding",
+      "AWS D17.1 qualified welders"
+    ],
+    "partners": [
+      "Kishwaukee Heat Treating",
+      "Stateline Plating & Anodizing",
+      "Prairie State Metals Supply",
+      "Northern Illinois NDT Services",
+      "Winnebago County Manufacturing Apprenticeship Consortium"
+    ]
+  },
+  "theme": {
+    "primary": "#334155",
+    "secondary": "#0F172A",
+    "accent": "#F97316",
+    "background": "#F5F7FA",
+    "style": "industrial",
+    "hero_pattern": "grid",
+    "font_heading": "'Barlow Condensed', 'Arial Narrow', Arial, sans-serif",
+    "font_body": "'Barlow', 'Segoe UI', system-ui, sans-serif"
+  },
+  "services": [
+    {
+      "slug": "cnc-machining",
+      "name": "CNC Machining",
+      "icon": "cog",
+      "summary": "3, 4 and 5-axis milling and multi-tasking turning in aluminum, titanium, stainless and nickel alloys.",
+      "description": "Sixty-one milling and turning centers in Rockford handle parts from thumbnail size up to a 60-inch cube, with critical features held to plus or minus 0.0002 inch. A twelve-pallet 5-axis cell runs unattended overnight for repeat aerospace work."
+    },
+    {
+      "slug": "swiss-turning",
+      "name": "Swiss Turning",
+      "icon": "wrench",
+      "summary": "Small-diameter, high-volume precision parts from our Janesville plant.",
+      "description": "Twenty-two Swiss-type lathes turn bar stock from 1 mm to 38 mm into fittings, pins, valve spools and connector bodies. Typical lots run from 500 to 250,000 pieces, with in-process gauging on every machine."
+    },
+    {
+      "slug": "fabrication-welding",
+      "name": "Fabrication & Welding",
+      "icon": "factory",
+      "summary": "Laser cutting, forming and certified welding for brackets, frames and enclosures.",
+      "description": "Our Loves Park plant runs two fiber lasers, four press brakes and a certified weld shop. Welders are qualified to AWS D17.1 and D1.1 in aluminum, stainless and carbon steel, and robotic cells handle repeat weldments."
+    },
+    {
+      "slug": "assembly-kitting",
+      "name": "Assembly & Kitting",
+      "icon": "cart",
+      "summary": "Mechanical sub-assemblies, kitting and line-side delivery.",
+      "description": "The Belvidere center builds and tests sub-assemblies and ships kits sequenced to your line. Kanban and consignment programs cover more than 900 active part numbers, with twice-weekly deliveries across Illinois and Wisconsin."
+    },
+    {
+      "slug": "quality-inspection",
+      "name": "Quality & Inspection",
+      "icon": "shield",
+      "summary": "First-article inspection, CMM reports and full material traceability.",
+      "description": "Nine coordinate measuring machines, two vision systems and a climate-controlled lab stand behind every shipment. AS9102 first-article reports, certificates of conformance and material certifications are posted to the customer portal with each lot."
+    },
+    {
+      "slug": "engineering-support",
+      "name": "Engineering Support",
+      "icon": "document",
+      "summary": "Design-for-manufacturability reviews and fast quotes from your model.",
+      "description": "Our manufacturing engineers review every model before we quote, flag the features that drive cost and propose alternatives. Most quotes are returned in three business days, and prototypes typically ship in two to three weeks."
+    }
+  ],
+  "news": [
+    {
+      "title": "Battleworld Manufacturing commissions lights-out 5-axis cell in Rockford",
+      "days_ago": 18,
+      "summary": "A twelve-pallet automated cell adds 14,000 unattended spindle hours a year for aerospace structural parts.",
+      "body": [
+        "Battleworld Manufacturing has commissioned a twelve-pallet, two-machine 5-axis cell at its Rockford plant. The $4.2 million investment allows titanium and aluminum structural parts to run unattended through second and third shift.",
+        "\"Our aerospace customers are asking for more capacity and shorter lead times at the same time,\" said the company's chief executive. \"This cell gives us both without asking our machinists to work every weekend.\"",
+        "The cell is fed by a central tool magazine and reports spindle status to the PartTrack portal, so customers can see when their order is on the machine."
+      ]
+    },
+    {
+      "title": "PartTrack portal now shows live order status and quality certificates",
+      "days_ago": 47,
+      "summary": "Customers can follow each purchase order through the shop and download certificates the moment a lot is released.",
+      "body": [
+        "The latest release of PartTrack connects directly to our shop floor system. Each purchase order line now shows its current operation, the promise date and any outside processing still open.",
+        "Certificates of conformance, AS9102 first-article reports and material test reports are attached to the shipment record as soon as Quality releases the lot. Customers can also send drawing revisions and export-controlled files through the secure upload instead of email."
+      ]
+    },
+    {
+      "title": "AS9100D recertification completed with zero major findings",
+      "days_ago": 89,
+      "summary": "The three-year recertification audit covered all four sites over six days.",
+      "body": [
+        "An independent registrar has recertified Battleworld Manufacturing to AS9100D and ISO 9001:2015 following a six-day audit of the Rockford, Loves Park, Janesville and Belvidere sites.",
+        "\"Three minor findings across four sites is a result the whole company earned,\" said the company's director of quality. \"Corrective actions for all three are already under way.\""
+      ]
+    },
+    {
+      "title": "Apprenticeship class welcomes fourteen machinists and welders",
+      "days_ago": 142,
+      "summary": "The four-year registered apprenticeship pairs paid shop time with evening classes.",
+      "body": [
+        "Fourteen apprentices started this month in CNC machining, tool and die making, and welding. The program is registered with the U.S. Department of Labor and run with the Winnebago County Manufacturing Apprenticeship Consortium.",
+        "Since 2012 the program has graduated 96 journeymen, and 81 of them still work at Battleworld Manufacturing as employee-owners."
+      ]
+    },
+    {
+      "title": "Janesville plant adds six Swiss lathes to meet fluid power demand",
+      "days_ago": 221,
+      "summary": "The expansion brings the Wisconsin plant to 22 Swiss-type machines and adds a second shift.",
+      "body": [
+        "Six new Swiss-type lathes with bar capacity to 38 mm are now running at the Janesville plant, raising capacity for hydraulic fittings and valve components by about 35 percent.",
+        "The plant has added a second shift and is hiring setup operators and quality inspectors."
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "We moved 140 part numbers to Battleworld in one quarter. They hit the first-article dates on all but two, and they called us about those two before we noticed.",
+      "name": "Renee K.",
+      "role": "Commodity Manager, aerospace actuation supplier"
+    },
+    {
+      "quote": "The portal is the difference. I can pull a full certificate package for an audit at ten at night without emailing anybody.",
+      "name": "Marcus D.",
+      "role": "Supplier Quality Engineer, hydraulics OEM"
+    },
+    {
+      "quote": "Our kanban bins have not run empty since 2019. For a line that builds forty machines a week, that is the whole job.",
+      "name": "Linda S.",
+      "role": "Materials Manager, agricultural equipment manufacturer"
+    }
+  ],
+  "jobs": [
+    {
+      "title": "CNC Machinist, 2nd Shift",
+      "department": "Production",
+      "location": "Rockford, IL",
+      "type": "Full-time",
+      "summary": "Set up and run horizontal and 5-axis machining centers on aerospace work. Four ten-hour shifts with a 15% shift premium."
+    },
+    {
+      "title": "Swiss Lathe Setup Operator",
+      "department": "Production",
+      "location": "Janesville, WI",
+      "type": "Full-time",
+      "summary": "Set up, offset and troubleshoot Swiss-type lathes on runs from 500 to 250,000 pieces."
+    },
+    {
+      "title": "Quality Inspector, CMM",
+      "department": "Quality Assurance",
+      "location": "Rockford, IL",
+      "type": "Full-time",
+      "summary": "Program and run coordinate measuring machines, complete AS9102 first-article reports and release lots for shipment."
+    },
+    {
+      "title": "Manufacturing Engineer",
+      "department": "Engineering",
+      "location": "Loves Park, IL",
+      "type": "Full-time",
+      "summary": "Own process plans, fixtures and weld procedures for new fabricated assemblies from quote through production release."
+    },
+    {
+      "title": "IT Systems Administrator",
+      "department": "Information Technology",
+      "location": "Rockford, IL",
+      "type": "Full-time",
+      "summary": "Support Windows servers, the TorqueLine ERP environment and shop floor networking across four sites. Experience with NIST SP 800-171 is a plus."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What do you need to quote a part?",
+      "a": "A 3D model in STEP or Parasolid format, a PDF drawing, quantities and your quality requirements. Upload them through the PartTrack portal or send them to your account manager. Most quotes are returned in three business days."
+    },
+    {
+      "q": "What are your typical lead times?",
+      "a": "Repeat machined parts usually ship in four to six weeks. New part numbers take six to ten weeks including first-article inspection. Expedites are available and are quoted case by case."
+    },
+    {
+      "q": "Can you handle export-controlled work?",
+      "a": "Yes. We are registered under ITAR and maintain a technology control plan. Controlled drawings and models must be sent through the secure upload in PartTrack, not by email."
+    },
+    {
+      "q": "What documentation ships with my order?",
+      "a": "Every shipment includes a certificate of conformance. AS9102 first-article reports, material test reports, special process certifications and CMM data are provided when your purchase order calls for them, and all of it is stored in the portal."
+    },
+    {
+      "q": "Do you offer stocking programs?",
+      "a": "Yes. Kanban, consignment and blanket-order programs run out of our Belvidere center, with twice-weekly deliveries across northern Illinois and southern Wisconsin."
+    }
+  ],
+  "departments": [
+    {
+      "name": "Executive",
+      "share": "Executive",
+      "weight": 3,
+      "titles": [
+        "Executive Assistant",
+        "Director of Business Development",
+        "ESOP Administrator"
+      ]
+    },
+    {
+      "name": "Production",
+      "share": "Production",
+      "weight": 38,
+      "titles": [
+        "CNC Machinist",
+        "Setup Technician",
+        "Swiss Lathe Operator",
+        "Welder-Fabricator",
+        "Assembly Technician",
+        "Production Supervisor",
+        "Plant Manager"
+      ]
+    },
+    {
+      "name": "Quality Assurance",
+      "share": "Quality",
+      "weight": 10,
+      "titles": [
+        "Quality Inspector",
+        "CMM Programmer",
+        "Quality Engineer",
+        "Calibration Technician",
+        "Quality Manager"
+      ]
+    },
+    {
+      "name": "Engineering",
+      "share": "Engineering",
+      "weight": 9,
+      "titles": [
+        "Manufacturing Engineer",
+        "CNC Programmer",
+        "Process Engineer",
+        "Tooling Engineer",
+        "Engineering Manager"
+      ]
+    },
+    {
+      "name": "Supply Chain",
+      "share": "SupplyChain",
+      "weight": 8,
+      "titles": [
+        "Buyer",
+        "Production Planner",
+        "Inventory Control Specialist",
+        "Shipping and Receiving Lead",
+        "Materials Manager"
+      ]
+    },
+    {
+      "name": "Sales & Customer Service",
+      "share": "Sales",
+      "weight": 7,
+      "titles": [
+        "Account Manager",
+        "Estimator",
+        "Customer Service Representative",
+        "Inside Sales Coordinator",
+        "Contracts Administrator"
+      ]
+    },
+    {
+      "name": "Finance",
+      "share": "Finance",
+      "weight": 6,
+      "titles": [
+        "Staff Accountant",
+        "Cost Accountant",
+        "Accounts Payable Specialist",
+        "Payroll Specialist",
+        "Controller"
+      ]
+    },
+    {
+      "name": "Human Resources",
+      "share": "HR",
+      "weight": 4,
+      "titles": [
+        "HR Generalist",
+        "Recruiter",
+        "Training Coordinator",
+        "HR Manager"
+      ]
+    },
+    {
+      "name": "Information Technology",
+      "share": "IT",
+      "weight": 5,
+      "titles": [
+        "Systems Administrator",
+        "Help Desk Technician",
+        "ERP Analyst",
+        "Network Administrator",
+        "IT Manager"
+      ]
+    },
+    {
+      "name": "Maintenance & Facilities",
+      "share": "Maintenance",
+      "weight": 6,
+      "titles": [
+        "Maintenance Technician",
+        "Machine Repair Electrician",
+        "Tool Crib Attendant",
+        "Facilities Manager"
+      ]
+    },
+    {
+      "name": "Environmental Health & Safety",
+      "share": "EHS",
+      "weight": 4,
+      "titles": [
+        "Safety Coordinator",
+        "Environmental Specialist",
+        "EHS Manager"
+      ]
+    }
+  ],
+  "executives": [
+    {
+      "title": "President & CEO",
+      "department": "Executive"
+    },
+    {
+      "title": "Chief Financial Officer",
+      "department": "Finance"
+    },
+    {
+      "title": "VP, Operations",
+      "department": "Production"
+    },
+    {
+      "title": "VP, Sales & Customer Service",
+      "department": "Sales & Customer Service"
+    },
+    {
+      "title": "Director of Quality",
+      "department": "Quality Assurance"
+    },
+    {
+      "title": "Director of Engineering",
+      "department": "Engineering"
+    },
+    {
+      "title": "Director of Information Technology",
+      "department": "Information Technology"
+    },
+    {
+      "title": "Director of Human Resources",
+      "department": "Human Resources"
+    }
+  ],
+  "portal": {
+    "name": "PartTrack",
+    "tagline": "Every order, every cert, one place.",
+    "login_blurb": "Sign in to check order status, download certificates of conformance, upload drawings securely and pay invoices.",
+    "admin_title": "Customer Service Administration",
+    "customer": {
+      "singular": "customer",
+      "plural": "customers",
+      "type": "business",
+      "id_label": "Customer No.",
+      "id_gen": "id:CUS:6",
+      "fields": [
+        {
+          "key": "account_manager",
+          "label": "Account manager",
+          "gen": "employee:Sales & Customer Service"
+        },
+        {
+          "key": "quality_requirements",
+          "label": "Quality requirements",
+          "gen": "choice:AS9100 flowdown, AS9102 first article required|ISO 9001, certificate of conformance only|ITAR controlled, US persons only|PPAP Level 3|Customer source inspection required"
+        },
+        {
+          "key": "payment_terms",
+          "label": "Payment terms",
+          "gen": "choice:Net 30|Net 45|Net 60|2% 10 Net 30|Prepaid"
+        },
+        {
+          "key": "credit_limit",
+          "label": "Credit limit",
+          "gen": "money:25000:750000",
+          "sensitive": true
+        },
+        {
+          "key": "tax_id",
+          "label": "Federal tax ID (EIN)",
+          "gen": "id:EIN:9",
+          "sensitive": true
+        },
+        {
+          "key": "ship_to_city",
+          "label": "Ship-to city",
+          "gen": "city"
+        }
+      ]
+    },
+    "record": {
+      "singular": "purchase order",
+      "plural": "purchase orders",
+      "fields": [
+        {
+          "key": "po_date",
+          "label": "PO date",
+          "gen": "date:-240:-2"
+        },
+        {
+          "key": "part",
+          "label": "Part number and description",
+          "gen": "choice:74-2210-3 Manifold block, 6061-T6|88-1042-1 Actuator housing, 7075-T73|51-0387-2 Valve spool, 17-4 PH|63-7719-5 Hinge bracket, Ti 6Al-4V|40-1265-1 Hydraulic fitting, 316L|92-3301-4 Gearbox cover, A356 casting|27-8840-2 Welded frame assembly, 4130|35-5512-6 Sensor housing, 15-5 PH|68-9003-1 Mounting plate, 6061-T651|19-4476-3 Piston rod, 4140 chrome plated"
+        },
+        {
+          "key": "quantity",
+          "label": "Quantity",
+          "gen": "int:10:5000"
+        },
+        {
+          "key": "promise_date",
+          "label": "Promise date",
+          "gen": "date:-30:90"
+        },
+        {
+          "key": "current_operation",
+          "label": "Current operation",
+          "gen": "choice:Material on order|Queued for 5-axis mill|In process: Swiss turning|In process: deburr and wash|At outside processing: anodize|At outside processing: heat treat|Final inspection|Packed, awaiting pickup"
+        },
+        {
+          "key": "planner",
+          "label": "Planner",
+          "gen": "employee:Supply Chain"
+        }
+      ],
+      "statuses": [
+        "Open",
+        "In production",
+        "Shipped",
+        "On hold",
+        "Closed"
+      ]
+    },
+    "secondary_record": {
+      "singular": "quality certificate",
+      "plural": "quality certificates",
+      "fields": [
+        {
+          "key": "issued",
+          "label": "Issued",
+          "gen": "date:-240:-1"
+        },
+        {
+          "key": "document",
+          "label": "Document",
+          "gen": "choice:Certificate of conformance|AS9102 first article inspection report|Material test report|CMM dimensional report|Special process certification: anodize|Special process certification: passivation|Weld inspection record"
+        },
+        {
+          "key": "lot_number",
+          "label": "Lot number",
+          "gen": "id:LOT:6"
+        },
+        {
+          "key": "heat_number",
+          "label": "Material heat number",
+          "gen": "id:HT:5"
+        },
+        {
+          "key": "inspected_by",
+          "label": "Inspected by",
+          "gen": "employee:Quality Assurance"
+        }
+      ],
+      "statuses": [
+        "Released",
+        "Pending review",
+        "Superseded"
+      ]
+    },
+    "invoice": {
+      "singular": "invoice",
+      "plural": "invoices",
+      "items": [
+        {
+          "desc": "Machined components, per PO line",
+          "min": 1800,
+          "max": 48000
+        },
+        {
+          "desc": "Welded assembly, per PO line",
+          "min": 2400,
+          "max": 36000
+        },
+        {
+          "desc": "Non-recurring engineering and fixturing",
+          "min": 950,
+          "max": 12500
+        },
+        {
+          "desc": "First article inspection report (AS9102)",
+          "min": 350,
+          "max": 1400
+        },
+        {
+          "desc": "Outside processing: anodize and prime",
+          "min": 220,
+          "max": 3800
+        },
+        {
+          "desc": "Expedite fee",
+          "min": 400,
+          "max": 5000
+        },
+        {
+          "desc": "Freight and packaging",
+          "min": 85,
+          "max": 1250
+        }
+      ]
+    },
+    "document_types": [
+      "Purchase order",
+      "Engineering drawing",
+      "3D model (STEP)",
+      "Quality flowdown requirements",
+      "Supplier corrective action request",
+      "Tax exemption certificate"
+    ],
+    "message_subjects": [
+      "Request to expedite an order",
+      "Drawing revision change",
+      "Need a copy of a certificate",
+      "Question about an invoice",
+      "Request for quote",
+      "Report a nonconformance"
+    ]
+  },
+  "internal": {
+    "intranet_name": "BWM ShopNet",
+    "lob_app": "TorqueLine ERP",
+    "crown_jewels": [
+      "Customer drawings and 3D models, including ITAR-controlled technical data",
+      "CNC programs and process sheets for 6,400 active part numbers",
+      "TorqueLine ERP database (pricing, costing and customer contracts)",
+      "DNC server that feeds programs to 94 machine controllers",
+      "Employee and ESOP records with SSNs and account balances"
+    ],
+    "k8s": {
+      "cluster": "bwm-plant",
+      "namespaces": [
+        "portal",
+        "mes",
+        "quality"
+      ],
+      "workloads": [
+        "parttrack-api",
+        "machine-telemetry",
+        "cert-service"
+      ]
+    },
+    "documents": [
+      {
+        "share": "Production",
+        "folder": "Schedules",
+        "title": "Weekly Production Schedule",
+        "kind": "spreadsheet",
+        "columns": [
+          "Work order",
+          "Part number",
+          "Customer",
+          "Qty",
+          "Work center",
+          "Due date",
+          "Status"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "Production",
+        "folder": "Procedures",
+        "title": "DNC Program Transfer Procedure",
+        "kind": "policy",
+        "points": [
+          "CNC programs are released only from the Engineering vault and sent to machines through the DNC server.",
+          "Operators must not load programs from USB drives. The exception is the six legacy lathes in Bay 3 that have no network card, where a USB transfer must be signed off by the shift supervisor.",
+          "The DNC kiosk PCs on the floor run under the shared shopfloor login so that any operator can pull a program. Do not use that account for email or web browsing.",
+          "Program edits made at the machine must be sent back to Engineering the same shift or they will be overwritten at the next release."
+        ]
+      },
+      {
+        "share": "Production",
+        "folder": "Reports",
+        "title": "OEE by Work Center",
+        "kind": "spreadsheet",
+        "columns": [
+          "Work center",
+          "Availability",
+          "Performance",
+          "Quality",
+          "OEE",
+          "Target"
+        ],
+        "row_labels": [
+          "5-axis pallet cell",
+          "Horizontal mills",
+          "Turning centers",
+          "Swiss lathes (Janesville)",
+          "Laser and forming",
+          "Weld shop"
+        ]
+      },
+      {
+        "share": "Quality",
+        "folder": "Audits",
+        "title": "AS9100D Recertification Audit Findings",
+        "kind": "memo",
+        "points": [
+          "Zero major and three minor nonconformances were issued across four sites.",
+          "Minor 1: two torque wrenches in Belvidere assembly were one month past their calibration due date.",
+          "Minor 2: the CMM workstation in the Rockford lab runs an operating system that no longer receives security updates, because the measuring software has not been validated on a newer version.",
+          "Minor 3: training records for four second-shift operators were not updated after a process change.",
+          "Corrective action plans are due to the registrar within 30 days."
+        ]
+      },
+      {
+        "share": "Quality",
+        "folder": "Procedures",
+        "title": "Control of Nonconforming Product",
+        "kind": "policy",
+        "points": [
+          "Any part found outside drawing tolerance is red-tagged and moved to the locked MRB cage the same shift.",
+          "Only Quality Engineering may disposition material as use-as-is or rework. Aerospace parts require written customer approval first.",
+          "Scrap of ITAR-controlled parts must be cut or crushed before it goes to the recycler.",
+          "Nonconformance reports are entered in TorqueLine within 24 hours and reviewed at the weekly material review board."
+        ]
+      },
+      {
+        "share": "Quality",
+        "folder": "Exports",
+        "title": "Customer List with Quality Flowdown Requirements",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Engineering",
+        "folder": "Export Control",
+        "title": "Technology Control Plan",
+        "kind": "policy",
+        "points": [
+          "ITAR-controlled drawings and models are stored only in the Controlled folder on the Engineering share, which is restricted to US persons.",
+          "Technical data must never be sent by email. Use the PartTrack secure upload or the customer's own exchange portal.",
+          "Foreign national visitors are escorted at all times and are not permitted in Bay 2 or the programming office.",
+          "Known gap: permissions on the Controlled folder were last reviewed in 2023 and the accounts of several former employees are still listed. IT has an open ticket."
+        ]
+      },
+      {
+        "share": "Engineering",
+        "folder": "Machines",
+        "title": "Machine Capability and Work Envelope List",
+        "kind": "spreadsheet",
+        "columns": [
+          "Machine ID",
+          "Type",
+          "Travel X-Y-Z",
+          "Controller",
+          "Plant",
+          "Year installed"
+        ],
+        "row_labels": [
+          "M-101",
+          "M-102",
+          "M-117",
+          "H-204",
+          "T-310",
+          "S-512",
+          "L-601"
+        ]
+      },
+      {
+        "share": "SupplyChain",
+        "folder": "Suppliers",
+        "title": "Approved Supplier List",
+        "kind": "spreadsheet",
+        "columns": [
+          "Supplier",
+          "Process or material",
+          "Approval status",
+          "Last audit",
+          "On-time %",
+          "Quality rating"
+        ],
+        "row_labels": [
+          "Kishwaukee Heat Treating",
+          "Stateline Plating & Anodizing",
+          "Prairie State Metals Supply",
+          "Northern Illinois NDT Services",
+          "Badger Passivation & Coatings",
+          "Great Lakes Bar & Plate"
+        ]
+      },
+      {
+        "share": "SupplyChain",
+        "folder": "Contracts",
+        "title": "Long-Term Supply Agreement - Prairie State Metals Supply",
+        "kind": "contract"
+      },
+      {
+        "share": "Sales",
+        "folder": "Exports",
+        "title": "Open Order Backlog by Customer",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Sales",
+        "folder": "Pricing",
+        "title": "Shop Rates and Quote Markup Guidelines",
+        "kind": "memo",
+        "points": [
+          "Shop rates for 2026: $92 per hour for 3-axis milling, $138 for 5-axis, $74 for Swiss turning and $85 for welding.",
+          "Target gross margin is 32% on new work and no less than 24% on repeat aerospace contracts.",
+          "Material is marked up 15% and outside processing 20%.",
+          "Do not share this document outside Sales and Finance. Two competitors quoted against us on the last three aerospace packages."
+        ]
+      },
+      {
+        "share": "Maintenance",
+        "folder": "Preventive Maintenance",
+        "title": "Preventive Maintenance Schedule",
+        "kind": "spreadsheet",
+        "columns": [
+          "Machine ID",
+          "Task",
+          "Interval",
+          "Last completed",
+          "Next due",
+          "Technician"
+        ],
+        "row_labels": []
+      },
+      {
+        "share": "EHS",
+        "folder": "Programs",
+        "title": "Lockout Tagout Program",
+        "kind": "policy",
+        "points": [
+          "Every machine has a posted energy control procedure listing electrical, pneumatic, hydraulic and stored-energy sources.",
+          "Only authorized employees who have completed annual training may apply locks. Each lock is keyed to one person.",
+          "Outside contractors must follow our program and sign in with Maintenance before starting work.",
+          "The EHS Manager audits at least one procedure per machine group every year and records the result."
+        ]
+      },
+      {
+        "share": "Executive",
+        "folder": "Board",
+        "title": "ESOP Valuation and Capital Plan",
+        "kind": "memo",
+        "points": [
+          "The independent appraisal set the share price at $148.20, up 9.4% from last year.",
+          "The 2027 capital plan totals $6.8 million, including a second lights-out cell and the shop floor network segmentation project.",
+          "Two aerospace customers account for 41% of revenue. Diversification remains a board priority.",
+          "This memo is confidential to directors and officers."
+        ]
+      },
+      {
+        "share": "Finance",
+        "folder": "Costing",
+        "title": "Standard Cost Rollup by Part Family",
+        "kind": "spreadsheet",
+        "columns": [
+          "Part family",
+          "Material",
+          "Labor",
+          "Overhead",
+          "Standard cost",
+          "Average sell price"
+        ],
+        "row_labels": [
+          "Hydraulic manifolds",
+          "Actuator housings",
+          "Swiss fittings",
+          "Welded frames",
+          "Brackets and clips",
+          "Sub-assemblies"
+        ]
+      },
+      {
+        "share": "HR",
+        "folder": "Compensation",
+        "title": "Pay Grades and Shift Differentials",
+        "kind": "spreadsheet",
+        "columns": [
+          "Grade",
+          "Typical titles",
+          "Minimum hourly",
+          "Midpoint hourly",
+          "Maximum hourly",
+          "2nd shift premium"
+        ],
+        "row_labels": [
+          "Grade 1",
+          "Grade 2",
+          "Grade 3",
+          "Grade 4",
+          "Grade 5"
+        ]
+      },
+      {
+        "share": "IT",
+        "folder": "Assessments",
+        "title": "CMMC Level 2 Gap Assessment",
+        "kind": "memo",
+        "points": [
+          "We currently meet 71 of the 110 NIST SP 800-171 requirements. The self-assessment score on file with the government supplier system is 38.",
+          "Multi-factor authentication is enforced for email but not for the VPN or the TorqueLine remote desktop server.",
+          "Machine controllers, DNC kiosks, the CMM lab and office PCs share one flat network at all three plants. Eleven controllers run embedded Windows versions that can no longer be patched.",
+          "The machine builder's remote support connection in the 5-axis cell is always on and still uses the installer's default password.",
+          "The DNC kiosks use a shared shopfloor login whose password has not changed since 2019.",
+          "Plan of action: segment the shop floor network, deploy MFA for all remote access and retire shared accounts by the end of Q2. A budget request for $185,000 is with Finance."
+        ]
+      }
+    ],
+    "email_threads": [
+      {
+        "subject": "5-axis cell down - spindle alarm on machine 2",
+        "from_department": "Maintenance & Facilities",
+        "to_department": "Production",
+        "body": "Machine 2 in the pallet cell threw a spindle bearing temperature alarm at 3:40 this morning and shut itself down. The builder's technician can remote in this afternoon and wants the support connection left on. Earliest on-site visit is Thursday. Please move the titanium bracket jobs to the horizontals until we know more."
+      },
+      {
+        "subject": "Expedite request on actuator housings",
+        "from_department": "Sales & Customer Service",
+        "to_department": "Supply Chain",
+        "body": "The customer wants 60 of the 240 actuator housings two weeks early to cover a line-down at their plant. They will pay the expedite fee. Can we split the lot after anodize and ship a partial? I need an answer by noon so I can update the promise date in PartTrack."
+      },
+      {
+        "subject": "CMM lab PC keeps freezing",
+        "from_department": "Quality Assurance",
+        "to_department": "Information Technology",
+        "body": "The PC on the large bridge CMM locked up twice this week in the middle of a first-article run. I know it is still on the old operating system because the measuring software was never validated on the new one. Can we at least add memory? Please do not push updates to it without calling me first. The last one broke the probe driver."
+      },
+      {
+        "subject": "Shop floor network segmentation - budget request",
+        "from_department": "Information Technology",
+        "to_department": "Finance",
+        "body": "Attached is the quote for firewalls and switches to separate the machine network from the office network at all three plants: $185,000 including installation. The CMMC assessor will ask about this, and right now a laptop in the front office can reach every machine controller. I would like it in the Q1 capital plan."
+      },
+      {
+        "subject": "Titanium bar price increase next month",
+        "from_department": "Supply Chain",
+        "to_department": "Sales & Customer Service",
+        "body": "Prairie State notified us of a 9% increase on 6Al-4V bar and plate, effective the first of next month. Open quotes older than 30 days should be repriced. Long-term agreements with a material escalator are covered. Two are not, and that is about $140,000 a year of exposure."
+      },
+      {
+        "subject": "Second shift openings in Rockford",
+        "from_department": "Production",
+        "to_department": "Human Resources",
+        "body": "We are down five machinists on second shift and running mandatory overtime to cover. Can we post the openings again and bring back the $2,500 referral bonus? I can interview any afternoon this week."
+      },
+      {
+        "subject": "Customer source inspection Thursday",
+        "from_department": "Quality Assurance",
+        "to_department": "Production",
+        "body": "The customer's source inspector will be here Thursday at 8am for the manifold lot. I need all 48 pieces deburred, washed and in the lab by the end of second shift Wednesday, with the travelers signed off. The visitor is a US person and is cleared for Bay 2."
+      },
+      {
+        "subject": "Controlled drawing sent to the quotes inbox",
+        "from_department": "Engineering",
+        "to_department": "Sales & Customer Service",
+        "body": "A buyer emailed an ITAR-marked drawing as a plain attachment to the general quotes mailbox this morning, and it was forwarded to two estimators before anyone noticed. I have moved it to the Controlled folder and asked IT to purge the copies. Please remind customers to use the PartTrack secure upload. This is the third time this quarter."
+      }
+    ]
+  }
+}

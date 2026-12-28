@@ -1,0 +1,31 @@
+{
+  "channels": [
+    "Security",
+    "System",
+    "Application",
+    "Microsoft-Windows-Sysmon/Operational",
+    "Microsoft-Windows-PowerShell/Operational",
+    "Windows PowerShell",
+    "Microsoft-Windows-Windows Defender/Operational",
+    "Microsoft-Windows-TaskScheduler/Operational",
+    "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational",
+    "Microsoft-Windows-TerminalServices-RemoteConnectionManager/Operational",
+    "Microsoft-Windows-RemoteDesktopServices-RdpCoreTS/Operational",
+    "Microsoft-Windows-WMI-Activity/Operational",
+    "Microsoft-Windows-WinRM/Operational",
+    "Microsoft-Windows-SMBServer/Security",
+    "Microsoft-Windows-SmbClient/Security",
+    "Microsoft-Windows-Bits-Client/Operational",
+    "Microsoft-Windows-DNS-Client/Operational",
+    "Microsoft-Windows-NTLM/Operational",
+    "Microsoft-Windows-PrintService/Operational",
+    "Microsoft-Windows-Windows Firewall With Advanced Security/Firewall",
+    "Microsoft-Windows-GroupPolicy/Operational",
+    "Microsoft-Windows-CAPI2/Operational",
+    "Microsoft-Windows-LSA/Operational"
+  ],
+  "files": [
+    { "name": "provision", "path": "C:\\ProgramData\\Battleworld\\provision.log", "recurse": false },
+    { "name": "pstranscripts", "path": "C:\\PSTranscripts\\*.txt", "recurse": true }
+  ]
+}

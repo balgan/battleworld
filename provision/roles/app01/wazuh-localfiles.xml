@@ -1,0 +1,12 @@
+  <localfile>
+    <log_format>postgresql_log</log_format>
+    <location>/var/log/postgresql/postgresql-12-main.log</location>
+  </localfile>
+  <localfile>
+    <log_format>json</log_format>
+    <location>/var/lib/internal-api/logs/api.log</location>
+  </localfile>
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/redis/redis-server.log</location>
+  </localfile>

@@ -1,0 +1,881 @@
+#!/usr/bin/env python3
+"""bw-siem: deploy and operate the Battleworld SIEM stack (Wazuh manager, indexer, dashboard on Docker).
+
+The same code path is used by provision/roles/siem01/install.sh on the SIEM host and by the local test in
+tests/run-tests.sh, so what is tested is what is deployed. Standard library only (Python 3.8+).
+
+  bw-siem deploy          everything below, in the right order (what install.sh runs)
+  bw-siem render          write .env, internal_users.yml and wazuh.yml from the supplied passwords
+  bw-siem certs           generate the stack certificates once
+  bw-siem up              pull images and start the containers
+  bw-siem wait            wait until indexer, manager API and dashboard answer with the supplied passwords
+  bw-siem postconfig      index template and pipeline, agent groups and shared configuration, dashboards
+  bw-siem assign-groups   put enrolled agents into their groups (run every minute by a systemd timer)
+  bw-siem refresh-fields  re-read the field lists of the two index patterns (run hourly by a systemd timer)
+  bw-siem reload-rules    check rules and decoders, then restart the manager so that it uses them
+  bw-siem export          ship new alert and archive data to the evidence bucket now
+  bw-siem prune           free disk space when it runs short: oldest days of the raw event index go first
+                          (run every 30 minutes by a systemd timer; alerts are never removed)
+  bw-siem status          one-screen health summary
+
+Settings come from the environment first and from $BW_SIEM_HOME/.env second (so timers and later manual
+runs need no secrets in their environment):
+
+  BW_SIEM_HOME                    stack directory (default /opt/battleworld/siem)
+  WAZUH_DASHBOARD_PASSWORD        password of the indexer/dashboard user "admin"
+  WAZUH_API_PASSWORD              password of the manager API user "wazuh-wui"
+  COMPOSE_PROJECT_NAME            compose project and container name prefix (default bw-siem)
+  BW_SIEM_PORT_DASHBOARD|INDEXER|API|EVENTS|ENROLL   host ports (443, 9200, 55000, 1514, 1515)
+  BW_SIEM_BIND_AGENTS|BIND_DASHBOARD                 host addresses for agent ports and dashboard (0.0.0.0)
+  BW_SIEM_INDEXER_HEAP            indexer JVM heap (default 4g)
+  BW_SIEM_VULN_DETECTION          yes|no (default yes)
+  BW_SIEM_VERSION                 Wazuh image tag (default 4.14.12, the version this configuration belongs to)
+  BW_SIEM_TITLE                   browser title of the dashboard, e.g. "Acme Corp SIEM" (optional)
+  BW_SIEM_MTU                     MTU of the container network (default 1460, the GCP network MTU)
+  BW_SIEM_PRUNE_AT                disk usage in percent at which prune starts removing old raw events (default 80)
+"""
+import base64
+import hashlib
+import json
+import os
+import re
+import secrets
+import ssl
+import string
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import uuid
+
+WAZUH_VERSION = "4.14.12"
+SAFE_PASSWORD = re.compile(r"^[A-Za-z0-9!#%*@._+=:,?~^-]{8,64}$")
+INDEX_PATTERNS = ["wazuh-alerts-4.x-*", "wazuh-archives-4.x-*"]
+PIPELINE = "battleworld-normalize"
+TEMPLATE = "battleworld"
+CERT_FILES = ["root-ca.pem", "root-ca-manager.pem", "admin.pem", "admin-key.pem", "wazuh.indexer.pem",
+              "wazuh.indexer-key.pem", "wazuh.manager.pem", "wazuh.manager-key.pem", "wazuh.dashboard.pem",
+              "wazuh.dashboard-key.pem"]
+DEFAULTS = {
+    "COMPOSE_PROJECT_NAME": "bw-siem",
+    "BW_SIEM_PORT_DASHBOARD": "443",
+    "BW_SIEM_PORT_INDEXER": "9200",
+    "BW_SIEM_PORT_API": "55000",
+    "BW_SIEM_PORT_EVENTS": "1514",
+    "BW_SIEM_PORT_ENROLL": "1515",
+    "BW_SIEM_BIND_AGENTS": "0.0.0.0",
+    "BW_SIEM_BIND_DASHBOARD": "0.0.0.0",
+    "BW_SIEM_INDEXER_HEAP": "4g",
+    "BW_SIEM_VULN_DETECTION": "yes",
+    "BW_SIEM_VERSION": WAZUH_VERSION,
+    "BW_SIEM_TITLE": "",
+    "BW_SIEM_MTU": "1460",
+    "BW_SIEM_PRUNE_AT": "80",
+}
+SECRET_KEYS = ["WAZUH_DASHBOARD_PASSWORD", "WAZUH_API_PASSWORD", "BW_SIEM_KIBANASERVER_PASSWORD"]
+TLS = ssl.create_default_context()
+TLS.check_hostname = False
+TLS.verify_mode = ssl.CERT_NONE  # loopback only, certificates are from the stack's own private CA
+
+
+def log(msg):
+    print("[%s] siem: %s" % (time.strftime("%H:%M:%S", time.gmtime()), msg), flush=True)
+
+
+class Fail(Exception):
+    pass
+
+
+# ---------------------------------------------------------------------------------------------- settings
+
+def home():
+    return os.environ.get("BW_SIEM_HOME", "/opt/battleworld/siem")
+
+
+def read_env_file(path):
+    values = {}
+    try:
+        with open(path) as fh:
+            for line in fh:
+                line = line.rstrip("\n")
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                key, value = line.split("=", 1)
+                if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
+                    value = value[1:-1]
+                values[key.strip()] = value
+    except OSError:
+        pass
+    return values
+
+
+def settings():
+    """Environment first, then the rendered .env, then defaults."""
+    saved = read_env_file(os.path.join(home(), ".env"))
+    cfg = {}
+    for key in list(DEFAULTS) + SECRET_KEYS:
+        cfg[key] = os.environ.get(key) or saved.get(key) or DEFAULTS.get(key, "")
+    return cfg
+
+
+def need_passwords(cfg):
+    for key in ("WAZUH_DASHBOARD_PASSWORD", "WAZUH_API_PASSWORD"):
+        if not cfg.get(key):
+            raise Fail("%s is not set (environment or %s/.env)" % (key, home()))
+        if not SAFE_PASSWORD.match(cfg[key]):
+            raise Fail("%s must be 8-64 characters from letters, digits and !#%%*@._+=:,?~^- "
+                       "(it is written into YAML, JSON and sed expressions by the Wazuh images)" % key)
+    api_password = cfg["WAZUH_API_PASSWORD"]
+    if not (re.search(r"[A-Z]", api_password) and re.search(r"[a-z]", api_password) and re.search(r"[0-9]", api_password)
+            and re.search(r"[^A-Za-z0-9]", api_password)):
+        raise Fail("WAZUH_API_PASSWORD needs an upper case letter, a lower case letter, a digit and a symbol "
+                   "(the Wazuh API refuses anything else and would keep its random start password)")
+
+
+def indexer_image(cfg=None):
+    return "wazuh/wazuh-indexer:%s" % ((cfg or settings()).get("BW_SIEM_VERSION") or WAZUH_VERSION)
+
+
+def compose_cmd():
+    for cmd in (["docker", "compose"], ["docker-compose"]):
+        try:
+            if subprocess.run(cmd + ["version"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+                return cmd
+        except OSError:
+            continue
+    raise Fail("neither 'docker compose' nor 'docker-compose' is available")
+
+
+def compose(args, cfg, file="docker-compose.yml", check=True, capture=False):
+    env = dict(os.environ)
+    env.update({k: v for k, v in cfg.items() if v})
+    cmd = compose_cmd() + ["--project-directory", home(), "-f", os.path.join(home(), file)] + args
+    proc = subprocess.run(cmd, env=env, stdout=subprocess.PIPE if capture else None,
+                          stderr=subprocess.STDOUT if capture else None, universal_newlines=True)
+    if check and proc.returncode != 0:
+        raise Fail("%s failed (exit %d)%s" % (" ".join(cmd[-len(args):]), proc.returncode,
+                                              ": " + proc.stdout[-2000:] if capture and proc.stdout else ""))
+    return proc
+
+
+def container(cfg, service):
+    return "%s-%s" % (cfg["COMPOSE_PROJECT_NAME"], service)
+
+
+def write_in_place(path, text, mode=None):
+    """Rewrite a file without replacing its inode: single-file bind mounts keep pointing at the old inode."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "a"):
+        pass
+    if mode is not None:
+        os.chmod(path, mode)
+    with open(path, "r+") as fh:
+        fh.seek(0)
+        fh.write(text)
+        fh.truncate()
+
+
+# ---------------------------------------------------------------------------------------------- HTTP
+
+def http(method, url, user=None, password=None, body=None, headers=None, token=None, timeout=60):
+    """Return (status, bytes). Status 0 means the endpoint could not be reached."""
+    hdrs = dict(headers or {})
+    if token:
+        hdrs["Authorization"] = "Bearer " + token
+    elif user is not None:
+        hdrs["Authorization"] = "Basic " + base64.b64encode(("%s:%s" % (user, password)).encode()).decode()
+    if isinstance(body, (dict, list)):
+        body = json.dumps(body).encode()
+        hdrs.setdefault("Content-Type", "application/json")
+    elif isinstance(body, str):
+        body = body.encode()
+    req = urllib.request.Request(url, data=body, method=method, headers=hdrs)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout, context=TLS) as resp:
+            return resp.status, resp.read()
+    except urllib.error.HTTPError as exc:
+        return exc.code, exc.read()
+    except (urllib.error.URLError, OSError, ValueError) as exc:
+        return 0, str(exc).encode()
+
+
+def as_json(raw):
+    try:
+        return json.loads(raw.decode("utf-8", "replace"))
+    except ValueError:
+        return {}
+
+
+def indexer_url(cfg, path=""):
+    return "https://127.0.0.1:%s%s" % (cfg["BW_SIEM_PORT_INDEXER"], path)
+
+
+def api_url(cfg, path=""):
+    return "https://127.0.0.1:%s%s" % (cfg["BW_SIEM_PORT_API"], path)
+
+
+def dashboard_url(cfg, path=""):
+    return "https://127.0.0.1:%s%s" % (cfg["BW_SIEM_PORT_DASHBOARD"], path)
+
+
+def indexer(cfg, method, path, body=None, headers=None):
+    return http(method, indexer_url(cfg, path), "admin", cfg["WAZUH_DASHBOARD_PASSWORD"], body, headers)
+
+
+def api_token(cfg):
+    status, raw = http("POST", api_url(cfg, "/security/user/authenticate?raw=true"), "wazuh-wui", cfg["WAZUH_API_PASSWORD"],
+                       timeout=30)
+    if status == 200 and raw:
+        return raw.decode().strip()
+    return None
+
+
+def dashboard(cfg, method, path, body=None, headers=None, timeout=120):
+    hdrs = {"osd-xsrf": "true"}
+    hdrs.update(headers or {})
+    return http(method, dashboard_url(cfg, path), "admin", cfg["WAZUH_DASHBOARD_PASSWORD"], body, hdrs, timeout=timeout)
+
+
+# ---------------------------------------------------------------------------------------------- render
+
+def bcrypt_hash(password, image):
+    """Hash with the indexer image's own tool so the format always matches the security plugin."""
+    env = dict(os.environ, BW_HASH_PW=password)
+    script = ("export JAVA_HOME=/usr/share/wazuh-indexer/jdk OPENSEARCH_JAVA_HOME=/usr/share/wazuh-indexer/jdk; "
+              "bash /usr/share/wazuh-indexer/plugins/opensearch-security/tools/hash.sh -env BW_HASH_PW")
+    last = ""
+    for _ in range(5):
+        proc = subprocess.run(["docker", "run", "--rm", "-e", "BW_HASH_PW", "--entrypoint", "bash", image, "-c", script],
+                              env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
+        for line in reversed(proc.stdout.splitlines()):
+            if line.strip().startswith("$2"):
+                return line.strip()
+        last = (proc.stderr or proc.stdout)[-500:]
+        time.sleep(10)
+    raise Fail("could not hash a password with %s: %s" % (image, last))
+
+
+def cmd_render(cfg):
+    need_passwords(cfg)
+    base = home()
+    if not os.path.isfile(os.path.join(base, "docker-compose.yml")):
+        raise Fail("%s does not contain the stack (docker-compose.yml missing)" % base)
+    if not cfg.get("BW_SIEM_KIBANASERVER_PASSWORD"):
+        alphabet = string.ascii_letters + string.digits
+        cfg["BW_SIEM_KIBANASERVER_PASSWORD"] = "".join(secrets.choice(alphabet) for _ in range(32))
+        log("generated a password for the dashboard service account (kibanaserver)")
+
+    # The title goes into .env and into YAML: keep only characters that need no quoting in either.
+    cfg["BW_SIEM_TITLE"] = re.sub(r"[^A-Za-z0-9 .,()&+_-]", "", cfg.get("BW_SIEM_TITLE") or "").strip()[:80]
+    if not re.match(r"^[0-9]+\.[0-9]+\.[0-9]+$", cfg["BW_SIEM_VERSION"]):
+        raise Fail("BW_SIEM_VERSION must look like 4.14.12")
+    if not re.match(r"^[0-9]{3,5}$", cfg["BW_SIEM_MTU"]):
+        raise Fail("BW_SIEM_MTU must be a number")
+
+    lines = ["# Written by bw-siem render. Read by docker compose and by bw-siem. Keep it root-only."]
+    for key in list(DEFAULTS) + SECRET_KEYS:
+        lines.append("%s='%s'" % (key, cfg[key]))
+    write_in_place(os.path.join(base, ".env"), "\n".join(lines) + "\n", 0o600)
+
+    # Indexer users: only the two accounts the stack needs. The demo accounts of the upstream file
+    # (kibanaro, logstash, readall, snapshotrestore) have well-known passwords and are left out.
+    users_path = os.path.join(base, "config", "wazuh_indexer", "internal_users.yml")
+    marker = hashlib.sha256(("%s\n%s" % (cfg["WAZUH_DASHBOARD_PASSWORD"], cfg["BW_SIEM_KIBANASERVER_PASSWORD"])).encode()).hexdigest()
+    current = ""
+    if os.path.isfile(users_path):
+        with open(users_path) as fh:
+            current = fh.read()
+    if "# bw-render: %s" % marker not in current:
+        log("hashing the indexer passwords")
+        users = """---
+# Internal users of the Wazuh indexer. Written by bw-siem render: do not edit, re-run the render instead.
+# bw-render: %s
+
+_meta:
+  type: "internalusers"
+  config_version: 2
+
+admin:
+  hash: "%s"
+  reserved: true
+  backend_roles:
+  - "admin"
+  description: "Battleworld SIEM administrator"
+
+kibanaserver:
+  hash: "%s"
+  reserved: true
+  description: "Wazuh dashboard service account"
+""" % (marker, bcrypt_hash(cfg["WAZUH_DASHBOARD_PASSWORD"], indexer_image(cfg)),
+       bcrypt_hash(cfg["BW_SIEM_KIBANASERVER_PASSWORD"], indexer_image(cfg)))
+        write_in_place(users_path, users, 0o644)
+
+    wazuh_yml = """---
+# Wazuh dashboard plugin: connection to the manager API. Written by bw-siem render.
+hosts:
+  - 1513629884013:
+      url: "https://wazuh.manager"
+      port: 55000
+      username: wazuh-wui
+      password: "%s"
+      run_as: true
+""" % cfg["WAZUH_API_PASSWORD"]
+    write_in_place(os.path.join(base, "config", "wazuh_dashboard", "wazuh.yml"), wazuh_yml, 0o644)
+
+    # Browser title of this range's dashboard (optional).
+    osd_path = os.path.join(base, "config", "wazuh_dashboard", "opensearch_dashboards.yml")
+    with open(osd_path) as fh:
+        osd = [line for line in fh.read().splitlines() if not line.startswith("opensearchDashboards.branding.applicationTitle:")]
+    if cfg["BW_SIEM_TITLE"]:
+        osd.append('opensearchDashboards.branding.applicationTitle: "%s"' % cfg["BW_SIEM_TITLE"])
+    write_in_place(osd_path, "\n".join(osd) + "\n", 0o644)
+
+    # The indexer runs as an unprivileged user and reads this file through a bind mount: it must stay
+    # readable whatever umask the stack was copied with.
+    indexer_yml = os.path.join(base, "config", "wazuh_indexer", "wazuh.indexer.yml")
+    if os.path.isfile(indexer_yml):
+        os.chmod(indexer_yml, 0o644)
+    log("rendered .env, internal_users.yml and wazuh.yml in %s" % base)
+
+
+# ---------------------------------------------------------------------------------------------- certs / up
+
+def certs_present():
+    directory = os.path.join(home(), "config", "wazuh_indexer_ssl_certs")
+    return all(os.path.isfile(os.path.join(directory, name)) and os.path.getsize(os.path.join(directory, name)) > 0
+               for name in CERT_FILES)
+
+
+def cmd_certs(cfg):
+    directory = os.path.join(home(), "config", "wazuh_indexer_ssl_certs")
+    if certs_present():
+        log("certificates already present")
+        return
+    for attempt in range(1, 6):
+        os.makedirs(directory, exist_ok=True)
+        compose(["run", "--rm", "generator"], cfg, file="generate-certs.yml", check=False)
+        if certs_present():
+            log("certificates generated in %s" % directory)
+            return
+        log("certificate generation incomplete (attempt %d), retrying" % attempt)
+        # A half-written set is useless: start again from an empty directory.
+        subprocess.run(["docker", "run", "--rm", "--user", "0:0", "-v", "%s:/certificates" % directory, "--entrypoint", "sh",
+                        indexer_image(cfg), "-c", "chmod 700 /certificates; rm -rf /certificates/* 2>/dev/null; true"],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        time.sleep(15)
+    raise Fail("could not generate the stack certificates")
+
+
+def cmd_pull(cfg):
+    for attempt in range(1, 6):
+        if compose(["pull", "--quiet"], cfg, check=False).returncode == 0:
+            return
+        log("image pull failed (attempt %d), retrying" % attempt)
+        time.sleep(20)
+    raise Fail("could not pull the Wazuh images")
+
+
+def cmd_up(cfg, services=None):
+    need_passwords(cfg)
+    if not certs_present():
+        raise Fail("certificates are missing: run bw-siem certs")
+    compose(["up", "-d", "--remove-orphans"] + list(services or []), cfg)
+    log("started: %s" % (", ".join(services) if services else "all containers"))
+
+
+# ---------------------------------------------------------------------------------------------- wait
+
+def reapply_security(cfg):
+    """The security index was initialised with other hashes (an earlier run): load the rendered users again."""
+    log("indexer rejects the admin password: re-applying internal_users.yml with securityadmin")
+    conf = "/usr/share/wazuh-indexer/config"
+    script = ("export JAVA_HOME=/usr/share/wazuh-indexer/jdk; "
+              "bash /usr/share/wazuh-indexer/plugins/opensearch-security/tools/securityadmin.sh "
+              "-f %s/opensearch-security/internal_users.yml -t internalusers -icl -nhnv "
+              "-cacert %s/certs/root-ca.pem -cert %s/certs/admin.pem -key %s/certs/admin-key.pem "
+              "-h 127.0.0.1 -p 9200" % (conf, conf, conf, conf))
+    proc = subprocess.run(["docker", "exec", container(cfg, "indexer"), "bash", "-c", script],
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True)
+    if proc.returncode != 0:
+        log("securityadmin output: %s" % proc.stdout[-1500:])
+    return proc.returncode == 0
+
+
+def wait_for(what, probe, seconds):
+    end = time.time() + seconds
+    last = ""
+    while time.time() < end:
+        ok, last = probe()
+        if ok:
+            log("%s is ready" % what)
+            return
+        time.sleep(5)
+    raise Fail("%s is not ready after %ds: %s" % (what, seconds, last))
+
+
+def cmd_wait(cfg, seconds=900, only=None):
+    need_passwords(cfg)
+    state = {"denied": 0, "reapplied": False}
+
+    def indexer_ready():
+        status, raw = indexer(cfg, "GET", "/_cluster/health")
+        if status == 200 and as_json(raw).get("status") in ("green", "yellow"):
+            return True, ""
+        if status == 401:
+            state["denied"] += 1
+            if state["denied"] >= 6 and not state["reapplied"]:
+                state["reapplied"] = True
+                reapply_security(cfg)
+        return False, "HTTP %s %s" % (status, raw[:200].decode("utf-8", "replace"))
+
+    def api_ready():
+        return (api_token(cfg) is not None), "authentication as wazuh-wui failed or API not up"
+
+    def dashboard_ready():
+        status, raw = dashboard(cfg, "GET", "/api/status", timeout=20)
+        state_name = as_json(raw).get("status", {}).get("overall", {}).get("state")
+        return (status == 200 and state_name == "green"), "HTTP %s state %s" % (status, state_name)
+
+    wait_for("indexer", indexer_ready, seconds)
+    if only == "indexer":
+        return
+    wait_for("manager API", api_ready, seconds)
+    wait_for("dashboard", dashboard_ready, seconds)
+
+
+# ---------------------------------------------------------------------------------------------- postconfig
+
+def load_json(path):
+    with open(path) as fh:
+        return json.load(fh)
+
+
+def postconfig_indexer(cfg):
+    base = os.path.join(home(), "config", "wazuh_indexer")
+    pipeline = load_json(os.path.join(base, "bw-pipeline.json"))
+    template = load_json(os.path.join(base, "bw-template.json"))
+    # Order matters: the Wazuh pipelines of Filebeat call this pipeline (see postconfig_ingest).
+    status, raw = indexer(cfg, "PUT", "/_ingest/pipeline/%s" % PIPELINE, pipeline)
+    if status != 200:
+        raise Fail("ingest pipeline rejected: HTTP %s %s" % (status, raw[:500].decode("utf-8", "replace")))
+    status, raw = indexer(cfg, "PUT", "/_template/%s" % TEMPLATE, template)
+    if status != 200:
+        raise Fail("index template rejected: HTTP %s %s" % (status, raw[:500].decode("utf-8", "replace")))
+    # Indices that exist already (a re-run, or an index created before the template): the template only
+    # applies to new indices, so give the existing ones as much of the mapping as they accept.
+    target = ",".join(INDEX_PATTERNS)
+    query = "?ignore_unavailable=true&allow_no_indices=true"
+    status, raw = indexer(cfg, "PUT", "/%s/_mapping%s" % (target, query), template["mappings"])
+    if status not in (200, 404):
+        # A field that already holds another type in today's index: tomorrow's index gets the template.
+        log("note: mappings not merged into existing indices (HTTP %s): %s" % (status, raw[:300].decode("utf-8", "replace")))
+    log("indexer: pipeline %s and template %s in place" % (PIPELINE, TEMPLATE))
+
+
+def calls_pipeline(definition):
+    return any(isinstance(step.get("pipeline"), dict) and step["pipeline"].get("name") == PIPELINE
+               for step in definition.get("processors", []))
+
+
+def filebeat_pipelines(cfg):
+    """The Wazuh ingest pipelines that Filebeat keeps in the indexer, by kind (alerts, archives)."""
+    status, raw = indexer(cfg, "GET", "/_ingest/pipeline/filebeat-*-wazuh-*-pipeline")
+    found = as_json(raw) if status == 200 else {}
+    result = {}
+    for name, definition in found.items():
+        for kind in ("alerts", "archives"):
+            if name.endswith("-wazuh-%s-pipeline" % kind) and isinstance(definition, dict):
+                result.setdefault(kind, {})[name] = definition
+    return result
+
+
+def postconfig_ingest(cfg, wait=180):
+    """Every alert and archive document must pass the Battleworld pipeline. An index setting cannot do that
+    (the Wazuh pipeline renames the target index with a date expression, after which the indexer finds no
+    final pipeline), so the Wazuh pipelines of Filebeat call it as their last step. The start hook of the
+    manager extends them before Filebeat loads them; this checks what the indexer holds and repairs it."""
+    end = time.time() + wait
+    while True:
+        found = filebeat_pipelines(cfg)
+        if len(found) == 2 or time.time() >= end:
+            break
+        time.sleep(5)
+    for kind in ("alerts", "archives"):
+        if kind not in found:
+            log("WARNING: Filebeat has not loaded its %s pipeline yet; check with: bw-siem status" % kind)
+            continue
+        for name, definition in sorted(found[kind].items()):
+            if calls_pipeline(definition):
+                log("indexer: %s calls %s" % (name, PIPELINE))
+                continue
+            definition = dict(definition)
+            definition["processors"] = list(definition.get("processors", [])) + [
+                {"pipeline": {"name": PIPELINE, "ignore_failure": True}}]
+            status, raw = indexer(cfg, "PUT", "/_ingest/pipeline/%s" % name, definition)
+            if status != 200:
+                raise Fail("could not extend %s: HTTP %s %s" % (name, status, raw[:300].decode("utf-8", "replace")))
+            log("WARNING: %s did not call %s (the start hook of the manager should have seen to it); repaired" % (name, PIPELINE))
+
+
+def postconfig_manager(cfg):
+    token = api_token(cfg)
+    if not token:
+        raise Fail("manager API login failed")
+    shared = os.path.join(home(), "config", "wazuh_cluster", "shared")
+    for group in sorted(os.listdir(shared)):
+        conf = os.path.join(shared, group, "agent.conf")
+        if not os.path.isfile(conf):
+            continue
+        if group != "default":
+            status, raw = http("POST", api_url(cfg, "/groups"), body={"group_id": group}, token=token)
+            data = as_json(raw)
+            exists = data.get("error") == 1711 or "already exists" in raw.decode("utf-8", "replace")
+            if status != 200 and not exists:
+                raise Fail("could not create agent group %s: HTTP %s %s" % (group, status, raw[:300].decode("utf-8", "replace")))
+        with open(conf, "rb") as fh:
+            body = fh.read()
+        status, raw = http("PUT", api_url(cfg, "/groups/%s/configuration" % group), body=body, token=token,
+                           headers={"Content-Type": "application/xml"})
+        data = as_json(raw)
+        if status != 200 or data.get("error", 0) != 0:
+            raise Fail("shared configuration of group %s rejected: HTTP %s %s" % (group, status, raw[:500].decode("utf-8", "replace")))
+        log("manager: group %s configured" % group)
+    status, raw = http("GET", api_url(cfg, "/manager/configuration/validation"), token=token)
+    data = as_json(raw)
+    items = data.get("data", {}).get("affected_items", [])
+    if status != 200 or not items or any(i.get("status") != "OK" for i in items):
+        raise Fail("manager configuration validation failed: %s" % raw[:800].decode("utf-8", "replace"))
+    log("manager: configuration, rules and decoders validated")
+
+
+def multipart(field, filename, content):
+    boundary = "----bwsiem" + uuid.uuid4().hex
+    body = (("--%s\r\nContent-Disposition: form-data; name=\"%s\"; filename=\"%s\"\r\n"
+             "Content-Type: application/ndjson\r\n\r\n" % (boundary, field, filename)).encode()
+            + content + ("\r\n--%s--\r\n" % boundary).encode())
+    return body, "multipart/form-data; boundary=%s" % boundary
+
+
+def postconfig_dashboard(cfg, seconds=600):
+    path = os.path.join(home(), "config", "wazuh_dashboard", "battleworld-dashboards.ndjson")
+    with open(path, "rb") as fh:
+        content = fh.read()
+    body, ctype = multipart("file", "battleworld-dashboards.ndjson", content)
+    end = time.time() + seconds
+    while True:
+        status, raw = dashboard(cfg, "POST", "/api/saved_objects/_import?overwrite=true", body, {"Content-Type": ctype})
+        data = as_json(raw)
+        if status == 200 and data.get("success"):
+            log("dashboard: %d saved objects imported" % data.get("successCount", 0))
+            break
+        if status == 200 and data.get("errors"):
+            raise Fail("saved objects rejected: %s" % json.dumps(data["errors"])[:1500])
+        if status in (400, 413, 415, 422):
+            # The file itself is refused: waiting does not help.
+            raise Fail("saved objects file refused: HTTP %s %s" % (status, raw[:800].decode("utf-8", "replace")))
+        if time.time() > end:
+            raise Fail("saved objects import failed: HTTP %s %s" % (status, raw[:500].decode("utf-8", "replace")))
+        time.sleep(10)
+    changes = {
+        "defaultIndex": "wazuh-alerts-*",
+        "theme:darkMode": False,
+        "timepicker:timeDefaults": json.dumps({"from": "now-24h", "to": "now"}),
+        "timepicker:refreshIntervalDefaults": json.dumps({"pause": False, "value": 60000}),
+        "dateFormat:tz": "UTC",
+    }
+    status, raw = dashboard(cfg, "POST", "/api/opensearch-dashboards/settings", {"changes": changes})
+    if status != 200:
+        raise Fail("dashboard settings rejected: HTTP %s %s" % (status, raw[:300].decode("utf-8", "replace")))
+    log("dashboard: defaults set (last 24 hours, light theme, UTC)")
+    cmd_refresh_fields(cfg, wait=90)
+
+
+def cmd_refresh_fields(cfg, wait=0):
+    """Store the current field list in each index pattern, so panels and Discover know every field
+    (the import leaves the list empty, and fields that first appear later are otherwise shown as unknown).
+    Right after the first start the indices do not exist yet: `wait` is how long to wait for them."""
+    end = time.time() + wait
+    for pattern in ("wazuh-alerts-*", "wazuh-archives-*"):
+        query = urllib.parse.urlencode([("pattern", pattern)] + [("meta_fields", m) for m in ("_source", "_id", "_type", "_index", "_score")])
+        while True:
+            status, raw = dashboard(cfg, "GET", "/api/index_patterns/_fields_for_wildcard?" + query)
+            fields = as_json(raw).get("fields")
+            if (status == 200 and fields) or time.time() >= end:
+                break
+            time.sleep(5)
+        if status != 200 or not fields:
+            log("dashboard: no fields yet for %s (HTTP %s), the timer reads them once events are indexed" % (pattern, status))
+            continue
+        body = {"attributes": {"title": pattern, "timeFieldName": "timestamp", "fields": json.dumps(fields)}}
+        status, raw = dashboard(cfg, "PUT", "/api/saved_objects/index-pattern/%s" % urllib.parse.quote(pattern, safe=""), body)
+        if status != 200:
+            log("dashboard: field list of %s not stored: HTTP %s %s" % (pattern, status, raw[:200].decode("utf-8", "replace")))
+        else:
+            log("dashboard: %s has %d fields" % (pattern, len(fields)))
+
+
+def cmd_postconfig(cfg):
+    need_passwords(cfg)
+    postconfig_indexer(cfg)
+    postconfig_manager(cfg)
+    postconfig_ingest(cfg)
+    postconfig_dashboard(cfg)
+
+
+def cmd_export(cfg):
+    """On-demand evidence export: run the host's log shipper now instead of waiting for its 5-minute timer.
+    It uploads what was added to alerts.json and archives.json since the last run and every finished daily
+    rotation, as new objects under gs://<evidence bucket>/hosts/<host>/ (see ship.conf of this role)."""
+    shipper = "/usr/local/sbin/bw-ship-logs"
+    if not os.path.isfile(shipper):
+        raise Fail("%s is not installed (it is set up by the telemetry step of the host provisioning)" % shipper)
+    env = dict(os.environ)
+    env.update(read_env_file("/etc/battleworld/host.env"))
+    proc = subprocess.run([shipper], env=env)
+    if proc.returncode != 0:
+        raise Fail("log shipper failed (exit %d)" % proc.returncode)
+
+
+def cmd_reload_rules(cfg):
+    """After editing rules, decoders or lists under config/wazuh_cluster: validate, then restart the manager.
+    A file that does not load would stop the analysis engine, so nothing is restarted when the check fails."""
+    name = container(cfg, "manager")
+    etc = os.path.join(home(), "config", "wazuh_cluster", "etc")
+    for sub, files in (("rules", ["local_rules.xml"]), ("decoders", ["local_decoder.xml"]), ("lists", ["audit-keys"])):
+        for fname in files:
+            src = os.path.join(etc, sub, fname)
+            proc = subprocess.run(["docker", "cp", src, "%s:/var/ossec/etc/%s/%s.bwnew" % (name, sub, fname)],
+                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True)
+            if proc.returncode != 0:
+                raise Fail("could not copy %s into the manager: %s" % (src, proc.stdout.strip()))
+    script = r'''
+set -e
+cd /var/ossec/etc
+for f in rules/local_rules.xml decoders/local_decoder.xml lists/audit-keys; do cp -p "$f" "$f.bwold"; cat "$f.bwnew" >"$f"; rm -f "$f.bwnew"; done
+chown wazuh:wazuh rules/local_rules.xml decoders/local_decoder.xml lists/audit-keys
+if /var/ossec/bin/wazuh-analysisd -t >/tmp/bw-rules-check.log 2>&1; then
+  rm -f rules/local_rules.xml.bwold decoders/local_decoder.xml.bwold lists/audit-keys.bwold
+  echo CHECK-OK
+else
+  for f in rules/local_rules.xml decoders/local_decoder.xml lists/audit-keys; do cat "$f.bwold" >"$f"; rm -f "$f.bwold"; done
+  grep -E "ERROR|CRITICAL" /tmp/bw-rules-check.log | head -20
+  echo CHECK-FAILED
+fi
+'''
+    proc = subprocess.run(["docker", "exec", name, "bash", "-c", script], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                          universal_newlines=True)
+    if "CHECK-OK" not in proc.stdout:
+        raise Fail("rules or decoders do not load, the running manager was left as it was:\n%s" % proc.stdout.strip())
+    log("rules and decoders load without errors, restarting the manager")
+    compose(["restart", "wazuh.manager"], cfg)
+    wait_for("manager API", lambda: ((api_token(cfg) is not None), "API not up"), 600)
+
+
+# ---------------------------------------------------------------------------------------------- agent groups
+
+def desired_groups(name, platform, hosts):
+    """dc01 -> windows+dc, other Windows hosts -> windows, web01/edge01 -> linux+web, other Linux hosts -> linux.
+    The most specific group goes last: later groups win when shared settings overlap."""
+    short = name.lower().split(".")[0]
+    entry = hosts.get(short) or {}
+    osname = str(entry.get("os") or "").lower()
+    if not osname and platform:
+        osname = "windows" if "windows" in platform.lower() else "linux"
+    role = str(entry.get("role") or "").lower()
+    if osname == "windows":
+        groups = ["windows"]
+        if re.match(r"^dc\d*$", short) or "domain controller" in role:
+            groups.append("dc")
+        return groups
+    if osname == "linux":
+        groups = ["linux"]
+        if re.match(r"^(web|edge)\d*$", short):
+            groups.append("web")
+        return groups
+    return []
+
+
+def cmd_assign_groups(cfg):
+    if not cfg.get("WAZUH_API_PASSWORD"):
+        raise Fail("WAZUH_API_PASSWORD is not available")
+    token = api_token(cfg)
+    if not token:
+        log("manager API not reachable, nothing assigned this round")
+        return 0
+    hosts = {}
+    hosts_file = os.environ.get("BW_SIEM_HOSTS_JSON", os.path.join(home(), "hosts.json"))
+    try:
+        hosts = {k.lower(): v for k, v in load_json(hosts_file).items()}
+    except (OSError, ValueError):
+        pass
+    status, raw = http("GET", api_url(cfg, "/groups?limit=500"), token=token)
+    existing = {g.get("name") for g in as_json(raw).get("data", {}).get("affected_items", [])}
+    changed = 0
+    offset = 0
+    while True:
+        status, raw = http("GET", api_url(cfg, "/agents?select=id,name,group,os.platform,os.name,status&limit=500&offset=%d" % offset),
+                           token=token)
+        data = as_json(raw).get("data", {})
+        items = data.get("affected_items", [])
+        if status != 200:
+            log("could not list agents: HTTP %s" % status)
+            return 0
+        for agent in items:
+            if agent.get("id") == "000":
+                continue
+            platform = (agent.get("os") or {}).get("platform") or (agent.get("os") or {}).get("name") or ""
+            current = agent.get("group") or []
+            for group in desired_groups(agent.get("name", ""), platform, hosts):
+                if group in current or group not in existing:
+                    continue
+                status, raw = http("PUT", api_url(cfg, "/agents/%s/group/%s" % (agent["id"], group)), token=token)
+                if status == 200 and as_json(raw).get("error", 0) == 0:
+                    changed += 1
+                    log("agent %s (%s) added to group %s" % (agent["id"], agent.get("name"), group))
+                else:
+                    log("agent %s (%s): group %s not assigned: HTTP %s %s"
+                        % (agent["id"], agent.get("name"), group, status, raw[:200].decode("utf-8", "replace")))
+        offset += len(items)
+        if not items or offset >= data.get("total_affected_items", 0):
+            break
+    return changed
+
+
+# ---------------------------------------------------------------------------------------------- status
+
+def disk_used_percent():
+    """How full the filesystem that holds the Docker volumes (indexer data, manager logs) is."""
+    path = "/var/lib/docker" if os.path.isdir("/var/lib/docker") else "/"
+    st = os.statvfs(path)
+    total = st.f_blocks * st.f_frsize
+    return 100.0 * (total - st.f_bavail * st.f_frsize) / total if total else 0.0
+
+
+def prune_limit(cfg):
+    try:
+        return min(95.0, max(10.0, float(cfg.get("BW_SIEM_PRUNE_AT") or 80)))
+    except ValueError:
+        return 80.0
+
+
+def cmd_prune(cfg, usage=disk_used_percent):
+    """Keep the SIEM working when the disk runs short. Everything removed here is a second copy: the manager's
+    archives.json and alerts.json go to the evidence bucket every five minutes (ship.conf of this role).
+    Order: whole days of the raw event index, oldest first and never the current day; then the manager's
+    compressed daily archive files older than two days. Alert indices are never touched."""
+    need_passwords(cfg)
+    limit = prune_limit(cfg)
+    used = usage()
+    if used < limit:
+        print("prune: disk %.0f%% used, below %.0f%%, nothing to do" % (used, limit))
+        return
+    status, raw = indexer(cfg, "GET", "/_cat/indices/wazuh-archives-*?h=index&s=index")
+    if status != 200:
+        raise Fail("prune: indexer answered HTTP %s to the index list" % status)
+    days = sorted(line.strip() for line in raw.decode("utf-8", "replace").splitlines() if line.strip())
+    for index in days[:-1]:
+        status, raw = indexer(cfg, "DELETE", "/" + urllib.parse.quote(index, safe=""))
+        log("prune: disk %.0f%% used, removed raw event index %s (HTTP %s)" % (used, index, status))
+        time.sleep(5)
+        used = usage()
+        if used < limit:
+            return
+    root = "/var/log/wazuh-manager/archives"
+    cutoff = time.time() - 2 * 86400
+    removed = 0
+    for folder, _dirs, files in os.walk(root):
+        for name in files:
+            path = os.path.join(folder, name)
+            if folder != root and name.startswith("ossec-archive-") and os.path.getmtime(path) < cutoff:
+                os.remove(path)
+                removed += 1
+    if removed:
+        log("prune: removed %d daily archive file(s) of the manager older than two days" % removed)
+        used = usage()
+    if used >= limit:
+        log("prune: disk still %.0f%% used with only the current day of raw events left. The copies in the "
+            "evidence bucket are complete; give siem01 a larger disk for longer runs" % used)
+
+
+def cmd_status(cfg):
+    proc = subprocess.run(["docker", "ps", "-a", "--filter", "name=^%s-" % cfg["COMPOSE_PROJECT_NAME"],
+                           "--format", "{{.Names}}\t{{.Status}}"], stdout=subprocess.PIPE, universal_newlines=True)
+    print(proc.stdout.strip() or "no containers")
+    status, raw = indexer(cfg, "GET", "/_cluster/health")
+    print("indexer:   HTTP %s %s" % (status, as_json(raw).get("status", "")))
+    status, raw = indexer(cfg, "GET", "/_cat/indices/wazuh-*?h=index,docs.count,store.size&s=index")
+    print(raw.decode("utf-8", "replace").strip())
+    found = filebeat_pipelines(cfg)
+    for kind in ("alerts", "archives"):
+        if kind not in found:
+            state = "not loaded by Filebeat yet"
+        elif all(calls_pipeline(d) for d in found[kind].values()):
+            state = "ok (calls %s)" % PIPELINE
+        else:
+            state = "NOT calling %s: run bw-siem postconfig" % PIPELINE
+        print("ingest:    %s pipeline %s" % (kind, state))
+    token = api_token(cfg)
+    print("manager:   API login %s" % ("ok" if token else "FAILED"))
+    if token:
+        status, raw = http("GET", api_url(cfg, "/agents?select=id,name,status,group&limit=500"), token=token)
+        for agent in as_json(raw).get("data", {}).get("affected_items", []):
+            print("  agent %s %-12s %-16s %s" % (agent.get("id"), agent.get("name"), agent.get("status"),
+                                                ",".join(agent.get("group") or [])))
+    status, raw = dashboard(cfg, "GET", "/api/status", timeout=20)
+    print("dashboard: HTTP %s %s" % (status, as_json(raw).get("status", {}).get("overall", {}).get("state", "")))
+    print("disk:      %.0f%% used (old raw events are removed from %.0f%%)" % (disk_used_percent(), prune_limit(cfg)))
+
+
+def main():
+    command = sys.argv[1] if len(sys.argv) > 1 else "status"
+    cfg = settings()
+    try:
+        if command == "deploy":
+            cmd_render(cfg)
+            cmd_certs(cfg)
+            cmd_pull(cfg)
+            # The indexer first: pipeline and template must exist before the manager writes its first event.
+            cmd_up(cfg, ["wazuh.indexer"])
+            cmd_wait(cfg, only="indexer")
+            postconfig_indexer(cfg)
+            cmd_up(cfg)
+            cmd_wait(cfg)
+            postconfig_manager(cfg)
+            postconfig_ingest(cfg)
+            postconfig_dashboard(cfg)
+        elif command == "render":
+            cmd_render(cfg)
+        elif command == "certs":
+            cmd_certs(cfg)
+        elif command == "up":
+            cmd_pull(cfg)
+            cmd_up(cfg)
+        elif command == "wait":
+            cmd_wait(cfg)
+        elif command == "postconfig":
+            cmd_postconfig(cfg)
+        elif command == "assign-groups":
+            cmd_assign_groups(cfg)
+        elif command == "refresh-fields":
+            cmd_refresh_fields(cfg)
+        elif command == "reload-rules":
+            cmd_reload_rules(cfg)
+        elif command == "export":
+            cmd_export(cfg)
+        elif command == "prune":
+            cmd_prune(cfg)
+        elif command == "status":
+            cmd_status(cfg)
+        else:
+            print(__doc__)
+            return 2
+    except Fail as exc:
+        log("ERROR: %s" % exc)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

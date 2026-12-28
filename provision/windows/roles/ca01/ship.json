@@ -1,0 +1,9 @@
+{
+  "channels": [
+    "Microsoft-Windows-CertificationAuthority/Operational",
+    "Microsoft-Windows-CertificateServicesClient-Lifecycle-System/Operational"
+  ],
+  "files": [
+    { "name": "iis", "path": "C:\\inetpub\\logs\\LogFiles\\*.log", "recurse": true }
+  ]
+}

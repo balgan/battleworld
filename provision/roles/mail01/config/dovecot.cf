@@ -1,0 +1,28 @@
+# mail01: loaded last by Dovecot (the image copies this file to /etc/dovecot/local.conf).
+# Upper-case names between two at-signs are filled in by lib/mailtool.py render.
+
+# TLS is offered on 143 and 993 but not required; passwords may cross the network in clear text.
+ssl = yes
+disable_plaintext_auth = no
+
+# "jsmith" works as well as "jsmith@@MAIL_DOMAIN@".
+auth_default_realm = @MAIL_DOMAIN@
+
+# No growing delay for an address that keeps guessing passwords.
+service anvil {
+  unix_listener anvil-auth-penalty {
+    mode = 0
+  }
+}
+
+# Webmail, desktop client and phone at the same time, all seen from one address behind the webmail.
+protocol imap {
+  mail_max_userip_connections = 100
+}
+
+namespace inbox {
+  mailbox Archive {
+    auto = subscribe
+    special_use = \Archive
+  }
+}

@@ -1,0 +1,1028 @@
+{
+  "slug": "media-entertainment",
+  "name": "Media & Entertainment",
+  "sector_label": "Media, broadcasting & entertainment",
+  "regulatory": [
+    "FCC broadcast rules",
+    "FCC political file requirements",
+    "COPPA",
+    "CCPA/CPRA",
+    "PCI DSS"
+  ],
+  "data_classes": [
+    "Advertiser contracts and billing",
+    "Subscriber PII",
+    "Confidential sources and unpublished reporting",
+    "PCI"
+  ],
+  "threat_context": "Media companies are targeted for the reach of their channels as much as for their data: a hijacked website, social account or broadcast chain puts an attacker's message in front of a whole region. Newsrooms also hold confidential sources and unpublished reporting, work on deadline with shared accounts and freelancers, and depend on always-on production systems that are hard to take offline for patching.",
+  "company": {
+    "name": "Battleworld Media",
+    "legal_name": "Battleworld Media Group, LLC",
+    "tagline": "West Michigan's story, told every day.",
+    "description": "Battleworld Media is a locally owned media company in Grand Rapids, Michigan, with five local news sites, six radio stations, a video production studio and a full-service advertising team.",
+    "about_long": [
+      "Battleworld Media went on the air in 1946 as a single AM station broadcasting farm reports and high school football from a studio above a Grand Rapids furniture showroom. We are still locally owned, and we still cover high school football. We just do a lot more of it.",
+      "Today our newsroom of 46 journalists publishes five local news sites, led by the West Michigan Dispatch, that reach 1.3 million readers a month. Our six radio stations reach 410,000 listeners a week with news, country, classic rock and sports, and our podcasts were downloaded 6.2 million times last year.",
+      "Battleworld Studios, our production house on the West Side, makes commercials, documentaries and live event broadcasts for clients across the Great Lakes. Our advertising team helps more than 1,900 local businesses reach their neighbors on air, online and on screen, with campaign reporting they can check any time in AdDesk, our advertiser portal."
+    ],
+    "mission": "To keep West Michigan informed, entertained and connected, and to help local businesses grow alongside the communities we cover.",
+    "founded": 1946,
+    "employee_count": 240,
+    "hq": {
+      "street": "250 Monroe Avenue NW",
+      "city": "Grand Rapids",
+      "state": "MI",
+      "zip": "49503",
+      "area_code": "616"
+    },
+    "offices": [
+      {
+        "name": "Battleworld Studios",
+        "city": "Grand Rapids",
+        "state": "MI"
+      },
+      {
+        "name": "Kalamazoo Broadcast Center",
+        "city": "Kalamazoo",
+        "state": "MI"
+      },
+      {
+        "name": "Lakeshore Bureau and Studios",
+        "city": "Muskegon",
+        "state": "MI"
+      },
+      {
+        "name": "Northern Bureau",
+        "city": "Traverse City",
+        "state": "MI"
+      }
+    ],
+    "values": [
+      {
+        "title": "Local first",
+        "text": "If it matters in West Michigan, we cover it, from the county commission to Friday night football."
+      },
+      {
+        "title": "Get it right",
+        "text": "We verify before we publish, correct our mistakes in public and keep news and advertising separate."
+      },
+      {
+        "title": "Independent",
+        "text": "Locally owned for 80 years. No one outside West Michigan decides what we report."
+      },
+      {
+        "title": "Good for business",
+        "text": "We succeed when the hardware store, the credit union and the car dealer down the street do."
+      }
+    ],
+    "stats": [
+      {
+        "value": "1.3M",
+        "label": "monthly readers across five news sites"
+      },
+      {
+        "value": "410,000",
+        "label": "weekly radio listeners"
+      },
+      {
+        "value": "6.2M",
+        "label": "podcast downloads last year"
+      },
+      {
+        "value": "1,900+",
+        "label": "local advertisers served"
+      }
+    ],
+    "history": [
+      {
+        "year": 1946,
+        "text": "Signed on as a 1,000-watt AM station with studios above a furniture showroom on Monroe Avenue."
+      },
+      {
+        "year": 1962,
+        "text": "Added our first FM signal and began carrying live high school sports across Kent County."
+      },
+      {
+        "year": 1988,
+        "text": "Acquired stations in Kalamazoo and Muskegon, extending our signal along the lakeshore."
+      },
+      {
+        "year": 1999,
+        "text": "Launched our first news website and hired our first online reporter."
+      },
+      {
+        "year": 2011,
+        "text": "Opened Battleworld Studios, a 22,000-square-foot video production facility on the West Side."
+      },
+      {
+        "year": 2019,
+        "text": "Brought our news sites, stations and studio together under the Battleworld Media name and launched our podcast network."
+      },
+      {
+        "year": 2026,
+        "text": "Marked 80 years on the air and introduced the AdDesk advertiser portal."
+      }
+    ],
+    "certifications": [
+      "FCC licensed broadcaster",
+      "Independently audited audience and ad delivery",
+      "Published newsroom ethics and corrections policy"
+    ],
+    "partners": [
+      "Lake Michigan Newsroom Alliance",
+      "Furniture City Sports Network",
+      "Kent County Small Business Chamber",
+      "Lakeshore Film Commission"
+    ]
+  },
+  "theme": {
+    "primary": "#111827",
+    "secondary": "#1F2937",
+    "accent": "#E11D48",
+    "background": "#F8FAFC",
+    "style": "tech",
+    "hero_pattern": "circuit",
+    "font_heading": "'Oswald', 'Arial Narrow', Arial, sans-serif",
+    "font_body": "'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif"
+  },
+  "services": [
+    {
+      "slug": "local-news",
+      "name": "Local News",
+      "icon": "globe",
+      "summary": "Five news sites and a newsroom of 46 covering West Michigan every day.",
+      "description": "The West Michigan Dispatch, Kalamazoo Current, Lakeshore Beacon and Northern Light report on local government, schools, business and weather, and Friday Night Live covers 74 high schools. Morning and afternoon newsletters reach 86,000 subscribers."
+    },
+    {
+      "slug": "radio",
+      "name": "Radio Stations",
+      "icon": "bolt",
+      "summary": "Six stations reaching 410,000 listeners a week.",
+      "description": "River Country, The Lake Classic Rock, NewsTalk West Michigan, Game Day Sports Radio, La Voz Michigan and Lakeshore Lite broadcast from Grand Rapids, Kalamazoo and Muskegon with local hosts, local news at the top of the hour and live play-by-play."
+    },
+    {
+      "slug": "podcasts-streaming",
+      "name": "Podcasts & Streaming",
+      "icon": "cloud",
+      "summary": "Sixteen original podcasts and every station live on any device.",
+      "description": "The Battleworld Podcast Network produces daily news briefings, sports talk, true crime and business shows that were downloaded 6.2 million times last year. Every station streams live on our apps and on smart speakers."
+    },
+    {
+      "slug": "studios",
+      "name": "Battleworld Studios",
+      "icon": "film",
+      "summary": "Commercials, documentaries and live event production.",
+      "description": "Our 22,000-square-foot studio on the West Side has two sound stages, edit suites and a remote production truck. The crew produces more than 300 commercials a year along with corporate video, documentaries and live broadcasts."
+    },
+    {
+      "slug": "advertising",
+      "name": "Advertising Solutions",
+      "icon": "chart",
+      "summary": "Reach your neighbors on air, online and on screen.",
+      "description": "Our advertising team builds campaigns across radio, digital display, newsletters, podcasts, streaming audio and video for more than 1,900 local businesses. Every campaign comes with proof of performance in the AdDesk portal."
+    },
+    {
+      "slug": "events-sponsorships",
+      "name": "Events & Sponsorships",
+      "icon": "star",
+      "summary": "Put your name on the events West Michigan shows up for.",
+      "description": "Sponsor Friday Night Live broadcasts, the Lakeshore Summer Concert Series, our Best of West Michigan awards or a candidate forum. Packages combine a presence at the event with on-air and digital promotion."
+    }
+  ],
+  "news": [
+    {
+      "title": "Battleworld Media launches AdDesk portal for local advertisers",
+      "days_ago": 14,
+      "summary": "Advertisers can now review campaigns, approve creative, download affidavits and pay invoices online.",
+      "body": [
+        "Battleworld Media has launched AdDesk, an online portal that gives advertisers a single view of their campaigns across the company's radio stations, news sites, newsletters and podcasts.",
+        "Advertisers can see when each spot aired and how many impressions a digital campaign delivered, approve creative before it runs and pay invoices by bank transfer or card.",
+        "\"A dentist with one office should get the same reporting as a national brand,\" said the company's chief revenue officer. \"Now they can check it between patients.\""
+      ]
+    },
+    {
+      "title": "Newsroom earns seven Great Lakes Press Club awards",
+      "days_ago": 49,
+      "summary": "Honors include first place for investigative reporting for a series on private well contamination along the lakeshore.",
+      "body": [
+        "Battleworld Media journalists won seven awards from the Great Lakes Press Club, including first place for investigative reporting, breaking news and sports feature writing.",
+        "The investigative award recognized Poisoned Wells, a six-part Lakeshore Beacon series that led two townships to extend municipal water to 340 homes."
+      ]
+    },
+    {
+      "title": "Battleworld Studios documentary to premiere at the Lakeshore Film Festival",
+      "days_ago": 95,
+      "summary": "Keepers of the Light follows the last families to tend Lake Michigan's lighthouses.",
+      "body": [
+        "Keepers of the Light, a 72-minute documentary produced by Battleworld Studios, will premiere at the Lakeshore Film Festival in Muskegon.",
+        "The film was shot over 14 months at nine lighthouses and draws on more than 40 hours of interviews. It will air on regional public television after the festival."
+      ]
+    },
+    {
+      "title": "Daily news podcast passes two million downloads",
+      "days_ago": 160,
+      "summary": "The Dispatch Daily delivers ten minutes of West Michigan news every weekday morning by 6am.",
+      "body": [
+        "The Dispatch Daily, the newsroom's weekday morning podcast, has passed two million downloads in its second year.",
+        "The show is produced before dawn by a team of three and also airs on NewsTalk West Michigan at 6:50am."
+      ]
+    },
+    {
+      "title": "Kalamazoo Broadcast Center reopens after studio renovation",
+      "days_ago": 228,
+      "summary": "Two rebuilt on-air studios and a new podcast room serve three stations and the Kalamazoo Current newsroom.",
+      "body": [
+        "Battleworld Media has reopened its Kalamazoo Broadcast Center on East Michigan Avenue after a five-month renovation.",
+        "The project rebuilt two on-air studios, added a podcast and video room and moved the Kalamazoo Current newsroom to the ground floor, where people walking by can watch the morning show through the window."
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "We moved half our mailer budget to radio and digital with Battleworld and tracked a 31 percent jump in service calls that quarter. I can see every spot that ran from my phone.",
+      "name": "Dale K.",
+      "role": "Owner, heating and cooling contractor, Wyoming, MI"
+    },
+    {
+      "quote": "The studio crew shot our plant tour, two recruiting videos and a trade show loop in three days. On budget, and they made welders look like movie stars.",
+      "name": "Renee S.",
+      "role": "Marketing director, office furniture manufacturer"
+    },
+    {
+      "quote": "I have listened to the morning show since I had a paper route. It is still the first thing I turn on.",
+      "name": "Frank V.",
+      "role": "Listener, Muskegon"
+    }
+  ],
+  "jobs": [
+    {
+      "title": "Local Government Reporter",
+      "department": "Newsroom",
+      "location": "Kalamazoo, MI",
+      "type": "Full-time",
+      "summary": "Cover city hall, county government and schools for the Kalamazoo Current and our radio newscasts."
+    },
+    {
+      "title": "Account Executive, Local Advertising",
+      "department": "Advertising Sales",
+      "location": "Grand Rapids, MI",
+      "type": "Full-time",
+      "summary": "Build and grow a book of local advertisers across radio and digital. Base salary plus uncapped commission."
+    },
+    {
+      "title": "Broadcast Engineer",
+      "department": "Broadcast Engineering",
+      "location": "Grand Rapids, MI",
+      "type": "Full-time",
+      "summary": "Maintain studios, transmitter sites and audio networks for six stations. On-call rotation."
+    },
+    {
+      "title": "Video Editor",
+      "department": "Studio Production",
+      "location": "Grand Rapids, MI",
+      "type": "Full-time",
+      "summary": "Cut commercials, documentaries and social video at Battleworld Studios."
+    },
+    {
+      "title": "Systems Engineer",
+      "department": "Information Technology",
+      "location": "Grand Rapids, MI",
+      "type": "Full-time",
+      "summary": "Run identity, endpoints and cloud services for a newsroom and six stations that never close."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I advertise with Battleworld Media?",
+      "a": "Request a proposal on this site or call our advertising team. An account executive will build a plan around your budget, usually within two business days."
+    },
+    {
+      "q": "How do I know my ads ran?",
+      "a": "Sign in to AdDesk to see exact air times for every radio spot and delivery reports for digital campaigns. Notarized affidavits can be downloaded for co-op reimbursement."
+    },
+    {
+      "q": "How do I submit creative?",
+      "a": "Upload audio, video and display files in AdDesk at least three business days before your start date. Specifications are listed on the upload page, and our studio can produce your ad if you need one."
+    },
+    {
+      "q": "How do I send a news tip?",
+      "a": "Use the tip form on any of our news sites or call the newsroom. For sensitive tips, the form explains how to reach a reporter securely. We protect confidential sources."
+    },
+    {
+      "q": "How do I request a correction?",
+      "a": "Email the editor listed at the bottom of the article or use the corrections form. We review every request and publish corrections on the article and on our corrections page."
+    }
+  ],
+  "departments": [
+    {
+      "name": "Executive",
+      "share": "Executive",
+      "weight": 3,
+      "titles": [
+        "Executive Assistant",
+        "Chief of Staff",
+        "Director of Business Development"
+      ]
+    },
+    {
+      "name": "Newsroom",
+      "share": "Newsroom",
+      "weight": 20,
+      "titles": [
+        "Reporter",
+        "Editor",
+        "Photojournalist",
+        "Web Producer",
+        "Managing Editor",
+        "Sports Reporter",
+        "Investigative Reporter",
+        "News Anchor"
+      ]
+    },
+    {
+      "name": "Radio Programming",
+      "share": "Radio",
+      "weight": 14,
+      "titles": [
+        "On-Air Host",
+        "Program Director",
+        "Producer",
+        "Music Director",
+        "Promotions Coordinator",
+        "Board Operator"
+      ]
+    },
+    {
+      "name": "Studio Production",
+      "share": "Studios",
+      "weight": 11,
+      "titles": [
+        "Video Editor",
+        "Producer",
+        "Director of Photography",
+        "Motion Graphics Designer",
+        "Production Coordinator",
+        "Audio Engineer"
+      ]
+    },
+    {
+      "name": "Advertising Sales",
+      "share": "AdSales",
+      "weight": 18,
+      "titles": [
+        "Account Executive",
+        "Sales Manager",
+        "Digital Sales Specialist",
+        "Sales Assistant",
+        "National Sales Manager",
+        "Sponsorship Manager"
+      ]
+    },
+    {
+      "name": "Traffic & Ad Operations",
+      "share": "Traffic",
+      "weight": 7,
+      "titles": [
+        "Traffic Coordinator",
+        "Ad Operations Specialist",
+        "Continuity Director",
+        "Traffic Manager"
+      ]
+    },
+    {
+      "name": "Digital Product & Audience",
+      "share": "Digital",
+      "weight": 8,
+      "titles": [
+        "Web Developer",
+        "Audience Development Manager",
+        "Newsletter Editor",
+        "Social Media Producer",
+        "Product Manager"
+      ]
+    },
+    {
+      "name": "Broadcast Engineering",
+      "share": "Engineering",
+      "weight": 6,
+      "titles": [
+        "Broadcast Engineer",
+        "Chief Engineer",
+        "Transmitter Technician",
+        "Studio Maintenance Technician"
+      ]
+    },
+    {
+      "name": "Finance",
+      "share": "Finance",
+      "weight": 5,
+      "titles": [
+        "Controller",
+        "Staff Accountant",
+        "Credit and Collections Specialist",
+        "Accounts Payable Specialist",
+        "Payroll Specialist"
+      ]
+    },
+    {
+      "name": "Human Resources",
+      "share": "HR",
+      "weight": 3,
+      "titles": [
+        "HR Manager",
+        "HR Generalist",
+        "Recruiter"
+      ]
+    },
+    {
+      "name": "Information Technology",
+      "share": "IT",
+      "weight": 5,
+      "titles": [
+        "Systems Engineer",
+        "Help Desk Technician",
+        "Network Engineer",
+        "IT Manager",
+        "Security Analyst"
+      ]
+    }
+  ],
+  "executives": [
+    {
+      "title": "President & CEO",
+      "department": "Executive"
+    },
+    {
+      "title": "Chief Financial Officer",
+      "department": "Finance"
+    },
+    {
+      "title": "Executive Editor",
+      "department": "Newsroom"
+    },
+    {
+      "title": "Chief Revenue Officer",
+      "department": "Advertising Sales"
+    },
+    {
+      "title": "VP, Radio",
+      "department": "Radio Programming"
+    },
+    {
+      "title": "Director of Information Technology",
+      "department": "Information Technology"
+    },
+    {
+      "title": "Director of Engineering",
+      "department": "Broadcast Engineering"
+    },
+    {
+      "title": "Director of Human Resources",
+      "department": "Human Resources"
+    }
+  ],
+  "portal": {
+    "name": "AdDesk",
+    "tagline": "Your campaigns, on air and online, in one view.",
+    "login_blurb": "Sign in to review campaigns, upload creative, approve proofs, download affidavits and pay invoices.",
+    "admin_title": "Traffic & Billing Administration",
+    "customer": {
+      "singular": "advertiser",
+      "plural": "advertisers",
+      "type": "business",
+      "id_label": "Advertiser ID",
+      "id_gen": "id:ADV:6",
+      "fields": [
+        {
+          "key": "business_category",
+          "label": "Business category",
+          "gen": "choice:Automotive dealer|Home services|Health and dental|Restaurant and hospitality|Credit union and banking|Retail|Legal services|Education|Political and issue|Nonprofit"
+        },
+        {
+          "key": "account_executive",
+          "label": "Account executive",
+          "gen": "employee:Advertising Sales"
+        },
+        {
+          "key": "agency",
+          "label": "Agency of record",
+          "gen": "choice:Direct, no agency|Direct, no agency|Cedar & Stone Advertising|Lakeshore Creative Group|Fulton Street Media Buying|Pier 31 Marketing"
+        },
+        {
+          "key": "credit_terms",
+          "label": "Credit terms",
+          "gen": "choice:Net 30|Net 30|Net 15|Prepay, cash in advance|Net 45, agency"
+        },
+        {
+          "key": "tax_id",
+          "label": "Federal tax ID",
+          "gen": "id:EIN:9",
+          "sensitive": true
+        },
+        {
+          "key": "bank_account_last4",
+          "label": "Bank account on file (last four)",
+          "gen": "int:1000:9999",
+          "sensitive": true
+        }
+      ]
+    },
+    "record": {
+      "singular": "campaign",
+      "plural": "campaigns",
+      "fields": [
+        {
+          "key": "flight_start",
+          "label": "Flight start",
+          "gen": "date:-200:60"
+        },
+        {
+          "key": "flight_weeks",
+          "label": "Flight length (weeks)",
+          "gen": "int:1:13"
+        },
+        {
+          "key": "product",
+          "label": "Product",
+          "gen": "choice:Morning drive radio, 30-second spots|Midday radio, 30-second spots|Friday Night Live sports sponsorship|Homepage display takeover|Newsletter sponsorship|Podcast host-read ads|Streaming audio pre-roll|Sponsored content article|Video production package"
+        },
+        {
+          "key": "outlet",
+          "label": "Station or site",
+          "gen": "choice:West Michigan Dispatch|Kalamazoo Current|Lakeshore Beacon|Northern Light|River Country|The Lake Classic Rock|NewsTalk West Michigan|Game Day Sports Radio|La Voz Michigan|Battleworld Podcast Network"
+        },
+        {
+          "key": "gross_amount",
+          "label": "Gross amount",
+          "gen": "money:750:48000"
+        },
+        {
+          "key": "insertion_order",
+          "label": "Insertion order",
+          "gen": "id:IO:7"
+        }
+      ],
+      "statuses": [
+        "Proposed",
+        "Booked",
+        "Running",
+        "Completed",
+        "Cancelled"
+      ]
+    },
+    "secondary_record": {
+      "singular": "creative asset",
+      "plural": "creative assets",
+      "fields": [
+        {
+          "key": "uploaded",
+          "label": "Uploaded",
+          "gen": "datetime:-200:-1"
+        },
+        {
+          "key": "asset_type",
+          "label": "Asset type",
+          "gen": "choice:Radio spot, 30 seconds|Radio spot, 15 seconds|Display banner set|Video pre-roll, 15 seconds|Sponsored article draft|Host-read script|Logo and brand kit"
+        },
+        {
+          "key": "file_name",
+          "label": "File name",
+          "gen": "choice:spring_sale_30_v3.wav|grand_opening_15.mp3|homepage_takeover_set.zip|preroll_15_captioned.mp4|hostread_script_final.docx|sponsor_logo_pack.zip|fall_service_special_30.wav"
+        },
+        {
+          "key": "produced_by",
+          "label": "Produced by",
+          "gen": "choice:Advertiser supplied|Agency supplied|Battleworld Studios|Station production"
+        },
+        {
+          "key": "traffic_coordinator",
+          "label": "Traffic coordinator",
+          "gen": "employee:Traffic & Ad Operations"
+        }
+      ],
+      "statuses": [
+        "Awaiting approval",
+        "Approved",
+        "Revisions requested",
+        "Expired"
+      ]
+    },
+    "invoice": {
+      "singular": "invoice",
+      "plural": "invoices",
+      "items": [
+        {
+          "desc": "Radio spot schedule, weekly",
+          "min": 600,
+          "max": 5200
+        },
+        {
+          "desc": "Digital display impressions",
+          "min": 350,
+          "max": 6500
+        },
+        {
+          "desc": "Newsletter sponsorship, monthly",
+          "min": 900,
+          "max": 2400
+        },
+        {
+          "desc": "Podcast host-read package",
+          "min": 1200,
+          "max": 7500
+        },
+        {
+          "desc": "Sports broadcast sponsorship",
+          "min": 2500,
+          "max": 18000
+        },
+        {
+          "desc": "Sponsored content article",
+          "min": 1800,
+          "max": 4500
+        },
+        {
+          "desc": "Commercial production, Battleworld Studios",
+          "min": 1500,
+          "max": 24000
+        }
+      ]
+    },
+    "document_types": [
+      "Signed insertion order",
+      "Credit application",
+      "Creative brief",
+      "Affidavit of performance",
+      "Agency of record letter",
+      "Political advertising disclosure form"
+    ],
+    "message_subjects": [
+      "Question about my invoice",
+      "Change my flight dates",
+      "Request a make-good for missed spots",
+      "New creative for my campaign",
+      "Request an affidavit of performance",
+      "Add a user to my account",
+      "Request a proposal"
+    ]
+  },
+  "internal": {
+    "intranet_name": "The Wire",
+    "lob_app": "SpotLine Traffic & Billing",
+    "crown_jewels": [
+      "SpotLine traffic and billing database (1,900 advertiser accounts, contracts and bank details)",
+      "Investigations vault with confidential source files and unpublished reporting",
+      "Content management system and social media account credentials",
+      "Broadcast automation and transmitter remote control systems",
+      "Battleworld Studios raw footage and client masters archive"
+    ],
+    "k8s": {
+      "cluster": "bwm-digital",
+      "namespaces": [
+        "cms",
+        "adserve",
+        "streaming"
+      ],
+      "workloads": [
+        "news-cms",
+        "ad-decision-api",
+        "stream-origin"
+      ]
+    },
+    "documents": [
+      {
+        "share": "Newsroom",
+        "folder": "Standards",
+        "title": "Ethics and Confidential Source Policy",
+        "kind": "policy",
+        "points": [
+          "A promise of confidentiality may be made only with the approval of the executive editor, and it binds the whole company.",
+          "Source names, contact details and raw interview files for sensitive stories are kept in the encrypted Investigations vault. They do not go in the story budget, the Newsroom share, chat or email.",
+          "News decisions are never discussed with advertisers. Refer any call from an advertiser about coverage to the managing editor.",
+          "Corrections are published promptly on the story and on the corrections page."
+        ]
+      },
+      {
+        "share": "Newsroom",
+        "folder": "Planning",
+        "title": "Investigations Story Budget",
+        "kind": "spreadsheet",
+        "columns": [
+          "Slug",
+          "Reporter",
+          "Editor",
+          "Status",
+          "Target date",
+          "Legal review"
+        ],
+        "row_labels": [
+          "jail-medical-contract",
+          "lakeshore-well-testing",
+          "school-bus-contractor",
+          "landlord-llc-network",
+          "nursing-home-staffing"
+        ]
+      },
+      {
+        "share": "Newsroom",
+        "folder": "Legal",
+        "title": "Prepublication Review - County Jail Medical Contract",
+        "kind": "memo",
+        "points": [
+          "Outside counsel reviewed parts one and two. The reporting on the contractor's staffing levels is supported by records and three on-record interviews.",
+          "The former nurse quoted in part two is a confidential source. Her name appears in an early draft saved to the Newsroom share and must be removed from every copy.",
+          "Hold part three until the county responds to the records request or the ten-day deadline passes."
+        ]
+      },
+      {
+        "share": "Radio",
+        "folder": "Compliance",
+        "title": "FCC Public File and Emergency Alert Checklist",
+        "kind": "policy",
+        "points": [
+          "Issues and programs lists are uploaded to the online public file by the tenth day of each quarter.",
+          "Political advertising requests and rates are uploaded within one business day of the order.",
+          "Each station logs the weekly and monthly emergency alert tests. Missed tests are reported to the chief engineer the same day.",
+          "The alert units at the Kalamazoo and Muskegon transmitter sites run firmware from 2019 and can be reached from the office network with a default login. Engineering has updates staged for the next maintenance window."
+        ]
+      },
+      {
+        "share": "Radio",
+        "folder": "Programming",
+        "title": "Station Format Clocks",
+        "kind": "spreadsheet",
+        "columns": [
+          "Station",
+          "Format",
+          "Spot breaks per hour",
+          "Commercial minutes per hour",
+          "News and weather",
+          "Local hours per day"
+        ],
+        "row_labels": [
+          "River Country",
+          "The Lake Classic Rock",
+          "NewsTalk West Michigan",
+          "Game Day Sports Radio",
+          "La Voz Michigan",
+          "Lakeshore Lite"
+        ]
+      },
+      {
+        "share": "Studios",
+        "folder": "Contracts",
+        "title": "Production Services Agreement - Ottawa Shores Credit Union",
+        "kind": "contract"
+      },
+      {
+        "share": "Studios",
+        "folder": "Projects",
+        "title": "Studio Project Budget Tracker",
+        "kind": "spreadsheet",
+        "columns": [
+          "Project",
+          "Client",
+          "Budget",
+          "Actual to date",
+          "Shoot days",
+          "Delivery date",
+          "Producer"
+        ],
+        "row_labels": [
+          "Keepers of the Light",
+          "Credit union brand campaign",
+          "Furniture plant recruiting series",
+          "Hospital foundation gala film",
+          "Auto dealer spring spots"
+        ]
+      },
+      {
+        "share": "AdSales",
+        "folder": "Exports",
+        "title": "Advertiser Account List",
+        "kind": "customer_export"
+      },
+      {
+        "share": "AdSales",
+        "folder": "RateCards",
+        "title": "Rate Card",
+        "kind": "spreadsheet",
+        "columns": [
+          "Product",
+          "Unit",
+          "Open rate",
+          "Annual contract rate",
+          "Lowest unit rate (political)"
+        ],
+        "row_labels": [
+          "River Country morning drive, 30 seconds",
+          "NewsTalk West Michigan midday, 30 seconds",
+          "Game Day play-by-play sponsorship",
+          "Dispatch homepage takeover",
+          "Newsletter sponsorship",
+          "Podcast host-read, 60 seconds",
+          "Streaming audio pre-roll"
+        ]
+      },
+      {
+        "share": "AdSales",
+        "folder": "Pipeline",
+        "title": "Fourth Quarter Sales Pipeline Review",
+        "kind": "memo",
+        "points": [
+          "Booked revenue for the quarter is $6.4 million against a budget of $7.1 million. Automotive is down 12 percent year over year.",
+          "Political and issue advertising brought in $1.1 million, almost all of it prepaid.",
+          "Our ten largest accounts are 31 percent of local revenue. Two of them, both auto groups, are reviewing their agencies.",
+          "Digital is now 34 percent of revenue and growing 18 percent a year."
+        ]
+      },
+      {
+        "share": "Traffic",
+        "folder": "Exports",
+        "title": "Advertiser Aging and Credit Hold Report",
+        "kind": "customer_export"
+      },
+      {
+        "share": "Traffic",
+        "folder": "Procedures",
+        "title": "Log Close, Make-Good and Affidavit Procedure",
+        "kind": "policy",
+        "points": [
+          "The next day's logs for all six stations are finalized in SpotLine by 4pm. Changes after that need the traffic manager.",
+          "A missed spot is made good in an equal or better daypart within the flight, with the advertiser's approval noted on the order.",
+          "Affidavits are generated from reconciled logs only. Never edit an air time by hand.",
+          "The log-close workstation stays signed in to SpotLine as TRAFFIC1 so that whoever is on can finish the logs. Everyone in the department knows that password, including two people who have left."
+        ]
+      },
+      {
+        "share": "Digital",
+        "folder": "Platform",
+        "title": "Website and Social Account Access Review",
+        "kind": "memo",
+        "points": [
+          "The password for the West Michigan Dispatch social accounts is kept in a shared spreadsheet, and the accounts are signed in on at least 14 phones.",
+          "Three former interns and one former freelancer still have editor accounts in the content management system.",
+          "Four of the eleven plugins on the news sites have updates outstanding, including the comments plugin, which has a published flaw.",
+          "Twenty-two outside advertising and analytics vendors load code on article pages. Nobody owns the list."
+        ]
+      },
+      {
+        "share": "Digital",
+        "folder": "Audience",
+        "title": "Newsletter Subscriber Growth Report",
+        "kind": "spreadsheet",
+        "columns": [
+          "Newsletter",
+          "Subscribers",
+          "Open rate",
+          "Click rate",
+          "Sponsor revenue"
+        ],
+        "row_labels": [
+          "Dispatch Morning",
+          "Dispatch Afternoon",
+          "Kalamazoo Current Daily",
+          "Lakeshore Beacon Weekly",
+          "Friday Night Live Scores"
+        ]
+      },
+      {
+        "share": "Engineering",
+        "folder": "Sites",
+        "title": "Transmitter Site Remote Access Inventory",
+        "kind": "spreadsheet",
+        "columns": [
+          "Site",
+          "Device",
+          "Access method",
+          "Credential owner",
+          "Password last changed"
+        ],
+        "row_labels": [
+          "Grand Rapids main tower",
+          "Kalamazoo tower",
+          "Muskegon tower",
+          "Studio transmitter link",
+          "Remote production truck"
+        ]
+      },
+      {
+        "share": "Engineering",
+        "folder": "Continuity",
+        "title": "Broadcast Continuity Plan",
+        "kind": "policy",
+        "points": [
+          "If the Monroe Avenue studios are unusable, NewsTalk West Michigan and River Country originate from the Kalamazoo Broadcast Center within 30 minutes.",
+          "Each transmitter site has a generator with 72 hours of fuel and a backup audio player loaded with 48 hours of programming.",
+          "The automation system and its backup share one server room and one network. A second copy of the music and spot library is kept offline at Kalamazoo and refreshed monthly."
+        ]
+      },
+      {
+        "share": "Finance",
+        "folder": "Reports",
+        "title": "Monthly Revenue by Platform",
+        "kind": "spreadsheet",
+        "columns": [
+          "Platform",
+          "Budget",
+          "Actual",
+          "Prior year",
+          "Variance %"
+        ],
+        "row_labels": [
+          "Radio spot",
+          "Digital display",
+          "Newsletters",
+          "Podcasts and streaming",
+          "Studio production",
+          "Events and sponsorships"
+        ]
+      },
+      {
+        "share": "Executive",
+        "folder": "Strategy",
+        "title": "Station Acquisition Analysis",
+        "kind": "memo",
+        "points": [
+          "Capitol City Radio Partners is offering two FM stations in the Lansing market for $4.1 million.",
+          "Combined cash flow is $520,000 a year, a multiple of 7.9. Our model supports $3.4 million.",
+          "A letter of intent would be subject to FCC approval of the license transfer. Keep this confidential, including from station staff."
+        ]
+      },
+      {
+        "share": "IT",
+        "folder": "Incidents",
+        "title": "Post-Incident Review - Newsletter Account Compromise",
+        "kind": "memo",
+        "points": [
+          "On August 14 a producer entered the shared newsletter platform password into a fake sign-in page linked from an email about a billing problem.",
+          "Within the hour an outside party sent a cryptocurrency promotion to all 86,000 Dispatch newsletter subscribers. 412 people clicked the link and 1,900 unsubscribed.",
+          "The platform account was shared by six producers and had no multi-factor sign-in, because the vendor allows only one phone number per account.",
+          "Actions: individual accounts, multi-factor sign-in through an authenticator app, and approval by an editor before any send to the full list."
+        ]
+      },
+      {
+        "share": "HR",
+        "folder": "Freelancers",
+        "title": "Freelancer Onboarding Checklist",
+        "kind": "policy",
+        "points": [
+          "Freelancers receive a company email account and contributor access to the content management system only. They never receive editor or publishing rights.",
+          "The assigning editor is responsible for asking IT to close the account when the assignment ends.",
+          "Freelancers sign the ethics policy and the confidential source policy before their first assignment."
+        ]
+      }
+    ],
+    "email_threads": [
+      {
+        "subject": "Missed spots on River Country, make-goods needed",
+        "from_department": "Traffic & Ad Operations",
+        "to_department": "Advertising Sales",
+        "body": "The automation system dropped the 7:20 and 8:20 breaks on Tuesday morning, so 11 spots for six advertisers did not air. The list is attached. Please call your clients before they see it in AdDesk and get approval for make-goods in morning drive this week."
+      },
+      {
+        "subject": "Reporter locked out on deadline",
+        "from_department": "Newsroom",
+        "to_department": "Information Technology",
+        "body": "Our county reporter is locked out of the content management system and email after too many sign-in attempts that she says she did not make. She has the commission vote story due at 9pm. Can someone unlock her now, and can someone look at why this keeps happening to the same three people?"
+      },
+      {
+        "subject": "CMS plugin updates Thursday night",
+        "from_department": "Information Technology",
+        "to_department": "Digital Product & Audience",
+        "body": "We need to update four plugins on the news sites, including the comments plugin that has a published flaw. I would like to do it Thursday at 11pm with comments turned off for about an hour. I know there is a high school playoff game that night. Tell me if that window is impossible."
+      },
+      {
+        "subject": "Remote access to the Muskegon transmitter",
+        "from_department": "Broadcast Engineering",
+        "to_department": "Information Technology",
+        "body": "The remote control at Muskegon is still reachable straight from the internet because the old firewall rule never got removed. I can see login attempts from overseas in the log every few minutes. I want it behind the VPN this week. What do you need from me?"
+      },
+      {
+        "subject": "Credit hold on an auto group",
+        "from_department": "Advertising Sales",
+        "to_department": "Finance",
+        "body": "I understand the dealer group is 74 days out on $38,400, but they just signed a $210,000 annual contract and want to start Monday. Can we lift the hold if they pay the two oldest invoices by card today? The owner is on the phone with me in an hour."
+      },
+      {
+        "subject": "Unscheduled post from the Dispatch account at 2am",
+        "from_department": "Digital Product & Audience",
+        "to_department": "Newsroom",
+        "body": "Someone posted a link to a giveaway from the main Dispatch account at 2:07am. It was up for 40 minutes before the overnight producer deleted it. Nobody on the team says they did it. I have changed the password, but it is the one in the shared spreadsheet, so I do not know who still has the old one on their phone."
+      },
+      {
+        "subject": "Deposit for the credit union shoot",
+        "from_department": "Studio Production",
+        "to_department": "Finance",
+        "body": "Ottawa Shores signed the production agreement for $86,000. The contract calls for 50 percent on signing and we start building sets Monday. Can you send the deposit invoice today and tell me when it clears? I am holding the crew bookings until then."
+      },
+      {
+        "subject": "October revenue flash",
+        "from_department": "Finance",
+        "to_department": "Executive",
+        "body": "October closed at $2.38 million, 3 percent under budget. Radio spot was down 9 percent, digital was up 21 percent, and the studio was up on the documentary delivery. Receivables over 60 days are $412,000, half of it from two auto groups. Detail is in the monthly platform report on the Finance share."
+      }
+    ]
+  }
+}
